@@ -1,0 +1,56 @@
+= Guidelines for cmake =
+
+More and more projects are moving to cmake, especially with KDE4 making the jump.  It seems like it is time to start collecting cmake best practices for generating Fedora RPMS using cmake
+
+
+
+
+{{Anchor|cmakeMacros}}
+== RPM Macros ==
+
+<pre>
+<!-- /etc/rpm/macros.cmake:
+-->
+
+%_cmake_lib_suffix64 -DLIB_SUFFIX=64
+%__cmake %{_bindir}/cmake
+
+%cmake \
+CFLAGS="${CFLAGS:-%optflags}" ; export CFLAGS ; \
+CXXFLAGS="${CXXFLAGS:-%optflags}" ; export CXXFLAGS ; \
+FFLAGS="${FFLAGS:-%optflags}" ; export FFLAGS ; \
+%__cmake \\\
+%if "%{?_lib}" == "lib64" \
+%{?_cmake_lib_suffix64} \\\
+%endif \
+-DCMAKE_INSTALL_PREFIX:PATH=%{_prefix} \\\
+-DBUILD_SHARED_LIBS:BOOL=ON
+</pre>
+
+
+{{Anchor|cmakeUsage}}
+== Specfile Usage ==
+
+<pre>
+%build
+%cmake .
+make VERBOSE=1 %{?_smp_mflags}
+
+
+%install
+rm -rf $RPM_BUILD_ROOT
+make install DESTDIR=$RPM_BUILD_ROOT
+
+
+%check
+ctest
+</pre>
+
+
+{{Anchor|cmakeNotes}}
+== Notes ==
+'''NOTE''': <code>-DCMAKE_SKIP_RPATH:BOOL=ON</code>.  With recent cmake-2.4, it should not be used. This cmake version handles RPATHs issues correctly (set them in build-dir, remove them during installation). Setting <code>CMAKE_SKIP_RPATH</code> for this version would avoid RPATHs in build-dir too. This might link binaries against system-libraries (e.g. when a previous version of the package was installed) instead of the libraries which were created by the build.
+
+Nevertheless, RPATH issues might arise when cmake was used improperly. E.g. installing a target with <code>INSTALL(FILES ... RENAME ...)</code> will '''not''' strip rpaths; in this case <code>INSTALL(TARGETS ...)</code> must be used in combination with changing the <code>OUTPUT_NAME</code> property.
+
+'''NOTE''':  The proposed <code>%cmake</code> macro defines <code>-DLIB_SUFFIX=64</code> on 64bit platforms.  Not all packages handle this gracefully.  The kdesvn package, for example, included cmake files taken from the KDE upstream that needed to be patched for this to work properly for all files (esp. .la files for loadable KDE modules).  You might want to see the patch included in the kdesvn .src.rpm for example changes.
