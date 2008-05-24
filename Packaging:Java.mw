@@ -1,0 +1,431 @@
+<!-- page was renamed from PackagingDrafts/Java
+-->
+= Java Packaging Guidelines =
+These guidelines are laid out in order of relevance to packaging.
+
+
+
+== Introduction ==
+
+=== Background ===
+Traditionally, Java implementations have been available under a non-free license.  Free software clean room implementations of the class library largely centred around GNU Classpath.  GCJ, a Java frontend for GCC, allowed for native compilation of Java software.  In 2007, Sun released its reference implementation of Java under the GPL+Classpath exception as OpenJDK.  This included the bytecode interpreter, just-in-time (JIT) compiler (Hotspot), and the majority of its class library.  Due to the remaining small proprietary encumbrances, a project known as IcedTea was formed to build OpenJDK with entirely free tools, and provides Free software plugs for the encumbered pieces of the class libraries.  Recent (early 2008) developments have enabled Fedora to ship a package under the OpenJDK name.
+
+=== The Basics ===
+The term Java means many things to many people:  a class library, a bytecode interpreter, a JIT compiler, a language specification, etc.  For the vast majority of users and developers, Java is a programming language and runtime environment that is architecture- and OS-agnostic.  The normal flow of code is <code>.java</code> (source file)  <code>.class</code> (Java bytecode)  <code>.jar</code> (a zip archive).  In the majority of cases, a user executes a Java program by specifying a class name containing a main method (just like C and C++).  Often, this is done by invoking the <code>java</code> binary with a list of JAR files specifying the classpath like so:
+
+<code>java [-cp <jar1:jar2:jar3>]  <main-class> [<args>] </code>
+
+== Java Packaging ==
+The [http://www.jpackage.org JPackage Project]  has defined standard file system locations and conventions for use in Java packages.  Many distributions have inherited these conventions and in the vast majority of cases, Fedora follows them verbatim.  We include relevant sections of the JPackage guidelines here but caution that the canonical document will always reside upstream:  [http://www.jpackage.org/cgi-bin/viewvc.cgi/src/jpackage-utils/doc/jpackage-1.5-policy.xhtml?revision=HEAD&root=jpackage JPackage Guidelines]  .  Over time, we would like to remove any divergences in these documents, but where they are different, these Fedora guidelines will take precedence for Fedora packages.
+
+=== Package naming ===
+
+Packages '''MUST''' follow the standard Fedora ["Packaging/NamingGuidelines"]  .  Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
+
+==== Release tags ====
+For now, refer to the ["Packaging/JPackagePolicy"]  for release tags.  That document should eventually be folded into this one.
+
+=== Jar file naming ===
+
+1. If a package provides a single JAR file it must have the same name as the package itself.
+
+ex. <code>jaf.jar</code>
+
+1. If the project name and the commonly used JAR filename differ, a symbolic link with the usual name must also be provided.
+
+ex. Single JAR complete naming.  Project name is <code>jaf</code>, common name is <code>activation</code>.
+
+<code>activation.jar  jaf.jar</code>
+
+1. If the package provides several JAR files, the filenames assigned by the build must be used.  Above symlinking rules apply.
+
+ex.   <pre>ant-1.5.3.jar
+ant-optional-1.5.3.jar</pre>
+
+1. If the number of provided JAR files exceeds '''two''', you must place them into a sub-directory.
+
+1. If a project offers the choice of packaging it as a single monolithic jar or several ones, the split packaging should be preferred.
+
+=== Directory structure ===
+All JAR files '''MUST''' go into <code>%{_javadir}</code>.  Exceptions include [[JNI|  JNI-using JAR files]] , and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
+
+Java API documentation uses a system known as javadoc.  All javadocs '''MUST''' be installed into <code>%{_javadocdir</code>}.
+
+=== BuildRequires and Requires ===
+At a minimum, Java packages '''MUST''':
+
+<pre>BuildRequires: java-devel [>= specific_version] 
+BuildRequires:  jpackage-utils
+
+Requires:  java >= specific_version
+Requires:  jpackage-utils</pre>
+
+For historical reasons, when specifying versions 1.6.0 or greater, an epoch of 1 must be included.  Example:
+
+<pre>Requires: java >= 1:1.6.0
+</pre>
+
+=== build-classpath ===
+<code>build-classpath</code> is a script that can be used to generate classpaths from generic names of JAR files.  Example:
+
+<pre>export CLASSPATH=$(build-classpath commons-logging commons-net)
+</pre>
+
+=== build-jar-repository ===
+<code>build-jar-repository</code> is similar to <code>build-classpath</code> but instead of producing a classpath entry, it creates symlinks in a given directory.  Example:
+<pre>$ mkdir lib
+$ build-jar-repository -s -p lib commons-logging commons-net
+$ ls -l lib
+commons-logging.jar -> /usr/share/java/commons-logging.jar
+commons-net.jar -> /usr/share/java/commons-net.jar
+</pre>
+
+=== ant ===
+<code>ant</code> is a build tool used by many Java packages.  Packages built using <code>ant</code> ship with <code>build.xml</code> files which contain build targets similar to <code>Makefiles</code>.  Packages built using <code>ant</code> must:
+
+<pre>BuildRequires: ant
+...
+%build
+...
+ant
+</pre>
+
+=== maven ===
+<code>maven</code> is a tool used by many Java packages.  In Fedora, the package is called <code>maven2</code>.  Packages built using <code>maven</code> ship with <code>pom.xml</code> files.  They '''MUST''':
+
+<pre>Requires(post): jpackage-utils
+Requires(postun): jpackage-utils</pre>
+
+and '''SHOULD''' contain common sections such as the following:
+
+<pre>
+...
+%build
+export MAVEN_REPO_LOCAL=$(pwd)/.m2/repository
+mkdir -p $MAVEN_REPO_LOCAL
+
+mvn-jpp \
+-Dmaven.repo.local=$MAVEN_REPO_LOCAL \
+install javadoc:javadoc
+...
+%install
+rm -rf $RPM_BUILD_ROOT
+install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
+install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/maven2/poms
+install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_datadir}/maven2/poms/JPP-maven-archiver.pom
+%add_to_maven_depmap org.apache.maven maven-archiver %{version} JPP maven-archiver
+...
+%post
+%update_maven_depmap
+
+%postun
+%update_maven_depmap
+...
+</pre>
+
+=== Wrapper Scripts ===
+Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir</code>}.  These can be as simple as this example:
+
+<pre>#!/bin/bash
+. /usr/share/java-utils/java-functions
+
+MAIN_CLASS=MyCoolApp
+
+set_classpath "mycoolapp"
+
+run "$@"
+</pre>
+
+=== GCJ ===
+Please refer to ["Packaging/GCJGuidelines"]  for GCJ-specific guidelines.
+
+=== -devel packages ===
+<code>-devel</code> packages don't really make sense for Java packages.  Header files do not exist for Java packages.
+
+== Specfile Template ==
+=== ant ===
+<pre>
+Name:           # see normal package guidelines
+Version:        # see normal package guidelines
+Release:        1%{?dist}
+Summary:        # see normal package guidelines (SNPG)
+
+Group:          # SNPG
+License:        # SNPG
+URL:            # SNPG
+Source0:        # SNPG
+BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+
+BuildRequires:  jpackage-utils
+
+BuildRequires:  java-devel
+
+BuildRequires:  ant
+
+Requires:       jpackage-utils
+
+Requires:       java
+
+%description
+
+%package javadoc
+Summary:        Javadocs for %{name}
+Group:          Development Documentation
+Requires:       %{name} = %{version}-%{release}
+Requires:       jpackage-utils
+
+%description javadoc
+This package contains the API documentation for %{name}.
+
+%package manual
+Summary:        Manual for %{name}
+Group:          Development Documentation
+Requires:       jpackage-utils
+Requires:       %{name} = %{version}-%{release}
+
+%description manual
+The manual for %{name}.
+
+%prep
+%setup -q
+
+
+find -name '*.jar' -o -name '*.class' -exec rm -f '{}' \;
+
+
+%build
+ant
+
+%install
+rm -rf $RPM_BUILD_ROOT
+
+mkdir -p $RPM_BUILD_ROOT%{_javadir}
+cp -p [build path to jar]   \
+$RPM_BUILD_ROOT%{_javadir}/%{name}-%{version}.jar
+
+
+mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
+cp -rp [javadoc directory]  \
+$RPM_BUILD_ROOT%{_javadocdir}/%{name}
+
+%clean
+rm -rf $RPM_BUILD_ROOT
+
+%files
+%defattr(-,root,root,-)
+%{_javadir}/*
+%doc
+
+%files javadoc
+%defattr(-,root,root,-)
+%{_javadocdir}/%{name}
+
+%files manual
+%defattr(-,root,root,-)
+%doc [manual directory] /*
+
+%changelog
+</pre>
+
+=== maven ===
+<pre>
+Name:           # see normal package guidelines
+Version:        # see normal package guidelines
+Release:        1%{?dist}
+Summary:        # see normal package guidelines (SNPG)
+
+Group:          # SNPG
+License:        # SNPG
+URL:            # SNPG
+Source0:        # SNPG
+BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+
+BuildRequires:  jpackage-utils
+
+BuildRequires:  java-devel
+
+BuildRequires:  maven2
+
+BuildRequires:    maven2-plugin-compiler
+BuildRequires:    maven2-plugin-install
+BuildRequires:    maven2-plugin-jar
+BuildRequires:    maven2-plugin-javadoc
+BuildRequires:    maven2-plugin-release
+BuildRequires:    maven2-plugin-resources
+BuildRequires:    maven2-plugin-surefire
+
+Requires:       jpackage-utils
+
+Requires(post):       jpackage-utils
+Requires(postun):     jpackage-utils
+
+Requires:       java
+
+%description
+
+%package javadoc
+Summary:        Javadocs for %{name}
+Group:          Development/Documentation
+Requires:       %{name}-%{version}-%{release}
+Requires:       jpackage-utils
+
+%description javadoc
+This package contains the API documentation for %{name}.
+
+%package manual
+Summary:        Manual for %{name}
+Group:          Development/Documentation
+Requires:       jpackage-utils
+Requires:       %{name}-%{version}-%{release}
+
+%description manual
+The manual for %{name}.
+
+%prep
+%setup -q
+
+%build
+
+export MAVEN_REPO_LOCAL=$(pwd)/.m2/repository
+mkdir -p $MAVEN_REPO_LOCAL
+
+mvn-jpp \
+-Dmaven.repo.local=$MAVEN_REPO_LOCAL \
+install javadoc:javadoc
+
+%install
+rm -rf $RPM_BUILD_ROOT
+
+mkdir -p $RPM_BUILD_ROOT%{_javadir}
+cp -p [build path to jar]   \
+$RPM_BUILD_ROOT%{_javadir}/%{name}-%{version}.jar
+
+
+mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
+cp -rp [javadoc directory]  \
+$RPM_BUILD_ROOT%{_javadocdir}/%{name}
+
+install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/maven2/poms
+install -pm 644 [path to pom]  \
+$RPM_BUILD_ROOT%{_datadir}/maven2/poms/JPP-%{name}.pom
+
+%add_to_maven_depmap org.apache.maven %{name} %{version} JPP %{name}
+
+%clean
+rm -rf $RPM_BUILD_ROOT
+
+%post
+%update_maven_depmap
+
+%postun
+%update_maven_depmap
+
+%files
+%defattr(-,root,root,-)
+%{_datadir}/maven2/poms
+%{_mavendepmapfragdir}
+%{_javadir}/*
+%doc
+
+%files javadoc
+%defattr(-,root,root,-)
+%{_javadocdir}/%{name}
+
+%files manual
+%defattr(-,root,root,-)
+%doc [manual directory] /*
+
+%changelog
+
+</pre>
+
+For detailed instructions on the JPackage/Fedora maven, see the JPackage Maven rpm readme located [http://fedoraproject.org/wiki/Java/JPPMavenReadme here] .
+
+{{Anchor|JNI}}
+== Packaging JAR files that use JNI ==
+
+=== Applicability ===
+
+Java programs that wish to make calls into native libraries do so via the Java Native Interface (JNI).  A Java package uses JNI if it contains a .so
+
+{{Template:Warning}} Note that GCJ packages contain <code>.so</code>s in <code>%{_libdir}/gcj/%{name</code>} but they are not JNI .sos.
+
+=== Guideline ===
+
+JAR files that require JNI shared objects '''MUST''' be installed in <code>%{_libdir}/%{name</code>}.  The JNI shared objects themselves must also be installed in <code>%{_libdir}/%{name}</code>.  If the JNI-using code calls <code>System.loadLibrary</code> you'll have to patch it to use <code>System.load</code>, passing it the full path to the dynamic shared object.  If the package installs a wrapper script you'll need to manually add <code>%{_libdir}/%{name}/<jar filename></code> to <code>CLASSPATH</code>.  If you are depending on a JNI-using JAR file, you'll need to add it manually -- <code>build-classpath</code> will not find it.
+
+=== Rationale ===
+
+This is less convenient, but cleaner from a packaging point-of-view, than putting the JAR file in <code>%{_javadir</code>}, and putting the JNI shared object in  <code>%{_libdir</code>} to be loaded from the default library path.  First, JNI shared objects are <code>dlopen</code>'d, and <code>dlopen</code>'d shared objects should not be placed directly in <code>%{_libdir</code>} since they are application-private data, and not libraries meant to be linked to directly -- that is, not meant to be shared. Second, placing the JAR file in <code>%{_javadir</code>} causes the build-classpath script to always load it, even when running on a runtime environment of the wrong arch, meaning that the <code>System.loadLibrary</code> line would fail.
+
+The plan is to eventually eliminate patching of the <code>System.loadLibrary</code> line and wrapper script by making <code>jpackage-utils</code> multilib aware.  This involves the following changes:  creating <code>%{_libdir}/java</code> and <code>%{_libdir}/jni</code> directories; giving JNI-containing packages the ability to require an architecture-specific runtime environment; adding support for specifying the required runtime architecture in a wrapper script; modifying <code>jpackage-utils</code>'s runtime scripts to search <code>%{_libdir}/java</code>; modifying IcedTea to look for JNI shared objects in <code>%{_libdir}/jni</code>.
+
+The <code>%{_jnidir</code>} rpm macro defines the main JNI jar repository. Like <code>%{_javadir</code>} it is declined in <code>-ext</code> and <code>-x.y.z</code> variants. It follows exactly the same rules as the <code>%{_javadir</code>}-derived tree structure, except that it hosts JAR files that use JNI.
+
+<code>%{_jnidir</code>} usually expands into <code>/usr/lib/java</code>.
+
+== Things to avoid ==
+=== Pre-built JAR files / Other bundled software ===
+Many Java projects re-ship their dependencies in their own releases.  This is unacceptable in Fedora.  All packages '''MUST''' be built from source and '''MUST''' enumerate their dependencies with <code>Requires</code>.  They '''MUST NOT''' build against or re-ship the pre-included JAR files but instead symlink out to the JAR files provided by dependencies.  There may arise rare cases that an upstream project is distributing JAR files that are actually not re-distributable
+by Fedora.  In this situation, the JAR files themselves should not be redistributed -- even in the source zip.  A modified source zip should be created with some sort of modifier in the name (ex. -CLEAN) along with instructions for reproducing.  It is a good idea to have something similar to the following at the end of <code>%prep</code> (courtesy David Walluck):
+
+<pre>
+JAR files=""
+for j in $(find -name \*.jar); do
+if [ ! -L $j ] ; then
+JAR files="$JAR files $j"
+fi
+done
+if [ ! -z "$JAR files" ] ; then
+echo "These JAR files should be deleted and symlinked to system JAR files: $JAR files"
+exit 1
+fi
+</pre>
+
+=== Javadoc scriptlets ===
+Older JPackage packages contained <code>%post</code> scriptlets creating <code>%ghost</code> symlinks.  These '''MUST''' not appear in Fedora Java packages and are actively being removed at JPackage.
+
+=== Selected rpmlint issues ===
+==== class-path-in-manifest ====
+Use <code>sed</code> to remove <code>class-path</code> elements in <code>MANIFEST.MF</code> (or whatever file is being used as the JAR manifest) prior to JAR creation.  Example:
+
+<pre>
+sed -i '/class-path/I d' META-INF/MANIFEST.MF
+</pre>
+'''Will this preserve the line ending as the [http://java.sun.com/docs/books/tutorial/deployment/jar/downman.html this page]  says it must?'''
+
+== Comments ==
+
+- Which version of java should stuff be built for?  Probably 1.5 (for gcj) if possible?  Should mention something about this.  (VilleSkyttä)
+
+- I think referencing the GCJ Guidelines, which say the package should build on GCJ, is sufficient, since building on GCJ implies building on 1.5.  In general packages should build against/require whatever Java version upstream uses. (ThomasFitzsimmons)
+
+- Referring to GCJ guidelines would work for me, but the 1.5 issue needs to be explicitly mentioned there, it's not clear to everyone. (VilleSkyttä)
+
+- "Requires: java" should have a version in it (depending on which version of java it was built for).  Possibly also depend on jre instead of java (maybe this is just cosmetic)?  (VilleSkyttä)
+
+- Agreed.  I removed the conditional brackets around >= specific_version.  I think we should just stick with "java" and not bother with "jre", since that's how it's been done in the past. (ThomasFitzsimmons)
+
+- Thanks.  Spec templates still have the unversioned form, though. (VilleSkyttä)
+
+- Drop versioned jars and install only unversioned ones?  https://www.redhat.com/archives/fedora-devel-list/2008-March/msg02346.html  (VilleSkyttä)
+
+- Fine by me. (ThomasFitzsimmons)
+
+- For users attempting to introduce a new Java package, we should tell them to first check if the package exists on JPackage (JPackage.org). JPackage packages follow a large majority of the guidelines in this draft, and thus importing should be fairly easy. Additionally, having a package in sync with JPackage will prevent potential incompatibility issues with other JPackage packages. (DeepakBhole)
+
+- Would we want that to be a '''should''' or a '''must'''?  In other words, if a packager wants to deviate from the JPackage package but still falls within the Guidelines do we want to allow them that freedom?
+
+- My one major issue with this Guideline is the use of "canonical document" in the header for "Java Packaging".  We do have other Guidelines that point to external sources for additional sources but they are targeted pieces (For instance, make sure .desktop files provided by the package follow the freedesktop spec [LINK to spec] ).  The Java Guidelines are broader and also have an overlay of information (saying that the JPackage Guidelines are the "canonical document" seems to mean "follow the JPackage Guidelines except where the Fedora Guidelines differ").  This makes it harder for a reviewer to understand what's going on in a package that they attempt to review because they need to keep flipping between two Guidelines and trying to remember where one differs from another.  It would be better organization if the Java Guidelines took one of the following approaches:  1) Major concerns listed in the Fedora Guidelines.  Specifics point to the relevant section of the JPackage Guidelines.  For instance:
+<pre>
+=== Jar File Naming ===
+Jar files must be named after the package name using the [http://www.jpackage.org/cgi-bin/viewvc.cgi/src/jpackage-utils/doc/jpackage-1.5-policy.xhtml?revision=HEAD&root=jpackage#id2434750 JPackage Jar File Naming Guideline] 
+</pre>
+For something that differs we could note the derivation and that our Guidelines take precedence:
+<pre>
+=== Jar File Naming ===
+Our rules are derived from the [http://www.jpackage.org/cgi-bin/viewvc.cgi/src/jpackage-utils/doc/jpackage-1.5-policy.xhtml?revision=HEAD&root=jpackage#id2434750 JPackage Guidelines] 
+but we don't use versioned names for jars.  Please use the following rules instead:
+[...] 
+</pre>
+The alternative to this would be to have people read the entirety of the JPackage Guidelines and then point out the places that we differ.  We would probably want to do that by importing the JPackage Guidelines to the wiki and annotating the few cases where we differ.  Note that we would probably want to decide whether resyncing when JPackage changes a Guidelines be done automatically or if the new version had to be brought in through FPC -> FESCo approval.  We would also need someone from the Java team to do that resyncing as we might otherwise be unaware of the changes.
