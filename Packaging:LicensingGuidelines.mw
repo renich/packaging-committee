@@ -1,0 +1,115 @@
+= Licensing Guidelines =
+
+'''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  <BR>
+'''Revision:''' 0.05<BR>
+'''Initial Draft:''' Thursday August 2, 2007<BR>
+'''Last Revised:''' Monday March 31, 2008<BR>
+
+
+
+== Fedora Licensing ==
+The goal of the Fedora Project is to work with the Linux community to create a complete, general purpose operating system exclusively from Free and Open Source software.
+
+All software in Fedora must be under licenses in the [http://fedoraproject.org/wiki/Licensing#SoftwareLicenses Fedora licensing list] . This list is based on the licenses approved by the [http://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses Free Software Foundation] , [http://www.opensource.org/licenses/ OSI]  and consultation with Red Hat Legal.
+
+If code is multiple licensed, and at least one of the licenses is approved for Fedora, that code can be included in Fedora under the approved license(s) (but only under the terms of the approved license(s)).
+
+{{Anchor|LicenseText}}
+== License Text ==
+If (and only if) the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package, must be included as documentation.
+
+{{Anchor|LicenseField}}
+== License: field ==
+Every Fedora package must contain a <code>License:</code> entry. Maintainers should be aware that the contents of the <code>License:</code> field are understood to not be legally binding (only the source code itself is), but maintainers must make every possible effort to be accurate when filling the <code>License:</code> field.
+
+The License: field refers to the licenses of the contents of the '''''binary''''' rpm. When in doubt, ask.
+
+{{Anchor|ValidLicenseShortNames}}
+=== Valid License Short Names ===
+The <code>License:</code> field must be filled with the appropriate license Short License identifier(s) from the "Good License" tables on the [[Licensing|  Fedora Licensing]]  page. If your license does not appear in the tables, it needs to be sent to fedora-legal-list@redhat.com (note that this list is moderated, only members may directly post). If the license is approved, it will be added to the appropriate table.
+
+{{Anchor|Distributable}}
+=== "Distributable" ===
+In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the <code>License:</code> field. In virtually all of these cases, this was not correct. Fedora no longer permits packages to use "Distributable" as a valid License. If your package contains content which is freely redistributable without restrictions, but does not contain any license other than explicit permission from the content owner/creator, then that package can use "Freely redistributable without restriction" as its <code>License:</code> identifier.
+
+{{Anchor|Firmware}}
+=== Firmware ===
+The <code>License:</code> field for any firmware that disallows modification should be set to: "Redistributable, no modification permitted".
+
+{{Anchor|VersionedLicenses}}
+=== Versioned licenses ===
+Some licenses include the version as part of the Short License Identifier. This is only done when multiple versions of the license differ in significant ways (e.g. one revision is GPLv2 incompatible, while a later version is not). Be careful to ensure that you use the correct Short License Identifier, as shown in the tables on the [[Licensing|  Fedora Licensing]]  page.
+
+{{Anchor|OrLaterVersionLicenses}}
+=== "or later version" licenses ===
+Some licenses state that either the current version of the license or later versions may be used. It is important to note when a license states this. When a license has an "or later version" clause, we note that by appending a + to the Short License Identifier.
+Please note that there are already special Short License Identifiers for GPLv2+ and LGPLv2+, there is no need to append an additional + for those cases.
+
+{{Anchor|GPLandLGPL}}
+=== GPL and LGPL ===
+Since compatibility of code and library linking is especially complex with GPL and LGPL, Fedora packages can no longer simply use "GPL" or "LGPL" in the <code>License:</code> field. Please refer to the [[Licensing|  Fedora Licensing]]  page for the acceptable identifiers, and be careful to ensure that you select the correct one.
+
+{{Anchor|DualLicensing}}
+=== Dual Licensing Scenarios ===
+If your package is dual licensed (or triple licensed, etc.), the spec must reflect this by using "or" as a separator. Note that this only applies when the contents of the package are actually under a dual license, and not when the package contains items under multiple, distinct, and independent licenses.
+
+Example:
+<pre>
+Package libfoo is dual licensed as Mozilla Public License v1.1 and GNU General Public License v2 or later. The package spec must have:
+
+License: MPLv1.1 or GPLv2+
+</pre>
+
+{{Anchor|MultipleLicensing}}
+=== Multiple Licensing Scenarios ===
+If your package contains files which are under multiple, distinct, and independent licenses, then the spec must reflect this by using "and" as a separator. Fedora maintainers are highly encouraged to avoid this scenario whenever reasonably possible, by dividing files into subpackages (subpackages can each have their own <code>License:</code> field).
+
+Example:
+Package bar-utils contains some files under the Python License, some other files under the GNU Lesser General Public License v2 or later, and one file under the BSD License (no advertising). The package spec must have:
+<pre>
+License: Python and LGPLv2+ and BSD
+</pre>
+
+In addition, the package must contain a comment explaining the multiple licensing breakdown. The actual implementation of this is left to the maintainer.
+Some suggested implementations include
+
+* A comment right above the <code>License:</code> field:
+<pre>
+License: GPLv2+ and BSD
+</pre>
+* Including a file as <code>%doc</code> which contains the licensing breakdown for the packaged files, then using:
+<pre>
+</pre>
+* Noting the license above the appropriate %files section:
+<pre>
+%files
+%defattr(-,root,root,-)
+%doc Changes
+%{_bindir}/cobra-util
+%{_bindir}/viper-util
+%{_bindir}/gnu-util
+%{_bindir}/rms-util
+%{_bindir}/berkeley-util
+</pre>
+
+{{Anchor|CombinedDualAndMultipleLicensing}}
+=== Combined Dual and Multiple Licensing Scenario ===
+If you are unlucky enough that your package possesses items multiple, distinct, and independent licenses...AND some of those items are dual licensed, you must note the dual licensed items by wrapping them with parenthesis (). Otherwise, the guidelines for Dual and Multiple Licensing apply.
+
+Example:
+Package baz-utils contains some files under the Python License, some other files under the GNU Lesser General Public License v2 or later, one file under the BSD License, no advertising, and one file which is dual licensed as Mozilla Public License v1.1 and GNU General Public License v2 or later. The package spec must have:
+<pre>
+License: Python and LGPLv2+ and BSD and (MPLv1.1 or GPLv2+)
+</pre>
+Since this is a multiple licensing scenario, the package must contain a comment explaining the multiple licensing breakdown. The actual implementation of this is left to the maintainer.
+
+{{Anchor|MixedSourceLicensing}}
+=== Mixed Source Licensing Scenario ===
+In some cases, it is possible for a binary to be generated from multiple source files with compatible, but differing licenses. Thus, the binary file would actually have simultaneous dual licensing (an AND, as opposed to an OR). For example, it is possible that a binary is generated from a source file licensed as BSD with advertising, and another source file licensed as QPL (which specifies that modifications must be shipped as patches). In this scenario, we'd wrap the list of licenses for that binary with parenthesis, example:
+
+Package spot-utils contains some files under the Python License, but one of the files is generated from a BSD with advertising source file and a QPL source file.
+<pre>
+License: Python and (BSD with advertising and QPL)
+</pre>
+
+{{:Licensing/SoftwareTypes}}
