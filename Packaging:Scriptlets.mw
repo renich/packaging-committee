@@ -1,0 +1,250 @@
+<!-- page was renamed from PackagingDrafts/ScriptletSnippets
+-->
+= RPM scriptlet recipes =
+Rpm spec files have several sections which allow packages to run code on installation and removal.  These scriptlets are mostly used to update the running system with information from the package.  This page offers a quick overview of the RPM scriptlets and a number of common recipes for scriptlets in packages.  For a more complete treatment of scriptlets, please see the [http://www.rpm.org/max-rpm-snapshot/ Maximum RPM book] .
+
+'''Contents:'''
+
+
+= Syntax =
+The basic syntax is similar to the %build, %install, and other sections of the rpm spec file.  The scripts support a special flag, -p which allows the scriptlet to invoke a single program directly rather than having to spawn a shell to invoke the programs.  (ie: %post -p /sbin/ldconfig)
+
+The scriptlets also take an argument, passed into them by the controlling rpmbuild process.  This argument, accessed via $1 is the number of packages of this name which will be left on the system when the action completes, except for %pretrans and %posttrans which are always run with $1 as 0 (%pretrans and %posttrans are available in rpm 4.4 and later).  So for the common case of install, upgrade, and uninstall we have:
+
+{| border="1"
+|-
+|            || install || upgrade || uninstall
+|-
+| %pretrans  || $1 == 0 || $1 == 0 ||   (N/A)
+|-
+| %pre       || $1 == 1 || $1 == 2 ||   (N/A)
+|-
+| %post      || $1 == 1 || $1 == 2 ||   (N/A)
+|-
+| %preun     ||  (N/A)  || $1 == 1 || $1 == 0
+|-
+| %postun    ||  (N/A)  || $1 == 1 || $1 == 0
+|-
+| %posttrans || $1 == 0 || $1 == 0 ||   (N/A)
+|}
+
+Note that these values will vary if there are multiple versions of the same package installed (This mostly occurs with parallel installable packages such as the kernel.  However, it can also occur when errors prevent a package upgrade form completing.)  So it is a good idea to use this construct:
+<pre>
+%pre
+if [ $1 -gt 1 ] ; then
+fi
+</pre>
+...for %pre and %post scripts rather than checking that it equals 2.
+
+Except in some really exceptional cases (if any), we want all scriptlets to exit with the zero exit status. Because rpm in its default configuration does not at the moment execute shell scriptlets with the <code>-e</code> argument to the shell, excluding explicit <code>exit</code> calls (frowned upon with a non-zero argument!), the exit status of the last command in a scriptlet determines its exit status. Most commands in the snippets in this document have a "<code>|| :</code>" appended to them, which is a generic trick to force the zero exit status for those commands whether they worked or not. Usually the most important bit is to apply this to the last command executed in a scriptlet, or to add a separate command such as plain "<code>:</code>" or "<code>exit 0</code>" as the last one in a scriptlet. Note that depending on the case, other error checking/prevention measures may be more appropriate, as well as running some commands only if we saw a previous command in the scriptlet which is a must prerequisite to succeed.
+
+Non-zero exit codes from scriptlets break installs/upgrades/erases so that no further actions will be taken for that package in a transaction (see scriptlet ordering below), which may for example prevent an old version of a package from being erased on upgrades, leaving behind duplicate rpmdb entries and possibly stale, unowned files on the filesystem. There are some cases where letting the transaction to proceed when some things in scriptlets failed may result in partially broken setup. It is however often limited to that package only whereas letting a transaction to proceed with some packages dropped out on the fly is more likely to result in broader system wide problems.
+
+{{Anchor|order}}
+= Scriptlet Ordering =
+The scriptlets in %pre and %post are respectively run before and after a package is installed.  The scriptlets %preun and %postun are run before and after a package is uninstalled.  The scriptlets %pretrans and %posttrans are run at start and end of a transaction.  On upgrade, the scripts are run in the following order:
+
+1. %pretrans of new package
+1. %pre of new package
+1. (package install)
+1. %post of new package
+1. %preun of old package
+1. (removal of old package)
+1. %postun of old package
+1. %posttrans of new package
+
+= Snippets =
+
+{{Anchor|shlibs}}
+== Shared libraries ==
+Installing shared libraries requires running /sbin/ldconfig to update the dynamic linker's cache files.  These can be invoked like:
+<pre>
+%post
+/sbin/ldconfig
+%postun
+/sbin/ldconfig
+</pre>
+It is also common to invoke these with the '-p' option as they are often the only program invoked in a scriptlet:
+<pre>
+%post -p /sbin/ldconfig
+%postun -p /sbin/ldconfig
+</pre>
+If applicable, the latter way is recommended because doing so will automatically add appropriate dependencies on /sbin/ldconfig to the package (and FWIW, will prevent unnecessarily launching a shell process in the scriptlets).
+
+{{Anchor|users}}
+== Users and groups ==
+These are discussed on a [[Packaging/UsersAndGroups|  separate page]] 
+
+{{Anchor|services}}
+== Services ==
+=== Initscripts Conventions ===
+
+Full guidelines for SysV-style initscripts can be found here: ["Packaging/SysVInitScript"]  <BR>
+Scriptlet specifics can be found here: ["Packaging/SysVInitScript#InitscriptScriptlets"] 
+
+{{Anchor|gconf}}
+== GConf ==
+GConf is a configuration scheme currently used by the GNOME desktop.  Programs which use it setup default values in a [NAME] .schemas file which is installed under %{_sysconfdir}/gconf/schemas/[NAME] .schemas.  These defaults are then registered with the gconf daemon which monitors the configuration values and alerts applications when values the applications are interested in change.  The schema files also provide documentation about what each value in the configuration system means (which gets displayed when you browse the database in the gconf-editor program).
+
+For packaging purposes, we have to disable schema installation during build, and also register the values in the [NAME] .schemas file with the gconf daemon on installation and unregister them on removal.  Due to the ordering of the scriptlets, this is a four step process.
+
+Disabling the GConf installation during the package creation can be done like so:
+<pre>
+%install
+rm -rf $RPM_BUILD_ROOT
+export GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL=1
+make install DESTDIR=$RPM_BUILD_ROOT
+...
+</pre>
+The GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL environment variable suppresses the installation of the schema during the building of the package.  An alternative for some packages is to pass a configure flag:
+<pre>
+%build
+%configure --disable-schemas
+...
+</pre>
+Unfortunately, this configure switch only works if the upstream packager has adapted their Makefile.am to handle it.  If the Makefile.am is not configured, this switch won't do anything and you'll need to use the environment variable instead.
+
+Here's the second part:
+<pre>
+Requires(pre): GConf2
+Requires(post): GConf2
+Requires(preun): GConf2
+...
+%pre
+if [ "$1" -gt 1 ] ; then
+export GCONF_CONFIG_SOURCE=<code>gconftool-2 --get-default-source</code>
+gconftool-2 --makefile-uninstall-rule \
+%{_sysconfdir}/gconf/schemas/[NAME] .schemas >/dev/null || :
+fi
+</pre>
+In this section we uninstall the old schemas when we upgrade.  The way we do this is first to get information about where gconf stores its values via the gconftool-2 --get-default-source line.  Then we uninstall the schema from that source.  If the package could be upgrading a package which had another name for the schema at one time, then we uncomment the lines to uninstall those as well.
+
+The next section is for installing the new schema:
+<pre>
+%post
+export GCONF_CONFIG_SOURCE=<code>gconftool-2 --get-default-source</code>
+gconftool-2 --makefile-install-rule \
+%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null ||| :
+</pre>
+Here we do the same things as in the %pre section for upgrading except the gconftool-2 switch used is --makefile-install-rule to install the new schemas instead of the uninstall-rule to remove the old schemas.
+
+The last section deals with deleting the schemas on package removal:
+<pre>
+%preun
+if [ "$1" -eq 0 ] ; then
+export GCONF_CONFIG_SOURCE=<code>gconftool-2 --get-default-source</code>
+gconftool-2 --makefile-uninstall-rule \
+%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null || :
+fi
+</pre>
+This snippet is nearly the same as the one for upgrading.  Why can't we just combine this portion with the  %pre portion?  The answer is that we want to delete any old versions of the schema during an upgrade.  But this has to happen before we install the new version (in the %post script) otherwise we end up removing the schema that the upgrading package installs.  However, if it really is a removal that will leave no other instances of this package on the system, we have to clean up the schema before deleting it.
+
+'''Note:''' RHEL4 and FC <= 4 suffer from GConf [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=173869 Bug #173869] .  If you are building for EPEL-4, you need to add <code> killall -HUP gconfd-2 > /dev/null || : </code> after the gconftool-2 calls in all the scriptlets.
+
+{{Anchor|info}}
+== Texinfo ==
+The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
+When installing or removing a package, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation.
+
+<pre>
+Requires(post): info
+Requires(preun): info
+...
+%post
+/sbin/install-info %{_infodir}/%{name}.info %{_infodir}/dir || :
+
+%preun
+if [ $1 = 0 ] ; then
+/sbin/install-info --delete %{_infodir}/%{name}.info %{_infodir}/dir || :
+fi
+</pre>
+
+These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time.  The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
+
+{{Anchor|scrollkeeper}}
+== Scrollkeeper ==
+Gnome and KDE use the scrollkeeper cataloging system to keep track of documentation installed on the system.  Scrollkeeper allows the help system to sort and search documentation metadata stored in .omf files.  When you add documentation in these systems you need to make scrollkeeper aware that the documentation has been changed.
+
+Note that we ''''''BuildRequires scrollkeeper as most Makefile's are setup to install the necessary scrollkeeper files only if scrollkeeper is present at install time.
+<pre>
+BuildRequires:  scrollkeeper
+Requires(post): scrollkeeper
+Requires(postun): scrollkeeper
+...
+%post
+scrollkeeper-update -q -o %{_datadir}/omf/%{name} || :
+
+%postun
+scrollkeeper-update -q || :
+</pre>
+These two scriptlets tell scrollkeeper to update its indexes to account for the new scrollkeeper files.
+
+
+{{Anchor|desktopdb}}
+== desktop-database ==
+Use this when a desktop entry has a ''''''MimeType key.
+<pre>
+%post
+update-desktop-database &> /dev/null || :
+
+%postun
+update-desktop-database &> /dev/null || :
+</pre>
+Note: For FC5+, this scriptlet follows the same convention as mimeinfo files and gtk-icon-cache.  Namely, the spec file should not Require desktop-file-utils for this.  For older releases, one should
+<pre>
+Requires(post): desktop-file-utils
+Requires(postun): desktop-file-utils
+</pre>
+(See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
+
+{{Anchor|mimeinfo}}
+== mimeinfo ==
+Use this when a package drops an XML file in %{_datadir}/mime/packages.
+<pre>
+%post
+update-mime-database %{_datadir}/mime &> /dev/null || :
+
+%postun
+update-mime-database %{_datadir}/mime &> /dev/null || :
+</pre>
+Note that similarly to the gtk-update-icon-cache code, these scriptlets should be run only if the user has update-mime-info installed and without a specific Requires: shared-mime-info.  If shared-mime-info is not installed, update-mime-database won't be run when this package is installed.  This does not matter because it will be run when the shared-mime-info package is installed.
+
+{{Anchor|iconcache}}
+== GTK+ icon cache ==
+
+If an application installs icons into one of the subdirectories in <code>%{_datadir}/icons/</code> (such as <code>hicolor</code> in the following examples), <code>gtk-update-icon-cache</code> should be run after the package is installed/uninstalled on FC4 and later. This is required so that the installed icons show up in GNOME menus right after package installation, and speeds up GTK+ applications' access to the icons. For KDE, just 'touch'ing the top-level icon directory is enough.
+
+Note that no dependencies should be added for this. If gtk-update-icon-cache is not available, there's nothing that would be needing the cache update. Not adding the dependency on gtk-update-icon-cache (ie. gtk2 >= 2.6.0) makes it easier to use the package (or the same specfile) on systems where it's not available nor needed, such as older distro versions or (very) trimmed down installations.
+
+<pre>
+%post
+touch --no-create %{_datadir}/icons/hicolor
+if [ -x %{_bindir}/gtk-update-icon-cache ] ; then
+%{_bindir}/gtk-update-icon-cache --quiet %{_datadir}/icons/hicolor || :
+fi
+
+%postun
+touch --no-create %{_datadir}/icons/hicolor
+if [ -x %{_bindir}/gtk-update-icon-cache ] ; then
+%{_bindir}/gtk-update-icon-cache --quiet %{_datadir}/icons/hicolor || :
+fi
+</pre>
+
+{{Anchor|fonts}}
+== Fonts ==
+Use this when your package installs new fonts.
+<pre>
+%post
+if [ -x %{_bindir}/fc-cache ] ; then
+%{_bindir}/fc-cache %{_datadir}/fonts || :
+fi
+%postun
+if [ "$1" = "0" ] ; then
+if [ -x %{_bindir}/fc-cache ] ; then
+%{_bindir}/fc-cache %{_datadir}/fonts || :
+fi
+fi
+</pre>
+
+----
+[[Category:Extras]]
