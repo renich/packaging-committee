@@ -1,0 +1,73 @@
+<!-- page was renamed from PackageReviewGuidelines
+-->
+= Package Review Guidelines =
+This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://www.redhat.com/mailman/listinfo/fedora-packaging fedora-packaging list] .
+
+'''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
+'''Revision:''' 0.27<BR>
+'''Initial Draft:''' Monday Jun 27, 2005<BR>
+'''Last Revised:''' Friday Nov 30, 2007<BR>
+
+== Package Review Process ==
+Contributors and reviewers should follow the PackageReviewProcess.
+
+{{Anchor|ThingsToCheckOnReview}}
+== Things To Check On Review ==
+
+There are many many things to check for a review. This list is provided to assist new reviewers in identifying areas that they should look for, but is by no means complete. Reviewers should use their own good judgement when reviewing packages. The items listed fall into two categories: '''SHOULD''' and '''MUST'''. Items marked as '''SHOULD''' are things that the package (or reviewer) '''SHOULD''' do, but is not required to do. Items marked as '''MUST''' are things that the package (or reviewer) '''MUST''' do. If a package fails a '''MUST''' item, that is considered a blocker. No package with blockers can be approved on a review. Those items must be fixed before approval can be given.
+
+'''MUST Items:'''
+
+- '''MUST''': rpmlint must be run on every package. The output should be posted in the review.<BR>
+- '''MUST''': The package must be named according to the [[Packaging/NamingGuidelines| Package Naming Guidelines]] .<BR>
+- '''MUST''': The spec file name must match the base package <code>%{name}</code>, in the format <code>%{name}.spec</code> unless your package has an exemption on [[Packaging/NamingGuidelines|  Package Naming Guidelines]] . <BR>
+- '''MUST''': The package must meet the [[Packaging/Guidelines|  Packaging Guidelines]] .<BR>
+- '''MUST''': The package must be licensed with a Fedora approved license and meet the [[Packaging/LicensingGuidelines|  Licensing Guidelines]] .<BR>
+- '''MUST''': The License field in the package spec file must match the actual license.<BR>
+- '''MUST''': If (and only if) the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package must be included in %doc.<BR>
+- '''MUST''': The spec file must be written in American English.<BR>
+- '''MUST''': The spec file for the package MUST be legible. If the reviewer is unable to read the spec file, it will be impossible to perform a review. Fedora is not the place for entries into the Obfuscated Code Contest (http://www.ioccc.org/).<BR>
+- '''MUST''': The sources used to build the package must match the upstream source, as provided in the spec URL. Reviewers should use md5sum for this task.  If no upstream URL can be specified for this package, please see the [[Packaging/SourceURL|  Source URL Guidelines]]  for how to deal with this.<BR>
+- '''MUST''': The package must successfully compile and build into binary rpms on at least one supported architecture.<BR>
+- '''MUST''': If the package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in <code>ExcludeArch</code>. Each architecture listed in <code>ExcludeArch</code> needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding <code>ExcludeArch</code> line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number.  The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues: [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-x86 FE-ExcludeArch-x86] , [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-x64 FE-ExcludeArch-x64] , [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-ppc FE-ExcludeArch-ppc] , [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-ppc64 FE-ExcludeArch-ppc64]   <BR>
+- '''MUST''': All build dependencies must be listed in <code>BuildRequires</code>, except for any that are listed in the [wiki:Self:Packaging/Guidelines#Exceptions exceptions section of Packaging Guidelines] ; inclusion of those as <code>BuildRequires</code> is optional. Apply common sense.<BR>
+- '''MUST''': The spec file MUST handle locales properly. This is done by using the <code>%find_lang</code> macro. Using <code>%{_datadir}/locale/*</code> is strictly forbidden.<BR>
+- '''MUST''': Every binary RPM package which stores shared library files (not just symlinks) in any of the dynamic linker's default paths, must call ldconfig in <code>%post</code> and <code>%postun</code>. If the package has multiple subpackages with libraries, each subpackage should also have a <code>%post/%postun</code> section that calls /sbin/ldconfig. An example of the correct syntax for this is:
+<pre>
+%post -p /sbin/ldconfig
+
+%postun -p /sbin/ldconfig
+</pre><BR>
+- '''MUST''': If the package is designed to be relocatable, the packager must state this fact in the request for review, along with the rationalization for relocation of that specific package. Without this, use of Prefix: /usr is considered a blocker.<BR>
+- '''MUST''': A package must own all directories that it creates. If it does not create a directory that it uses, then it should require a package which does create that directory.  Refer to the [[Packaging/Guidelines#FileAndDirectoryOwnership|  Guidelines]]  for examples. <BR>
+- '''MUST''': A package must not contain any duplicate files in the <code>%files</code> listing.<BR>
+- '''MUST''': Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line.<BR>
+- '''MUST''': Each package must have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([wiki:Self:Packaging/Guidelines#UsingBuildRootOptFlags or $RPM_BUILD_ROOT] ).<BR>
+- '''MUST''': Each package must consistently use macros, as described in the [wiki:Self:Packaging/Guidelines#macros macros section of Packaging Guidelines] . <BR>
+- '''MUST''': The package must contain code, or permissable content. This is described in detail in the [wiki:Self:Packaging/Guidelines#CodeVsContent code vs. content section of Packaging Guidelines] . <BR>
+- '''MUST''': Large documentation files should go in a -doc subpackage. (The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity)<BR>
+- '''MUST''': If a package includes something as %doc, it must not affect the runtime of the application. To summarize: If it is in %doc, the program must run properly if it is not present. <BR>
+- '''MUST''': Header files must be in a -devel package.<BR>
+- '''MUST''': Static libraries must be in a -static package.<BR>
+- '''MUST''': Packages containing pkgconfig(.pc) files must 'Requires: pkgconfig' (for directory ownership and usability).<BR>
+- '''MUST''': If a package contains library files with a suffix (e.g. libfoo.so.1.1), then library files that end in .so (without suffix) must go in a -devel package.<BR>
+- '''MUST''': In the vast majority of cases, devel packages must require the base package using a fully versioned dependency: <code>Requires: %{name} = %{version}-%{release} </code><BR>
+- '''MUST''': Packages must NOT contain any .la libtool archives, these should be removed in the spec.<BR>
+- '''MUST''': Packages containing GUI applications must include a %{name}.desktop file, and that file must be properly installed with desktop-file-install in the %install section. This is described in detail in the [wiki:Self:Packaging/Guidelines#desktop desktop files section of Packaging Guidelines] . If you feel that your packaged GUI application does not need a .desktop file, you must put a comment in the spec file with your explanation.<BR>
+- '''MUST''': Packages must not own files or directories already owned by other packages. The rule of thumb here is that the first package to be installed should own the files or directories that other packages may rely upon. This means, for example, that no package in Fedora should ever share ownership with any of the files or directories owned by the <code>filesystem</code> or <code>man</code> package. If you feel that you have a good reason to own a file or directory that another package owns, then please present that at package review time.<BR>
+- '''MUST''': At the beginning of <code>%install</code>, each package MUST run <code>rm -rf %{buildroot}</code> ([wiki:Self:Packaging/Guidelines#UsingBuildRootOptFlags or $RPM_BUILD_ROOT] ). See [wiki:Self:Packaging/Guidelines#PreppingBuildRootForInstall Prepping BuildRoot For %install]  for details.<BR>
+- '''MUST''': All filenames in rpm packages must be valid UTF-8.<BR>
+'''SHOULD Items:'''
+
+- '''SHOULD''': If the source package does not include license text(s) as a separate file from upstream, the packager SHOULD query upstream to include it.<BR>
+- '''SHOULD''': The description and summary sections in the package spec file should contain translations for supported Non-English languages, if available.<BR>
+- '''SHOULD''': The reviewer should test that the package builds in mock. See [wiki:Self:PackageMaintainers/MockTricks MockTricks]  for details on how to do this.<BR>
+- '''SHOULD''': The package should compile and build into binary rpms on all supported architectures.<BR>
+- '''SHOULD''': The reviewer should test that the package functions as described. A package should not segfault instead of running, for example.<BR>
+- '''SHOULD''': If scriptlets are used, those scriptlets must be sane. This is vague, and left up to the reviewers judgement to determine sanity.<BR>
+- '''SHOULD''': Usually, subpackages other than devel should require the base package using a fully versioned dependency.<BR>
+- '''SHOULD''': The placement of pkgconfig(.pc) files depends on their usecase, and this is usually for development purposes, so should be placed in a -devel pkg.  A reasonable exception is that the main pkg itself is a devel tool not installed in a user runtime, e.g. gcc or gdb.<BR>
+- '''SHOULD''': If the package has file dependencies outside of /etc, /bin, /sbin, /usr/bin, or /usr/sbin consider requiring the package which provides the file instead of the file itself.  Please see [[Packaging/Guidelines#FileDeps|  File Dependencies]]  in the Guidelines for further information.
+
+----
+[[Category:Extras]]
