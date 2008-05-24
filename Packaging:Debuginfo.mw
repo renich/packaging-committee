@@ -1,0 +1,47 @@
+= Debuginfo packages =
+
+
+
+This page contains information about debuginfo packages and common pitfalls about them for packagers.  For usage information and an explanation why debuginfo packages are important, see StackTraces.
+
+The discussion on this page assumes that the redhat-rpm-config package is installed.
+
+== Checking your debuginfo package for usefulness ==
+
+A useful debuginfo package contains stripped symbols from ELF binaries (<code>*.debug</code> in <code>/usr/lib/debug</code>) as well as the source code related to them (in <code>/usr/src/debug</code>).  The script that generates the packages is <code>/usr/lib/rpm/find-debuginfo.sh</code>, read it through to get a basic understanding of how they're generated.  If your debuginfo package doesn't contain any files, or is missing the sources or the size of the <code>*.debug</code> files in it is unexpectedly small (typically <code>*.debug</code> are larger than the corresponding binary it was stripped from), it's likely that there's a flaw in your package.  That's not always the case though, read on.
+
+=== Useless or incomplete debuginfo packages due to packaging issues ===
+
+Useless or incomplete debuginfo packages are often a result of packaging flaws.  Typical flaws that often manifest themselves as debuginfo packages containing no files:
+
+* The specfile or the package's build routines explicitly strip symbols out of the binaries.  Look for invocations of <code>strip</code>, <code>install -s</code>, <code>ld -s</code>, or <code>gcc -s</code> etc and get rid of them (or the <code>-s</code> flags).  The method how to do that varies, some examples cases include patching, using <code>%configure</code> or a <code>make</code> target that prevents the strip from happening, and/or overriding a strip command like for example <code>make install STRIP=/bin/true</code>
+* The package is not marked as <code>noarch</code>, but does not contain any architecture dependent things (native binaries, architecture dependent paths etc).  True <code>noarch</code> packages contain nothing rpmbuild could strip from them, so it's expected that they're empty if <code>BuildArch: noarch</code> is missing.  If that's the case, make the package <code>noarch</code>.
+* <code>find-debuginfo.sh</code> processes only files that are executable when it's run; for practical purposes one can assume that happens under the hood after the <code>%install</code> section.  Make sure that all ELF binaries (executables, shared libraries, DSO's) are executable at end of <code>%install</code>.
+* <code>find-debuginfo.sh</code> does not process setuid or setgid binaries.  There's a [https://bugzilla.redhat.com/117858 bug filed against rpmbuild]  about that, but until it is fixed in the distros your package is targeted at, make sure that all your binaries do _not_ have the setuid/setgid bits at end of <code>%install</code>, and restore them in the <code>%files</code> section using <code>%attr(...) /path/to/file</code>
+
+Flaws that manifest themselves as unexpectedly small <code>*.debug</code> in the debuginfo package and/or source files missing:
+
+* The package was built without passing <code>-g</code> to <code>gcc</code> or <code>g++</code>.  Without <code>-g</code>, no or insufficient information for debuginfo packages is generated, make sure that it is being used.
+* Note that the default <code>CFLAGS</code> and <code>CXXFLAGS</code> of the distro already contain <code>-g</code>, so if those flags are being honored, it should be already in use.  If not, suboptimal debuginfo packages are not the only problem; the package is probably also compiled without the security enhancing options of recent compiler versions.  Make sure that <code>$RPM_OPT_FLAGS</code> is being honored and used.
+* <code>strip -g</code> was used on the binaries; see above for possible remedies.
+
+=== Useless or incomplete debuginfo packages due to other reasons ===
+
+Empty debuginfo packages may also be generated in situations where there are no obvious packaging flaws present.  Sometimes these are because of limitations of <code>find-debuginfo.sh</code>, sometimes not.  Some usual cases:
+
+* Packages whose only architecture dependent binary part is a static library or many of them
+* R and Mono packages '''TODO: people knowledgeable of R and/or Mono, verify these'''
+
+If you wish to disable generation of the useless debuginfo package while waiting for improvements to <code>find-debuginfo.sh</code> or if it's unlikely that it could be enhanced to produce a good debuginfo for your package (for example no architecture dependent files, but package is not noarch because of the installation paths it uses), use <code>%define debug_package %{nil} </code> in the specfile, and be sure to add a comment next to it explaining why it was done.
+
+== Missing debuginfo packages ==
+
+It is normal for noarch package builds to not produce a debuginfo package.  If it's missing in other cases (where it has not been explicitly disabled), something's wrong.  One such case is a [https://bugzilla.redhat.com/192422 missing %build section]  with some rpmbuild versions.
+
+== Resources ==
+
+* debuginfo package listings for Fedora Core and Extras, sorted by size.  Most debuginfo packages roughly up to 20kB in size are candidates that should be examined - however significantly larger -debuginfo packages may suffer from the same problems too, esp. in the "missing -g" case.  (URLs not pointing to download.fedora.redhat.com due to missing sort option in its dir listings.)
+* http://mirrors.kernel.org/fedora/core/development/i386/debug/?C=S;O=A
+* http://mirrors.kernel.org/fedora/extras/development/i386/debug/?C=S;O=A
+* StackTraces
+* rpmlint >= 0.77
