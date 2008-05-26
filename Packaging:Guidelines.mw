@@ -206,15 +206,15 @@ Rpm gives you the ability to depend on files instead of packages.  Whenever poss
 
 In package development and testing, please verify that your package is not missing any necessary build dependencies. Having proper build requirements saves the time of all developers and testers as well as autobuild systems because they will not need to search for missing build requirements manually. It is also a safety feature that prevents builds with that would not otherwise fail, but would be missing crucial features. For example, a graphical application may exclude PNG support after its '''configure''' script detects that libpng is not installed.
 
-Before adding Build<code></code>Requires to any package, please be comfortable with [[Requires|  Requires]] .
+Before adding Build<code></code>Requires to any package, please be comfortable with [[#Requires|  Requires]] .
 
-There are two suggested ways of detecting missing Build<code></code>Requires. '''rpmdev-rmdevelrpms''' and '''mock'''. The first one is designed to remove all developer-related packages from your system. If the build fails or is missing certain features due to missing build dependencies, then the missing dependency needs to be found and added. Check the [[rmdevelrpms|  rpmdev-rmdevelrpms]]  section to find out more. <BR>
+There are two suggested ways of detecting missing Build<code></code>Requires. '''rpmdev-rmdevelrpms''' and '''mock'''. The first one is designed to remove all developer-related packages from your system. If the build fails or is missing certain features due to missing build dependencies, then the missing dependency needs to be found and added. Check the [[#rmdevelrpms|  rpmdev-rmdevelrpms]]  section to find out more. <BR>
 '''mock''' is another good way to check build dependencies. Rather than remove all developer packages, it tries to build your package in a chroot. It makes no changes to your normal, daily environment and ensures that your package will build fine. However, '''mock''' may need a good internet connection to download all required packages. [[Extras/MockTricks|  MockTricks]]  page contains more information. Another mock-like tool, '''mach''' is also available in the Fedora repository.
 
 {{Anchor|rmdevelrpms}}
 === rpmdev-rmdevelrpms ===
 
-'''rpmdev-rmdevelrpms''' script within the ["rpmdevtools"]  toolkit is a script written by Ville Skyttä that helps RPM packagers in finding missing Build<code></code>Requires. Simply run it and allow it to remove all *-devel packages and build tools like this example.
+'''rpmdev-rmdevelrpms''' script within the [[rpmdevtools]]  toolkit is a script written by Ville Skyttä that helps RPM packagers in finding missing Build<code></code>Requires. Simply run it and allow it to remove all *-devel packages and build tools like this example.
 
 <pre>
 [root@build-fc1 /] # rpmdev-rmdevelrpms
@@ -286,7 +286,7 @@ An example of this are the gettext and libgcj packages. gettext is usually a dev
 {{Anchor|Exceptions}}
 === Exceptions ===
 
-There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.  The derived list of all deps pulled in by this list is on ["Packaging/FullExceptionList"] .
+There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.  The derived list of all deps pulled in by this list is on [[Packaging/FullExceptionList]] .
 
 <pre>
 bash
@@ -315,6 +315,7 @@ which
 </pre>
 
 {{Anchor|summary}}
+
 == Summary and description ==
 The summary should be a short and concise description of the package. The description expands upon this. Do not include installation instructions in the description; it is not a manual. If the package requires some manual configuration or there are other important instructions to the user, refer the user to the documentation in the package. Add a ''README.Fedora'', or similar, if you feel this is necessary. Also, please make sure that there are no lines in the description longer than 80 characters.
 
