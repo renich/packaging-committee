@@ -30,8 +30,8 @@ Additionally, it is possible that the upstream name does not fall into the [[#Co
 When naming packages for Fedora, the maintainer must use the dash '-' as the delimiter for name parts. The maintainer must NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.
 
 There are a few exceptions to the no underscore '_' rule.
-* httpd, pam, and SDL addon packages are excluded, refer to "'''[[AddonHttpdPamSDL|  Addon Packages (httpd, pam and SDL)]] '''".
-* packages that are locale specific, and use the locale in the name are excluded, refer to "'''[[AddonLocale|  Addon Packages (locale)]] '''".
+* httpd, pam, and SDL addon packages are excluded, refer to "'''[[#AddonHttpdPamSDL|  Addon Packages (httpd, pam and SDL)]] '''".
+* packages that are locale specific, and use the locale in the name are excluded, refer to "'''[[#AddonLocale|  Addon Packages (locale)]] '''".
 * packages where the upstream name naturally contains an underscore are excluded from this. Examples of these packages include:
 <pre>
 arptables_jf
@@ -50,6 +50,7 @@ tcp_wrappers
 If in doubt, ask on fedora-devel-list.
 
 {{Anchor|Transliteration}}
+
 === When Upstream Naming is outside of the specified character set ===
 Fedora recognizes that the task of converting text to the specified ASCII character set (aka transliteration) is difficult. Accordingly, when the upstream name is outside of the specified ASCII character set, the Fedora package maintainer should first contact the upstream for that software and ask them for a transliteration of the name for Fedora to use.
 
