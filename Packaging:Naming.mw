@@ -181,7 +181,7 @@ alsa-lib-0.9.2-2
 {{Anchor|SnapshotPackages}}
 ==== Snapshot packages ====
 
-If a snapshot package is considered a "pre-release package", you should follow the guidelines listed in [[PreReleasePackages|  Pre-Release Packages]] , and use an <code>%{alphatag}</code> beginning with the date in YYYYMMDD format and followed by up to 16 (ASCII) alphanumeric characters of your choosing.  The date should reference the date the checkout was taken; the rest can be as simple as "cvs" or "snap", or a subversion change number like "svn12345" or an abbreviated git hash like "git5aef11739b".
+If a snapshot package is considered a "pre-release package", you should follow the guidelines listed in [[#PreReleasePackages|  Pre-Release Packages]] , and use an <code>%{alphatag}</code> beginning with the date in YYYYMMDD format and followed by up to 16 (ASCII) alphanumeric characters of your choosing.  The date should reference the date the checkout was taken; the rest can be as simple as "cvs" or "snap", or a subversion change number like "svn12345" or an abbreviated git hash like "git5aef11739b".
 
 If a snapshot package is considered a "post-release package", the following applies:
 
@@ -200,6 +200,7 @@ kismet-1.0-5.20050517cvs (new cvs checkout, note the increment of %{X})
 </pre>
 
 {{Anchor|PostReleasePackages}}
+
 ==== Post-Release packages ====
 Like pre-release packages, non-numeric versioned "post-release" packages can be problematic and also must be treated with care. These fall under two generic categories:
 
