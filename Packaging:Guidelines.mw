@@ -126,12 +126,13 @@ You must use one of the following formats:
 == Tags ==
 *The ''Packager'' tag should not be used in spec files. The identities of the packagers are evident from the changelog entries. By not using the ''Packager'' tag, you also avoid seeing bad binaries rebuilt by someone else with your name in the header.  See also the '''Maximum RPM definition of the Packager tag''' at [http://www.rpm.org/max-rpm/s1-rpm-inside-tags.html#S3-RPM-INSIDE-PACKAGER-TAG www.rpm.org] .  If you need to include information about the packager in the rpms ''you'' built, use <code>%packager</code> in your <code>~/.rpmmacros</code> instead.
 *The ''Vendor'' tag should not be used. It is set automatically by the build system.
-*The ''Copyright'' tag is deprecated. Use the ''License'' tag instead, as detailed in ["Packaging/LicensingGuidelines"] . Contact the upstream author if there is any doubt about what license the software is distributed under.
+*The ''Copyright'' tag is deprecated. Use the ''License'' tag instead, as detailed in [[Packaging/LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
 *The ''Summary'' tag value should not end in a period. If this bothers you from a grammatical point of view, sit down, take a deep breath, and get over it.
 *Usually, the ''Pre<code></code>Req'' tag should be replaced by plain ''Requires''.   For more info, see Maximum RPM snapshot's  [http://www.rpm.org/max-rpm-snapshot/s1-rpm-depend-manual-dependencies.html#S3-RPM-DEPEND-FINE-GRAINED fine grained dependencies chapter] .
-* The ''Source'' tag documents where to find the upstream sources for the rpm.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the ["Packaging/SourceURL"]  Guidelines
+* The ''Source'' tag documents where to find the upstream sources for the rpm.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging/SourceURL]]  Guidelines
 
 {{Anchor|BuildRoot}}
+
 == BuildRoot tag ==
 
 The ''!BuildRoot'' value MUST be below <code>%{_tmppath}/</code> and MUST contain at least <code>%{name}</code>, <code>%{version}</code> and <code>%{release}</code>. It may invoke <code>mktemp</code> since this is guaranteed to exist on every system. From there, packagers are expected to use a sane ''!BuildRoot''.
