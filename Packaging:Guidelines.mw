@@ -793,56 +793,56 @@ Some applications have specific guidelines written for them, located on their ow
 
 {{Anchor|EclipseGuidelines}}
 === Eclipse ===
-Guidelines for Eclipse plugin packages: ["Packaging/EclipsePlugins"] 
+Guidelines for Eclipse plugin packages: [[Packaging/EclipsePlugins]] 
 
 {{Anchor|EmacsGuidelines}}
 === Emacs ===
-Guidelines for Emacs/X-Emacs packages: ["Packaging/Emacs"] 
+Guidelines for Emacs/X-Emacs packages: [[Packaging/Emacs]] 
 
 {{Anchor|FontGuidelines}}
 === Fonts ===
-Guidelines for font packages: ["Packaging/FontsPolicy"] 
+Guidelines for font packages: [[Packaging/FontsPolicy]] 
 
 {{Anchor|JavaGuidelines}}
 === Java ===
-Guidelines for java packages: ["Packaging/Java"] 
+Guidelines for java packages: [[Packaging/Java]] 
 
 {{Anchor|MonoGuidelines}}
 === Mono ===
-Guidelines for Mono packages: ["Packaging/Mono"] 
+Guidelines for Mono packages: [[Packaging/Mono]] 
 
 {{Anchor|OCamlGuidelines}}
 === OCaml ===
-Guidelines for OCaml packages: ["Packaging/OCaml"] 
+Guidelines for OCaml packages: [[Packaging/OCaml]] 
 
 {{Anchor|OpenOffice.orgGuidelines}}
 === OpenOffice.org ===
-Guidelines for OpenOffice.org extension packages: ["Packaging/OpenOffice.orgExtensions"] 
+Guidelines for OpenOffice.org extension packages: [[Packaging/OpenOffice.orgExtensions]] 
 
 {{Anchor|PerlGuidelines}}
 === Perl ===
-Guidelines for Perl packages: ["Packaging/Perl"] 
+Guidelines for Perl packages: [[Packaging/Perl]] 
 
 {{Anchor|PHPGuidelines}}
 === PHP ===
-Guidelines for PHP packages: ["Packaging/PHP"] 
+Guidelines for PHP packages: [[Packaging/PHP]] 
 
 {{Anchor|PythonGuidelines}}
 === Python ===
-Guidelines for Python addon modules: ["Packaging/Python"] 
+Guidelines for Python addon modules: [[Packaging/Python]] 
 
 {{Anchor|RGuidelines}}
 === R ===
-Guidelines for R module packages: ["Packaging/R"] 
+Guidelines for R module packages: [[Packaging/R]] 
 
 {{Anchor|RubyGuidelines}}
 === Ruby ===
-Guidelines for Ruby packages: ["Packaging/Ruby"] 
+Guidelines for Ruby packages: [[Packaging/Ruby]] 
 
 {{Anchor|SugarGuidelines}}
 === Sugar ===
-Guidelines for Sugar Activity packages: ["Packaging/SugarActivityGuidelines"] 
+Guidelines for Sugar Activity packages: [[Packaging/SugarActivityGuidelines]] 
 
 {{Anchor|TclGuidelines}}
 === Tcl/Tk ===
-Guidelines for Tcl/Tk extension packages: ["Packaging/Tcl"]
+Guidelines for Tcl/Tk extension packages: [[Packaging/Tcl]]
