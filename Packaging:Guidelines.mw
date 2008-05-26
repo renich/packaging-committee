@@ -57,14 +57,15 @@ If you base a package on an existing non-Fedora package, be careful to verify it
 
 In particular, you should
 *verify any sources and patches.
-*verify that the license stated in the spec file matches the actual license of the software (see [[tags|  Tags]] ),
-*skim the summary and description for typos and oddities (see [[summary|  Summary and description]] ),
+*verify that the license stated in the spec file matches the actual license of the software (see [[#tags|  Tags]] ),
+*skim the summary and description for typos and oddities (see [[#summary|  Summary and description]] ),
 *make sure that the correct build root is used,
-*ensure that macro usage is consistent (see [[macros|  Macros]] ).
+*ensure that macro usage is consistent (see [[#macros|  Macros]] ).
 
 Keep old changelog entries to credit the original authors. Entries that are several years old or refer to ancient versions of the software may be erased. If you end up doing radical changes and re-write most of the spec file anyway, feel free to start the changelog from scratch. In other words, use your best judgement.
 
 {{Anchor|layout}}
+
 == Filesystem Layout ==
 
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages should follow the FHS whenever possible. Any deviation from the FHS should be rationalized when the package is reviewed.
