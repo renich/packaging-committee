@@ -435,8 +435,8 @@ Currently, only SystemV-style initscripts are supported in Fedora. There are det
 {{Anchor|desktop}}
 == Desktop files ==
 
-If a package contains a GUI application, then it needs to also include a properly installed .desktop file.  For the purposes of these guidelines, a GUI application is defined as any application which draws an X window and runs from within that window.  Installed .desktop files MUST follow the [[http://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html desktop-entry-spec]  , paying particular attention to validating correct usage of Name, GenericName, [[http://standards.freedesktop.org/menu-spec/latest/apa.html Categories]  ,
-[[http://www.freedesktop.org/Standards/startup-notification-spec StartupNotify]  
+If a package contains a GUI application, then it needs to also include a properly installed .desktop file.  For the purposes of these guidelines, a GUI application is defined as any application which draws an X window and runs from within that window.  Installed .desktop files MUST follow the [[http://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html desktop-entry-spec]]  , paying particular attention to validating correct usage of Name, GenericName, [[http://standards.freedesktop.org/menu-spec/latest/apa.html Categories]]  ,
+[[http://www.freedesktop.org/Standards/startup-notification-spec StartupNotify]]
 entries.
 
 === Icon tag in Desktop Files ===
@@ -497,6 +497,7 @@ desktop-file-install --vendor=""                           \
 This is mostly for the sake of menu-editing (which bases off of .desktop file/path names).
 
 {{Anchor|macros}}
+
 == Macros ==
 Use macros instead of hard-coded directory names (see ["Packaging/RPMMacros"] ).
 
