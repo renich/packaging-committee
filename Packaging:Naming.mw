@@ -81,7 +81,7 @@ Example:
 If your package is named foo-1.0.0-1.src.rpm, then the spec file should be named foo.spec.
 </pre>
 
-There is normally no need to include the <code>%{version}</code> in the spec file name. If you are packaging multiple versions of a package for simultaneous use, they should already reflect the version in the <code>%{name}.spec</code> scheme (refer to [[MultiplePackages|  Multiple Packages with the same base name]]  for details).  In normal cases adding the version can cause the spec file's history to be lost when a package's version is upgraded.
+There is normally no need to include the <code>%{version}</code> in the spec file name. If you are packaging multiple versions of a package for simultaneous use, they should already reflect the version in the <code>%{name}.spec</code> scheme (refer to [[#MultiplePackages|  Multiple Packages with the same base name]]  for details).  In normal cases adding the version can cause the spec file's history to be lost when a package's version is upgraded.
 
 As a special exception, there are a few packages which are allowed to have a version in their spec filename.  This is because they had the version in their name when they were merged from Fedora Core's cvs and removing the version at that time would have *lost* history:
 * gcc
@@ -93,6 +93,7 @@ This exception will go away when any of the following criteria are met:
 
 
 {{Anchor|PackageVersion}}
+
 == Package Version ==
 The Version field in the spec is where the maintainer should put the current version of the software being packaged.
 If the version is non-numeric (contains tags that are not numbers), you may need to include the additional non-numeric characters in the release field.
