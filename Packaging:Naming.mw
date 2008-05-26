@@ -24,7 +24,7 @@ ABCDEFGHIJKLMNOPQRSTUVWXYZ
 === General Naming ===
 When naming a package, the name should match the upstream tarball or project name from which this software came.  In some cases, this naming choice may be more complicated. If this package has been packaged by other distributions/packagers in the past, then you should try to match their name for consistency.  In any case, try to use your best judgement, and other developers will help in the final decision.
 
-Additionally, it is possible that the upstream name does not fall into the [[CommonCharacterSet|  Common Character Set]] . If this is the case, refer to: [[Transliteration|  When Upstream Naming is outside of the specified character set]] .
+Additionally, it is possible that the upstream name does not fall into the [[#CommonCharacterSet|  Common Character Set]] . If this is the case, refer to: [[#Transliteration|  When Upstream Naming is outside of the specified character set]] .
 
 === Separators ===
 When naming packages for Fedora, the maintainer must use the dash '-' as the delimiter for name parts. The maintainer must NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.
