@@ -137,7 +137,7 @@ run "$@"
 </pre>
 
 === GCJ ===
-Please refer to ["Packaging/GCJGuidelines"]  for GCJ-specific guidelines.
+Please refer to [[Packaging/GCJGuidelines]]  for GCJ-specific guidelines.
 
 === -devel packages ===
 <code>-devel</code> packages don't really make sense for Java packages.  Header files do not exist for Java packages.
