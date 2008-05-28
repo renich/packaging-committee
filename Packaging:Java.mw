@@ -27,24 +27,24 @@ For now, refer to the ["Packaging/JPackagePolicy"]  for release tags.  That docu
 
 === Jar file naming ===
 
-1. If a package provides a single JAR file it must have the same name as the package itself.
+# If a package provides a single JAR file it must have the same name as the package itself.
 
 ex. <code>jaf.jar</code>
 
-1. If the project name and the commonly used JAR filename differ, a symbolic link with the usual name must also be provided.
+# If the project name and the commonly used JAR filename differ, a symbolic link with the usual name must also be provided.
 
 ex. Single JAR complete naming.  Project name is <code>jaf</code>, common name is <code>activation</code>.
 
 <code>activation.jar  jaf.jar</code>
 
-1. If the package provides several JAR files, the filenames assigned by the build must be used.  Above symlinking rules apply.
+# If the package provides several JAR files, the filenames assigned by the build must be used.  Above symlinking rules apply.
 
 ex.   <pre>ant-1.5.3.jar
 ant-optional-1.5.3.jar</pre>
 
-1. If the number of provided JAR files exceeds '''two''', you must place them into a sub-directory.
+# If the number of provided JAR files exceeds '''two''', you must place them into a sub-directory.
 
-1. If a project offers the choice of packaging it as a single monolithic jar or several ones, the split packaging should be preferred.
+# If a project offers the choice of packaging it as a single monolithic jar or several ones, the split packaging should be preferred.
 
 === Directory structure ===
 All JAR files '''MUST''' go into <code>%{_javadir}</code>.  Exceptions include [[JNI|  JNI-using JAR files]] , and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
