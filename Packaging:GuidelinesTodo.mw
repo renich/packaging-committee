@@ -15,7 +15,7 @@ Status should be one of:
 |-
 |writeup||!DesktopVerify||caillon||2008-05-06||["PackagingDrafts/DesktopVerify"]
 |-
-|ratify||Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
+|writeup||Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
