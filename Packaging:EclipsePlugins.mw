@@ -7,7 +7,7 @@
 == Glossary ==
 * '''Plugin<sub>1</sub>''': A functional unit of Eclipse functionality.  Post-Eclipse 3.0, the term "plugin" can almost always be interchanged with the term "bundle" which itself is shorthand for "OSGi bundle".
 * '''Plugin<sub>2</sub>''': The colloquial name given to a set of functional Eclipse plugins ex. "CDT".  More common usage among non-Eclipse developers than the above definition.
-* '''Feature''': A collection of plugin,,1,,s.
+* '''Feature''': A collection of plugin<sub>1</sub>s.
 * '''Fragment''': A bundle with native elements ex. <code>org.eclipse.core.filesystem.linux.${arch}</code>
 
 == Introduction ==
