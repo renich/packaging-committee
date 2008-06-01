@@ -54,3 +54,7 @@ ctest
 Nevertheless, RPATH issues might arise when cmake was used improperly. E.g. installing a target with <code>INSTALL(FILES ... RENAME ...)</code> will '''not''' strip rpaths; in this case <code>INSTALL(TARGETS ...)</code> must be used in combination with changing the <code>OUTPUT_NAME</code> property.
 
 '''NOTE''':  The proposed <code>%cmake</code> macro defines <code>-DLIB_SUFFIX=64</code> on 64bit platforms.  Not all packages handle this gracefully.  The kdesvn package, for example, included cmake files taken from the KDE upstream that needed to be patched for this to work properly for all files (esp. .la files for loadable KDE modules).  You might want to see the patch included in the kdesvn .src.rpm for example changes.
+
+'''NOTE''': cmake has good documentation in two places:
+* http://www.cmake.org/HTML/Documentation.html
+* http://www.cmake.org/Wiki/CMake
