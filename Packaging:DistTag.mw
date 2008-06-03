@@ -6,9 +6,9 @@ These are the guidelines for using the <code>%{dist}</code> tag in Fedora. Using
 You should consider this document as an addendum to the ["Packaging/NamingGuidelines"] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  <BR>
-'''Revision:''' 0.14 <BR>
+'''Revision:''' 0.15 <BR>
 '''Initial Draft:''' Monday Mar 21, 2005<BR>
-'''Last Revised:''' Monday May 21, 2007<BR>
+'''Last Revised:''' Tuesday, June 03 2008<BR>
 
 
 
