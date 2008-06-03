@@ -186,8 +186,7 @@ Status should be one of:
 
 
 {| border="1"
-|- ||||||style="color: white; background-color: #3074c2; font-weight: bold" 
-|Rejected Items
+! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
