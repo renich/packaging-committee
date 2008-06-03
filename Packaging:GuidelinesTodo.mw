@@ -184,9 +184,12 @@ Status should be one of:
 |CommitID ||JasonTibbitts ||2007-06-26||Allow upstream VCS commit ID to appear in alphatag [[PackagingDrafts/CommitIDs| ]]
 |}
 
+
 {| border="1"
 |- ||||||style="color: white; background-color: #3074c2; font-weight: bold" 
 |Rejected Items
+|- style="color: white; background-color: #3074c2; font-weight: bold" 
+|Task Name||Owner||Resolution Date||Notes
 |-
 |Package Names should be all lowercase||abadger1999|| 2008-04-08 ||["PackagingDrafts/ASCIINamingLowercase"]
 |-
