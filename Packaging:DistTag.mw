@@ -3,9 +3,9 @@
 = Dist Tag Guidelines =
 These are the guidelines for using the <code>%{dist}</code> tag in Fedora. Using the <code>%{dist}</code> tag is not mandatory, however, it is the only permitted mechanism for marking the distribution revision of a package. This isn't because any other method is broken or bad, but because we need a consistent standard in Fedora.
 
-You should consider this document as an addendum to the ["Packaging/NamingGuidelines"] .
+You should consider this document as an addendum to the [[Packaging/NamingGuidelines]] .
 
-'''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  <BR>
+'''Author:''' [[User:Spot|  Tom 'spot' Callaway]]  <BR>
 '''Revision:''' 0.15 <BR>
 '''Initial Draft:''' Monday Mar 21, 2005<BR>
 '''Last Revised:''' Tuesday, June 03 2008<BR>
