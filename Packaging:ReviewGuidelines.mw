@@ -9,9 +9,10 @@ This is a set of guidelines for Package Reviews. Note that a complete list of th
 '''Last Revised:''' Friday Nov 30, 2007<BR>
 
 == Package Review Process ==
-Contributors and reviewers should follow the PackageReviewProcess.
+Contributors and reviewers should follow the [[PackageReviewProcess]].
 
 {{Anchor|ThingsToCheckOnReview}}
+
 == Things To Check On Review ==
 
 There are many many things to check for a review. This list is provided to assist new reviewers in identifying areas that they should look for, but is by no means complete. Reviewers should use their own good judgement when reviewing packages. The items listed fall into two categories: '''SHOULD''' and '''MUST'''. Items marked as '''SHOULD''' are things that the package (or reviewer) '''SHOULD''' do, but is not required to do. Items marked as '''MUST''' are things that the package (or reviewer) '''MUST''' do. If a package fails a '''MUST''' item, that is considered a blocker. No package with blockers can be approved on a review. Those items must be fixed before approval can be given.
