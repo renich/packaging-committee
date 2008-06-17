@@ -1,11 +1,9 @@
-<!-- page was renamed from PackageNamingGuidelines
--->
 = Package Naming Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.49<BR>
+'''Revision:''' 0.50<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Friday, April 25, 2008<BR>
+'''Last Revised:''' Tuesday, June 17, 2008<BR>
 
 
 
@@ -312,7 +310,6 @@ The new package ("child") should prepend the "parent" package in its name, in th
 gnome-applet-netmon (netmon applet for gnome, relies on gnome)
 php-adodb (adodb functionality for php, relies on php)
 python-twisted (the twisted module for python, relies on python)
-tetex-arabtex (arabic functionality for tetex, relies on tetex)
 xmms-cdread (direct cd read functionality for xmms, relies on xmms)
 </pre>
 
@@ -434,5 +431,11 @@ If a package adds a locale to an existing parent package, then it can use an und
 ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
 ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
 </pre>
+
+{{Anchor|AddonTeX}}
+== Addon Packages (TeX) ==
+As Fedora has switched TeX environments in the past, TeX packages should not
+be named after the TeX environment (TeX Live or teTeX) but instead should
+carry the prefix "tex-".
 
 [[Category:Extras]]
