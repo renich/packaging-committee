@@ -16,7 +16,7 @@ Please remember that any package that you submit must also conform to the [[Pack
 {{Anchor|Naming}}
 == Naming ==
 
-You should go through the ["Packaging/NamingGuidelines"]  to ensure that your package is named appropriately.
+You should go through the [Packaging/NamingGuidelines]]  to ensure that your package is named appropriately.
 
 {{Anchor|Legal}}
 == Legal ==
@@ -50,7 +50,7 @@ Packages which require non-open source components to build are also not permitte
 
 {{Anchor|PackageFromScratch}}
 == Writing a package from scratch ==
-When writing a package from scratch, you should base your spec file on the Fedora spec file template (see ["rpmdevtools"] ). Please put your preferences about spec file formatting and organization aside, and try to conform to this template as much as possible. This is not because we believe this is the only right way to write a spec file, but because it often makes it easier for QA to spot mistakes and quickly understand what you are trying to do.
+When writing a package from scratch, you should base your spec file on the Fedora spec file template (see [[Rpmdevtools]] ). Please put your preferences about spec file formatting and organization aside, and try to conform to this template as much as possible. This is not because we believe this is the only right way to write a spec file, but because it often makes it easier for QA to spot mistakes and quickly understand what you are trying to do.
 
 {{Anchor|ModifyingExistingPackage}}
 == Modifying an existing package ==
@@ -340,7 +340,7 @@ Compilers used to build packages should honor the applicable compiler flags set 
 
 {{Anchor|Debuginfo}}
 == Debuginfo packages ==
-Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, ["Packaging/Debuginfo"] .
+Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, [[Packaging/Debuginfo]] .
 
 {{Anchor|StaticLibraries}}
 == Exclusion of Static Libraries ==
@@ -435,7 +435,7 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 {{Anchor|Initscripts}}
 == Initscripts ==
 
-Currently, only SystemV-style initscripts are supported in Fedora. There are detailed guidelines for SysV-style initscripts here: ["Packaging/SysVInitScript"] 
+Currently, only SystemV-style initscripts are supported in Fedora. There are detailed guidelines for SysV-style initscripts here: [[Packaging/SysVInitScript]] 
 
 {{Anchor|desktop}}
 == Desktop files ==
@@ -504,7 +504,7 @@ This is mostly for the sake of menu-editing (which bases off of .desktop file/pa
 {{Anchor|macros}}
 
 == Macros ==
-Use macros instead of hard-coded directory names (see ["Packaging/RPMMacros"] ).
+Use macros instead of hard-coded directory names (see [[Packaging/RPMMacros]] ).
 
 Having macros in a Source: or Patch: line is a matter of style.  Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used.  In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid.  spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
@@ -751,7 +751,7 @@ In all cases we are guarding against unowned directories being present on a syst
 {{Anchor|UsersAndGroups}}
 == Users and Groups ==
 
-Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate ["Packaging/UsersAndGroups"]  document.
+Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging/UsersAndGroups]]  document.
 
 {{Anchor|WebApplications}}
 == Web Applications ==
@@ -765,7 +765,7 @@ Web applications packaged in Fedora should put their content into /usr/share/%{n
 {{Anchor|Conflicts}}
 == Conflicts ==
 
-Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: ["Packaging/Conflicts"] .
+Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: [[Packaging/Conflicts]] .
 
 == No External Kernel Modules ==
 {{:Packaging/KernelModules}}
