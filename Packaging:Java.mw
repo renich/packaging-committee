@@ -20,10 +20,10 @@ The [http://www.jpackage.org JPackage Project]  has defined standard file system
 
 === Package naming ===
 
-Packages '''MUST''' follow the standard Fedora ["Packaging/NamingGuidelines"]  .  Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
+Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines]]  .  Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
 
 ==== Release tags ====
-For now, refer to the ["Packaging/JPackagePolicy"]  for release tags.  That document should eventually be folded into this one.
+For now, refer to the [[Packaging/JPackagePolicy]]  for release tags.  That document should eventually be folded into this one.
 
 === Jar file naming ===
 
