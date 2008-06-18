@@ -23,6 +23,10 @@ Here are some specific examples:
 In some cases you may want to pull sources from upstream's revision control system because there have been many changes since the last release and you think that a tarball that you generate from there will more accurately show how the package relates to upstream's development.  Here's how you can use a comment to show where the source came from:
 
 <pre>
+# The source for this package was pulled from upstream's vcs.  Use the
+# following commands to generate the tarball:
+#  svn export -r 250 http://www.example.com/svn/foo/trunk foo-20070221
+#  tar -czvf foo-20070221.tar.gz foo-20070221
 Source0: foo-20070221.tar.gz
 </pre>
 
@@ -37,6 +41,11 @@ Some upstream packages include patents or trademarks that we are not allowed to 
 From the spec:
 <pre>
 Source0: libfoo-1.0-nopatents.tar.gz
+# libfoo contains patented code that we cannot ship.  Therefore we use
+# this script to remove the patented code before shipping it.
+# Download the upstream tarball and invoke this script while in the
+# tarball's directory:
+# ./generate-tarball.sh 1.0
 Source1: generate-tarball.sh
 </pre>
 
@@ -59,6 +68,9 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 For some packages where we are the upstream authors, for instance, the system-config-* tools, the source rpm that we distribute is the canonical source of the files.  There is no public revision control system or publically released tarball for these programs so there is no tarball to list.  Add a comment like the following to the spec:
 
 <pre>
+# This is a Red Hat maintained package which is specific to
+# our distribution.  Thus the source is only available from
+# within this srpm.
 Source0: system-config-foo-1.0.tar.gz
 </pre>
 
