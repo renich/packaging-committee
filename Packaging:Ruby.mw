@@ -1,4 +1,3 @@
-
 = Ruby Packaging Guidelines =
 
 
@@ -92,4 +91,4 @@ Provides: ruby(active_support) = %version  # The underscore is intentional, not 
 
 === Tips for Packagers ===
 
-Gems carry a lot of metadata; [http://people.redhat.com/dlutter/gem2spec.html Gem2Spec]  is a tool to generate an initial specfile and/or source RPM from a Gem. The generated specfile still needs some hand-editing, but conforms to 90% with this guideline.
+Gems carry a lot of metadata; [http://rubyforge.org/projects/gem2rpm/ gem2rpm]  is a tool to generate an initial specfile and/or source RPM from a Gem. The generated specfile still needs some hand-editing, but conforms to 90% with this guideline.
