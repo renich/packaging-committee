@@ -49,7 +49,8 @@ fi
 
 * For packages in which all JAR files are in one subpackage, the <code>Requires()</code>, <code>%post</code>, <code>%postun</code> and <code>%files</code> lines should refer to that subpackage.
 
-* For packages in which more than one subpackage (including the main package) contains JAR files, then each subpackage should have its own <code>Requires()</code>, <code>%post</code> and <code>%postun</code> lines, and the <code>%files</code> lists should be split such that the subpackage that contains <code>/path/to/foo-x.y.z.jar</code> should have the following <code>%files</code> line:<pre>
+* For packages in which more than one subpackage (including the main package) contains JAR files, then each subpackage should have its own <code>Requires()</code>, <code>%post</code> and <code>%postun</code> lines, and the <code>%files</code> lists should be split such that the subpackage that contains <code>/path/to/foo-x.y.z.jar</code> should have the following <code>%files</code> line:
+<pre>
 %if %{with_gcj}
 %attr(-,root,root) %{_libdir}/gcj/%{name}/foo-x.y.z.jar.*
 %endif
