@@ -7,7 +7,7 @@
 '''Initial Draft:''' Tuesday Jan 16, 2007<BR>
 '''Last Revised:''' Friday Jul 11, 2008<BR>
 
-{{Admon/warning | These guidelines have changed significantly since 0.05. An archived copy of the old guidelines is here: [[OldJPackagePolicy]].}}
+{{Admon/warning | These guidelines have changed significantly since 0.05. An archived copy of the old guidelines is here: [[Packaging/OldJPackagePolicy]].}}
 
 == Summary ==
 Fedora includes a set of open source Java RPM packages that originate from the JPackage repository (www.jpackage.org). 
