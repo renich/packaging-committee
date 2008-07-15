@@ -23,6 +23,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
+|-
 |Sugar Activities ||DennisGilmore||2008-04-22||["Packaging/SugarActivityGuidelines"]
 |-
 |Update Static Lib Policies ||TomCallaway||2008-04-22||["PackagingDrafts/StaticLibraryPolicy"]
