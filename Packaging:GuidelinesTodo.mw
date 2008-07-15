@@ -14,8 +14,6 @@ Status should be one of:
 |writeup||!PatchUpstreamStatus||walters||2008-05-06||["PackagingDrafts/PatchUpstreamStatus"]
 |-
 |writeup||!DesktopVerify||caillon||2008-05-06||["PackagingDrafts/DesktopVerify"]
-|-
-|writeup||Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
