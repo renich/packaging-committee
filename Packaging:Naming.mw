@@ -416,9 +416,10 @@ R-waveslim (R module named waveslim)
 
 {{Anchor|AddonSugar}}
 == Addon Packages (Sugar Activities) ==
-The name for all packaged Sugar activities must be prefixed with sugar-. For more details, see ["Packaging/SugarActivityGuidelines"] .
+The name for all packaged Sugar activities must be prefixed with sugar-. For more details, see [[Packaging/SugarActivityGuidelines]] .
 
 {{Anchor|AddonTCL}}
+
 == Addon Packages (Tcl/Tk extensions) ==
 The name for all packaged Tcl/Tk extensions must be prefixed with tcl-. This rule applies even for Tcl/Tk packages that are already prefixed with tcl in the name. For more details, see ["Packaging/Tcl#NamingConventions"] .
 
