@@ -421,9 +421,10 @@ The name for all packaged Sugar activities must be prefixed with sugar-. For mor
 {{Anchor|AddonTCL}}
 
 == Addon Packages (Tcl/Tk extensions) ==
-The name for all packaged Tcl/Tk extensions must be prefixed with tcl-. This rule applies even for Tcl/Tk packages that are already prefixed with tcl in the name. For more details, see ["Packaging/Tcl#NamingConventions"] .
+The name for all packaged Tcl/Tk extensions must be prefixed with tcl-. This rule applies even for Tcl/Tk packages that are already prefixed with tcl in the name. For more details, see [[Packaging/Tcl#NamingConventions]].
 
 {{Anchor|AddonLocale}}
+
 == Addon Packages (locales) ==
 If a package adds a locale to an existing parent package, then it can use an underscore in the locale.
 
