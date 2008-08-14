@@ -642,7 +642,7 @@ For more information, see [http://www.redhat.com/archives/fedora-devel-list/2004
 == Running scriptlets only in certain situations ==
 When the rpm command executes the scriptlets in a package it indicates if the action preformed is an install, erase, upgrade or reinstall by passing an integer argument to the script in question according to the following:
 <pre>
-install   erase   upgrade  reinstall
+          install   erase   upgrade  reinstall
 %pre         1        -         2         2
 %post        1        -         2         2
 %preun       -        0         1         -
@@ -658,6 +658,7 @@ fi
 See also <code>/usr/share/doc/rpm-*/triggers</code>, which gives a more formal, generalized definition about the integer value(s) passed to various scripts.
 
 {{Anchor|SciptletsWriteDirs}}
+
 == Scriplets are only allowed to write in certain directories ==
 Build scripts of packages (%prep, %build, %install, %check and %clean) may only alter files (create, modify, delete) under %{buildroot}, %{_builddir} and valid temporary locations like /tmp, /var/tmp (or $TMPDIR or %{_tmppath} as set by the rpmbuild process) according to the following matrix
 
