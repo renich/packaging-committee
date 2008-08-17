@@ -236,13 +236,13 @@ Use this when your package installs new fonts.
 <pre>
 %post
 if [ -x %{_bindir}/fc-cache ] ; then
-%{_bindir}/fc-cache %{_datadir}/fonts || :
+  %{_bindir}/fc-cache %{_datadir}/fonts || :
 fi
 %postun
 if [ "$1" = "0" ] ; then
-if [ -x %{_bindir}/fc-cache ] ; then
-%{_bindir}/fc-cache %{_datadir}/fonts || :
-fi
+  if [ -x %{_bindir}/fc-cache ] ; then
+    %{_bindir}/fc-cache %{_datadir}/fonts || :
+  fi
 fi
 </pre>
 
