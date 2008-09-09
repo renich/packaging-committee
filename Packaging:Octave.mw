@@ -28,7 +28,7 @@ Group:          Applications/Engineering
 License:        GPLv2+
 URL:            http://octave.sourceforge.net
 Source0:        http://downloads.sourceforge.net/octave/%{pkg}-%{version}.tar.gz
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root%-(%{__id_u} -n)
+BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 Requires:       octave(api) = %{octave_api}
 Obsoletes:      octave-forge < 20071015
@@ -73,7 +73,7 @@ octave -q -H --no-site-file --eval "pkg('rebuild');"
 %{_datadir}/octave/packages/%{pkg}-%{version}/*.m
 %dir %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo
 %doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/COPYING
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinto/DESCRIPTION
+%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/DESCRIPTION
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/.autoload
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/INDEX
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin
@@ -140,7 +140,7 @@ octave -q -H --no-site-file --eval "pkg('rebuild');"
 %{_datadir}/octave/packages/%{pkg}-%{version}/*.m
 %dir %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo
 %doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/COPYING
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinto/DESCRIPTION
+%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/DESCRIPTION
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/.autoload
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/INDEX
 %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin
