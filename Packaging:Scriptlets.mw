@@ -44,14 +44,14 @@ Non-zero exit codes from scriptlets break installs/upgrades/erases so that no fu
 = Scriptlet Ordering =
 The scriptlets in %pre and %post are respectively run before and after a package is installed.  The scriptlets %preun and %postun are run before and after a package is uninstalled.  The scriptlets %pretrans and %posttrans are run at start and end of a transaction.  On upgrade, the scripts are run in the following order:
 
-#. %pretrans of new package
-#. %pre of new package
-#. (package install)
-#. %post of new package
-#. %preun of old package
-#. (removal of old package)
-#. %postun of old package
-#. %posttrans of new package
+# %pretrans of new package
+# %pre of new package
+# (package install)
+# %post of new package
+# %preun of old package
+# (removal of old package)
+# %postun of old package
+# %posttrans of new package
 
 = Snippets =
 
