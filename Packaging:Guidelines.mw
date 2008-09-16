@@ -792,8 +792,12 @@ It is important to note that a Fedora package, once installed, and run by a user
 === Packages already in Fedora owning files or directories in /srv ===
 Any packages currently in Fedora that own files or directories in /srv must be fixed before Fedora 10.
 
+{{Anchor|Bundling}}
+== Bundling of multiple projects ==
+Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
+
 {{Anchor|AvoidFontBundling}}
-== Avoid bundling of fonts in other packages ==
+=== Avoid bundling of fonts in other packages ===
 Given that fonts can be reused in many ways, that they can be bulky, that they usually have distinct licensing requirements, and that font legal problems are endemic:
 
 # any package that makes use of bundled font files '''SHOULD''' strongly consider packaging them in a separate sub-package, if they have any value outside of the package
