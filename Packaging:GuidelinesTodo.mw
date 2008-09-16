@@ -14,6 +14,14 @@ Status should be one of:
 |writeup||!PatchUpstreamStatus||walters||2008-05-06||["PackagingDrafts/PatchUpstreamStatus"]
 |-
 |writeup||!DesktopVerify||caillon||2008-05-06||["PackagingDrafts/DesktopVerify"]
+|-
+|writeup||Haskell ||spot||2008-09-16|| [[PackagingDrafts/Haskell]]
+|-
+|writeup||Font Bundles||spot||2008-09-16|| [[TomCallaway/Packaging_Font_Bundles2]]
+|-
+|writeup||Avoid Font Bundling||spot||2008-09-16|| [[TomCallaway/No_bundling_of_fonts_in_other_packages2]] (Fonts policy amendment)
+|-
+|writeup||Lisp ||spot||2008-09-16||[[PackagingDrafts/Lisp]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
