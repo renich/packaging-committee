@@ -15,7 +15,7 @@ Status should be one of:
 |-
 |writeup||!DesktopVerify||caillon||2008-05-06||["PackagingDrafts/DesktopVerify"]
 |-
-|writeup||Haskell ||spot||2008-09-16|| [[PackagingDrafts/Haskell]]
+
 |-
 |writeup||Font Bundles||spot||2008-09-16|| [[TomCallaway/Packaging_Font_Bundles2]]
 |-
@@ -30,6 +30,8 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|Haskell ||spot||2008-09-16|| [[Packaging/Haskell]]
 |-
 |Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
 |-
