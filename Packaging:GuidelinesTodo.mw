@@ -18,8 +18,6 @@ Status should be one of:
 |writeup||Font Bundles||spot||2008-09-16|| [[TomCallaway/Packaging_Font_Bundles2]]
 |-
 |writeup||Avoid Font Bundling||spot||2008-09-16|| [[TomCallaway/No_bundling_of_fonts_in_other_packages2]] (Fonts policy amendment)
-|-
-|writeup||Lisp ||spot||2008-09-16||[[PackagingDrafts/Lisp]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
@@ -30,6 +28,8 @@ Status should be one of:
 |Task Name||Owner||Resolution Date||Notes
 |-
 |Haskell ||spot||2008-09-16|| [[Packaging/Haskell]]
+|-
+|Lisp ||spot||2008-09-16||[[Packaging/Lisp]]
 |-
 |Withdraw the JPackage Naming Exception||spot||2008-05-20||["Packaging/JPackagePolicy"]
 |-
