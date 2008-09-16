@@ -7,7 +7,7 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.92<BR>
+'''Revision:''' 0.93<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
 '''Last Revised:''' Tuesday Sep 16, 2008<BR>
 
@@ -791,6 +791,22 @@ It is important to note that a Fedora package, once installed, and run by a user
 
 === Packages already in Fedora owning files or directories in /srv ===
 Any packages currently in Fedora that own files or directories in /srv must be fixed before Fedora 10.
+
+{{Anchor|AvoidFontBundling}}
+== Avoid bundling of fonts in other packages ==
+Given that fonts can be reused in many ways, that they can be bulky, that they usually have distinct licensing requirements, and that font legal problems are endemic:
+
+# any package that makes use of bundled font files '''SHOULD''' strongly consider packaging them in a separate sub-package, if they have any value outside of the package
+#*Font files which are in a standardized format, and contain a set of characters or symbols which are useful for other packages are considered to have value.
+#*if a package includes fonts with value outside the application, the packager '''SHOULD''' ask upstream to publish the font files separately
+# the packager(s) and reviewer(s) of fonts '''MUST''' be familiar with our [[Legal_considerations_for_fonts|fonts legal page]].
+# they '''SHOULD''' exert their best efforts to trace fonts to their original creators, and not ship fonts collected by middlemen with no modifications.
+#* middlemen often strip part of the legal context.
+# they '''SHOULD''' package each font family separately, and avoid font collections that mix fonts of different history, licensing, or origin.
+#* font collections hide legal problems in the mass.
+#* the exception is fonts created by the same authors and released at the same time in the same archive. But even then it is very possible some fonts will be tainted, while the others are fine.
+
+In addition, fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging/FontsPolicy|1]], [[Packaging/FontsSpecTemplate|2]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
 
 {{Anchor|ApplicationSpecificGuidelines}}
 == Application Specific Guidelines ==
