@@ -10,10 +10,6 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
-|-
-|writeup||!PatchUpstreamStatus||walters||2008-05-06||["PackagingDrafts/PatchUpstreamStatus"]
-|-
-|writeup||!DesktopVerify||caillon||2008-05-06||["PackagingDrafts/DesktopVerify"]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
@@ -22,6 +18,10 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|PatchUpstreamStatus||walters||2008-09-16||[[PackagingDrafts/PatchUpstreamStatus]]
+|-
+|DesktopVerify||caillon||2008-09-16||[[PackagingDrafts/DesktopVerify]]
 |-
 |Haskell ||spot||2008-09-16|| [[Packaging/Haskell]]
 |-
