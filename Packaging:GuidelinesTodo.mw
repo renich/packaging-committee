@@ -19,6 +19,10 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|[[SIGs/MinGW|MinGW]] ||[[RichardJones]]|| Discuss soon? ||[[PackagingDrafts/MinGW]] - As of 2008-09-22 these are in a good state for discussion.
+|-
+|Unowned Directories||abadger1999|| 2008-10-30 ||[[PackagingDrafts/UnownedDirectories]] Clarification only
+|-
 |PatchUpstreamStatus||walters||2008-09-16||[[PackagingDrafts/PatchUpstreamStatus]]
 |-
 |DesktopVerify||caillon||2008-09-16||[[PackagingDrafts/DesktopVerify]]
