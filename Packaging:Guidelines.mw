@@ -750,9 +750,9 @@ Foo-Animal-Llama puts files into /usr/share/Foo/Animal/Llama
 </pre>
 Neither package depends on the other one. Neither package depends on any other package which owns the /usr/share/Foo/Animal/ directory. In this case, each package must own the /usr/share/Foo/Animal/ directory.
 
-In all cases we are guarding against unowned directories being present on a system.  Unowned directories are affected by the umask of the user installing the package and thus can be a security risk or lead to packages which won't run.
-
+In all cases we are guarding against unowned directories being present on a system.  Please see [[Packaging/UnownedDirectories]] for the details.
 {{Anchor|UsersAndGroups}}
+
 == Users and Groups ==
 
 Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging/UsersAndGroups]]  document.
