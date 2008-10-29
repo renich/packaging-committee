@@ -46,7 +46,7 @@ Historically, buildrequiring a core module (that is, one provided by the perl pa
 All perl modules must include the versioned MODULE_COMPAT Requires:
 
 <pre>
-Requires:  perl(:MODULE_COMPAT_%(eval "%{__perl} -V:version"; echo $version))
+Requires:  perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 </pre>
 
 This is to ensure that perl packages have a dependency on a perl which provides the appropriate versioned directory structure (otherwise, the modules won't be found).
