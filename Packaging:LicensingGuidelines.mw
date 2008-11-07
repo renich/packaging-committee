@@ -79,6 +79,7 @@ License: GPLv2+ and BSD
 </pre>
 * Including a file as <code>%doc</code> which contains the licensing breakdown for the packaged files, then using:
 <pre>
+# For a breakdown of the licensing, see PACKAGE-LICENSING 
 </pre>
 * Noting the license above the appropriate %files section:
 <pre>
@@ -93,6 +94,7 @@ License: GPLv2+ and BSD
 </pre>
 
 {{Anchor|CombinedDualAndMultipleLicensing}}
+
 === Combined Dual and Multiple Licensing Scenario ===
 If you are unlucky enough that your package possesses items multiple, distinct, and independent licenses...AND some of those items are dual licensed, you must note the dual licensed items by wrapping them with parenthesis (). Otherwise, the guidelines for Dual and Multiple Licensing apply.
 
