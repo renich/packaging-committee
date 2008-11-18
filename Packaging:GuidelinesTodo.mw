@@ -19,7 +19,7 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
-|[[SIGs/MinGW|MinGW]] ||[[RichardJones]]|| Discuss soon? ||[[PackagingDrafts/MinGW]] - As of 2008-09-22 these are in a good state for discussion.
+|[[SIGs/MinGW|MinGW]] ||[[RichardJones]]|| 2008-11-18 ||[[PackagingDrafts/MinGW]] - As of 2008-09-22 these are in a good state for discussion.
 |-
 |Unowned Directories||abadger1999|| 2008-10-30 ||[[PackagingDrafts/UnownedDirectories]] Clarification only
 |-
@@ -201,6 +201,8 @@ Status should be one of:
 ! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+| Avoid packing junk in CMake/CPack || dchen ||2008-11-18 || [[PackagingDrafts/CmakeCpack]] isn't relevant for a Fedora Packaging guideline
 |-
 |Package Names should be all lowercase||abadger1999|| 2008-04-08 ||["PackagingDrafts/ASCIINamingLowercase"]
 |-
