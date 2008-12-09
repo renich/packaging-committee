@@ -16,6 +16,8 @@ Status should be one of:
 |ratify||Font packaging automation || [[Nicolas Mailhot]] ||2008-12-09||[[PackagingDrafts/Fonts_packaging_automation]] Refactoring of Fedora fonts packaging guidelines and template
 |-
 |ratify||Updates to the Eclipse plugin guidelines || overholt || 2008-12-09 || Was previously discussed [https://www.redhat.com/archives/fedora-packaging/2008-October/msg00121.html here].  Only difference from that diff is the addition of Fedora 9 notes as requested [https://www.redhat.com/archives/fedora-packaging/2008-December/msg00006.html here]. http://overholt.fedorapeople.org/EclipsePlugins.diff
+|-
+|ratify||Make adherence to the FHS a '''MUST''', with the added exception of /usr/<target> for cross toolchains.|| spot || 2008-12-09 ||https://www.redhat.com/archives/fedora-devel-list/2008-December/msg00074.html "with exceptions for libexecdir (specified in the [http://www.gnu.org/prep/standards/standards.html#Directory-Variables GNU Coding Standards]) and /usr/target for crosscompilers"
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
