@@ -10,6 +10,12 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
+|-
+|ratify||RubyGem with C code || mtasaka ||2008-12-09||[[PackagingDrafts/RubyGem with C code]]
+|-
+|ratify||Font packaging automation || [[Nicolas Mailhot]] ||2008-12-09||[[PackagingDrafts/Fonts_packaging_automation]] Refactoring of Fedora fonts packaging guidelines and template
+|-
+|ratify||Updates to the Eclipse plugin guidelines || overholt || 2008-12-09 || Was previously discussed [https://www.redhat.com/archives/fedora-packaging/2008-October/msg00121.html here].  Only difference from that diff is the addition of Fedora 9 notes as requested [https://www.redhat.com/archives/fedora-packaging/2008-December/msg00006.html here]. http://overholt.fedorapeople.org/EclipsePlugins.diff
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
