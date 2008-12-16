@@ -7,11 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.93<BR>
+'''Revision:''' 0.95<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday Sep 16, 2008<BR>
-
-
+'''Last Revised:''' Tuesday Dec 16, 2008<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -47,6 +45,10 @@ Packages which require non-open source components to build are also not permitte
 === Exceptions ===
 * Some software (usually related to compilers or cross-compiler environments) cannot be build without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval.
 * An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging/LicensingGuidelines#BinaryFirmware BinaryFirmware]] 
+
+{{Anchor|Spec Legibility}}
+== Spec Legibility ==
+All Fedora Package Spec Files must be legible. If the reviewer is unable to read the spec file, it will be impossible to perform a review. Fedora Spec files are not the place for entries into the [http://www.ioccc.org/ Obfuscated Code Contest].
 
 {{Anchor|PackageFromScratch}}
 == Writing a package from scratch ==
