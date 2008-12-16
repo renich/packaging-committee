@@ -4,9 +4,9 @@
 This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://www.redhat.com/mailman/listinfo/fedora-packaging fedora-packaging list] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.27<BR>
+'''Revision:''' 0.28<BR>
 '''Initial Draft:''' Monday Jun 27, 2005<BR>
-'''Last Revised:''' Friday Nov 30, 2007<BR>
+'''Last Revised:''' Tuesday Dec 16, 2008<BR>
 
 == Package Review Process ==
 Contributors and reviewers should follow the [[Package Review Process]].
