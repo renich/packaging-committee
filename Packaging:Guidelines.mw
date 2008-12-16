@@ -67,8 +67,13 @@ In particular, you should
 
 Keep old changelog entries to credit the original authors. Entries that are several years old or refer to ancient versions of the software may be erased. If you end up doing radical changes and re-write most of the spec file anyway, feel free to start the changelog from scratch. In other words, use your best judgement.
 
-{{Anchor|layout}}
+{{Anchor|Architecture Support}}
+== Architecture Support ==
+All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture. Fedora packagers should make every effort to support all [[Architectures#Primary_Architectures primary architectures]].
 
+Content, code which does not need to compile or build, and architecture independent code (noarch) are notable exceptions.
+
+{{Anchor|layout}}
 == Filesystem Layout ==
 
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages should follow the FHS whenever possible. Any deviation from the FHS should be rationalized when the package is reviewed.
