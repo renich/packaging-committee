@@ -44,9 +44,10 @@ Packages which require non-open source components to build are also not permitte
 {{Anchor|SourceRequirementExceptions}}
 === Exceptions ===
 * Some software (usually related to compilers or cross-compiler environments) cannot be build without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval.
-* An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging/LicensingGuidelines#BinaryFirmware BinaryFirmware]] 
+* An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging/LicensingGuidelines#BinaryFirmware|BinaryFirmware]]
 
 {{Anchor|Spec Legibility}}
+
 == Spec Legibility ==
 All Fedora Package Spec Files must be legible. If the reviewer is unable to read the spec file, it will be impossible to perform a review. Fedora Spec files are not the place for entries into the [http://www.ioccc.org/ Obfuscated Code Contest].
 
