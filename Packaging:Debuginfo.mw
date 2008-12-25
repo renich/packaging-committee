@@ -2,7 +2,7 @@
 
 
 
-This page contains information about debuginfo packages and common pitfalls about them for packagers.  For usage information and an explanation why debuginfo packages are important, see StackTraces.
+This page contains information about debuginfo packages and common pitfalls about them for packagers.  For usage information and an explanation why debuginfo packages are important, see [[StackTraces]].
 
 The discussion on this page assumes that the redhat-rpm-config package is installed.
 
@@ -43,5 +43,5 @@ It is normal for noarch package builds to not produce a debuginfo package.  If i
 * debuginfo package listings for Fedora Core and Extras, sorted by size.  Most debuginfo packages roughly up to 20kB in size are candidates that should be examined - however significantly larger -debuginfo packages may suffer from the same problems too, esp. in the "missing -g" case.  (URLs not pointing to download.fedora.redhat.com due to missing sort option in its dir listings.)
 * http://mirrors.kernel.org/fedora/core/development/i386/debug/?C=S;O=A
 * http://mirrors.kernel.org/fedora/extras/development/i386/debug/?C=S;O=A
-* StackTraces
+* [[StackTraces]]
 * rpmlint >= 0.77
