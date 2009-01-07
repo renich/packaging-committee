@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.95<BR>
+'''Revision:''' 0.96<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday Dec 16, 2008<BR>
+'''Last Revised:''' Wednesday Jan  7, 2009<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -784,8 +784,12 @@ Foo-Animal-Llama puts files into /usr/share/Foo/Animal/Llama
 Neither package depends on the other one. Neither package depends on any other package which owns the /usr/share/Foo/Animal/ directory. In this case, each package must own the /usr/share/Foo/Animal/ directory.
 
 In all cases we are guarding against unowned directories being present on a system.  Please see [[Packaging/UnownedDirectories]] for the details.
-{{Anchor|UsersAndGroups}}
 
+{{Anchor|DuplicateFiles}}
+=== Duplicate Files ===
+A Fedora package must not contain any duplicate files in the <code>%files</code> listing.
+
+{{Anchor|UsersAndGroups}}
 == Users and Groups ==
 
 Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging/UsersAndGroups]]  document.
