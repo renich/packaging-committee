@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.96<BR>
+'''Revision:''' 0.97<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Wednesday Jan  7, 2009<BR>
+'''Last Revised:''' Friday Jan  9, 2009<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -68,7 +68,7 @@ In particular, you should
 
 Keep old changelog entries to credit the original authors. Entries that are several years old or refer to ancient versions of the software may be erased. If you end up doing radical changes and re-write most of the spec file anyway, feel free to start the changelog from scratch. In other words, use your best judgement.
 
-{{Anchor|Architecture Support}}
+{{Anchor|ArchitectureSupport}}
 == Architecture Support ==
 All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture. Fedora packagers should make every effort to support all [[Architectures#Primary_Architectures|primary architectures]].
 
@@ -151,9 +151,9 @@ You must use one of the following formats:
 
 == BuildRoot tag ==
 
-The ''!BuildRoot'' value MUST be below <code>%{_tmppath}/</code> and MUST contain at least <code>%{name}</code>, <code>%{version}</code> and <code>%{release}</code>. It may invoke <code>mktemp</code> since this is guaranteed to exist on every system. From there, packagers are expected to use a sane ''!BuildRoot''.
+The ''BuildRoot'' value MUST be below <code>%{_tmppath}/</code> and MUST contain at least <code>%{name}</code>, <code>%{version}</code> and <code>%{release}</code>. It may invoke <code>mktemp</code> since this is guaranteed to exist on every system. From there, packagers are expected to use a sane ''BuildRoot''.
 
-The ''recommended'' values for the ''!BuildRoot'' tag are (in descending order of preference) :
+The ''recommended'' values for the ''BuildRoot'' tag are (in descending order of preference) :
 <pre>
 %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -164,7 +164,7 @@ At one point, the second was a mandatory value, but it is now left to the packag
 
 {{Anchor|PreppingBuildRootForInstall}}
 === Prepping BuildRoot For %install ===
-It is important to properly prepare the !BuildRoot in the <code>%install</code> section of your package before it is used. Every Fedora package MUST have an %install section that begins with either:
+It is important to properly prepare the ''BuildRoot'' in the <code>%install</code> section of your package before it is used. Every Fedora package MUST have an %install section that begins with either:
 
 <pre>
 %install
@@ -178,7 +178,15 @@ or
 rm -rf $RPM_BUILD_ROOT
 </pre>
 
-This is to ensure that the !BuildRoot will be created fresh during the <code>%install</code> section.
+This is to ensure that the ''BuildRoot'' will be created fresh during the <code>%install</code> section.
+
+{{Anchor|Clean}}
+== %clean ==
+Each package must have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging/Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
+<BR>
+In the past, some packages checked that <code>%{buildroot}</code> was not <code>/</code> before deleting it. This is not necessary in Fedora, for several reasons:
+* All Fedora packages are required to have a sane ''BuildRoot'', see: [[Packaging/Guidelines#BuildRoot]]
+* In Fedora 10 (and newer), rpm sets a sane ''BuildRoot'' by default (and ignores any spec defined ''BuildRoot'')
 
 {{Anchor|Requires}}
 == Requires ==
@@ -332,11 +340,10 @@ which
 </pre>
 
 {{Anchor|summary}}
-
 == Summary and description ==
 The summary should be a short and concise description of the package. The description expands upon this. Do not include installation instructions in the description; it is not a manual. If the package requires some manual configuration or there are other important instructions to the user, refer the user to the documentation in the package. Add a ''README.Fedora'', or similar, if you feel this is necessary. Also, please make sure that there are no lines in the description longer than 80 characters.
 
-Please put personal preferences aside and use American English spelling in the summary and description. Anything else belongs in localized versions.
+Please put personal preferences aside and use American English spelling in the summary and description. Packages can contain additional translated summary/description for supported Non-English languages, if available.
 
 {{Anchor|PackageEncoding}}
 == Encoding ==
@@ -350,6 +357,8 @@ Similarly, filenames that contain non-ASCII characters must be encoded as UTF-8.
 == Documentation ==
 Any relevant documentation included in the source distribution should be included in the package. Irrelevant documentation include build instructions, the omnipresent ''INSTALL'' file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. ''README.MSDOS''.  Pay also attention about which subpackage you include documentation in, for example API documentation belongs in the -devel subpackage, not the main one.  Or if there's a lot of documentation, consider putting it into a subpackage.  In this case, it is recommended to use <code>*-doc</code> as the subpackage name, and <code>Documentation</code> as the value of the <code>Group</code> tag.
 
+Also, if a package includes something as <code>%doc</code>, it must not affect the runtime of the application. To summarize: If it is in <code>%doc</code>, the program must run properly if it is not present.
+
 {{Anchor|CompilerFlags}}
 == Compiler flags ==
 Compilers used to build packages should honor the applicable compiler flags set in the system rpm configuration.  As of Aug 2006, this means in practice $RPM_OPT_FLAGS/%{optflags} for C, C++, and Fortran compilers.  Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.  Adding to and overriding or filtering parts of these flags is permitted if there's a good reason to do so; the rationale for doing so should be reviewed and documented in the specfile especially in the override and filter cases.
@@ -357,6 +366,24 @@ Compilers used to build packages should honor the applicable compiler flags set 
 {{Anchor|Debuginfo}}
 == Debuginfo packages ==
 Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, [[Packaging/Debuginfo]] .
+
+{{Anchor|DevelPackages}}
+== Devel Packages ==
+If the software being packaged contains files intended solely for development, those files should be put in a -devel subpackage. The following are examples of file types which should be in -devel:
+* Header files (e.g. .h files)
+* Unversioned shared libraries (e.g. libfoo.so). Versioned shared libraries (e.g. libfoo.so.3, libfoo.so.3.0.0) should not be in -devel.
+
+A good rule of thumb is if the file is used for development and not needed for the base package to run properly, it should go in -devel.
+
+{{Anchor|PkgconfigFiles}}
+=== Pkgconfig Files ===
+The placement of pkgconfig(.pc) files depends on their usecase. Since they are almost always used for development purposes, they should be placed in a -devel package.
+A reasonable exception is when the main package itself is a development tool not installed in a user runtime, e.g. gcc or gdb. Packages containing pkgconfig(.pc) files must <code>Requires: pkgconfig</code> (for directory ownership and usability). 
+
+{{Anchor|RequiringBasePackage}}
+== Requiring Base Package ==
+Devel packages must require the base package using a fully versioned dependency: <code>Requires: %{name} = %{version}-%{release}</code>.
+Usually, subpackages other than -devel should also require the base package using a fully versioned dependency.
 
 {{Anchor|SharedLibraries}}
 == Shared Libraries ==
@@ -378,7 +405,7 @@ Note that this specific syntax only works if <code>/sbin/ldconfig</code> is the 
 </pre>
 
 {{Anchor|StaticLibraries}}
-== Exclusion of Static Libraries ==
+== Packaging Static Libraries ==
 Packages including libraries should exclude static libs as far as possible (eg by configuring with ''--disable-static'').  Static libraries should only be included in exceptional circumstances.  Applications linking against libraries should as far as possible link against shared libraries not static versions.
 
 Libtool archives, ''foo.la'' files, should not be included. Packages using libtool will install these by default even if you configure with ''--disable-static'', so they may need to be removed before packaging.  Due to bugs in older versions of libtool or bugs in programs  that use it, there are times when it is not always possible to remove *.la files without modifying the program.  In most cases it is fairly easy to work with upstream to fix these issues.  Note that if you are updating a library in a stable release (not devel) and the package already contains *.la files, removing the *.la files should be treated as an API/ABI change -- ie: Removing them changes the interface that the library gives to the rest of the world and should not be undertaken lightly.
@@ -664,9 +691,12 @@ Do make sure, however, that the package builds cleanly this way as some make fil
 </pre>
 to your <code>~/.rpmmacros</code> file -- even on UP machines -- as this will expose most of these errors.
 
+{{Anchor|Scriptlets}}
+== Scriptlets ==
+Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging/ScriptletSnippets]].
 
 {{Anchor|reqprepost}}
-== Scriptlets requirements ==
+=== Scriptlets requirements ===
 Do not use the <code>Requires(pre,post)</code> style notation for scriptlet dependencies, because of two bugs in RPM. Instead, they should be split like this:
 <pre>
 Requires(pre): ...
@@ -675,7 +705,7 @@ Requires(post): ...
 For more information, see [http://www.redhat.com/archives/fedora-devel-list/2004-April/msg00674.html www.redhat.com] .
 
 {{Anchor|ScriptletConditionals}}
-== Running scriptlets only in certain situations ==
+=== Running scriptlets only in certain situations ===
 When the rpm command executes the scriptlets in a package it indicates if the action preformed is an install, erase, upgrade or reinstall by passing an integer argument to the script in question according to the following:
 <pre>
           install   erase   upgrade  reinstall
@@ -694,8 +724,7 @@ fi
 See also <code>/usr/share/doc/rpm-*/triggers</code>, which gives a more formal, generalized definition about the integer value(s) passed to various scripts.
 
 {{Anchor|SciptletsWriteDirs}}
-
-== Scriplets are only allowed to write in certain directories ==
+=== Scriplets are only allowed to write in certain directories ===
 Build scripts of packages (%prep, %build, %install, %check and %clean) may only alter files (create, modify, delete) under %{buildroot}, %{_builddir} and valid temporary locations like /tmp, /var/tmp (or $TMPDIR or %{_tmppath} as set by the rpmbuild process) according to the following matrix
 
 {| border="1"
@@ -788,6 +817,15 @@ In all cases we are guarding against unowned directories being present on a syst
 {{Anchor|DuplicateFiles}}
 === Duplicate Files ===
 A Fedora package must not contain any duplicate files in the <code>%files</code> listing.
+
+{{Anchor|FilePermissions}}
+=== File Permissions ===
+Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. Here is a good default:
+<pre>
+%files
+%defattr(-,root,root,-)
+</pre>
+Unless you have a very good reason to deviate from that, you should use <code>%defattr(-,root,root,-)</code> for all <code>%files</code> sections in your package.
 
 {{Anchor|UsersAndGroups}}
 == Users and Groups ==
