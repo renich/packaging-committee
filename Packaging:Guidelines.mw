@@ -867,9 +867,6 @@ directories without administrator permission."
 
 It is important to note that a Fedora package, once installed, and run by a user, can use /srv as a default location for data. The package simply must not own any directories or files in /srv.
 
-=== Packages already in Fedora owning files or directories in /srv ===
-Any packages currently in Fedora that own files or directories in /srv must be fixed before Fedora 10.
-
 {{Anchor|Bundling}}
 == Bundling of multiple projects ==
 Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
