@@ -18,6 +18,8 @@ Status should be one of:
 |ratify||Updates to the Eclipse plugin guidelines || overholt || 2008-12-09 || Was previously discussed [https://www.redhat.com/archives/fedora-packaging/2008-October/msg00121.html here].  Only difference from that diff is the addition of Fedora 9 notes as requested [https://www.redhat.com/archives/fedora-packaging/2008-December/msg00006.html here]. http://overholt.fedorapeople.org/EclipsePlugins.diff
 |-
 |ratify||Make adherence to the FHS a '''MUST''', with the added exception of /usr/<target> for cross toolchains.|| spot || 2008-12-09 ||https://www.redhat.com/archives/fedora-devel-list/2008-December/msg00074.html "with exceptions for libexecdir (specified in the [http://www.gnu.org/prep/standards/standards.html#Directory-Variables GNU Coding Standards]) and /usr/target for crosscompilers"
+|-
+|ratify||Font Packaging Naming Guidelines || [[Nicolas Mailhot]] || 2009-01-14 || [[PackagingDrafts/Font_package_naming_%282009-01-13%29]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
