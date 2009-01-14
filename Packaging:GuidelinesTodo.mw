@@ -19,6 +19,8 @@ Status should be one of:
 |-
 |ratify||Make adherence to the FHS a '''MUST''', with the added exception of /usr/<target> for cross toolchains.|| spot || 2008-12-09 ||https://www.redhat.com/archives/fedora-devel-list/2008-December/msg00074.html "with exceptions for libexecdir (specified in the [http://www.gnu.org/prep/standards/standards.html#Directory-Variables GNU Coding Standards]) and /usr/target for crosscompilers"
 |-
+|ratify||Font package splitting rules (guidelines change) || [[Nicolas Mailhot]] || 2009-01-06 || [[PackagingDrafts/Font package splitting rules (2008-12-21)]]
+|-
 |ratify||Font Packaging Naming Guidelines || [[Nicolas Mailhot]] || 2009-01-14 || [[PackagingDrafts/Font_package_naming_%282009-01-13%29]]
 |}
 
