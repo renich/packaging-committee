@@ -78,6 +78,7 @@ Some suggested implementations include
 
 * A comment right above the <code>License:</code> field:
 <pre>
+# The entire source code is GPLv2+ except foolib/ which is BSD
 License: GPLv2+ and BSD
 </pre>
 * Including a file as <code>%doc</code> which contains the licensing breakdown for the packaged files, then using:
@@ -89,10 +90,13 @@ License: GPLv2+ and BSD
 %files
 %defattr(-,root,root,-)
 %doc Changes
+# Python
 %{_bindir}/cobra-util
 %{_bindir}/viper-util
+# LGPLv2+
 %{_bindir}/gnu-util
 %{_bindir}/rms-util
+# BSD
 %{_bindir}/berkeley-util
 </pre>
 
