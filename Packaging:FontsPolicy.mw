@@ -4,6 +4,7 @@
 
 The FLOSS font scene is still too young to have evolved common licensing conventions. As a result packaging fonts will often require more legal work than packaging your average FLOSS app. Before you continue, check our [[Legal_considerations_for_fonts| legal page]].
 
+<BR><BR>
 {{Admon/note|What is a font family?|{{:Fonts spec template notes/font-family}}}}
 
 == Package layout for fonts ==
