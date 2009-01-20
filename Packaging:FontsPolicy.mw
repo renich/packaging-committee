@@ -32,18 +32,6 @@ The users of this legacy backend won't thank you for destabilizing it with new f
 
 {{:Comps_fonts_rules}}
 
-== Technical implementation ==
-
-Creating font packages or subpackages in Fedora is done using the ''fontpackages-devel'' package<ref>Built from the [[pkgdb:fontpackages|fontpackages]] srpm.</ref>. Its sources are published on [http://fedorahosted.org/ fedorahosted] in [http://fedorahosted.org/releases/f/o/fontpackages/ archive] and git (git://git.fedorahosted.org/fontpackages.git) formats.
-
-It contains a set of commented fontconfig templates, and the two official Fedora fonts spec templates:
-* a [[Simple fonts spec template|simple template]] for font source packages containing a single font family,
-* a [[Fonts spec template for multiple_fonts|complex template]] for font source packages containing several different font families.
-
-While this package has been created by Fedora for Fedora, its content should be pretty generic. Apart from the occasional reference to this wiki as documentation source, it should not include any blatant Fedora-ism.
-
-''fontpackages'' evolutions can be discussed on the Fonts SIG [[Fonts SIG mailing lists|mailing list]].
-
 == Naming ==
 
 Fedora font packages are named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase.
@@ -169,6 +157,18 @@ TEX overlay for ctan-cm-lgc fonts
 <noinclude>
 Notes:
 <references/>
+
+== Technical implementation ==
+
+Creating font packages or subpackages in Fedora is done using the ''fontpackages-devel'' package<ref>Built from the [[pkgdb:fontpackages|fontpackages]] srpm.</ref>. Its sources are published on [http://fedorahosted.org/ fedorahosted] in [http://fedorahosted.org/releases/f/o/fontpackages/ archive] and git (git://git.fedorahosted.org/fontpackages.git) formats.
+
+It contains a set of commented fontconfig templates, and the two official Fedora fonts spec templates:
+* a [[Simple fonts spec template|simple template]] for font source packages containing a single font family,
+* a [[Fonts spec template for multiple_fonts|complex template]] for font source packages containing several different font families.
+
+While this package has been created by Fedora for Fedora, its content should be pretty generic. Apart from the occasional reference to this wiki as documentation source, it should not include any blatant Fedora-ism.
+
+''fontpackages'' evolutions can be discussed on the Fonts SIG [[Fonts SIG mailing lists|mailing list]].
 
 == Package layout for fonts ==
 
