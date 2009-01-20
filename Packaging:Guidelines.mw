@@ -863,6 +863,10 @@ Fedora packages should make every effort to avoid having multiple, separate, ups
 
 {{Anchor|AvoidFontBundling}}
 === Avoid bundling of fonts in other packages ===
+Multi-source packages are difficult to maintain and confusing to users. In addition, fonts are comparatively bulky, and big font packages will be blacklisted from live-cds and by low-bandwidth users. The functional font unit for users is the font family. Users don't understand partially installed fonts (font faces spread over different packages) and bundles (multi-family packages that force them to install fonts they may not care of or even like just to get the other fonts in the package). Because it is a unit, projects will extend or fork a font family as a whole, but not necessarily in step with other bundled families. Lastly, multi-font packages unnecessarily complexify font auto-installation.
+
+For more information, see: [[Packaging:FontsPolicy#Package_layout_for_fonts]].
+
 Given that fonts can be reused in many ways, that they can be bulky, that they usually have distinct licensing requirements, and that font legal problems are endemic:
 
 # any package that makes use of bundled font files '''SHOULD''' strongly consider packaging them in a separate sub-package, if they have any value outside of the package
