@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.97<BR>
+'''Revision:''' 0.98<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Friday Jan  9, 2009<BR>
+'''Last Revised:''' Tuesday Jan 20, 2009<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -85,9 +85,9 @@ If a Fedora package does not successfully compile, build or work on an architect
 
 == Filesystem Layout ==
 
-Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages should follow the FHS whenever possible. Any deviation from the FHS should be rationalized when the package is reviewed.
+Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages must follow the FHS. Any deviation from the FHS should be rationalized when the package is reviewed.
 
-There is one notable exception, libexecdir.
+There are notable exceptions to this guideline for libexecdir (as specified in the [[http://www.gnu.org/prep/standards/standards.html#Directory-Variables|GNU Coding Standards]]) and /usr/target for cross-compilers.
 
 {{Anchor|libexecdir}}
 === Libexecdir ===
@@ -226,7 +226,6 @@ Packages should not use the PreReq tag. Once upon a time, in dependency loops Pr
 Rpm gives you the ability to depend on files instead of packages.  Whenever possible you should avoid file dependencies outside of /etc, /bin, /sbin, /usr/bin, or /usr/sbin.  Using file dependencies outside of those directories requires yum (and other depsolvers using the repomd format) to download and parse a large xml file looking for the dependency. Helping the depsolvers avoid this processing by depending on the package instead of the file saves our end users a lot of time. There are times when other technical considerations outweigh these considerations. One specific example is packages installing into %{_libdir}/mozilla/plugins. In this case, mandating a specific browser in your package just to own this directory could drag in a large amount of needless packages. Requiring the directory to resolve the dependency is the better choice.
 
 {{Anchor|BuildRequires}}
-
 == BuildRequires ==
 
 In package development and testing, please verify that your package is not missing any necessary build dependencies. Having proper build requirements saves the time of all developers and testers as well as autobuild systems because they will not need to search for missing build requirements manually. It is also a safety feature that prevents builds with that would not otherwise fail, but would be missing crucial features. For example, a graphical application may exclude PNG support after its '''configure''' script detects that libpng is not installed.
