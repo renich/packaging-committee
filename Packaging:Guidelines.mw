@@ -536,33 +536,24 @@ It is not simply enough to just include the .desktop file in the package, one MU
 usage:
 
 <pre>
-desktop-file-install --vendor="<vendor_id>"               \
+desktop-file-install                                    \
 --dir=${RPM_BUILD_ROOT}%{_datadir}/applications         \
 %{SOURCE3}
 </pre>
 
 <pre>
-desktop-file-install --vendor="<vendor_id>"                \
---add-category="Multimedia"                              \
---delete-original                                        \
---dir=%{buildroot}%{_datadir}/applications               \
+desktop-file-install                                    \
+--add-category="Multimedia"                             \
+--delete-original                                       \
+--dir=%{buildroot}%{_datadir}/applications              \
 %{buildroot}/%{_datadir}/applnk/Multimedia/foo.desktop
-</pre>
-
-<pre>
-desktop-file-install --vendor=""                           \
---remove-category="Science"                              \
---dir=%{buildroot}%{_datadir}/applications/<vendor_id>   \
-%{buildroot}/%{_datadir}/applications/<vendor_id>/foo.desktop
 </pre>
 
 <pre>
 desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 </pre>
 
-* If upstream uses <vendor_id>, leave it intact, otherwise use fedora as <vendor_id>.
-* It is important that vendor_id stay constant for the life of a package.
-This is mostly for the sake of menu-editing (which bases off of .desktop file/path names).
+* For new packages, do not apply a vendor tag to desktop files. Existing packages that use a vendor tag must continue to do so for the life of the package. This is mostly for the sake of menu-editing (which bases off of .desktop file/path names).
 
 {{Anchor|macros}}
 
