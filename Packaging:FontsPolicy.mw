@@ -32,6 +32,133 @@ The users of this legacy backend won't thank you for destabilizing it with new f
 
 {{:Comps_fonts_rules}}
 
+== Naming ==
+
+Fedora font packages are named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase.
+
+=== Clarifications ===
+
+# For Fedora purposes a “foundry” is an entity that publishes a set of fonts with consistent font QA rules. Thus a generic hosting service such as [http://www.sf.net Sourceforge] is not a foundry, but the [http://openfontlibrary.org/ Open Font Library] is.
+# It is good practice to contract ''foundryname-'' in a short prefix.
+# The ''foundryname-'' prefix can optionally be skipped:
+#* for entities that never released more than one font family, or
+#* when the font project and the publishing entity are one and the same.
+# If ''projectname'' or ''foundryname'' are repeated in ''fontfamilyname'', they can be dropped from ''fontfamilyname''.
+# When ''foundryname'', ''projectname'' or ''fontfamilyname'' contain the ''font'' or ''fonts'' affix, this affix should be dropped from them<ref>To avoid ''foofont-fonts'' packages.</ref>.
+# ''-fontfamilyname'' should not be included in the srpm name of a package that includes several different font families.
+# If any element of the naming contains spaces, they should be replaced by “-”.
+# The use of the ''-fonts'' suffix is not dependant on the actual number of font files in the package.
+
+When in doubt, ask the [[Fonts_SIG_mailing_lists|mailing list]] for clarification.
+
+=== Examples ===
+
+{| border="1"
+|+ Font package naming examples
+|-
+! colspan="2" | Source package (''src.rpm'')
+! colspan="2" | Binary (sub)package
+! rowspan="2" | Description
+|-
+! Fonts
+! Other
+! Fonts
+! Other
+|-
+| apanov-heuristica-fonts
+|
+| apanov-heuristica-fonts
+|
+| “Heuristica” font family published by Andrey Panov, “apanov”.
+|-
+| sil-abyssinica-fonts
+|
+| sil-abyssinica-fonts
+|
+| “Abyssinica SIL” font family published by the “SIL” foundry.
+|-
+| oflb-brett-fonts
+|
+| oflb-brett-fonts
+|
+| “BrettFont” font family published on the “Open Font Library”, “oflb” foundry.
+|-
+| rowspan="2" | dejavu-fonts
+| rowspan="2" |
+|
+* dejavu-sans-fonts
+* dejavu-sans-mono-fonts
+* dejavu-serif-fonts
+|
+| The three “DejaVu” font families self-published by the “DejaVu” project.
+|-
+|
+| dejavu-fonts-common
+| Utility subpackage with no font files inside.
+|-
+| rowspan="2" | google-droid-fonts
+| rowspan="2" |
+|
+* google-droid-sans-fonts
+* google-droid-sans-mono-fonts
+* google-droid-serif-fonts
+|
+| The three “Droid” font families published by “Google”, as part of its “Droid” release.
+|-
+|
+| google-droid-fonts-common
+| Utility subpackage with no font files inside.
+|-
+| rowspan="2" | un-core-fonts
+| rowspan="2" |
+|
+* un-core-pilgi-fonts
+* un-core-dinaru-fonts
+* un-core-batang-fonts…
+|
+| “UN Core” fonts published by the “UN” project.
+|-
+|
+| un-core-fonts-common
+| Utility subpackage with no font files inside.
+|-
+| rowspan="2" |
+| rowspan="2" | openoffice.org
+| openoffice.org-opensymbol-fonts
+|
+| The “OpenSymbol” font family published as part of “openoffice.org”.
+|-
+| 
+|
+* openoffice.org-writer
+* openoffice.org-calc…
+|
+|-
+| rowspan="3" | ctan-cm-lgc-fonts
+| rowspan="3" |
+|
+* ctan-cm-lgc-sans-fonts
+* ctan-cm-lgc-roman-fonts
+* ctan-cm-lgc-typewriter-fonts…
+|
+| “CM LGC” font families published by the “CTAN” foundry.
+|-
+|
+| ctan-cm-lgc-fonts-common
+| Utility subpackage with no font files inside.
+|-
+|
+| ctan-cm-lgc-tex
+|
+TEX overlay for ctan-cm-lgc fonts
+(cooked up example, this page is not a TEX naming guideline)
+|-
+|}
+<noinclude>
+Notes:
+<references/>
+
+
 == Package layout for fonts ==
 
 # Fonts released upstream in separate archives '''MUST''' be packaged in separate source packages (''src.rpm''), unless they belong to the same font family.
