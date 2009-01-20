@@ -17,17 +17,6 @@ Status should be one of:
 |-
 |ratify||Symlinks ||spot ||2009-01-20 ||[[PackagingDrafts/Symlinks]]
 |-
-|writeup||RubyGem with C code || mtasaka ||2008-12-09||[[PackagingDrafts/RubyGem with C code]]
-|-
-|writeup||Font packaging automation || [[Nicolas Mailhot]] ||2008-12-09||[[PackagingDrafts/Fonts_packaging_automation]] Refactoring of Fedora fonts packaging guidelines and template
-|-
-|writeup||Updates to the Eclipse plugin guidelines || overholt || 2008-12-09 || Was previously discussed [https://www.redhat.com/archives/fedora-packaging/2008-October/msg00121.html here].  Only difference from that diff is the addition of Fedora 9 notes as requested [https://www.redhat.com/archives/fedora-packaging/2008-December/msg00006.html here]. http://overholt.fedorapeople.org/EclipsePlugins.diff
-|-
-|writeup||Make adherence to the FHS a '''MUST''', with the added exception of /usr/<target> for cross toolchains.|| spot || 2008-12-09 ||https://www.redhat.com/archives/fedora-devel-list/2008-December/msg00074.html "with exceptions for libexecdir (specified in the [http://www.gnu.org/prep/standards/standards.html#Directory-Variables GNU Coding Standards]) and /usr/target for crosscompilers"
-|-
-|writeup||Font package splitting rules (guidelines change) || [[Nicolas Mailhot]] || 2009-01-06 || [[PackagingDrafts/Font package splitting rules (2008-12-21)]]
-|-
-|writeup||Font Packaging Naming Guidelines || [[Nicolas Mailhot]] || 2009-01-14 || [[PackagingDrafts/Font_package_naming_%282009-01-13%29]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
@@ -36,6 +25,20 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|Update Desktop File Install Usage to Drop Vendor || spot || 2009-01-20 || [[TomCallaway/DesktopFileVendor]]
+|-
+|Font Packaging Naming Guidelines || [[Nicolas Mailhot]] || 2009-01-20 || [[PackagingDrafts/Font_package_naming_%282009-01-13%29]]
+|-
+|Font package splitting rules (guidelines change) || [[Nicolas Mailhot]] || 2009-01-20 || [[PackagingDrafts/Font package splitting rules (2008-12-21)]]
+|-
+|Make adherence to the FHS a '''MUST''', with the added exception of /usr/<target> for cross toolchains.|| spot || 2008-01-20 ||https://www.redhat.com/archives/fedora-devel-list/2008-December/msg00074.html "with exceptions for libexecdir (specified in the [http://www.gnu.org/prep/standards/standards.html#Directory-Variables GNU Coding Standards]) and /usr/target for crosscompilers"
+|-
+|Updates to the Eclipse plugin guidelines || overholt || 2009-01-20 || Was previously discussed [https://www.redhat.com/archives/fedora-packaging/2008-October/msg00121.html here].  Only difference from that diff is the addition of Fedora 9 notes as requested [https://www.redhat.com/archives/fedora-packaging/2008-December/msg00006.html here]. http://overholt.fedorapeople.org/EclipsePlugins.diff
+|-
+|RubyGem with C code || mtasaka ||2009-01-20||[[PackagingDrafts/RubyGem with C code]]
+|-
+|Font packaging automation || [[Nicolas Mailhot]] ||2008-01-20||[[PackagingDrafts/Fonts_packaging_automation]] Refactoring of Fedora fonts packaging guidelines and template
 |-
 |[[SIGs/MinGW|MinGW]] ||[[RichardJones]]|| 2008-11-18 ||[[PackagingDrafts/MinGW]] - As of 2008-09-22 these are in a good state for discussion.
 |-
