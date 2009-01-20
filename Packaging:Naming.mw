@@ -1,9 +1,9 @@
 = Package Naming Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.50<BR>
+'''Revision:''' 0.51<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday, June 17, 2008<BR>
+'''Last Revised:''' Tuesday, Jan 20, 2009<BR>
 
 
 
@@ -298,6 +298,10 @@ For packages that are not usually pulled in by using the package name as the dep
 == Documentation SubPackages ==
 Large documentation files should go in a subpackage. This subpackage must be named with the format: <code>%{name}-doc</code> .
 The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity.
+
+{{Anchor|FontPackages}}
+== Font Packages ==
+Packages containing fonts must be named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase. For a full explanation, see [[Packaging/FontsPolicy#Naming]].
 
 {{Anchor|AddonGeneral}}
 == Addon Packages (General) ==
