@@ -863,7 +863,7 @@ Fedora packages should make every effort to avoid having multiple, separate, ups
 
 {{Anchor|AvoidFontBundling}}
 === Avoid bundling of fonts in other packages ===
-Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging/FontsPolicy|1]], [[Packaging/FontsSpecTemplate|2]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
+Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging/FontsPolicy|1]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
 For more information, see: [[Packaging:FontsPolicy#Package_layout_for_fonts]].
 
 == All patches should have an upstream bug link or comment ==
