@@ -4,6 +4,8 @@
 
 The FLOSS font scene is still too young to have evolved common licensing conventions. As a result packaging fonts will often require more legal work than packaging your average FLOSS app. Before you continue, check our [[Legal_considerations_for_fonts| legal page]].
 
+{{Admon/note|What is a font family?|{{:Fonts spec template notes/font-family}}}}
+
 == Package layout for fonts ==
 
 # Fonts released upstream in separate archives '''MUST''' be packaged in separate source packages (''src.rpm''), unless they belong to the same font family.
@@ -27,10 +29,6 @@ Multi-source packages are difficult to maintain and confusing to users. In addit
 The functional font unit for users is the font family. Users don't understand partially installed fonts (font faces spread over different packages) and bundles (multi-family packages that force them to install fonts they may not care of or even like just to get the other fonts in the package). Because it is a unit, projects will extend or fork a font family as a whole, but not necessarily in step with other bundled families.
 
 Lastly, multi-font packages unnecessarily complexify font auto-installation.</ref>.
-<noinclude>
-Notes:
-<references/>
-</noinclude>
 
 == Naming ==
 
@@ -154,9 +152,6 @@ TEX overlay for ctan-cm-lgc fonts
 (cooked up example, this page is not a TEX naming guideline)
 |-
 |}
-<noinclude>
-Notes:
-<references/>
 
 {{Anchor|build-from-sources}}
 == Building from sources ==
@@ -197,6 +192,9 @@ Once upon a time every Linux GUI application used the so-called ''Core fonts'' s
 Therefore, unless your font has previously been registered in ''Core fonts'', and the problems triggered by this font hopefully fixed, you '''SHOULD NOT''' declare it there. This is especially true of fonts in modern (TTF or OTF) formats.
 
 The users of this legacy backend won't thank you for destabilizing it with new fonts. They value stability. Otherwise they'd have moved to ''fontconfig'' like everyone else a long time ago.
+
+== Notes ==
+<references/>
 
 {{:Fonts_SIG_signature}}
 [[Category:Fonts packaging|Packaging policy]]
