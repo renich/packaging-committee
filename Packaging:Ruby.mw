@@ -40,6 +40,13 @@ The binary files in a Ruby package with binary content '''must''' be placed into
 %{!?ruby_sitearch: %define ruby_sitearch %(ruby -rrbconfig -e 'puts Config::CONFIG["sitearchdir"] ')}
 </pre>
 
+For packages which create C shared libraries using <code>extconf.rb</code>
+<pre>
+export CONFIGURE_ARGS="--with-cflags='%{optflags}'"
+</pre>
+'''should''' be used to pass <code>CFLAGS</code> to <code>Makefile</code> correctly.
+This also applies to Ruby Gems.
+
 == Ruby Gems ==
 
 [http://www.rubygems.org/ Ruby Gems]  are Ruby's own packaging format. Gems contain a lot of the same metadata that RPM's need, making fairly smooth interoperation between RPM and Gems possible. This guideline ensures that Gems are packaged as RPM's in a way that ensures (1) that such RPM's fit cleanly with the rest of the distribution and (2) make it possible for the end user to satisfy dependencies of a Gem by installing the appropriate RPM-packaged Gem.
@@ -67,6 +74,25 @@ gem install --local --install-dir %{buildroot}%{gemdir} --force %{SOURCE0}
 </pre>
 * Architecture-specific content '''must not''' be installed into <code>%{gemdir}</code>
 * If the Gem only contains pure Ruby code, it '''must''' be marked as <code>BuildArch: noarch</code>. If the Gem contains binary content (e.g., for a database driver), it '''must''' be marked as architecture specific, and all architecture specific content '''must''' be moved from the <code>%{gemdir}</code> to the [#ruby_sitearch <code>%{ruby_sitearch}</code> directory]  during <code>%install</code>
+
+=== Ruby Gem with extension libraries written in C ===
+
+When a Ruby Gem contains extension libraries written in C,
+* First, <code>%prep</code> stage '''must''' contain <code>%setup -q -c -T</code> to create the directory where C libraries are compiled.
+* Then at %build stage the Ruby Gem '''must''' be installed under the directory created at %prep stage to get C libraries compiled under there.
+* When <code>gem install</code> is used to install Gem file, using <code>-V</code> option is '''recommend''' to check if <code>CFLAGS</code> is correctly honored.
+* Finally at <code>%install</code> stage the whole tree under the directory created at %prep stage '''should''' be '''copied''' (not moved) to under <code>%{buildroot}%{gemdir}</code>.
+** When all tree under the directory created at %prep stage is moved to under <code>%{buildroot}</code>, <code>find_debuginfo.sh</code> will complain that the corresponding source files are missing.
+* Installed C codes (usually under <code>%{geminstdir}/etc</code>) '''may''' be removed even if <code>gem contents %{gemname}</code> reports that installed C codes should be found there.
+
+==== Note ====
+The current guideline
+<pre>
+If the Gem contains binary content (e.g., for a database driver), it must be marked 
+as architecture specific, and all architecture specific content must be moved 
+from the %{gemdir} to the [#ruby_sitearch %{ruby_sitearch} directory] during %install
+</pre>
+must still apply.
 
 === Packaging for Gem and non-Gem use ===
 
