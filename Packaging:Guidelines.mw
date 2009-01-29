@@ -344,7 +344,21 @@ The summary should be a short and concise description of the package. The descri
 
 Please put personal preferences aside and use American English spelling in the summary and description. Packages can contain additional translated summary/description for supported Non-English languages, if available.
 
+=== Trademarks in Summary or Description ===
+Packagers should be careful how they use trademarks in Summary or Description. There are a few rules to follow:
+* Never use "(TM)" or "(R)" (or the unicode equivalents, ™/®). It is incredibly complicated to use these properly, so it is actually safer for us to not use them at all.
+* Use trademarks in a way that is not ambiguous. Avoid phrasing like "similar to" or "like". Some examples:
+
+* '''BAD:''' It is similar to Adobe Photoshop. 
+* '''GOOD:''' It supports Adobe Photoshop PSD files, ...
+
+* '''BAD:''' A Linux version of Microsoft Office
+* '''GOOD:''' A word-processor with support for Microsoft Office DOC files
+
+If you're not sure, ask yourself, is there any chance someone may get confused and think that this package is the trademarked item? When in doubt, try to leave the trademark out.
+
 {{Anchor|PackageEncoding}}
+
 == Encoding ==
 Unless you need to use characters outside the [http://commons.wikimedia.org/wiki/Image:Ascii_full.png ASCII repertoire] , you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8.  If you're in doubt as to what characters are ASCII, please refer to [http://commons.wikimedia.org/wiki/Image:Ascii_full.png this chart] .
 
