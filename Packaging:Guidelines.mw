@@ -532,8 +532,7 @@ The short name without file extension is preferred, because it allows for icon t
 If the package doesn't already include and install its own .desktop file, you need to make your own, and include it as a Source: (e.g. <code>Source3: %{name}.desktop</code>).  Here are the contents of a sample .desktop file (comical.desktop):
 
 <pre>
-[Desktop Entry] 
-Encoding=UTF-8
+[Desktop Entry]
 Name=Comical
 GenericName=Comic Archive Reader
 Comment=Open .cbr & .cbz files
