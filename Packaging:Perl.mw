@@ -190,7 +190,7 @@ Perl modules typically utilize one of two different buildsystems:
 
 The two different styles are easily recognizable:  Ext<code></code>Utils::Make<code></code>Maker employs the Makefile.PL build file, and is the "classical" approach; Module::Build is a newer approach, with support for things Make<code></code>Maker cannot do.  While the ultimate choice of which system to employ is clearly in the hands of upstream, if Build.PL is present in a distribution the packager should employ that build framework unless there is a good reason otherwise.
 
-See also ["Perl/Build.PL VsMakefile.PL"] .
+See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 
 = .h files in module packages =
 
@@ -204,6 +204,6 @@ It's common practice to set the [https://www.redhat.com/mailman/listinfo/fedora-
 
 <code>cpanspec</code> is an excellent little tool to assist in creating Fedora-compliant packages from CPAN-based modules.  Its use as a starting point is recommended (but certainly not mandated).
 
-For more information, see: https://fedoraproject.org/wiki/Perl/cpanspec 
+For more information, see: [[Perl/cpanspec]] 
 
 [[Category:Perl]]
