@@ -203,3 +203,7 @@ It's common practice to set the [https://www.redhat.com/mailman/listinfo/fedora-
 = cpanspec =
 
 <code>cpanspec</code> is an excellent little tool to assist in creating Fedora-compliant packages from CPAN-based modules.  Its use as a starting point is recommended (but certainly not mandated).
+
+For more information, see: https://fedoraproject.org/wiki/Perl/cpanspec 
+
+[[Category:Perl]]
