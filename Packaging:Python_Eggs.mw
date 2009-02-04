@@ -34,17 +34,25 @@ Do not distribute eggs from upstream.  In Fedora, all packages must be rebuilt f
 When upstream uses setuptools to provide eggs it is very simple to include them in your package.  Your spec file will look something like this:
 
 <pre>
+# Must have setuptools to build the package
+# The build portions moved to a subpackage in F-8
 BuildRequires: python-setuptools-devel
 
-[...] 
+[...]
 
+# --root $RPM_BUILD_ROOT makes the package install with a single, expanded
+# directory in %{python_sitelib} and a separate egginfo directory.
 %install
-%{__python} setup.py install --skip-build --root $RPM_BUILD_ROOT
+%{__python} setup.py install --skip-build --root $RPM_BUILD_ROOT 
 
-[...] 
+[...]
 
 %files
-[...] 
+[...]
+# This captures both the module directory and the egg-info directory
+# Something like:
+# /usr/lib/python2.5/site-packages/sqlalchemy
+# /usr/lib/python2.5/site-packages/SQLAlchemy-0.3.10-py2.5.egg-info
 %{python_sitelib}/*
 </pre>
 
