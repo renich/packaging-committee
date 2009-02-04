@@ -88,21 +88,21 @@ By importing setuptools before executing setup.py we override the distutils func
 
 == Multiple Versions ==
 
-{{ /code/|  section
-}}
-
 Sometimes we want to keep an old version of a module around for compatibility.  When upstream has renamed the module for us, this is a straightforward creation of a new module.  For instance, python-psycopg and python-psycopg2.
 
 When upstream doesn't include the version in the name, we have to find another way to parallel install two versions of the package.  Eggs give us this ability.  The latest version of a package must be installed as the python-MODULENAME and is built using the normal guidelines.  The compatibility versions of the module should be named python-$MODULENAME$DISTINGUISHINGVER and be enabled by making these spec file changes:
 
 <pre>
+# Require setuptools as the consumer will need pkg_resources to use this module
 Requires: python-setuptools
 
 %build
+# Build an egg file that we can then install from
 CFLAGS="$RPM_OPT_FLAGS" %{__python} setup.py bdist_egg
 
 %install
 rm -rf $RPM_BUILD_ROOT
+# Install the egg so that only code that wants this particular version can get it.
 mkdir -p $RPM_BUILD_ROOT%{python_sitelib}
 easy_install -m --prefix $RPM_BUILD_ROOT%{_usr} dist/*.egg
 </pre>
@@ -116,7 +116,7 @@ This creates the python egg under the %{python_sitelib}/*.egg directory.  This m
 </pre>
 * Using setuptools and easy_install to create "script wrappers" to invoke the programs.  Setuptools has you define an entrypoint in the program's module (basically, a main() function) and then writes a script to access that via an option in setup.py.
 
-It is highly recommended that any such compatibility packages install a README.fedora file explaining how to use this module.  The file should contain the above examples of how to call the module from code and explain that this is a compat package and that a newer version exists.  Here's an [[Image:Packaging_Python_Eggs_README.fedora]] example README.fedora]  to look at for ideas.
+It is highly recommended that any such compatibility packages install a README.fedora file explaining how to use this module.  The file should contain the above examples of how to call the module from code and explain that this is a compat package and that a newer version exists.
 
 There are several other methods of invoking scripts so that they might take the right version but they suffer from various problems.  They are listed here because a program you're packaging may use them and you need to know about them if they break.  If you mention them in README.fedora, please also add why they are dangerous to use.
 
