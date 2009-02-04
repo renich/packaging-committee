@@ -62,8 +62,8 @@ BuildRequires: python-setuptools-devel
 {{Anchor|NonSetuptoolsEggs}}
 
 == Providing Eggs for non-setuptools packages ==
-{{ Template:note/| These instructions are only for distutils in Fedora <= 8.  Fedora 9 and above will automatically generate egg-info files.
-}}
+
+{{admon/note|These instructions are only for distutils in RHEL4 & 5.  Fedora 9 and above will automatically generate egg-info files.}}
 
 When we need to provide eggs in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
 
