@@ -21,9 +21,10 @@ In Fedora Packages, these will be installed to %{python_sitelib} or %{python_sit
 
 {{Anchor|WhenEggs}}
 == When to Provide Eggs ==
-Since eggs establish a base of functionality that upstream authors can expect, we need to be sure to include the egg files if a package builds them.  Starting with Fedora 9 any package that uses setuptools or distutils will build egg-info.  In Fedora 8 or less, only setuptools packages build egg-info.  If you need to provide egg-info for a distutils package on Fedora 8 or less, [[NonSetuptoolsEggs|  Providing Eggs using Setuptools]]  describes a method of substituting setuptools for distutils in the build process so egg-info is created.
+Since eggs establish a base of functionality that upstream authors can expect, we need to be sure to include the egg files if a package builds them.  Starting with Fedora 9 any package that uses setuptools or distutils will build egg-info.  In Fedora 8 or less, only setuptools packages build egg-info.  If you need to provide egg-info for a distutils package on Fedora 8 or less, [[#Providing_Eggs_for_non-setuptools_packages|  Providing Eggs using Setuptools]]  describes a method of substituting setuptools for distutils in the build process so egg-info is created.
 
-{{ Template:note/| In the past, when there was a requirement for an egg which was not provided by upstream we would patch the requiring package to not require that package.  This behaviour is deprecated and as packages are updated maintainers should follow the below guidelines to install eggs for the required packages.  Please see [[NonSetuptoolsEggs|  Creating Eggs for Non-setuptools Packages]] 
+
+{{admon/note| In the past, when there was a requirement for an egg which was not provided by upstream we would patch the requiring package to not require that package.  This behaviour is deprecated and as packages are updated maintainers should follow the below guidelines to install eggs for the required packages.  Please see [[#Providing_Eggs_for_non-setuptools_packages|  Creating Eggs for Non-setuptools Packages]] 
 }}
 
 == Upstream Eggs ==
