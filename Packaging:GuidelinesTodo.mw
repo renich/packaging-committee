@@ -17,6 +17,15 @@ Status should be one of:
 |-
 |ratify||Symlinks ||spot ||2009-01-20 ||[[PackagingDrafts/Symlinks]]
 |-
+|ratify||global preferred over define|| abadger1999 || 2009-02-17 || [[PackagingDrafts/global_preferred_over_define]]
+|- 
+|ratify|| PHP channel || [[User:Remi]] || 2009-02-17 || [[PackagingDrafts/PHP]]
+|-
+|ratify || Use of Epoch tag || spot || 2009-02-17 || [[PackagingDrafts/Epoch]]
+|-
+|ratify || Icon Cache update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Icon_Cache]]
+|-
+|ratify || Duplicate Files update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Duplicate Files]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
@@ -222,6 +231,10 @@ Status should be one of:
 ! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|Check for fonts in review || [[Nicolas Mailhot]] || 2009-02-17 || [[PackagingDrafts/ReviewGuideline_for_fonts_(2009-01-22)]] Packagers and reviewers should follow the Font Guidelines, but FPC is looking to phase out ReviewGuidelines, not to add to it.
+|-
+|User Creation|| abadger1999|| 2009-02-17 ||[[Packaging/UserCreation]] was never passed, and has been removed.
 |-
 | Avoid packing junk in CMake/CPack || dchen ||2008-11-18 || [[PackagingDrafts/CmakeCpack]] isn't relevant for a Fedora Packaging guideline
 |-
