@@ -202,7 +202,7 @@ rm -rf $RPM_BUILD_ROOT
 == Tips and Notes ==
 
 === Common Defines ===
-<code>%define eclipse_base %{_libdir}/eclipse</code>.
+<code>%global eclipse_base %{_libdir}/eclipse</code>.
 
 === Requires ===
 Until <code>rpmstubby</code> (see below) is released and/or more widespread, <code>Requires</code> on bits provided by the Eclipse SDK (RCP, SWT, Platform, JDT, PDE, CVS, etc.) should only be on the binary package providing the required functionality (ex. <code>eclipse-cvs-client</code> or <code>eclipse-rcp</code>).  For IDE features, the most common requirement will be <code>eclipse-platform</code>.
