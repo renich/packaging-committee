@@ -25,12 +25,13 @@ Pure Ruby packages '''must''' be built as noarch packages.
 
 The Ruby library files in a pure Ruby package '''must''' be placed into <code>Config::CONFIG["sitelibdir"] </code>. The specfile '''must''' get that path using
 <pre>
-%{!?ruby_sitelib: %define ruby_sitelib %(ruby -rrbconfig -e 'puts Config::CONFIG["sitelibdir"] ')}
+%{!?ruby_sitelib: %global ruby_sitelib %(ruby -rrbconfig -e 'puts Config::CONFIG["sitelibdir"] ')}
 </pre>
 
 {{Template:Note}} For Fedora Core 3 and earlier releases, it is not possible to build noarch packages; for those releases, all Ruby packages '''must''' be architecture-specific, even if they only contain Ruby files. (See [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=184199 bug 184199]  for details)
 
 {{Anchor|ruby_sitearch}}
+
 === Ruby packages with binary content/shared libraries ===
 
 For packages with binary content, e.g., database drivers or any other Ruby bindings to C libraries, the package '''must''' be architecture specific.
