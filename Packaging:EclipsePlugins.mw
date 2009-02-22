@@ -134,7 +134,7 @@ See below for a tip on how to deal with the expanded JAR case.
 
 == Specfile Template ==
 <pre>
-%define eclipse_base        %{_libdir}/eclipse
+%global eclipse_base        %{_libdir}/eclipse
 
 Name:           eclipse-plugin
 Version:        1.0
