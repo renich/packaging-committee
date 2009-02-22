@@ -10,12 +10,12 @@ Sugar looks for its activities in two fixed locations, which are defined in suga
 
 Architecture Independent (noarch):
 <pre>
-%define sugaractivitydir /usr/share/sugar/activities/
+%global sugaractivitydir /usr/share/sugar/activities/
 </pre>
 
 Architecture Dependent:
 <pre>
-%define sugarlibdir %{_libdir}/sugar/activities
+%global sugarlibdir %{_libdir}/sugar/activities
 </pre>
 
 == Necessary BuildRequires ==
