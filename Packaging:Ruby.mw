@@ -38,7 +38,7 @@ For packages with binary content, e.g., database drivers or any other Ruby bindi
 
 The binary files in a Ruby package with binary content '''must''' be placed into <code>Config::CONFIG["sitearchdir"] </code>. The Ruby files in such a package '''should''' be placed into that directory, too. The specfile '''must''' get that path using
 <pre>
-%{!?ruby_sitearch: %define ruby_sitearch %(ruby -rrbconfig -e 'puts Config::CONFIG["sitearchdir"] ')}
+%{!?ruby_sitearch: %global ruby_sitearch %(ruby -rrbconfig -e 'puts Config::CONFIG["sitearchdir"] ')}
 </pre>
 
 For packages which create C shared libraries using <code>extconf.rb</code>
