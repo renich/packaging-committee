@@ -27,8 +27,8 @@ There are two types of R packages: arch-specific and noarch.
 === Arch specific R packaging spec template ===
 
 <pre>
-%define packname foo
-%define packrel 1
+%global packname foo
+%global packrel 1
 
 Name:             R-%{packname}
 Version:          1.6.6
