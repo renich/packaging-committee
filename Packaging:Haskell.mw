@@ -58,7 +58,7 @@ rm -rf ${RPM_BUILD_ROOT}
 GHC libraries should be installed under libdir/ghc as done by Cabal.
 
 <pre>
-%define pkg_libdir %{_libdir}/ghc-%{ghc_version}/%{pkg_name}-%{version}
+%global pkg_libdir %{_libdir}/ghc-%{ghc_version}/%{pkg_name}-%{version}
 </pre>
 
 === File lists ===
