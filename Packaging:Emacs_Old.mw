@@ -75,11 +75,11 @@ Usually an add-on package will require a startup file, and this should be called
 The following code snippet show how to use macros to determine these at package build time:
 <pre>
 %if %($(pkg-config emacs) ; echo $?)
-%define emacs_lispdir %{_datadir}/emacs/site-lisp
-%define emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
+%global emacs_lispdir %{_datadir}/emacs/site-lisp
+%global emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
 %else
-%define emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
-%define emacs_startdir %(pkg-config emacs --variable sitestartdir)
+%global emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
+%global emacs_startdir %(pkg-config emacs --variable sitestartdir)
 %endif
 ...
 BuildRequires: emacs-el
@@ -94,11 +94,11 @@ Usually an add-on package will require a startup file, and this should be called
 The following code snippet show how to use macros to determine these at package build time:
 <pre>
 %if %($(pkg-config xemacs) ; echo $?)
-%define xemacs_lispdir %{_datadir}/xemacs/site-packages
-%define xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
+%global xemacs_lispdir %{_datadir}/xemacs/site-packages
+%global xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
 %else
-%define xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
-%define xemacs_startdir %(pkg-config xemacs --variable sitestartdir)
+%global xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
+%global xemacs_startdir %(pkg-config xemacs --variable sitestartdir)
 %endif
 ...
 BuildRequires: xemacs-devel
@@ -143,9 +143,9 @@ It is recommended to derive greater-than-or-equal-to valued versioned dependenci
 For Emacs add-ons you will need to add BuildRequires: emacs-el and use the macro below
 <pre>
 %if %($(pkg-config emacs) ; echo $?)
-%define emacs_version 22.1
+%global emacs_version 22.1
 %else
-%define emacs_version %(pkg-config emacs --modversion)
+%global emacs_version %(pkg-config emacs --modversion)
 %endif
 ...
 Requires: emacs(bin) >= emacs_version
@@ -156,9 +156,9 @@ BuildRequires: emacs-el
 For Xemacs you will need to add BuildRequires: xemacs-devel and use the macro below
 <pre>
 %if %($(pkg-config xemacs) ; echo $?)
-%define xemacs_version 21.5
+%global xemacs_version 21.5
 %else
-%define xemacs_version %(pkg-config xemacs --modversion)
+%global xemacs_version %(pkg-config xemacs --modversion)
 %endif
 ...
 Requires: xemacs(bin) >= xemacs_version
@@ -196,27 +196,27 @@ For the Requires mentioned in 1-5 above, the exact %{version}-%{release} should 
 For convenience, there are two macros at the top of the file which you should customise to your package. You do not have to use the macros placed at the top of the file, but they help readability and make writing a spec file for a new package much quicker.
 
 <pre>
-%define pkg foo
-%define pkgname Foo
+%global pkg foo
+%global pkgname Foo
 
 %if %($(pkg-config emacs) ; echo $?)
-%define emacs_version 22.1
-%define emacs_lispdir %{_datadir}/emacs/site-lisp
-%define emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
+%global emacs_version 22.1
+%global emacs_lispdir %{_datadir}/emacs/site-lisp
+%global emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
 %else
-%define emacs_version %(pkg-config emacs --modversion)
-%define emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
-%define emacs_startdir %(pkg-config emacs --variable sitestartdir)
+%global emacs_version %(pkg-config emacs --modversion)
+%global emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
+%global emacs_startdir %(pkg-config emacs --variable sitestartdir)
 %endif
 
 %if %($(pkg-config xemacs) ; echo $?)
-%define xemacs_version 21.5
-%define xemacs_lispdir %{_datadir}/xemacs/site-packages
-%define xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
+%global xemacs_version 21.5
+%global xemacs_lispdir %{_datadir}/xemacs/site-packages
+%global xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
 %else
-%define xemacs_version %(pkg-config xemacs --modversion)
-%define xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
-%define xemacs_startdir %(pkg-config xemacs --variable sitestartdir)
+%global xemacs_version %(pkg-config xemacs --modversion)
+%global xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
+%global xemacs_startdir %(pkg-config xemacs --variable sitestartdir)
 %endif
 
 Name:           emacs-common-%{pkg}
@@ -341,17 +341,17 @@ rm -rf $RPM_BUILD_ROOT
 This is a template for a package for GNU Emacs only. The main package is called emacs-foo and contains all files needed to run package foo with GNU Emacs. There is a subpackage called emacs-foo-el which installs the elisp source files. emacs-foo owns the directory into which it is installed (/usr/share/emacs/site-lisp/foo), and so emacs-foo-el Requires emacs-foo with the matching version and release tag.
 
 <pre>
-%define pkg foo
-%define pkgname Foo
+%global pkg foo
+%global pkgname Foo
 
 %if %($(pkg-config emacs) ; echo $?)
-%define emacs_version 22.1
-%define emacs_lispdir %{_datadir}/emacs/site-lisp
-%define emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
+%global emacs_version 22.1
+%global emacs_lispdir %{_datadir}/emacs/site-lisp
+%global emacs_startdir %{_datadir}/emacs/site-lisp/site-start.d
 %else
-%define emacs_version %(pkg-config emacs --modversion)
-%define emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
-%define emacs_startdir %(pkg-config emacs --variable sitestartdir)
+%global emacs_version %(pkg-config emacs --modversion)
+%global emacs_lispdir %(pkg-config emacs --variable sitepkglispdir)
+%global emacs_startdir %(pkg-config emacs --variable sitestartdir)
 %endif
 
 Name:           emacs-%{pkg}
