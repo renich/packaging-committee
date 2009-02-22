@@ -114,7 +114,7 @@ Here are some examples of how to use these variables in conditionals:
 %if 0%{?fedora} >= 4
 %endif
 
-%{?fedora:%define _with_xfce --with-xfce}
+%{?fedora:%global _with_xfce --with-xfce}
 
 %if 0%{?rhel}
 %if 0%{?rhl}
