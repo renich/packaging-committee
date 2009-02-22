@@ -115,7 +115,7 @@ The OCaml native code compiler (ocamlopt) contains code generators for popular a
 To test for presence of the native compiler, do:
 
 <pre>
-%define opt %(test -x %{_bindir}/ocamlopt && echo 1 || echo 0)
+%global opt %(test -x %{_bindir}/ocamlopt && echo 1 || echo 0)
 </pre>
 
 then define conditional sections in %build, %install and %files if necessary.  For example:
