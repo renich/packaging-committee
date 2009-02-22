@@ -83,9 +83,9 @@ ocaml(runtime) = 3.10.0
 There are two scripts in the base ocaml package which automatically calculate the right Requires and Provides for a library.  To use them, just add the following to the spec file:
 
 <pre>
-%define _use_internal_dependency_generator 0
-%define __find_requires /usr/lib/rpm/ocaml-find-requires.sh
-%define __find_provides /usr/lib/rpm/ocaml-find-provides.sh
+%global _use_internal_dependency_generator 0
+%global __find_requires /usr/lib/rpm/ocaml-find-requires.sh
+%global __find_provides /usr/lib/rpm/ocaml-find-provides.sh
 </pre>
 
 Rationale:  OCaml does not offer binary compatibility between releases of the compiler (even between bugfixes).  Furthermore the module system uses a hash over the interface and some internals of a module which basically means a library or program must be linked against the identical modules it was compiled with.  The Requires and Provides lines express the module name and hash so that RPM enforces the same requirements as the OCaml linker itself.  Please see the further reading at the end of this page for more details.
