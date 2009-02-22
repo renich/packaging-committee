@@ -32,7 +32,7 @@ Empty debuginfo packages may also be generated in situations where there are no 
 * Packages whose only architecture dependent binary part is a static library or many of them
 * R and Mono packages '''TODO: people knowledgeable of R and/or Mono, verify these'''
 
-If you wish to disable generation of the useless debuginfo package while waiting for improvements to <code>find-debuginfo.sh</code> or if it's unlikely that it could be enhanced to produce a good debuginfo for your package (for example no architecture dependent files, but package is not noarch because of the installation paths it uses), use <code>%define debug_package %{nil} </code> in the specfile, and be sure to add a comment next to it explaining why it was done.
+If you wish to disable generation of the useless debuginfo package while waiting for improvements to <code>find-debuginfo.sh</code> or if it's unlikely that it could be enhanced to produce a good debuginfo for your package (for example no architecture dependent files, but package is not noarch because of the installation paths it uses), use <code>%global debug_package %{nil} </code> in the specfile, and be sure to add a comment next to it explaining why it was done.
 
 == Missing debuginfo packages ==
 
