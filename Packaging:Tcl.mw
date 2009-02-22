@@ -58,8 +58,8 @@ to indicate which Tcl version they were built against.  This is necessary becaus
 The following macros '''must''' be used at the top of the spec file to determine the correct installation paths:
 
 <pre>
-%{!?tcl_version: %define tcl_version %(echo 'puts $tcl_version' | tclsh)}
-%{!?tcl_sitelib: %define tcl_sitelib %{_datadir}/tcl%{tcl_version}}
+%{!?tcl_version: %global tcl_version %(echo 'puts $tcl_version' | tclsh)}
+%{!?tcl_sitelib: %global tcl_sitelib %{_datadir}/tcl%{tcl_version}}
 </pre>
 
 In order for the macros to work, the package must also <code>BuildRequires: tcl</code> either directly, or indirectly with <code>BuildRequires: tcl-devel</code>
@@ -84,8 +84,8 @@ It may also be acceptible to patch upstream's <code>configure</code> script and 
 The following macros '''must''' be used at the top of the spec file to determine the correct installation paths:
 
 <pre>
-%{!?tcl_version: %define tcl_version %(echo 'puts $tcl_version' | tclsh)}
-%{!?tcl_sitearch: %define tcl_sitearch %{_libdir}/tcl%{tcl_version}}
+%{!?tcl_version: %global tcl_version %(echo 'puts $tcl_version' | tclsh)}
+%{!?tcl_sitearch: %global tcl_sitearch %{_libdir}/tcl%{tcl_version}}
 </pre>
 
 In order for the macros to work, the package must also <code>BuildRequires: tcl</code> either directly, or indirectly with <code>BuildRequires: tcl-devel</code>
