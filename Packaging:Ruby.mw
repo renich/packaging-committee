@@ -61,7 +61,7 @@ Both RPM's and Gems use similar terminology --- there's specfiles, package names
 * The <code>%prep</code> and <code>%build</code> sections of the specfile '''should''' be empty.
 * The Gem '''must''' be installed into <code>%{gemdir}</code> defined as
 <pre>
-%define gemdir %(ruby -rubygems -e 'puts Gem::dir' 2>/dev/null)
+%global gemdir %(ruby -rubygems -e 'puts Gem::dir' 2>/dev/null)
 </pre>
 The install '''should''' be performed with the command
 <pre>
