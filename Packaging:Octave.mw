@@ -177,3 +177,5 @@ Octave maintains a list of installed packages in /usr/share/octave/octave_packag
 
 === Documentation files ===
 All package files are installed into the octave directories.  The COPYING and DESCRIPTION files are documentation and need to be marked as %doc.  The others are not.
+
+[[Category:Packaging guidelines drafts]]
