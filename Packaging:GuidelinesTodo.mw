@@ -37,6 +37,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|FontSpecTemplate outside of Packaging||abadger1999|| 2009-03-02 ||[[Packaging:FontsSpecTemplate]] redirected to a page outside of Packaging. The redirect was dropped.
+|-
 |Update Desktop File Install Usage to Drop Vendor || spot || 2009-01-20 || [[TomCallaway/DesktopFileVendor]]
 |-
 |Font Packaging Naming Guidelines || [[Nicolas Mailhot]] || 2009-01-20 || [[PackagingDrafts/Font_package_naming_%282009-01-13%29]]
