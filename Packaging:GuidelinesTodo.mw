@@ -13,19 +13,19 @@ Status should be one of:
 |-
 |ratify||Explicit Requires || spot || 2009-01-20 ||[[PackagingDrafts/ExplicitRequires]]
 |-
-|ratify||Updated Haskell Guidelines || spot || 2009-01-20 || [[PackagingDrafts/Haskell]]
+|writeup||Updated Haskell Guidelines || spot || 2009-01-20 || [[PackagingDrafts/Haskell]]
 |-
-|ratify||Symlinks ||spot ||2009-01-20 ||[[PackagingDrafts/Symlinks]]
+|writeup||Symlinks ||spot ||2009-01-20 ||[[PackagingDrafts/Symlinks]]
 |-
-|ratify||global preferred over define|| abadger1999 || 2009-02-17 || [[PackagingDrafts/global_preferred_over_define]]
+|writeup||global preferred over define|| abadger1999 || 2009-02-17 || [[PackagingDrafts/global_preferred_over_define]]
 |- 
-|ratify|| PHP channel || [[User:Remi]] || 2009-02-17 || [[PackagingDrafts/PHP]]
+|writeup|| PHP channel || [[User:Remi]] || 2009-02-17 || [[PackagingDrafts/PHP]]
 |-
-|ratify || Use of Epoch tag || spot || 2009-02-17 || [[PackagingDrafts/Epoch]]
+|writeup|| Use of Epoch tag || spot || 2009-02-17 || [[PackagingDrafts/Epoch]]
 |-
-|ratify || Icon Cache update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Icon_Cache]]
+|writeup|| Icon Cache update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Icon_Cache]]
 |-
-|ratify || Duplicate Files update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Duplicate Files]]
+|writeup|| Duplicate Files update || [[User:Toshio]] || 2009-02-17 || [[PackagingDrafts/Duplicate Files]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
