@@ -189,7 +189,7 @@ Instead of calling make install, to install the R addon components, you need to 
 Most R addon modules generate a new R.css file, but it would conflict with the master R.css file, included in the main R package. You must delete this file, and do not include it in your package.
 
 === Generating the search index.txt ===
-R keeps a master index.txt, as a search index of which R libraries are installed on the system. This provides the source for the R html help interface that is accessible through the ''help.start()'' command. This index is always located at <code>%{_libdir}/R/doc/html/search/index.txt</code>. All R packages need to update the search index.txt in %post and %postun. The R package provides a macro to make this simple: <code>%{_R_make_search_index}</code>. Simply put this macro in %post and %postun in your R package, and it will update the search index.txt to include arch-specific and noarch R libraries upon install and uninstall. This is demonstrated in the spec templates.
+R keeps a master index.txt, as a search index of which R libraries are installed on the system. This provides the source for the R html help interface that is accessible through the ''help.start()'' command. This index is always located at <code>/usr/share/doc/R-%{version}/html/search/index.txt</code>. All R packages need to update the search index.txt in %post and %postun. The R package provides a macro to make this simple: <code>%{_R_make_search_index}</code>. Simply put this macro in %post and %postun in your R package, and it will update the search index.txt to include arch-specific and noarch R libraries upon install and uninstall. This is demonstrated in the spec templates.
 
 NOTE: R packages will throw the following warning from rpmlint:
 <pre>
