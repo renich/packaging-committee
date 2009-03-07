@@ -12,7 +12,7 @@ Unowned directories can cause the following problems.
 
 === Inaccessible Directories ===
 
-A restrictive superuser umask during package installation can create inaccessible directories.  For instance, if the superuser does this:
+A restrictive superuser umask during package installation can create inaccessible directories when installed using the RPM Package Manager older than 4.4.2.3. Fedora 9 and RHEL 5.3 are the first to use RPM 4.4.2.3 which sets umask 0022 always.  On platforms with older versions of RPM if the superuser does this:
 
   umask 077
   yum update
