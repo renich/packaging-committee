@@ -823,9 +823,10 @@ In all cases we are guarding against unowned directories being present on a syst
 
 {{Anchor|DuplicateFiles}}
 === Duplicate Files ===
-A Fedora package must not contain any duplicate files in the <code>%files</code> listing.
+A Fedora package must not list a file more than once in the spec file's %files listings.  If you think your package is a valid exception to this, please bring it to the attention of the Packaging Committee so they can improve on this Guideline.
 
 {{Anchor|FilePermissions}}
+
 === File Permissions ===
 Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. Here is a good default:
 <pre>
