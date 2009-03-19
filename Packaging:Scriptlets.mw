@@ -125,7 +125,7 @@ The next section is for installing the new schema:
 %post
 export GCONF_CONFIG_SOURCE=<code>gconftool-2 --get-default-source</code>
 gconftool-2 --makefile-install-rule \
-%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null ||| :
+%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null || :
 </pre>
 Here we do the same things as in the %pre section for upgrading except the gconftool-2 switch used is --makefile-install-rule to install the new schemas instead of the uninstall-rule to remove the old schemas.
 
@@ -143,6 +143,7 @@ This snippet is nearly the same as the one for upgrading.  Why can't we just com
 '''Note:''' RHEL4 and FC <= 4 suffer from GConf [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=173869 Bug #173869] .  If you are building for EPEL-4, you need to add <code> killall -HUP gconfd-2 > /dev/null || : </code> after the gconftool-2 calls in all the scriptlets.
 
 {{Anchor|info}}
+
 == Texinfo ==
 The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
 When installing or removing a package, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation.
