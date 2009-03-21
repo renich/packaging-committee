@@ -8,6 +8,14 @@
 * Fill in the version of the package as it is displayed in the .zip filename
 * Fill in a package description in both places where it says "Your plugin's description goes here."
 
+=== Example ===
+http://wordpress.org/extend/plugins/stats/
+
+<pre>
+%global plugin_name stats
+%global plugin_human_name WordPress.com Stats
+</pre>
+
 == Notes ==
 * The spec must be named <code>wordpress-plugin-%{plugin_name}.spec</code> as per the [[Packaging:NamingGuidelines|naming guidelines]]
 * Remember to enter a changelog entry
