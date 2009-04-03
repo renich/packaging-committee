@@ -21,6 +21,8 @@ http://wordpress.org/extend/plugins/stats/
 * Remember to enter a changelog entry
 
 == Specfile template ==
+{{admon/warning|Non-compatible plugins|If a plugin is not compatible with both WordPress and WordPress MU, create a package for only one or the other that matches the following for that plugin.}}
+
 <pre>
 %global plugin_name
 %global plugin_human_name
