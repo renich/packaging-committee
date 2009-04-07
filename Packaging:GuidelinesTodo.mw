@@ -11,9 +11,9 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||Embedded Desktop Files || spot || 2009-03-31 || [[PackagingDrafts/EmbeddedDesktopFiles]]
+|writeup||Embedded Desktop Files || spot || 2009-03-31 || [[PackagingDrafts/EmbeddedDesktopFiles]]
 |-
-|ratify||Documentation Naming || spot || 2009-03-31 || [[PackagingDrafts/DocumentationNaming]]
+|writeup||Documentation Naming || spot || 2009-03-31 || [[PackagingDrafts/DocumentationNaming]]
 |-
 |ratify||Explicit Requires || spot || 2009-03-02 ||[[PackagingDrafts/ExplicitRequires]]
 |-
