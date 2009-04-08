@@ -449,7 +449,7 @@ Packages which explicitly need to link against the static version must <code>Bui
 ==== Programs which don't need to notify FESCo ====
 * Programs written in OCaml do not normally link dynamically to OCaml libraries.  Because of that this requirement is waived.  (OCaml code that calls out to libraries written in C should still link dynamically to the C libraries, however.)
 
-* If a library you depend on '''only''' provides a static version your package can link against it provided that you Build''''''Require the ''*-static'' subpackage. Packagers in such a situation should be aware that if a shared library becomes available, that you should adjust your package to use the shared library.
+* If a library you depend on '''only''' provides a static version your package can link against it provided that you <code>BuildRequire</code> the ''*-static'' subpackage. Packagers in such a situation should be aware that if a shared library becomes available, that you should adjust your package to use the shared library.
 
 {{Anchor|SystemLibraryDuplication}}
 == Duplication of system libraries ==
@@ -585,14 +585,16 @@ rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 
 {{Anchor|UsingBuildRootOptFlags}}
 === Using %{buildroot} and %{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS ===
-There are two styles of defining the rpm Build Root and Optimization Flags in a spec file.
+There are two styles of defining the rpm Build Root and Optimization Flags in a spec file:
 
-<pre>
-macro style   variable style
-Build Root  %{buildroot}  $RPM_BUILD_ROOT
-Opt. Flags  %{optflags}   $RPM_OPT_FLAGS
-
-</pre>
+{| border="1"
+|-
+| ||macro style ||  variable style
+|-
+|Build Root||%{buildroot}||$RPM_BUILD_ROOT
+|-
+|Opt. Flags||%{optflags}||$RPM_OPT_FLAGS
+|}
 
 There is very little value in choosing one style over the other, since they will resolve to the same values in all scenarios. You should pick a style and use it consistently throughout your packaging.
 
