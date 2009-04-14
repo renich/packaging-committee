@@ -1,9 +1,9 @@
 = Package Naming Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.51<BR>
+'''Revision:''' 0.52<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday, Jan 20, 2009<BR>
+'''Last Revised:''' Tuesday, Apr 14, 2009<BR>
 
 
 
@@ -69,6 +69,9 @@ For many reasons, it is sometimes advantageous to keep multiple versions of a pa
 The most current version of openssl has <code>Name: openssl</code> <BR>
 The previous version of openssl has <code>Name: openssl096b</code> <BR>
 Note that we do not use delimiters in the name in this situation, we remove the period '.' from the version number and attach it to the name.
+
+=== Documentation Packages with Embedded OS versioning ===
+Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
 
 {{Anchor|SpecName}}
 == Spec file name ==
