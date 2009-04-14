@@ -11,8 +11,6 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|writeup||Documentation Naming || spot || 2009-03-31 || [[PackagingDrafts/DocumentationNaming]]
-|-
 |writeup||Updated Haskell Guidelines || spot || 2009-01-20 || [[PackagingDrafts/Haskell]]
 |-
 |writeup|| PHP channel || [[User:Remi]] || 2009-02-17 || [[PackagingDrafts/PHP]]
@@ -40,6 +38,8 @@ Status should be one of:
 |Duplicate Files update || [[User:Toshio]] || 2009-04-14 || [[PackagingDrafts/Duplicate Files]]
 |-
 |Source URL Update||abadger1999|| 2009-04-14||[[Troublesome source URL packaging guideline draft]]. Section on dealing with URLs that can't go into the Source: line.
+|-
+|Documentation Naming || spot || 2009-04-14 || [[PackagingDrafts/DocumentationNaming]]
 |-
 |FontSpecTemplate outside of Packaging||abadger1999|| 2009-03-02 ||[[Packaging:FontsSpecTemplate]] redirected to a page outside of Packaging. The redirect was dropped.
 |-
