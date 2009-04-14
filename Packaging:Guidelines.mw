@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 0.98<BR>
+'''Revision:''' 0.99<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday Jan 20, 2009<BR>
+'''Last Revised:''' Tuesday Apr 14, 2009<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -228,6 +228,33 @@ Packages should not use the PreReq tag. Once upon a time, in dependency loops Pr
 === File Dependencies ===
 
 Rpm gives you the ability to depend on files instead of packages.  Whenever possible you should avoid file dependencies outside of /etc, /bin, /sbin, /usr/bin, or /usr/sbin.  Using file dependencies outside of those directories requires yum (and other depsolvers using the repomd format) to download and parse a large xml file looking for the dependency. Helping the depsolvers avoid this processing by depending on the package instead of the file saves our end users a lot of time. There are times when other technical considerations outweigh these considerations. One specific example is packages installing into %{_libdir}/mozilla/plugins. In this case, mandating a specific browser in your package just to own this directory could drag in a large amount of needless packages. Requiring the directory to resolve the dependency is the better choice.
+
+{{Anchor|ExplicitRequires}}
+=== Explicit Requires ===
+Packages must not contain explicit ''Requires'' on libraries except when absolutely 
+necessary. When explicit library ''Requires'' are necessary, there should be a spec file comment justifying it.
+
+We generally rely on rpmbuild to automatically add dependencies on library SONAMEs. 
+Modern package management tools are capable of resolving such dependencies to determine 
+the required packages. Explicit dependencies on specific package names may aid the 
+inexperienced user, who attempts at installing RPM packages manually, however, history 
+has shown that such dependencies add confusion when library/files are moved from one 
+package to another, when packages get renamed, when one out of multiple alternative 
+packages would suffice, and when versioned explicit dependencies become out-of-date and 
+inaccurate. Additionally, in some cases, old explicit dependencies on package names 
+require unnecessary updates/rebuilds. For example, Fedora packages are only required 
+to retain historical provides for two full release cycles.
+
+Exemplary rationale for a versioned explicit dependency:
+<pre>
+  # The automatic dependency on libfubar.so.1 is insufficient,
+  # as we strictly need at least the release that fixes two segfaults.
+  Requires: libfubar >= 0:1.2.3-7
+</pre>
+
+Packagers should revisit an explicit dependency as appropriate to avoid 
+it becoming inaccurate and superfluous.  For instance in the example above, when no current Fedora release shipped with libfubar < 1.2.3-7, it is no longer necessary to list the explicit, versioned requirement.
+
 
 {{Anchor|BuildRequires}}
 == BuildRequires ==
@@ -533,7 +560,7 @@ The icon tag can be specified in two ways:
 The short name without file extension is preferred, because it allows for icon theming (it assumes .png by default, then tries .svg and finally .xpm), but either method is acceptable.
 
 === .desktop file creation ===
-If the package doesn't already include and install its own .desktop file, you need to make your own, and include it as a Source: (e.g. <code>Source3: %{name}.desktop</code>).  Here are the contents of a sample .desktop file (comical.desktop):
+If the package doesn't already include and install its own .desktop file, you need to make your own. You can do this by including a .desktop file you create as a Source: (e.g. Source3: %{name}.desktop) or generating it in the spec file. Here are the contents of a sample .desktop file (comical.desktop): 
 
 <pre>
 [Desktop Entry]
@@ -609,6 +636,16 @@ Fedora's RPM includes a <code>%makeinstall</code> macro but it must '''NOT''' be
 * If a package contains libtool archives, it can cause broken *.la files to be installed.
 
 Instead, Fedora packages should use: <code>make DESTDIR=%{buildroot} install</code> or <code>make DESTDIR=$RPM_BUILD_ROOT install</code>
+
+== %global preferred over %define ==
+
+Use <code>%global</code> instead of <code>%define</code>, unless you really need only locally defined submacros within other macro definitions (a very rare case).
+
+Rationale: The two macro defining statements behave the same when they are a the top level of rpm's nesting level.
+
+But when they are used in nested macro expansions (like in <code> %{!?foo: ... } </code> constructs, <code>%define</code> theoretically only lasts until the end brace (local scope), while <code>%global</code> definitions have global scope.
+
+The reason this hasn't bitten us as often is that due to a minor bug in rpm the invalidated local macro definition is not garbage collected unless other events force rpm to. So the bug is seldomly triggered, but when it is, it is difficult to diagnose the issue. Using <code>%global</code> by default helps to avoid creation of new latent bugs.
 
 {{Anchor|locales}}
 == Handling Locale Files ==
@@ -828,7 +865,6 @@ In all cases we are guarding against unowned directories being present on a syst
 A Fedora package must not list a file more than once in the spec file's %files listings.  If you think your package is a valid exception to this, please bring it to the attention of the Packaging Committee so they can improve on this Guideline.
 
 {{Anchor|FilePermissions}}
-
 === File Permissions ===
 Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. Here is a good default:
 <pre>
@@ -925,6 +961,45 @@ It may be that some patches truly are Fedora-specific; in that case, say so:
 # This patch is temporary until we land the long term System.loadLibrary fix in OpenJDK
 Patch0: jna-jni-path.patch
 </pre>
+
+{{Anchor|Epochs}}
+== Use of Epochs ==
+The Epoch tag in RPM is to be used only as a last resort, and should be avoided whenever possible. However, it is sometimes necessary to use an Epoch to handle upstream versioning changes or to ease transition from third party repositories. 
+
+=== Epochs from Third Party Repositories ===
+If a package to be imported is or previously was present in a publicly accessible repository, the packager can optionally include an Epoch tag equal to that of the most recent version of the third-party package.
+
+== Symlinks ==
+There are two ways of making a symlink, either as a relative link or an absolute link. In Fedora, neither method is required. Packagers should use their best judgement when deciding which method of symlink creation is appropriate.
+
+=== Relative Symlinks ===
+A relative symlink is a symlink which points to a file or directory relative to the position of the symlink. For example, this command would create a relative symlink:
+<pre>
+ln -s ../..%{_bindir}/foo %{buildroot}/bin/foo
+</pre>
+
+Pros:
+* Relative symlinks will point to the same file inside or outside of a chroot.
+
+Cons:
+* Much more complicated to create than absolute symlinks
+* Relative symlinks may break or behave unexpectedly when a part of a filesystem is mounted to a custom location.
+* Relative symlinks may break when bind mounting or symlinking directories.
+* Relative symlinks may make it more difficult to use rpm system macros.
+
+=== Absolute Symlinks ===
+An absolute symlink is a symlink which points to an absolute file or directory path. For example, this command would create an absolute symlink:
+<pre>
+ln -s %{_bindir}/foo %{buildroot}/bin/foo
+</pre>
+
+Pros:
+* Much easier to create than relative symlinks.
+* Absolute symlinks work properly when bind mounting or symlinking directories.
+* Absolute symlinks work well with rpm system macros.
+
+Cons:
+* Absolute symlinks may break when used with chroots.
 
 {{Anchor|ApplicationSpecificGuidelines}}
 == Application Specific Guidelines ==
