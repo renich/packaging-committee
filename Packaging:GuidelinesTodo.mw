@@ -10,6 +10,7 @@ Status should be one of:
 {| border="1"
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
+|-
 |ratify||Common Package Names||abadger1999||2009-04-14||[[Common package names packaging guideline draft]]
 |-
 |ratify||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
