@@ -1,21 +1,32 @@
 = Guidelines for packaging PHP addon modules =
 
 
-
 == Different kinds of packages ==
 
-There are basically two different kinds of php modules, which are packaged for Fedora Extras:
+There are basically 4 different kinds of php modules, which are packaged for Fedora:
 
 * [http://pecl.php.net PECL]  (PHP Extention Community Library), which are PHP modules usually written in C, which are dynamically loaded by the PHP interpreter on startup.
 * [http://pear.php.net PEAR]  (PHP Extension and Application Repository), which are reusable components written in PHP, usually classes, which can be used in your own PHP applications and scripts by using e.g. the include() directive.
+* CHANNEL : a package which register a channel. A channel is a repository which provides php extensions 
+* Other package providing php extension not handled by pear/pecl mechanisms 
 
-While upstream used the same package and distribution format for both, creating RPMs has to take some differences into account.
+While upstream used the same package and distribution format for PECL and PEAR, creating RPMs has to take some differences into account.
+
+3 channels are defined on installation of php-pear
+* <code>pear.php.net</code> (alias pear) : the default channel for PHP Extension and Application Repository
+* <code>pecl.php.net</code> (alias pecl) : the default channel for PHP Extension Community Library
+* <code>__uri</code> : Pseudo-channel for static packages
+
+Other channels must be configured at RPM build time and at at RPM installation time.
 
 {{Anchor|NamingScheme}}
+
 == Naming scheme ==
 
-* PECL packages should be named ''php-pecl-PECLPackageName-%{version}-%{release}.%{arch}.rpm''.
-* PEAR packages should be named ''php-pear-PEARPackageName-%{version}-%{release}.noarch.rpm''.
+* PECL packages from standard pecl channel should be named php-pecl-PECLPackageName-%{version}-%{release}.%{arch}.rpm.
+* PEAR packages from standard pear channel should be named php-pear-PEARPackageName-%{version}-%{release}.noarch.rpm. 
+* CHANNEL packages should be named php-channel-ChannelAlias-%{version}-%{release}.noarch.rpm
+* Packages from another channel  should be named php-ChannelAlias-PackageName-%{version}-%{release}.noarch.rpm.
 * Other packages should be named ''php-PackageName-%{version}-%{release}.%{arch}.rpm''; %{arch} can be "noarch" where appropriate.
 
 Please make sure that the PEAR package is correctly being built for noarch.
@@ -31,7 +42,7 @@ Non-PEAR PHP extensions should put their Class files in /usr/share/php.
 
 == Requires and Provides ==
 
-=== PEAR Packages ===
+=== PEAR Packages from the standard channel/repository ===
 
 A PEAR package '''MUST''' have:
 
@@ -41,6 +52,30 @@ Requires: php-pear(PEAR)
 Requires(post): %{__pear}
 Requires(postun): %{__pear}
 Provides:     php-pear(foo) = %{version}
+</pre>
+
+=== Packages for CHANNEL (repository) configuration  ===
+
+A CHANNEL package ''''MUST''' have :
+<pre>
+Requires: php-pear(PEAR)
+Requires(post): %{__pear}
+Requires(postun): %{__pear}
+Provides: php-channel(channelname)
+</pre>
+
+=== PEAR Packages from a non standard channel/repository ===
+
+A PEAR package '''MUST''' have:
+
+<pre>
+BuildRequires: php-channel(channelname)
+BuildRequires: php-pear(PEAR)
+Requires: php-pear(PEAR)
+Requires(post): %{__pear}
+Requires(postun): %{__pear}
+Requires: php-channel(channelname)
+Provides:     php-pear(channelname/foo) = %{version}
 </pre>
 
 === PECL Packages ===
@@ -64,9 +99,27 @@ Provides:     php-pecl(foo) = %{version}
 
 === Other Packages ===
 
-PHP addons which are neither PEAR nor PECL should require what makes sense (either a base PHP version or a php-api as necessary).
+PHP addons which are neither PEAR nor PECL should require what makes sense (either a base PHP version or a php-api, php(zend-abi) as necessary).
 
 == Macros and scriptlets ==
+
+=== Packages for CHANNEL (repository) configuration  ===
+
+Here are some recommended scriptlets for properly registering and unregistering the channel:
+
+<pre>
+%post
+if [ $1 -eq  1 ] ; then
+   %{__pear} channel-add %{pear_xmldir}/%{name}.xml > /dev/null || :
+else
+   %{__pear} channel-update %{pear_xmldir}/%{name}.xml > /dev/null ||:
+fi
+
+%postun
+if [ $1 -eq 0 ] ; then
+   %{__pear} channel-delete %{channelname} > /dev/null || :
+fi
+</pre>
 
 === PEAR Modules ===
 
@@ -81,19 +134,30 @@ These defintions for the .spec should be of interest:
 <pre>
 BuildRequires:    php-pear >= 1:1.4.9-1.2
 Provides:         php-pear(PackageName) = %{version}
-Requires:         php >= 4.3, php-pear(PEAR)
+Requires:         php-common >= 4.3, php-pear(PEAR)
 Requires(post):   %{_bindir}/pear
 Requires(postun): %{_bindir}/pear
 </pre>
 
-And here are some recommended scriptlets for properly registering and unregistering the module:
+Here are some recommended scriptlets for properly registering the module:
 <pre>
 %post
-%{_bindir}/pear install --nodeps --soft --force --register-only %{pear_xmldir}/Foo_Bar.xml >/dev/null ||:
+%{_bindir}/pear install --nodeps --soft --force --register-only %{pear_xmldir}/%{name}.xml >/dev/null ||:
+</pre>
 
+And here are some recommended scriptlets for properly unregistering the module, from the standard channel:
+<pre>
 %postun
 if [ "$1" -eq "0" ] ; then
 %{_bindir}/pear uninstall --nodeps --ignore-errors --register-only Foo_Bar >/dev/null ||:
+fi
+</pre>
+
+From a non standard channel (pear command requires the channel):
+<pre>
+%postun
+if [ "$1" -eq "0" ] ; then
+%{_bindir}/pear uninstall --nodeps --ignore-errors --register-only Foo_channel/Foo_Bar >/dev/null ||:
 fi
 </pre>
 
