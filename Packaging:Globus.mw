@@ -11,12 +11,12 @@ The Globus Toolkit is a set of libraries and tools used as building blocks for g
 The sources for the Globus Toolkit are distributed as one big installer tarball that contain the sources for more than 300 packages. Since including this huge tarball in every Globus source RPM and use less than 1% of it to compile a single Globus package would be extremely wasteful in terms of diskspace and bandwidth, the relevant subdirectory from the installer tarball must be extracted and repackaged for each package. This must be documented using comments in the spec file according to the [[Packaging:SourceURL]] guidelines so that the source tarball can be reproduced, as in the following example:
 
 <pre>
-#               Source is extracted from the globus toolkit installer:
-#               wget -N http://www-unix.globus.org/ftppub/gt4/4.2.1/installers/src/gt4.2.1-all-source-installer.tar.bz2
-#               tar -jxf gt4.2.1-all-source-installer.tar.bz2
-#               mv gt4.2.1-all-source-installer/source-trees/core/source globus_core-5.15
-#               tar -zcf globus_core-5.15.tar.gz globus_core-5.15
-Source:         %{_name}-%{version}.tar.gz
+#		Source is extracted from the globus toolkit installer:
+#		wget -N http://www-unix.globus.org/ftppub/gt4/4.2.1/installers/src/gt4.2.1-all-source-installer.tar.bz2
+#		tar -jxf gt4.2.1-all-source-installer.tar.bz2
+#		mv gt4.2.1-all-source-installer/source-trees/core/source globus_core-5.15
+#		tar -zcf globus_core-5.15.tar.gz globus_core-5.15
+Source: 	%{_name}-%{version}.tar.gz
 </pre>
 
 === Off-release upstream updates ===
@@ -24,7 +24,7 @@ Source:         %{_name}-%{version}.tar.gz
 Occasionally the Globus Alliance publishes an off-release update of a package. For these updates each updated package is available as a separate tarball, and the repackaging discribed above should not be done:
 
 <pre>
-Source:         http://www-unix.globus.org/ftppub/gt4/4.2.1/updates/src/%{_name}-%{version}.tar.gz
+Source: 	http://www-unix.globus.org/ftppub/gt4/4.2.1/updates/src/%{_name}-%{version}.tar.gz
 </pre>
 
 In order to keep the packaging consistent, the naming of the tarfiles extracted from the installer should use the same naming convention as upstream uses for the tarfiles for these updates, i.e. the upstream package name and version.
@@ -56,17 +56,17 @@ GPT has its own packaging mechanism, and automatically distributes the installed
 
 For a globus package that provides libraries the mapping between GPT and RPM packages is as follows:
 
-* %{flavor}_rtl.gpt → main package
-* %{flavor}_dev.gpt → -devel package
-* noflavor_doc.gpt → -doc package
+*%{flavor}_rtl.gpt → main package
+*%{flavor}_dev.gpt → -devel package
+*noflavor_doc.gpt → -doc package
 
 And if the package provides programs as well as libraries:
 
-* %{flavor}_pgm.gpt → -progs package
+*%{flavor}_pgm.gpt → -progs package
 
 For a globus package that provides only programs the mapping is as follows:
 
-* %{flavor}_pgm.gpt → main package
+*%{flavor}_pgm.gpt → main package
 
 == GPT metadata files ==
 
@@ -136,6 +136,8 @@ URL:		http://www.globus.org/
 #		mv gt4.2.1-all-source-installer/source-trees/gsi/openssl_error/source globus_gsi_openssl_error-0.14
 #		tar -zcf globus_gsi_openssl_error-0.14.tar.gz globus_gsi_openssl_error-0.14
 Source: 	%{_name}-%{version}.tar.gz
+#		This is a workaround for the broken epstopdf script in RHEL5
+#		See: https://bugzilla.redhat.com/show_bug.cgi?id=450388
 Source8:	epstopdf-2.9.5gw
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -210,8 +212,6 @@ Globus OpenSSL Error Handling Documentation Files
 %prep
 %setup -q -n %{_name}-%{version}
 
-# This is a workaround for the broken epstopdf script in RHEL5
-# See: https://bugzilla.redhat.com/show_bug.cgi?id=450388
 %if "%{rhel}" == "5"
 mkdir bin
 install %{SOURCE8} bin/epstopdf
@@ -222,6 +222,7 @@ install %{SOURCE8} bin/epstopdf
 export PATH=$PWD/bin:$PATH
 %endif
 
+# Remove files that should be replaced during bootstrap
 rm -f doxygen/Doxyfile*
 rm -f doxygen/Makefile.am
 rm -f pkgdata/Makefile.am
@@ -370,6 +371,7 @@ Globus GSI Proxy Utility Programs
 %setup -q -n %{_name}-%{version}
 
 %build
+# Remove files that should be replaced during bootstrap
 rm -f doxygen/Doxyfile*
 rm -f doxygen/Makefile.am
 rm -f pkgdata/Makefile.am
@@ -473,6 +475,7 @@ Globus XIO BW Limit Driver Development Files
 %patch0 -p1
 
 %build
+# Remove files that should be replaced during bootstrap
 rm -f doxygen/Doxyfile*
 rm -f doxygen/Makefile.am
 rm -f pkgdata/Makefile.am
@@ -580,6 +583,8 @@ Source: 	%{_name}-%{version}.tar.gz
 #		mv gt4.2.1-all-source-installer/source-trees/common/setup globus_common_setup-2.6
 #		tar -zcf globus_common_setup-2.6.tar.gz globus_common_setup-2.6
 Source1:	%{_name}_setup-%{setupversion}.tar.gz
+#		This is a workaround for the broken epstopdf script in RHEL5
+#		See: https://bugzilla.redhat.com/show_bug.cgi?id=450388
 Source8:	epstopdf-2.9.5gw
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -672,8 +677,6 @@ Common Library Documentation Files
 %setup -q -n %{_name}-%{version}
 %setup -D -T -q -n %{_name}-%{version} -a 1
 
-# This is a workaround for the broken epstopdf script in RHEL5
-# See: https://bugzilla.redhat.com/show_bug.cgi?id=450388
 %if "%{rhel}" == "5"
 mkdir bin
 install %{SOURCE8} bin/epstopdf
@@ -684,6 +687,7 @@ install %{SOURCE8} bin/epstopdf
 export PATH=$PWD/bin:$PATH
 %endif
 
+# Remove files that should be replaced during bootstrap
 rm -f doxygen/Doxyfile*
 rm -f doxygen/Makefile.am
 rm -f pkgdata/Makefile.am
@@ -708,6 +712,7 @@ make %{?_smp_mflags}
 # setup package
 cd %{_name}_setup-%{setupversion}
 
+# Remove files that should be replaced during bootstrap
 rm -f doxygen/Doxyfile*
 rm -f doxygen/Makefile.am
 rm -f pkgdata/Makefile.am
