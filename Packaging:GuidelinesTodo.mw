@@ -11,11 +11,11 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||Common Package Names||abadger1999||2009-04-14||[[Common package names packaging guideline draft]]
+|writeup||Common Package Names||abadger1999||2009-04-14||[[Common package names packaging guideline draft]]
 |-
-|ratify||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
+|writeup||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
 |-
-|ratify||WordPress plugins||[[User:Ianweller|Ian Weller]]||2009-04-14||[[User:Ianweller/WordPress plugin packaging guidelines (draft)]]
+|writeup||WordPress plugins||[[User:Ianweller|Ian Weller]]||2009-04-14||[[User:Ianweller/WordPress plugin packaging guidelines (draft)]]
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
