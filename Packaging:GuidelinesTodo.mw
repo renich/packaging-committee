@@ -246,6 +246,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|Compiler Flags||abadger1999|| 2009-04-28 ||[[Compiler_Flags_(draft)]] || A more thorough document on how to ensure optflags are being used should be generated in the open Packagers/ namespace, then please request that FPC add a link to that package from the relevant section of the Packaging Guidelines.
+|-
 |Check for fonts in review || [[Nicolas Mailhot]] || 2009-02-17 || [[PackagingDrafts/ReviewGuideline_for_fonts_(2009-01-22)]] Packagers and reviewers should follow the Font Guidelines, but FPC is looking to phase out ReviewGuidelines, not to add to it.
 |-
 |User Creation|| abadger1999|| 2009-02-17 ||[[Packaging/UserCreation]] was never passed, and has been removed.
