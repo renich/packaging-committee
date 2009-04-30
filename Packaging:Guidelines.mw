@@ -47,7 +47,7 @@ Packages which require non-open source components to build are also not permitte
 
 {{Anchor|SourceRequirementExceptions}}
 === Exceptions ===
-* Some software (usually related to compilers or cross-compiler environments) cannot be build without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval.
+* Some software (usually related to compilers or cross-compiler environments) cannot be built without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval.
 * An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging/LicensingGuidelines#BinaryFirmware|BinaryFirmware]]
 
 {{Anchor|Spec Legibility}}
