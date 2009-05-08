@@ -28,7 +28,7 @@ There are various legal concerns to consider when packaging for Fedora.
 {{Anchor|LegalLicensing}}
 === Licensing ===
 
-You should review [[Licensing]]  and the [[Packaging/LicensingGuidelines]]  to ensure that your package is licensed appropriately.
+You should review [[Licensing:Main]]  and the [[Packaging:LicensingGuidelines]]  to ensure that your package is licensed appropriately.
 
 {{Anchor|SourceRequirement}}
 
