@@ -233,9 +233,10 @@ Also, packagers using the post-release scheme should put a comment in their spec
 {{Anchor|DistTag}}
 === Using the %{?dist} Tag ===
 If you wish to use a single spec file to build for multiple distributions, you can use the <code>%{?dist}</code> tag in the Release field.
-Please refer to the DistTag documentation for the details on the appropriate way to do this.
+Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
 
 {{Anchor|DistBump}}
+
 === Minor release bumps for old branches ===
 Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in FC-4 and FC-5, and only FC-4 needs a fix. Normally, you would need to bump the release in each of the branches to ensure that FC-4 < FC-5, but that is a waste of time and energy for the newer branches which do not need to be touched.
 
