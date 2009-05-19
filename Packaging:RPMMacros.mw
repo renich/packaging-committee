@@ -8,7 +8,7 @@ Here are the definitions for some common specfile macros as they are defined on 
 === Macros mimicking autoconf variables ===
 <pre>
 %{_sysconfdir}        /etc
-%{_initrddir}         %{_sysconfdir}/rc.d/init.d
+%{_initddir}          %{_sysconfdir}/rc.d/init.d
 %{_prefix}            /usr
 %{_exec_prefix}       %{_prefix}
 %{_bindir}            %{_exec_prefix}/bin
