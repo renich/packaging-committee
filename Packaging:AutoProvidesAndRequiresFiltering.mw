@@ -45,15 +45,6 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 ...
 </pre>
 
-Or better yet, have all that centralized, so any package providing a Perl extension{{ref|2}} can easily invoke the correct filtering incantations:
-
-<pre>
-%{?perl_default_filter}
-
-%description
-...
-</pre>
-
 A brief comparison of [[Features/BetterRpmAutoReqProvFiltering/OtherFilteringSystems|other auto req/prov filtering systems]].
 
 == Usage ==
