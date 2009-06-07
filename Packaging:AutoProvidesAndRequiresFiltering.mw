@@ -27,6 +27,21 @@ As it stands, filtering these auto-generated requires and provides is difficult 
 
 == Examples ==
 
+A brief comparison of [[Features/BetterRpmAutoReqProvFiltering/OtherFilteringSystems|other auto req/prov filtering systems]].
+
+=== Pidigin plugin package ===
+
+On a x86_64 machine, the pidgin-libnotify provides pidgin-libnotify.so()(64bit), which it shouldn't, as this library is not inside the paths searched by the system for libraries; that is, it's a private, not global, "provides" and as such must not be exposed globally by RPM.
+
+To filter this out, we could use:
+
+<pre>
+%filter_provides_in %{_libdir}/purple-2/.*\\.so$
+%filter_setup
+</pre>
+
+=== Arch-specific perl-* package ===
+
 e.g. to ensure an arch-specific perl-* package won't provide or require things that it shouldn't, we could use an invocation as such:
 
 <pre>
@@ -34,18 +49,22 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 %filter_provides_in %{perl_vendorarch}/.*\\.so$ 
 %filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\\.so$ 
 
+# actually set up the filtering
+%filter_setup
+</pre>
+
+=== %_docdir filtering ===
+
+By policy, nothing under %_docdir is allowed to either "provide" or "require" anything.  We can prevent this from happening by preventing anything under %_docdir from being scanned:
+
+<pre>
 # we don't want to either provide or require anything from _docdir, per policy
 %filter_provides_in %{_docdir} 
 %filter_requires_in %{_docdir}
 
 # actually set up the filtering
 %filter_setup
-
-%description
-...
 </pre>
-
-A brief comparison of [[Features/BetterRpmAutoReqProvFiltering/OtherFilteringSystems|other auto req/prov filtering systems]].
 
 == Usage ==
 
