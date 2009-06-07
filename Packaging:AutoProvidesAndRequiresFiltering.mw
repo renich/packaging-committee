@@ -58,7 +58,7 @@ A brief comparison of [[Features/BetterRpmAutoReqProvFiltering/OtherFilteringSys
 
 == Usage ==
 
-{{admon/warning|Beware of Multilib|Be careful of using these macros in a multilib situation, as they may interfere with the "coloring" done internally by RPM to support multilib installs.}}
+{{admon/warning|Beware of Multilib|Be careful of using these macros in a multilib situation, as they may interfere with the "coloring" of elf32/64 executables done internally by RPM to support multilib installs.}}
 
 === Location of macro invocation ===
 
@@ -103,7 +103,7 @@ The '''%filter_from_requires''' macro is used to filter "requires"; it does for 
 
 === General filter setup ===
 
-The %{filter_setup} macro must be invoked after defining any specific overrides; this macro does all the heavy lifting of implementing the filtering desired:
+The '''%filter_setup''' macro must be invoked after defining any specific overrides; this macro does all the heavy lifting of implementing the filtering desired:
 
 <pre>
 # ... filtering defines here
