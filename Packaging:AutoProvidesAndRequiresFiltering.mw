@@ -1,3 +1,5 @@
+[[Category:Packaging_guidelines_drafts]]
+
 == Summary ==
 
 RPM has no general or standard mechanism to enable filtering of auto-generated requires and provides; this guideline describes how Fedora has implemented such a system.
