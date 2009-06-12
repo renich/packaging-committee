@@ -105,4 +105,4 @@ rm -rf %{buildroot}
 
 </pre>
 
-[[Category:Packaging guidelines drafts|WordPress]]
+[[Category:Packaging guidelines]]
