@@ -17,11 +17,11 @@ Status should be one of:
 |-
 |writeup||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
 |-
-|writeup||WordPress plugins||[[User:Ianweller|Ian Weller]]||2009-04-14||[[User:Ianweller/WordPress plugin packaging guidelines (draft)]]
+|announce||WordPress plugins||[[User:Ianweller|Ian Weller]]||2009-04-14||[[User:Ianweller/WordPress plugin packaging guidelines (draft)]]
 |-
 |writeup||GConf scriptlets||abadger1999||2009-05-12||[[GConf Scriptlets (draft)]] Improve GConf scriplet handling.
 |-
-|writeup||Globus||ellert||2009-05-12||[[PackagingDrafts/Globus]] Draft packaging guidelines for packages from the Globus Toolkit.
+|announce||Globus||ellert||2009-05-12||[[PackagingDrafts/Globus]] Draft packaging guidelines for packages from the Globus Toolkit.
 |}
 
 {{:PackagingDrafts/DraftsTodo}}
