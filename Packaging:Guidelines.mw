@@ -1018,6 +1018,10 @@ Guidelines for Emacs/X-Emacs packages: [[Packaging/Emacs]]
 === Fonts ===
 Guidelines for font packages: [[Packaging/FontsPolicy]] 
 
+{{Anchor|GlobusGuidelines}}
+=== Globus Toolkit ===
+Guidelines for packaging pieces of the Globus Toolkit [[Packaging:Globus]]
+
 {{Anchor|HaskellGuidelines}}
 === Haskell ===
 Guidelines for Haskell packages: [[Packaging/Haskell]]
@@ -1069,3 +1073,5 @@ Guidelines for Sugar Activity packages: [[Packaging/SugarActivityGuidelines]]
 {{Anchor|TclGuidelines}}
 === Tcl/Tk ===
 Guidelines for Tcl/Tk extension packages: [[Packaging/Tcl]]
+
+[[Category:Packaging guidelines]]
