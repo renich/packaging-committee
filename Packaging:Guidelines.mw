@@ -4,12 +4,12 @@
 
 It is the reviewer's responsibility to point out specific problems with a package and a packager's responsibility to deal with those issues. The reviewer and packager work together to determine the severity of the issues (whether they block a package or can be worked on after the package is in the repository.) The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the Fedora Packaging Committee.
 
-Please remember that any package that you submit must also conform to the [[Packaging/ReviewGuidelines|  Review Guidelines]] .
+Please remember that any package that you submit must also conform to the [[Packaging:ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
 '''Revision:''' 0.99<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday Apr 14, 2009<BR>
+'''Last Revised:''' Friday June 12, 2009<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -18,7 +18,7 @@ You should go through the [[Packaging:NamingGuidelines]]  to ensure that your pa
 
 == Version and Release ==
 
-Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging/NamingGuidelines#Package_Version]]
+Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging:NamingGuidelines#Package_Version]]
 
 {{Anchor|Legal}}
 == Legal ==
@@ -48,7 +48,7 @@ Packages which require non-open source components to build are also not permitte
 {{Anchor|SourceRequirementExceptions}}
 === Exceptions ===
 * Some software (usually related to compilers or cross-compiler environments) cannot be built without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval.
-* An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging/LicensingGuidelines#BinaryFirmware|BinaryFirmware]]
+* An exception is made for binary firmware, as long as it meets the requirements documented here: [[Packaging:LicensingGuidelines#BinaryFirmware|BinaryFirmware]]
 
 {{Anchor|Spec Legibility}}
 
@@ -146,10 +146,10 @@ You must use one of the following formats:
 == Tags ==
 *The ''Packager'' tag should not be used in spec files. The identities of the packagers are evident from the changelog entries. By not using the ''Packager'' tag, you also avoid seeing bad binaries rebuilt by someone else with your name in the header.  See also the '''Maximum RPM definition of the Packager tag''' at [http://www.rpm.org/max-rpm/s1-rpm-inside-tags.html#S3-RPM-INSIDE-PACKAGER-TAG www.rpm.org] .  If you need to include information about the packager in the rpms ''you'' built, use <code>%packager</code> in your <code>~/.rpmmacros</code> instead.
 *The ''Vendor'' tag should not be used. It is set automatically by the build system.
-*The ''Copyright'' tag is deprecated. Use the ''License'' tag instead, as detailed in [[Packaging/LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
+*The ''Copyright'' tag is deprecated. Use the ''License'' tag instead, as detailed in [[Packaging:LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
 *The ''Summary'' tag value should not end in a period. If this bothers you from a grammatical point of view, sit down, take a deep breath, and get over it.
 *Usually, the ''Pre<code></code>Req'' tag should be replaced by plain ''Requires''.   For more info, see Maximum RPM snapshot's  [http://www.rpm.org/max-rpm-snapshot/s1-rpm-depend-manual-dependencies.html#S3-RPM-DEPEND-FINE-GRAINED fine grained dependencies chapter] .
-* The ''Source'' tag documents where to find the upstream sources for the rpm.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging/SourceURL]]  Guidelines
+* The ''Source'' tag documents where to find the upstream sources for the rpm.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL]]  Guidelines
 
 {{Anchor|BuildRoot}}
 
@@ -186,10 +186,10 @@ This is to ensure that the ''BuildRoot'' will be created fresh during the <code>
 
 {{Anchor|Clean}}
 == %clean ==
-Each package must have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging/Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
+Each package must have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
 <BR>
 In the past, some packages checked that <code>%{buildroot}</code> was not <code>/</code> before deleting it. This is not necessary in Fedora, for several reasons:
-* All Fedora packages are required to have a sane ''BuildRoot'', see: [[Packaging/Guidelines#BuildRoot]]
+* All Fedora packages are required to have a sane ''BuildRoot'', see: [[Packaging:Guidelines#BuildRoot]]
 * In Fedora 10 (and newer), rpm sets a sane ''BuildRoot'' by default (and ignores any spec defined ''BuildRoot'')
 
 {{Anchor|Requires}}
@@ -341,7 +341,7 @@ An example of this are the gettext and libgcj packages. gettext is usually a dev
 {{Anchor|Exceptions}}
 === Exceptions ===
 
-There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.  The derived list of all deps pulled in by this list is on [[Packaging/FullExceptionList]] .
+There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.  The derived list of all deps pulled in by this list is on [[Packaging:FullExceptionList]] .
 
 <pre>
 bash
@@ -409,7 +409,7 @@ Compilers used to build packages should honor the applicable compiler flags set 
 
 {{Anchor|Debuginfo}}
 == Debuginfo packages ==
-Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, [[Packaging/Debuginfo]] .
+Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, [[Packaging:Debuginfo]] .
 
 {{Anchor|DevelPackages}}
 == Devel Packages ==
@@ -539,7 +539,7 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 {{Anchor|Initscripts}}
 == Initscripts ==
 
-Currently, only SystemV-style initscripts are supported in Fedora. There are detailed guidelines for SysV-style initscripts here: [[Packaging/SysVInitScript]] 
+Currently, only SystemV-style initscripts are supported in Fedora. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
 
 {{Anchor|desktop}}
 == Desktop files ==
@@ -601,7 +601,7 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 {{Anchor|macros}}
 
 == Macros ==
-Use macros instead of hard-coded directory names (see [[Packaging/RPMMacros]] ).
+Use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ).
 
 Having macros in a Source: or Patch: line is a matter of style.  Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used.  In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid.  spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
@@ -739,7 +739,7 @@ to your <code>~/.rpmmacros</code> file -- even on UP machines -- as this will ex
 
 {{Anchor|Scriptlets}}
 == Scriptlets ==
-Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging/ScriptletSnippets]].
+Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging:ScriptletSnippets]].
 
 {{Anchor|reqprepost}}
 === Scriptlets requirements ===
@@ -858,7 +858,7 @@ Foo-Animal-Llama puts files into /usr/share/Foo/Animal/Llama
 </pre>
 Neither package depends on the other one. Neither package depends on any other package which owns the /usr/share/Foo/Animal/ directory. In this case, each package must own the /usr/share/Foo/Animal/ directory.
 
-In all cases we are guarding against unowned directories being present on a system.  Please see [[Packaging/UnownedDirectories]] for the details.
+In all cases we are guarding against unowned directories being present on a system.  Please see [[Packaging:UnownedDirectories]] for the details.
 
 {{Anchor|DuplicateFiles}}
 === Duplicate Files ===
@@ -876,7 +876,7 @@ Unless you have a very good reason to deviate from that, you should use <code>%d
 {{Anchor|UsersAndGroups}}
 == Users and Groups ==
 
-Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging/UsersAndGroups]]  document.
+Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging:UsersAndGroups]]  document.
 
 {{Anchor|WebApplications}}
 == Web Applications ==
@@ -890,10 +890,10 @@ Web applications packaged in Fedora should put their content into /usr/share/%{n
 {{Anchor|Conflicts}}
 == Conflicts ==
 
-Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: [[Packaging/Conflicts]] .
+Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: [[Packaging:Conflicts]] .
 
 == No External Kernel Modules ==
-{{:Packaging/KernelModules}}
+{{:Packaging:KernelModules}}
 
 {{Anchor|NoFilesOrDirectoriesUnderSrv}}
 == No Files or Directories under /srv ==
@@ -919,7 +919,7 @@ Fedora packages should make every effort to avoid having multiple, separate, ups
 
 {{Anchor|AvoidFontBundling}}
 === Avoid bundling of fonts in other packages ===
-Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging/FontsPolicy|1]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
+Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging:FontsPolicy|1]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
 For more information, see: [[Packaging:FontsPolicy#Package_layout_for_fonts]].
 
 == All patches should have an upstream bug link or comment ==
@@ -1004,19 +1004,19 @@ Cons:
 {{Anchor|ApplicationSpecificGuidelines}}
 == Application Specific Guidelines ==
 
-Some applications have specific guidelines written for them, located on their own pages in the Packaging/ hierarchy.
+Some applications have specific guidelines written for them, located on their own pages in the Packaging: Namespace.
 
 {{Anchor|EclipseGuidelines}}
 === Eclipse ===
-Guidelines for Eclipse plugin packages: [[Packaging/EclipsePlugins]] 
+Guidelines for Eclipse plugin packages: [[Packaging:EclipsePlugins]] 
 
 {{Anchor|EmacsGuidelines}}
 === Emacs ===
-Guidelines for Emacs/X-Emacs packages: [[Packaging/Emacs]] 
+Guidelines for Emacs/X-Emacs packages: [[Packaging:Emacs]] 
 
 {{Anchor|FontGuidelines}}
 === Fonts ===
-Guidelines for font packages: [[Packaging/FontsPolicy]] 
+Guidelines for font packages: [[Packaging:FontsPolicy]] 
 
 {{Anchor|GlobusGuidelines}}
 === Globus Toolkit ===
@@ -1024,54 +1024,54 @@ Guidelines for packaging pieces of the Globus Toolkit [[Packaging:Globus]]
 
 {{Anchor|HaskellGuidelines}}
 === Haskell ===
-Guidelines for Haskell packages: [[Packaging/Haskell]]
+Guidelines for Haskell packages: [[Packaging:Haskell]]
 
 {{Anchor|JavaGuidelines}}
 === Java ===
-Guidelines for java packages: [[Packaging/Java]] 
+Guidelines for java packages: [[Packaging:Java]] 
 
 {{Anchor|LispGuidelines}}
 === Lisp ===
-Guidelines for lisp packages: [[Packaging/Lisp]]
+Guidelines for lisp packages: [[Packaging:Lisp]]
 
 {{Anchor|MonoGuidelines}}
 === Mono ===
-Guidelines for Mono packages: [[Packaging/Mono]] 
+Guidelines for Mono packages: [[Packaging:Mono]] 
 
 {{Anchor|OCamlGuidelines}}
 === OCaml ===
-Guidelines for OCaml packages: [[Packaging/OCaml]] 
+Guidelines for OCaml packages: [[Packaging:OCaml]] 
 
 {{Anchor|OpenOffice.orgGuidelines}}
 === OpenOffice.org ===
-Guidelines for OpenOffice.org extension packages: [[Packaging/OpenOffice.orgExtensions]] 
+Guidelines for OpenOffice.org extension packages: [[Packaging:OpenOffice.orgExtensions]] 
 
 {{Anchor|PerlGuidelines}}
 === Perl ===
-Guidelines for Perl packages: [[Packaging/Perl]] 
+Guidelines for Perl packages: [[Packaging:Perl]] 
 
 {{Anchor|PHPGuidelines}}
 === PHP ===
-Guidelines for PHP packages: [[Packaging/PHP]] 
+Guidelines for PHP packages: [[Packaging:PHP]] 
 
 {{Anchor|PythonGuidelines}}
 === Python ===
-Guidelines for Python addon modules: [[Packaging/Python]] 
+Guidelines for Python addon modules: [[Packaging:Python]] 
 
 {{Anchor|RGuidelines}}
 === R ===
-Guidelines for R module packages: [[Packaging/R]] 
+Guidelines for R module packages: [[Packaging:R]] 
 
 {{Anchor|RubyGuidelines}}
 === Ruby ===
-Guidelines for Ruby packages: [[Packaging/Ruby]] 
+Guidelines for Ruby packages: [[Packaging:Ruby]] 
 
 {{Anchor|SugarGuidelines}}
 === Sugar ===
-Guidelines for Sugar Activity packages: [[Packaging/SugarActivityGuidelines]] 
+Guidelines for Sugar Activity packages: [[Packaging:SugarActivityGuidelines]] 
 
 {{Anchor|TclGuidelines}}
 === Tcl/Tk ===
-Guidelines for Tcl/Tk extension packages: [[Packaging/Tcl]]
+Guidelines for Tcl/Tk extension packages: [[Packaging:Tcl]]
 
 [[Category:Packaging guidelines]]
