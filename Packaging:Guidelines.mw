@@ -1073,5 +1073,9 @@ Guidelines for Sugar Activity packages: [[Packaging:SugarActivityGuidelines]]
 {{Anchor|TclGuidelines}}
 === Tcl/Tk ===
 Guidelines for Tcl/Tk extension packages: [[Packaging:Tcl]]
+{{Anchor|TclGuidelines}}
+
+=== Wordpress ===
+Guidelines for Wordpress extension packages: [[Packaging:WordPress plugin packaging guidelines]]
 
 [[Category:Packaging guidelines]]
