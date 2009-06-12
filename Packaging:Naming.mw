@@ -60,6 +60,9 @@ When deciding how to transliterate a package name, the Fedora packager should lo
 === Extra Provides ===
 Transliterated packages may Provide: the original, non-transliterated name, but are not required to do so.
 
+== Conflicting Package Names ==
+Conflicting package names, even if they differ by case alone, are not allowed.  Please see [[Packaging:Conflicts#Conflicting Package Names]] for more details.
+
 {{Anchor|MultiplePackages}}
 == Multiple packages with the same base name ==
 For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name should reflect this fact. One package should use the base name with no versions and all other addons should note their version in the name.
