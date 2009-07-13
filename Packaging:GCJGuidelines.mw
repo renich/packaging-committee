@@ -35,10 +35,10 @@ BuildArch:      noarch
 </pre>
 1. Add the following to the package's <code>%post</code> and <code>%postun</code> sections, creating the sections if necessary:<pre>
 %if %{with_gcj}
-if [ -x %{_bindir}/rebuild-gcj-db ] 
-then
-%{_bindir}/rebuild-gcj-db
-fi
+  if [ -x %{_bindir}/rebuild-gcj-db ] 
+  then
+    %{_bindir}/rebuild-gcj-db
+  fi
 %endif
 </pre>
 1. Add the following to the <code>%files</code> section:<pre>
