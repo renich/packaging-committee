@@ -11,7 +11,7 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||Phase out Buildroot||abadger1999||2009-06-02||https://fedoraproject.org/wiki/Phase_out_buildroot_tag_%28draft%29
+|announce||Phase out Buildroot||abadger1999||2009-06-02||https://fedoraproject.org/wiki/Phase_out_buildroot_tag_%28draft%29
 |-
 |announce||Common Package Names||abadger1999||2009-04-14||[[Common package names packaging guideline draft]]
 |-
