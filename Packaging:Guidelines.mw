@@ -154,7 +154,7 @@ You must use one of the following formats:
 {{Anchor|BuildRoot}}
 
 == BuildRoot tag ==
-{{admon/note|The RPM in Fedora 10 defines a default buildroot so in Fedora 10 and above it is no longer necessary to define a buildroot tag. Fedora < 10 and EPEL <= 5 still need to have the tag.}}
+{{admon/note|The RPM in Fedora 10 defines a default buildroot so in Fedora 10 and above it is no longer necessary to define a buildroot tag. Fedora releases older than 10 and EPEL releases older than or equal to 5 still need to have the tag.}}
 
 The ''BuildRoot'' value MUST be below <code>%{_tmppath}/</code> and MUST contain at least <code>%{name}</code>, <code>%{version}</code> and <code>%{release}</code>. It may invoke <code>mktemp</code> since this is guaranteed to exist on every system. From there, packagers are expected to use a sane ''BuildRoot''.
 
@@ -169,7 +169,7 @@ At one point, the second was a mandatory value, but it is now left to the packag
 
 {{Anchor|PreppingBuildRootForInstall}}
 === Prepping BuildRoot For %install ===
-{{admon/note|The current redhat-rpm-config package in Fedora 10 and newer automatically deletes and creates the buildroot at %install, so in Fedora 10 and newer, it is not necessary for packages to manually Prepare the BuildRoot for install as described below. Fedora < 10 and EPEL <= 5 still need to follow the below guidelines.}}
+{{admon/note|The current redhat-rpm-config package in Fedora 10 and newer automatically deletes and creates the buildroot at %install, so in Fedora 10 and newer, it is not necessary for packages to manually Prepare the BuildRoot for install as described below. Fedora releases older than 10 and EPEL releases older than or equal to 5 still need to follow the below guidelines.}}
 
 It is important to properly prepare the ''BuildRoot'' in the <code>%install</code> section of your package before it is used. Every Fedora package MUST have an %install section that begins with either:
 
