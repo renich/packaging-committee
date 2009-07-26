@@ -1,13 +1,14 @@
+{{admon/warning|This is a draft document}}
+
 == Introduction ==
 
-FORTRAN (short for FORmula TRANslator) was the first programming language ever, invented in 1957 and standardized in 1966 [http://en.wikipedia.org/wiki/Fortran]. The Fortran 77 standard introduced improved support for structured programming such <code>if</code> clauses.
+FORTRAN [http://en.wikipedia.org/wiki/Fortran] (short for FORmula TRANslator) was the first programming language ever, invented in 1957 and standardized in 1966. The Fortran 77 standard introduced improved support for structured programming such <code>if</code> clauses.
 
 Fortran natively handles matrices, is rather easy to program and was widely adopted in the scientific community. Due to the large amount of legacy code, Fortran is still widely used in computational science.
 
 Fortran 90 presented a modernization of the language to support among others dynamic memory allocation, free-form source input and an argument passing mechanism to support compile time interface checking. Fortran 95 introduced many useful features such as vectorization constructs for high performance computing. 
 
 The Fortran 2003 standard added e.g. access to command line arguments and environment variables. The current standard under development is Fortran 2008.
-
 
 == Fortran packaging ==
 
