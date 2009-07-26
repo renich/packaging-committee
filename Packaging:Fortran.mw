@@ -24,4 +24,6 @@ Fortran can also use include files, similar to C headers. The most common filena
 
 Generally Fortran modules that are generated have very general names, thus placing them in the same directory is troublesome. For this reason Fortran include files and modules <b>MUST</b> be placed into <code>%{_libdir}/gfortran/%{name}</code>. The directory <code>%{_libdir}/gfortran</code> <b>MUST</b> be owned by gfortran.
 
+The preexisting <code>%{_fmoddir}</code> macro should be either removed or replaced with a <code>%{_flibdir}</code> macro which evaluates to <code>%{_libdir}/gfortran</code>.
+
 To use the modules and include files of foo, one needs to add <code>-I%{_libdir}/gfortran/foo</code> to the compiler flags.
