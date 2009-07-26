@@ -15,7 +15,7 @@ Fortran programs in Fedora <b>MUST</b> be compiled using the default Fortran com
 
 The fortran modules files, ending in .mod are files describing a fortran 90 (and above) module API and ABI. These are not like C header files describing an API, they are compiler dependent and arch dependent, and not easily readable by a human being. They are nevertheless searched for in the includes directories by gfortran (in directories specified with <code>-I</code>). Each gfortran release (e.g. from 4.4 to 4.5) may lead to an incompatible change in the .mod files, therefore mass rebuilds of Fortran packages must take place when gfortran is updated.
 
-Fortran can also utilize include files, similar to C headers. The most common filename suffix is '.inc' or '.h', although '.fh' has been used for files that are designed to function as public headers.
+Fortran can also use include files, similar to C headers. The most common filename suffix is '.inc' or '.h', although '.fh' has been used for files that are designed to function as public headers.
 
 Generally Fortran modules that are generated have very general names, thus placing them in the same directory is troublesome. Fortran include files and modules <b>MUST</b> be placed into <code>%{_libdir}/gfortran/%{name}</code>.
 
