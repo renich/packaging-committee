@@ -1,0 +1,22 @@
+== Introduction ==
+
+FORTRAN (short for FORmula TRANslator) was the first programming language ever, invented in 1957 and standardized in 1966 [http://en.wikipedia.org/wiki/Fortran]. The Fortran 77 standard introduced improved support for structured programming such <code>if</code> clauses.
+
+Fortran natively handles matrices, is rather easy to program and was widely adopted in the scientific community. Due to the large amount of legacy code, Fortran is still widely used in computational science.
+
+Fortran 90 presented a modernization of the language to support among others dynamic memory allocation, free-form source input and an argument passing mechanism to support compile time interface checking. Fortran 95 introduced many useful features such as vectorization constructs for high performance computing. 
+
+The Fortran 2003 standard added e.g. access to command line arguments and environment variables. The current standard under development is Fortran 2008.
+
+
+== Fortran packaging ==
+
+Fortran programs in Fedora <b>MUST</b> be compiled using the default Fortran compiler 'gfortran'. As usual, standard Fedora optimization flags <code>%{optflags}</code> <b>MUST</b> be used in the compilation.
+
+The fortran modules files, ending in .mod are files describing a fortran 90 (and above) module API and ABI. These are not like C header files describing an API, they are compiler dependent and arch dependent, and not easily readable by a human being. They are nevertheless searched for in the includes directories by gfortran (in directories specified with <code>-I</code>). Each gfortran release (e.g. from 4.4 to 4.5) may lead to an incompatible change in the .mod files, therefore mass rebuilds of Fortran packages must take place when gfortran is updated.
+
+Fortran can also utilize include files, similar to C headers. The most common filename suffix is '.inc' or '.h', although '.fh' has been used for files that are designed to function as public headers.
+
+Generally Fortran modules that are generated have very general names, thus placing them in the same directory is troublesome. Fortran include files and modules <b>MUST</b> be placed into <code>%{_libdir}/gfortran/%{name}</code>.
+
+To use the modules and include files of foo, one needs to add <code>-I%{_libdir}/gfortran/foo</code> to the compiler flags.
