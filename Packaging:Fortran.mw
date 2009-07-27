@@ -1,6 +1,6 @@
 {{admon/warning|This is a draft document}}
 
-''This document is loosely based on the [[PackagingDrafts/FortranLibraries|Fortran library draft]] and the [[PackagingDrafts/FortranModulesDir|Fortran modules directory guideline]]. It is supposed to replace both of them.''
+''This document is loosely based on the [[PackagingDrafts/FortranLibraries|Fortran library draft]] and the [[PackagingDrafts/FortranModulesDir|Fortran modules directory guideline]]. It is supposed to replace both of them, due to [https://bugzilla.redhat.com/show_bug.cgi?id=483765 the bug in the Fortran modules directory guidelines].''
 
 == Introduction ==
 
