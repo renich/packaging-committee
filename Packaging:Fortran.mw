@@ -22,7 +22,7 @@ Fortran can also use include files, similar to C headers. The most common filena
 
 == Packaging of Fortran programs ==
 
-Fortran programs in Fedora <b>MUST</b> be compiled using the default Fortran compiler 'gfortran'. As usual, standard Fedora optimization flags <code>%{optflags}</code> <b>MUST</b> be used in the compilation.
+Fortran programs in Fedora <b>MUST</b> be compiled, if possible, using the default Fortran compiler in Fedora, 'gfortran'. As usual, standard Fedora optimization flags <code>%{optflags}</code> <b>MUST</b> be used in the compilation.
 
 Fortran include files <b>MUST</b> be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>.
 
