@@ -1,6 +1,6 @@
 {{admon/warning|This is a draft document}}
 
-''This document is loosely based on the old drafts [[PackagingDrafts/FortranLibraries|Fortran libraries]] and [[PackagingDrafts/FortranModulesDir|Fortran modules directory]].''
+''This document is loosely based on the [[PackagingDrafts/FortranLibraries|Fortran library draft]] and the [[PackagingDrafts/FortranModulesDir|Fortran modules directory guideline]]. It is supposed to replace both of them.''
 
 == Introduction ==
 
