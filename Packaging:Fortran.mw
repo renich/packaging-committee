@@ -28,6 +28,8 @@ Fortran include files <b>MUST</b> be placed in the standard include directory: e
 
 As Fortran modules are architecture and GCC version specific, they <b>MUST</b> be placed into <code>/usr/lib/gcc/<target>/<version>/finclude</code>, which is owned by 'gcc-gfortran'. For directory ownership any packages containing Fortran modules <b>MUST</b> <code>Requires: gcc-gfortran%{_isa}</code>.
 
-The preexisting <code>%{_fmoddir}</code> macro should be modified to evaluate to the aforementioned directory.
-
 To use the modules in the Fortran module directory, one needs to add <code>-I%{_fmoddir}</code> to the compiler flags (this is already included in <code>FFLAGS</code> used by <code>%configure</code>).
+
+== Required changes ==
+
+The preexisting <code>%{_fmoddir}</code> macro must be changed from <code>%{_libdir}/gfortran/modules</code> to <code>/usr/lib/gcc/<target>/<version>/finclude</code>.
