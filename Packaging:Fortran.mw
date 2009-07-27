@@ -12,18 +12,22 @@ Fortran 90 presented a modernization of the language to support among others dyn
 
 The Fortran 2003 standard added e.g. access to command line arguments and environment variables. The current standard under development is Fortran 2008.
 
-== Fortran packaging ==
-
-Fortran programs in Fedora <b>MUST</b> be compiled using the default Fortran compiler 'gfortran'. As usual, standard Fedora optimization flags <code>%{optflags}</code> <b>MUST</b> be used in the compilation.
+== Modules and include files ==
 
 The fortran modules files, ending in .mod are files describing a fortran 90 (and above) module API and ABI. These are not like C header files describing an API, they are compiler dependent and arch dependent, and not easily readable by a human being. They are nevertheless searched for in the includes directories by gfortran (in directories specified with <code>-I</code>).
 
 Due to the ABI specificity, the module directory used must be architecture specific. In addition each gfortran release (e.g. from 4.4 to 4.5) may lead to an incompatible change in the .mod files, therefore mass rebuilds of Fortran packages must take place when gfortran is updated.
 
-Fortran can also use include files, similar to C headers. The most common filename suffix is '.inc' or '.h', although '.fh' has been used for files that are designed to function as public headers.
+Fortran can also use include files, similar to C headers. The most common filename suffix is '.inc' or '.h', although '.fh' has been used for files that are designed to function as public headers. 
 
-Generally Fortran modules that are generated have very general names, thus placing them in the same directory is troublesome. For this reason Fortran include files and modules <b>MUST</b> be placed into <code>%{_libdir}/gfortran/%{name}</code>. The directory <code>%{_libdir}/gfortran</code> <b>MUST</b> be owned by gfortran.
+== Packaging of Fortran programs ==
 
-The preexisting <code>%{_fmoddir}</code> macro should be either removed or replaced with a <code>%{_flibdir}</code> macro which evaluates to <code>%{_libdir}/gfortran</code>.
+Fortran programs in Fedora <b>MUST</b> be compiled using the default Fortran compiler 'gfortran'. As usual, standard Fedora optimization flags <code>%{optflags}</code> <b>MUST</b> be used in the compilation.
 
-To use the modules and include files of foo, one needs to add <code>-I%{_libdir}/gfortran/foo</code> to the compiler flags.
+Fortran include files <b>MUST</b> be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>.
+
+As Fortran modules are architecture and GCC version specific, they <b>MUST</b> be placed into <code>/usr/lib/gcc/<target>/<version>/finclude</code>, which is owned by 'gcc-gfortran'. For directory ownership any packages containing Fortran modules <b>MUST</b> <code>Requires: gcc-gfortran%{_isa}</code>.
+
+The preexisting <code>%{_fmoddir}</code> macro should be modified to evaluate to the aforementioned directory.
+
+To use the modules in the Fortran module directory, one needs to add <code>-I%{_fmoddir}</code> to the compiler flags (this is already included in <code>FFLAGS</code> used by <code>%configure</code>).
