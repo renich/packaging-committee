@@ -26,7 +26,7 @@ Fortran programs in Fedora <b>MUST</b> be compiled, if possible, using the defau
 
 Fortran include files <b>MUST</b> be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>.
 
-As Fortran modules are architecture and GCC version specific, they <b>MUST</b> be placed into <code>/usr/lib/gcc/<target>/<version>/finclude</code>, which is owned by 'gcc-gfortran'. For directory ownership any packages containing Fortran modules <b>MUST</b> <code>Requires: gcc-gfortran%{_isa}</code>.
+As Fortran modules are architecture and GCC version specific, they <b>MUST</b> be placed into <code>%{_fmoddir}</code> (or its package-specific subfolder in case the modules have generic names), which is owned by 'gcc-gfortran'. For directory ownership any packages containing Fortran modules <b>MUST</b> <code>Requires: gcc-gfortran%{_isa}</code>.
 
 To use the modules in the Fortran module directory, one needs to add <code>-I%{_fmoddir}</code> to the compiler flags (this is already included in <code>FFLAGS</code> used by <code>%configure</code>).
 
