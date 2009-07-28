@@ -18,7 +18,7 @@ For example:
 * Various "plugin" packages (e.g. Pidgin, Perl, Apache, KDE) are marked as "providing" private shared libraries outside the system path.
 * Files in %{_docdir} are routinely scanned, and can trigger prov/req when this is explicitly forbidden by policy.
 
-As it stands, filtering these auto-generated requires and provides is difficult and messy at best, and horribly deep magic in many cases; with little guidance on how to do it.{{ref|1}}  This feature aims to make the following tasks easy:
+As it stands, filtering these auto-generated requires and provides is difficult and messy at best, and horribly deep magic in many cases; with little guidance on how to do it. This feature aims to make the following tasks easy:
 
 * preventing files/directories from being scanned for requires (pre-scan filtering)
 * preventing files/directories from being scanned for provides (pre-scan filtering)
