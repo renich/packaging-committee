@@ -179,7 +179,7 @@ The contents of the /usr/share/octave/packages/ directory are scanned for the fo
 * /usr/share/octave/packages/''NAMEOFPACKAGE''/packinfo/COPYING
 * /usr/share/octave/packages/''NAMEOFPACKAGE''/packinfo/DESCRIPTION
 
-If these files are not present in any give NAMEOFPACKAGE directory, then octave will silently skip the folder and fail to index it correctly. 
+If these files are not present in any given ''NAMEOFPACKAGE'' directory, then octave will silently skip the folder and fail to index it correctly. 
 
 Octave will use the contents of octave_packages to modify its path at startup, allowing octave to find plugins.
 
