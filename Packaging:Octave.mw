@@ -173,7 +173,15 @@ octave-gsl (Octave package named gsl)
 Due to an issue with octave emitting an escape sequence (due to readline library) on startup, you need to unset the TERM variable in the %build and %install sections.
 
 === Updating the octave package database ===
-Octave maintains a list of installed packages in /usr/share/octave/octave_packages that needs to be updated on package install and removal.  This is handled by the dist_admin script in each package.
+Octave maintains a list of installed packages in /usr/share/octave/octave_packages that needs to be updated on package install and removal.  This file is in an octave plain-text format. 
+
+The contents of the /usr/share/octave/packages/ directory are scanned for the follwing files when performing a pkg('rebuild') from within octave.
+* /usr/share/octave/packages/''NAMEOFPACKAGE''/packinfo/COPYING
+* /usr/share/octave/packages/''NAMEOFPACKAGE''/packinfo/DESCRIPTION
+
+If these files are not present in any give NAMEOFPACKAGE directory, then octave will silently skip the folder and fail to index it correctly. 
+
+Octave will use the contents of octave_packages to modify its path at startup, allowing octave to find plugins.
 
 === Documentation files ===
 All package files are installed into the octave directories.  The COPYING and DESCRIPTION files are documentation and need to be marked as %doc.  The others are not.
