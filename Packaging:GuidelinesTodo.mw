@@ -12,13 +12,25 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
+|ratify||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
-|ratify||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
+|ratify||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
 |-
-|ratify||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
+|ratify||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
 |-
-|ratify||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
+|ratify||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
+|-
+|ratify||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
+|-
+|ratify||Numpy and pygtk2 ||[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
+|-
+|writeup||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
+|-
+|writeup||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
+|-
+|writeup||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
+|-
+|writeup||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
 |-
 |announce||Phase out Buildroot||abadger1999||2009-06-02||https://fedoraproject.org/wiki/Phase_out_buildroot_tag_%28draft%29
 |-
@@ -262,6 +274,8 @@ Status should be one of:
 ! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|filesystem subpackages||s4504kr||2009-08-12||[[PackagingDrafts/CreatingFilesystemSubpackages]] Instead of mandating many smaller -filesystem packages, it is preferred to improve the base system filesystem package to own common directories. Maintainers can still create -filesystem/-common packages as appropriate.
 |-
 |Guidelines for MAN pages||hubbitus||2009-05-12||[[MAN pages which exists in_other places(draft)]] This draft conflicts with the general practice that Fedora packagers should be working to send improvements directly to upstream. Anyone who feels motivated to dig in other distributions for patches or improvements should feel free to do so, but it is not something that the FPC felt should be codified into the guidelines.
 |-
