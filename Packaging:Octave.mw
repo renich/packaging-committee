@@ -169,6 +169,8 @@ octave-java (Octave package named java)
 octave-gsl (Octave package named gsl)
 </pre>
 
+Limitations in the pkg function of octave (pkg.m) means that versioning of octave packages requires that the package version must have a MAJOR.MINOR.MICRO format. Failing to use this format results in octave not recognising binary package components in %prefix/libexec.
+
 === unset TERM ===
 Due to an issue with octave emitting an escape sequence (due to readline library) on startup, you need to unset the TERM variable in the %build and %install sections.
 
