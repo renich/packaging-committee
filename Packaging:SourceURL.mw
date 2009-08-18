@@ -63,18 +63,8 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 </pre>
 
 {{Anchor|WeAreUpstream}}
-== We are Upstream ==
-
-For some packages where we are the upstream authors, for instance, the system-config-* tools, the source rpm that we distribute is the canonical source of the files.  There is no public revision control system or publically released tarball for these programs so there is no tarball to list.  Add a comment like the following to the spec:
-
-<pre>
-# This is a Red Hat maintained package which is specific to
-# our distribution.  Thus the source is only available from
-# within this srpm.
-Source0: system-config-foo-1.0.tar.gz
-</pre>
-
 {{Anchor|Sourceforge}}
+
 == Sourceforge.net ==
 
 For packages hosted on sourceforge, use
