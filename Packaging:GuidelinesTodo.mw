@@ -54,6 +54,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|Drop special provision for when Red Hat is upstream||mether||2009-08-20|| https://fedoraproject.org/wiki/No_more_exception_where_we_are_upstream%28draft%29 FESCo decided to drop this requirement.
+|-
 |Guidelines for Pre-Review||abadger1999|| 2009-05-12 ||[[Pre-review Guidelines (draft)]] Approved by FPC, given to FESCo, not put into guidelines because it is a one-off.
 |-
 |Embedded Desktop Files || spot || 2009-04-14 || [[PackagingDrafts/EmbeddedDesktopFiles]]
