@@ -277,6 +277,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
 |-
+|Prohibit /usr/bin/env in shebang||abadger1999||2009-08-19||[[Script_Interpreters_(draft)]] This was rejected as a MUST, a SHOULD might be acceptable however.
+|-
 |filesystem subpackages||s4504kr||2009-08-12||[[PackagingDrafts/CreatingFilesystemSubpackages]] Instead of mandating many smaller -filesystem packages, it is preferred to improve the base system filesystem package to own common directories. Maintainers can still create -filesystem/-common packages as appropriate.
 |-
 |Guidelines for MAN pages||hubbitus||2009-05-12||[[MAN pages which exists in_other places(draft)]] This draft conflicts with the general practice that Fedora packagers should be working to send improvements directly to upstream. Anyone who feels motivated to dig in other distributions for patches or improvements should feel free to do so, but it is not something that the FPC felt should be codified into the guidelines.
