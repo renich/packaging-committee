@@ -12,6 +12,8 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
+|ratify||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
+|-
 |ratify||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
 |ratify||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
