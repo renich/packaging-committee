@@ -94,8 +94,8 @@ Usually an add-on package will require a startup file, and this should be called
 The following code snippet show how to use macros to determine these at package build time:
 <pre>
 %if %($(pkg-config xemacs) ; echo $?)
-%global xemacs_lispdir %{_datadir}/xemacs/site-packages
-%global xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
+%global xemacs_lispdir %{_datadir}/xemacs/site-packages/lisp
+%global xemacs_startdir %{_datadir}/xemacs/site-packages/lisp/site-start.d
 %else
 %global xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
 %global xemacs_startdir %(pkg-config xemacs --variable sitestartdir)
