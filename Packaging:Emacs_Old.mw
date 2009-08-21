@@ -211,8 +211,8 @@ For convenience, there are two macros at the top of the file which you should cu
 
 %if %($(pkg-config xemacs) ; echo $?)
 %global xemacs_version 21.5
-%global xemacs_lispdir %{_datadir}/xemacs/site-packages
-%global xemacs_startdir %{_datadir}/xemacs/site-packages/site-start.d
+%global xemacs_lispdir %{_datadir}/xemacs/site-packages/lisp
+%global xemacs_startdir %{_datadir}/xemacs/site-packages/lisp/site-start.d
 %else
 %global xemacs_version %(pkg-config xemacs --modversion)
 %global xemacs_lispdir %(pkg-config xemacs --variable sitepkglispdir)
