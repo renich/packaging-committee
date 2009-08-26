@@ -1,7 +1,3 @@
-{{admon/warning|This is a draft document}}
-
-''This document is loosely based on the [[PackagingDrafts/FortranLibraries|Fortran library draft]] and the [[PackagingDrafts/FortranModulesDir|Fortran modules directory guideline]]. It is supposed to replace both of them, due to [https://bugzilla.redhat.com/show_bug.cgi?id=483765 the bug in the Fortran modules directory guidelines].''
-
 == Modules and include files ==
 
 The fortran modules files, ending in .mod are files describing a fortran 90 (and above) module API and ABI. These are not like C header files describing an API, they are compiler dependent and arch dependent, and not easily readable by a human being. They are nevertheless searched for in the includes directories by gfortran (in directories specified with <code>-I</code>).
