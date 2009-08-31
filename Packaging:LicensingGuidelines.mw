@@ -23,6 +23,8 @@ Every Fedora package must contain a <code>License:</code> entry. Maintainers sho
 
 The License: field refers to the licenses of the contents of the '''''binary''''' rpm. When in doubt, ask.
 
+If a source package generates multiple binary packages, the License: field may differ between them if necessary.  This implies that a single spec may have multiple per-subpackage License: tags.  Each of those License: tags must comply with all applicable guidelines.
+
 {{Anchor|ValidLicenseShortNames}}
 === Valid License Short Names ===
 The <code>License:</code> field must be filled with the appropriate license Short License identifier(s) from the "Good License" tables on the [[Licensing|  Fedora Licensing]]  page. If your license does not appear in the tables, it needs to be sent to fedora-legal-list@redhat.com (note that this list is moderated, only members may directly post). If the license is approved, it will be added to the appropriate table.
