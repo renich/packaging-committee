@@ -45,8 +45,8 @@ The '''%filter_provides_in''' macro is used to define the files or directories t
 
 We can filter by regex:
 <pre>
-%filter_provides_in %{perl_vendorarch}/.*\\.so$ 
-%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\\.so$ 
+%filter_provides_in %{perl_vendorarch}/.*\.so$ 
+%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\.so$ 
 </pre>
 
 Or by anything matching, say, a directory:
