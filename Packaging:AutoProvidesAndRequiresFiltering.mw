@@ -29,7 +29,7 @@ As it stands, filtering these auto-generated requires and provides is difficult 
 
 == Usage ==
 
-These filtering macros '''MUST''' only be used with packages which meet the following criteria:
+These filtering macros '''MUST''' only be used with packages which meet one of the following criteria:
 * Noarch packages
 * Architecture specific packages with no binaries in $PATH (e.g. /bin, /usr/bin, /sbin, /sbin) or libexecdir and no system libs in libdir. This includes all of the subpackages generated from the spec file.
 
