@@ -60,7 +60,7 @@ The '''%filter_requires_in''' macro is used to define the files or directories t
 
 === Removing items from the provides stream (post-scan filtering) ===
 
-Post-scan provides filtering is invoked through the '''%filter_from_provides'''.  This macro can be fed PCRE's to filter from the stream of auto-found provides.
+Post-scan provides filtering is invoked through the '''%filter_from_provides'''.  This macro can be fed a sed expression to filter from the stream of auto-found provides.
 
 For example, if we're finding that the auto-prov system is finding an incorrect provide, we can filter it:
 
