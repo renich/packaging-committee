@@ -103,8 +103,8 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 
 <pre>
 # we don't want to provide private Perl extension libs
-%filter_provides_in %{perl_vendorarch}/.*\\.so$ 
-%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\\.so$ 
+%filter_provides_in %{perl_vendorarch}/.*\.so$ 
+%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\.so$ 
 
 # actually set up the filtering
 %filter_setup
