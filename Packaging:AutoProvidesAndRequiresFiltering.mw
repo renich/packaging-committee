@@ -93,7 +93,7 @@ On a x86_64 machine, the pidgin-libnotify provides pidgin-libnotify.so()(64bit),
 To filter this out, we could use:
 
 <pre>
-%filter_provides_in %{_libdir}/purple-2/.*\\.so$
+%filter_provides_in %{_libdir}/purple-2/.*\.so$
 %filter_setup
 </pre>
 
