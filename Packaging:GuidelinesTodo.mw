@@ -12,19 +12,21 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
+|ratify||Use the better source||mether||2009-09-09|| Draft available at https://fedoraproject.org/wiki/PackagingDrafts/Use_Better_Source 
 |-
-|ratify||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
+|writeup||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
 |-
-|ratify||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
+|writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
-|ratify||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
+|writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
 |-
-|ratify||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
+|writeup||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
 |-
-|ratify||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
+|writeup||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
 |-
-|ratify||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
+|writeup||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
+|-
+|writeup||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
 |-
 |writeup||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
 |-
@@ -278,6 +280,8 @@ Status should be one of:
 ! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|Games||mether||2009-09-09|| https://fedoraproject.org/w/index.php?title=SIGs/Games/Packaging is not a set of guidelines, just strong recommendations from the Games SIG. As is, it is not appropriate as Guidelines. If the Games SIG wishes to make them required guidelines, they can resubmit them for inclusion.
 |-
 |Prohibit /usr/bin/env in shebang||abadger1999||2009-08-19||[[Script_Interpreters_(draft)]] This was rejected as a MUST, a SHOULD might be acceptable however.
 |-
