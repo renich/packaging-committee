@@ -1,7 +1,3 @@
-= How to package R modules =
-
-
-
 == What is R? ==
 The definition from [http://www.r-project.org/ The R-Project website]  says that R is:
 
@@ -19,6 +15,8 @@ If you are looking for more information on R, you can go to:
 If you are interested in packaging R modules, or if you are looking for R libraries, you should check here for upstream sources:
 * [http://www.bioconductor.org/ The bioconductor website] 
 * [http://cran.r-project.org/ The CRAN website] 
+* [http://r-forge.r-project.org/ The R-forge from the R-Project website]
+* [http://www.rforge.net/ The RForge website]
 
 == Spec Templates for R packages ==
 
@@ -167,6 +165,10 @@ rm -rf $RPM_BUILD_ROOT
 * Noarch packages set <code>BuildArch: noarch</code>
 * Noarch packages install into <code>%{_datadir}/R/library/%{packname}</code>, arch-specific packages install into <code>%{_libdir}/R/library/%{packname}</code>
 
+=== R2spec ===
+R2spec is an excellent little tool to assist in creating Fedora-compliant packages for R libraries. Using it as a starting point is recommended (but certainly not mandated).
+More information here : https://fedorahosted.org/r2spec/
+
 == R packaging tips ==
 
 === Naming of R packages ===
@@ -177,6 +179,17 @@ Packages of R modules (thus they rely on R as a parent) have their own naming sc
 R-mAr (R module named mAr)
 R-RScaLAPACK (R module named RScaLAPACK)
 R-waveslim (R module named waveslim)
+</pre>
+
+=== R version ===
+Many R packages contain '-' in their version. Usually, the versioning used is a sequence of at least two (and usually three) non-negative integers separated by single '.' or '-' characters.
+
+To be consistent with the versioning system used in Fedora, you should simply replace dashes with dots.
+
+Example:
+<pre>
+Upstream tarball: Rfoo-0.5-8.tar.gz
+Fedora Version: 0.5.8
 </pre>
 
 === Empty %build section ===
@@ -223,5 +236,13 @@ Note that frequently, R packages have circular dependency loops when running <co
 The <code>R CMD INSTALL</code> operation will install all of the files, including documentation files. The latex, doc, html, man, NEWS, and DESCRIPTION files/directories need to be marked as <code>%doc</code>.
 Note that other files, such as CONTENTS, INDEX, NAMESPACE, and help/ are not <code>%doc</code>, since proper R functionality depends on their presence. Be careful not to duplicate <code>%doc</code> files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
 
+==== R documentation ====
+R documentation is written in Tex. rpmlint sometimes complains that these Tex files are not utf-8 files, but the encoding is normally specified in the file when needed, so this error is safe to ignore (and you should not try to re-encode the files).
+
 === Optimization flags ===
 R packages inherit their optimization flags from the main R package, which stores them in <code>%{_libdir}/R/etc/Makeconf</code>. The design of R is such that all R addon library modules use the same optimization flags that the main R package was built with. Accordingly, this is why R addon packages do not pass <code>$RPM_OPT_FLAGS</code>. Also, there is no simple way to pass special optimization flags to <code>R CMD INSTALL</code>.
+
+=== R headers ===
+R packages usually expect to find their header files in %{_libdir}/R/library/*/. rpmlint will complain that these files are misplaced, but this is safe to ignore.
+
+You should still separate these header files into a -devel subpackage.
