@@ -190,7 +190,9 @@ The manual for %{name}.
 %setup -q
 
 
-find -name '*.jar' -o -name '*.class' -exec rm -f '{}' \;
+find -name '*.class' -exec rm -f '{}' \;
+find -name '*.jar' -exec rm -f '{}' \;
+
 
 
 %build
