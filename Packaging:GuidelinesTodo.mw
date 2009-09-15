@@ -24,7 +24,7 @@ Status should be one of:
 |-
 |writeup||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
 |-
-|writeup||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
+|announce||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
 |-
 |announce||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
 |-
