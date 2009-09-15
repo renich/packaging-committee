@@ -1030,7 +1030,12 @@ Guidelines for Emacs/X-Emacs packages: [[Packaging:Emacs]]
 === Fonts ===
 Guidelines for font packages: [[Packaging:FontsPolicy]] 
 
+{{Anchor|FortranGuidelines}}
+=== Fortran ===
+Guidelines for Fortran packages: [[Packaging:Fortran]]
+
 {{Anchor|GlobusGuidelines}}
+
 === Globus Toolkit ===
 Guidelines for packaging pieces of the Globus Toolkit [[Packaging:Globus]]
 
