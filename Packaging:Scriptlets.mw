@@ -164,24 +164,8 @@ fi
 These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time.  The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
 
 {{Anchor|scrollkeeper}}
-
 == Scrollkeeper ==
-Gnome and KDE use the scrollkeeper cataloging system to keep track of documentation installed on the system.  Scrollkeeper allows the help system to sort and search documentation metadata stored in .omf files.  When you add documentation in these systems you need to make scrollkeeper aware that the documentation has been changed.
-
-Note that we ''''''BuildRequires scrollkeeper as most Makefile's are setup to install the necessary scrollkeeper files only if scrollkeeper is present at install time.
-<pre>
-BuildRequires:  scrollkeeper
-Requires(post): scrollkeeper
-Requires(postun): scrollkeeper
-...
-%post
-scrollkeeper-update -q -o %{_datadir}/omf/%{name} || :
-
-%postun
-scrollkeeper-update -q || :
-</pre>
-These two scriptlets tell scrollkeeper to update its indexes to account for the new scrollkeeper files.
-
+In all current Fedora, rarian has replaced scrollkeeper.  There is no scriptlet needed for rarian.  For instructions on what to do in EPEL releases, see [[Packaging:EPEL#Scrollkeeper]]
 
 {{Anchor|desktopdb}}
 == desktop-database ==
