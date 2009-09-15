@@ -49,6 +49,11 @@ Status should be one of:
 |announce||Globus||ellert||2009-05-12||[[PackagingDrafts/Globus]] Draft packaging guidelines for packages from the Globus Toolkit.
 |}
 
+== Other TODO ==
+Emailed Jussi Lehtola about the required changes to packages listed which are still listed here: [[PackagingDrafts/Fortran]]
+
+
+
 {{:PackagingDrafts/DraftsTodo}}
 
 == Resolved items ==
