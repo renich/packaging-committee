@@ -32,7 +32,7 @@ Status should be one of:
 |-
 |writeup||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
 |-
-|writeup||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
+|announce||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
 |-
 |writeup||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
 |-
