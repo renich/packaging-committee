@@ -246,3 +246,5 @@ R packages inherit their optimization flags from the main R package, which store
 R packages usually expect to find their header files in %{_libdir}/R/library/*/. rpmlint will complain that these files are misplaced, but this is safe to ignore.
 
 You should still separate these header files into a -devel subpackage.
+
+[[Category:Packaging guidelines]]
