@@ -12,7 +12,7 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|writeup||Use the better source||mether||2009-09-09|| Draft available at https://fedoraproject.org/wiki/PackagingDrafts/Use_Better_Source 
+|announce||Use the better source||mether||2009-09-09|| Draft available at https://fedoraproject.org/wiki/PackagingDrafts/Use_Better_Source 
 |-
 |writeup||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
 |-
@@ -20,9 +20,9 @@ Status should be one of:
 |-
 |writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
 |-
-|writeup||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
+|announce||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
 |-
-|writeup||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
+|announce||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
 |-
 |announce||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
 |-
