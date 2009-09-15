@@ -26,7 +26,7 @@ Status should be one of:
 |-
 |writeup||Drop Scrollkeeper Scriptlets||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/DropScrollkeeperUpdate]]
 |-
-|writeup||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
+|announce||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
 |-
 |announce||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
 |-
