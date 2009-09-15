@@ -14,7 +14,7 @@ Status should be one of:
 |-
 |announce||Use the better source||mether||2009-09-09|| Draft available at https://fedoraproject.org/wiki/PackagingDrafts/Use_Better_Source 
 |-
-|writeup||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
+|announce||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
 |-
 |writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
