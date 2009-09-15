@@ -34,7 +34,7 @@ Status should be one of:
 |-
 |announce||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
 |-
-|writeup||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
+|announce||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
 |-
 |announce||Phase out Buildroot||abadger1999||2009-06-02||https://fedoraproject.org/wiki/Phase_out_buildroot_tag_%28draft%29
 |-
