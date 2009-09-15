@@ -484,11 +484,9 @@ Packages which explicitly need to link against the static version must <code>Bui
 {{Anchor|SystemLibraryDuplication}}
 == Duplication of system libraries ==
 
-For several reasons, a package should not include or build against a local copy of a library that exists on a system. The package should be patched to use the system libraries.
-
-This prevents old bugs and security holes from living on after the core system libraries have been fixed.
-
+A package should not include or build against a local copy of a library that exists on a system. The package should be patched to use the system libraries.  This prevents old bugs and security holes from living on after the core system libraries have been fixed.  More rationale for this is on the [[Packaging:No Bundled Libraries|No Bundled Libraries]] page.
 {{Anchor|Rpath}}
+
 == Beware of Rpath ==
 Sometimes, code will hardcode specific library paths when linking binaries (using the -rpath or -R flag). This is commonly referred to as an rpath, and in Fedora it is forbidden. Normally, the dynamic linker and loader (ld.so) resolve the executable's dependencies on shared libraries and load what is required. However, when -rpath or -R is used, the location information is then hardcoded into the binary and is examined by ld.so in the beginning of the execution. Since the Linux dynamic linker is usually smarter than a hardcoded path, we do not permit the use of rpath in Fedora.
 
