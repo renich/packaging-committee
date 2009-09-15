@@ -1,9 +1,4 @@
-<!-- page was renamed from PackagingDrafts/Java
--->
-= Java Packaging Guidelines =
 These guidelines are laid out in order of relevance to packaging.
-
-
 
 == Introduction ==
 
@@ -395,3 +390,5 @@ Use <code>sed</code> to remove <code>class-path</code> elements in <code>MANIFES
 sed -i '/class-path/I d' META-INF/MANIFEST.MF
 </pre>
 '''Will this preserve the line ending as the [http://java.sun.com/docs/books/tutorial/deployment/jar/downman.html this page]  says it must?'''
+
+[[Category:Packaging guidelines]]
