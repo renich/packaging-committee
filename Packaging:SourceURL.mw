@@ -13,6 +13,8 @@ Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 Source0: http://ftp.gnome.org/pub/GNOME/sources/gnome-common/2.12/gnome-common-2.12.0.tar.bz2
 </pre>
 
+{{admon/tip|Smallest Compressed Archive|If the upstream source archive is available in multiple compressed formats that our tools can decompress it's best to use the one that is smallest in size. This ensures the smallest source rpm to save space on the mirrors and downloads of source RPM packages.}}
+
 There are several cases where upstream is not providing the source to you in an upstream tarball.  In these cases you must document how to generate the tarball used in the rpm either through a spec file comment or a script included as a separate SourceX:.
 
 Here are some specific examples:
@@ -86,4 +88,4 @@ When upstream has URLs for the download that do not end with the tarball name, r
   # http://dev.mysql.com/downloads/mysql/5.1.html
   Source0: mysql-5.1.31.tar.gz
 ----
-[[Category:Extras]]
+[[Category:Packaging guidelines]]
