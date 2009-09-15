@@ -28,7 +28,7 @@ Status should be one of:
 |-
 |writeup||Numpy and pygtk2||[[User:spot|spot]]||2009-08-12|| [[PackagingDrafts/PythonNumpy]]
 |-
-|writeup||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
+|announce||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
 |-
 |writeup||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
 |-
