@@ -598,7 +598,7 @@ desktop-file-install                                    \
 
 <pre>
 desktop-file-install                                    \
---add-category="Multimedia"                             \
+--add-category="AudioVideo"                             \
 --delete-original                                       \
 --dir=%{buildroot}%{_datadir}/applications              \
 %{buildroot}/%{_datadir}/applnk/Multimedia/foo.desktop
