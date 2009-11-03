@@ -30,6 +30,14 @@ There are various legal concerns to consider when packaging for Fedora.
 
 You should review [[Licensing:Main]]  and the [[Packaging:LicensingGuidelines]]  to ensure that your package is licensed appropriately.
 
+
+{{Anchor|External Bits}}
+=== Packages which are not useful without external bits ===
+
+Some software is not functional or useful without the presence of external code dependencies in the runtime operating system environment. When those external code dependencies are non-free, legally unacceptable, or binary-only (with the exception of permissible firmware), then the dependent software is not acceptable for inclusion in Fedora. If the code dependencies are acceptable for Fedora, then they should be packaged and included in Fedora as a pre-requisite for inclusion of the dependent software. Software which downloads code bundles from the internet in order to be functional or useful is not acceptable for inclusion in Fedora (regardless of whether the downloaded code would be acceptable to be packaged in Fedora as a proper dependency).
+
+This also means that packages which are not functional or useful without code or packages from third-party sources are not acceptable for inclusion in Fedora. 
+
 {{Anchor|SourceRequirement}}
 
 == No inclusion of pre-built binaries or libraries ==
