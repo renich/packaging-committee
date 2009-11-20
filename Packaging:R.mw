@@ -32,14 +32,14 @@ Name:             R-%{packname}
 Version:          1.6.6
 Release:          1%{?dist}
 Source0:          ftp://cran.r-project.org/pub/R/contrib/main/%{packname}_%{version}-%{packrel}.tar.gz
-License:          GPL
+License:          GPLv2+
 URL:              http://cran.r-project.org/src/contrib
 Group:            Applications/Engineering
 Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
 BuildRoot:        %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Requires(post):   R
-Requires(postun): R
+Requires(post):   R-core
+Requires(postun): R-core
 
 %description
 R Interface to foo, enables bar!
@@ -62,22 +62,13 @@ rm -rf $RPM_BUILD_ROOT%{_libdir}/R/library/R.css
 %clean
 rm -rf $RPM_BUILD_ROOT
 
-%post
-%{_R_make_search_index}
-
-%postun
-%{_R_make_search_index}
-
 %files
 %defattr(-, root, root, -)
 %dir %{_libdir}/R/library/%{packname}
-%doc %{_libdir}/R/library/%{packname}/latex
 %doc %{_libdir}/R/library/%{packname}/doc
 %doc %{_libdir}/R/library/%{packname}/html
-%doc %{_libdir}/R/library/%{packname}/man
 %doc %{_libdir}/R/library/%{packname}/DESCRIPTION
 %doc %{_libdir}/R/library/%{packname}/NEWS
-%{_libdir}/R/library/%{packname}/CONTENTS
 %{_libdir}/R/library/%{packname}/INDEX
 %{_libdir}/R/library/%{packname}/NAMESPACE
 %{_libdir}/R/library/%{packname}/Meta
@@ -100,16 +91,16 @@ Name:             R-%{packname}
 Version:          1.6.6
 Release:          1%{?dist}
 Source0:          ftp://cran.r-project.org/pub/R/contrib/main/%{packname}_%{version}-%{packrel}.tar.gz
-License:          GPL
+License:          GPLv2+
 URL:              http://cran.r-project.org/src/contrib
 Group:            Applications/Engineering
 Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
 BuildRoot:        %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:        noarch
-Requires(post):   R
-Requires(postun): R
-Requires:         R
+Requires(post):   R-core
+Requires(postun): R-core
+Requires:         R-core
 
 %description
 R Interface to foo, enables bar!
@@ -132,22 +123,13 @@ rm -rf $RPM_BUILD_ROOT%{_datadir}/R/library/R.css
 %clean
 rm -rf $RPM_BUILD_ROOT
 
-%post
-%{_R_make_search_index}
-
-%postun
-%{_R_make_search_index}
-
 %files
 %defattr(-, root, root, -)
 %dir %{_datadir}/R/library/%{packname}
-%doc %{_datadir}/R/library/%{packname}/latex
 %doc %{_datadir}/R/library/%{packname}/doc
 %doc %{_datadir}/R/library/%{packname}/html
-%doc %{_datadir}/R/library/%{packname}/man
 %doc %{_datadir}/R/library/%{packname}/DESCRIPTION
 %doc %{_datadir}/R/library/%{packname}/NEWS
-%{_datadir}/R/library/%{packname}/CONTENTS
 %{_datadir}/R/library/%{packname}/INDEX
 %{_datadir}/R/library/%{packname}/NAMESPACE
 %{_datadir}/R/library/%{packname}/Meta
@@ -201,18 +183,6 @@ Instead of calling make install, to install the R addon components, you need to 
 === Deleting the R.css file ===
 Most R addon modules generate a new R.css file, but it would conflict with the master R.css file, included in the main R package. You must delete this file, and do not include it in your package.
 
-=== Generating the search index.txt ===
-R keeps a master index.txt, as a search index of which R libraries are installed on the system. This provides the source for the R html help interface that is accessible through the ''help.start()'' command. This index is always located at <code>/usr/share/doc/R-%{version}/html/search/index.txt</code>. All R packages need to update the search index.txt in %post and %postun. The R package provides a macro to make this simple: <code>%{_R_make_search_index}</code>. Simply put this macro in %post and %postun in your R package, and it will update the search index.txt to include arch-specific and noarch R libraries upon install and uninstall. This is demonstrated in the spec templates.
-
-NOTE: R packages will throw the following warning from rpmlint:
-<pre>
-W: R-widgetTools one-line-command-in-%post
-/usr/lib/rpm/R-make-search-index.sh
-</pre>
-
-Normally, this would be resolved by running <code>%post -p foo</code>, but this will not work with our script.
-Just ignore this warning.
-
 === Cleaning the R directory of binaries ===
 It is important to clean the R directory of binary files (*.o *.so) before running R CMD CHECK. Otherwise, the CHECK command will throw a warning about finding binaries in the source dir. This is accomplished by running (in %install):
 
@@ -233,8 +203,8 @@ Most (if not all) R addon modules come with a built-in check. This can be trigge
 Note that frequently, R packages have circular dependency loops when running <code>R CMD check</code>. If you hit such a case, you can comment out the check to break the dependency loop, and leave a comment explaining the circular dependency problem.
 
 === Documentation files ===
-The <code>R CMD INSTALL</code> operation will install all of the files, including documentation files. The latex, doc, html, man, NEWS, and DESCRIPTION files/directories need to be marked as <code>%doc</code>.
-Note that other files, such as CONTENTS, INDEX, NAMESPACE, and help/ are not <code>%doc</code>, since proper R functionality depends on their presence. Be careful not to duplicate <code>%doc</code> files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
+The <code>R CMD INSTALL</code> operation will install all of the files, including documentation files. The doc, html, NEWS, and DESCRIPTION files/directories need to be marked as <code>%doc</code>.
+Note that other files, such as INDEX, NAMESPACE, and help/ are not <code>%doc</code>, since proper R functionality depends on their presence. Be careful not to duplicate <code>%doc</code> files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
 
 ==== R documentation ====
 R documentation is written in Tex. rpmlint sometimes complains that these Tex files are not utf-8 files, but the encoding is normally specified in the file when needed, so this error is safe to ignore (and you should not try to re-encode the files).
