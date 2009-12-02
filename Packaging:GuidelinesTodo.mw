@@ -48,9 +48,15 @@ Status should be one of:
 |-
 |announce||Globus||ellert||2009-05-12||[[PackagingDrafts/Globus]] Draft packaging guidelines for packages from the Globus Toolkit.
 |-
-|ratify||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
+|writeup||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
 |-
-|ratify||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
+|writeup||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
+|- 
+|ratify||RPM handling of pkgconfig requires|| ajax, abadger1999 || 2009-12-02 || [[PackagingDrafts/PkgconfigAutoRequires|pkgconfig autorequires]] 
+|-
+|ratify||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
+|-
+|ratify||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
 |}
 
 == Other TODO ==
@@ -289,6 +295,8 @@ Emailed Jussi Lehtola about the required changes to packages listed which are st
 ! Rejected Items
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Task Name||Owner||Resolution Date||Notes
+|-
+|man-pages guidelines||[[User:Varekova|varekova]]||2009-12-02||[[User:Varekova/man-pages/missing-man-pages]] This was similar to the Guidelines for Man pages, rejected on 2009-05-12. This draft conflicts with the general practice that Fedora packagers should be working to send improvements directly to upstream. Anyone who feels motivated to dig in other distributions for patches or improvements should feel free to do so, but it is not something that the FPC felt should be codified into the guidelines. However, it was added that if FESCo decided to take a stance around man page requirements in packages, the FPC would be willing to revisit the guideline aspect in the future.
 |-
 |Games||mether||2009-09-09|| https://fedoraproject.org/w/index.php?title=SIGs/Games/Packaging is not a set of guidelines, just strong recommendations from the Games SIG. As is, it is not appropriate as Guidelines. If the Games SIG wishes to make them required guidelines, they can resubmit them for inclusion.
 |-
