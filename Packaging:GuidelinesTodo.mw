@@ -16,10 +16,6 @@ Status should be one of:
 |-
 |announce||Fortran||[[User:jussilehtola|Jussi Lehtola]]||2009-08-19||[[PackagingDrafts/Fortran]]
 |-
-|writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
-|-
-|writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
-|-
 |announce||Correct ant sample spec||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/JavaAntSampleSpec]]
 |-
 |announce||Update R guidelines||[[User:pingou|pingou]]||2009-08-12|| [[ProposalUpdateRGuidelines]]
@@ -30,8 +26,6 @@ Status should be one of:
 |-
 |announce||dos2unix||atorkhov|| 2009-07-28||[[PackagingDrafts/Dos2unix]]
 |-
-|writeup||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
-|-
 |announce||Explanation of no bundled libraries||abadger1999||2009-07-28||[[No_Bundled_Libraries]]
 |-
 |announce||pre-built binaries||oget||2009-07-28||[[PackagingDrafts/Removal_of_pre-built_binaries]]
@@ -40,23 +34,29 @@ Status should be one of:
 |-
 |announce||Common Package Names||abadger1999||2009-04-14||[[Common package names packaging guideline draft]]
 |-
-|writeup||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
-|-
 |announce||WordPress plugins||[[User:Ianweller|Ian Weller]]||2009-04-14||[[User:Ianweller/WordPress plugin packaging guidelines (draft)]]
 |-
-|writeup||GConf scriptlets||abadger1999||2009-05-12||[[GConf Scriptlets (draft)]] Improve GConf scriplet handling.
-|-
 |announce||Globus||ellert||2009-05-12||[[PackagingDrafts/Globus]] Draft packaging guidelines for packages from the Globus Toolkit.
+|-
+|announce||RPM handling of pkgconfig requires|| ajax, abadger1999 || 2009-12-02 || [[PackagingDrafts/PkgconfigAutoRequires|pkgconfig autorequires]] 
+|-
+|writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
+|-
+|writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
+|-
+|writeup||Filtering auto-provides||cweyl||2009-07-28||[[PackagingDrafts/AutoProvidesAndRequiresFiltering]]
+|-
+|writeup||Using Alternatives||[[User:Rathann|rathann]]||2009-04-14||[[PackagingDrafts/UsingAlternatives]]
+|-
+|writeup||GConf scriptlets||abadger1999||2009-05-12||[[GConf Scriptlets (draft)]] Improve GConf scriplet handling.
 |-
 |writeup||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
 |-
 |writeup||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
 |- 
-|ratify||RPM handling of pkgconfig requires|| ajax, abadger1999 || 2009-12-02 || [[PackagingDrafts/PkgconfigAutoRequires|pkgconfig autorequires]] 
+|writeup||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
 |-
-|ratify||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
-|-
-|ratify||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
+|writeup||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
 |}
 
 == Other TODO ==
