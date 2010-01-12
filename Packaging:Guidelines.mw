@@ -444,9 +444,12 @@ A good rule of thumb is if the file is used for development and not needed for t
 {{Anchor|PkgconfigFiles}}
 === Pkgconfig Files ===
 The placement of pkgconfig(.pc) files depends on their usecase. Since they are almost always used for development purposes, they should be placed in a -devel package.
-A reasonable exception is when the main package itself is a development tool not installed in a user runtime, e.g. gcc or gdb. Packages containing pkgconfig(.pc) files must <code>Requires: pkgconfig</code> (for directory ownership and usability). 
+A reasonable exception is when the main package itself is a development tool not installed in a user runtime, e.g. gcc or gdb.
+
+{{admon/note|EPEL difference|rpm in Fedora automatically detects dependencies on pkgconfig and between pkgconfig files.  rpm in EPEL5 and below do not have this ability and should follow the [[EPEL/GuidelinesAndPolicies#Distribution_specific_guidelines|EPEL Guidelines]].}}
 
 {{Anchor|RequiringBasePackage}}
+
 == Requiring Base Package ==
 Devel packages must require the base package using a fully versioned dependency: <code>Requires: %{name} = %{version}-%{release}</code>.
 Usually, subpackages other than -devel should also require the base package using a fully versioned dependency.
