@@ -40,6 +40,8 @@ Status should be one of:
 |-
 |announce||RPM handling of pkgconfig requires|| ajax, abadger1999 || 2009-12-02 || [[PackagingDrafts/PkgconfigAutoRequires|pkgconfig autorequires]] 
 |-
+|announce||Man pages|| FESCo, varekova|| ||[https://fedorahosted.org/fesco/ticket/291|FESCo ticket] [[Packaging:Guidelines#Man_pages Guideline]]
+|-
 |writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
 |writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
