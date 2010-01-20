@@ -1025,7 +1025,11 @@ Pros:
 Cons:
 * Absolute symlinks may break when used with chroots.
 
+== Man pages ==
+Man pages are the traditional method of getting help on a unix system.  Packages should contain man pages for all binaries/scripts.  If it doesn't, work with upstream to add them.  Sometimes, other distributions (notably Debian), have man pages for programs.  You can use those as a starting point.
+
 {{Anchor|ApplicationSpecificGuidelines}}
+
 == Application Specific Guidelines ==
 
 Some applications have specific guidelines written for them, located on their own pages in the Packaging: Namespace.
