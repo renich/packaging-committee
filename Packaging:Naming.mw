@@ -273,6 +273,7 @@ The exception to this is for perl module packaging. The CPAN Group and Type shou
 
 == Renaming/replacing existing packages ==
 
+{{admon/note|FESCo Policy|FESCo has a [[Package_Renaming_Process#Re-review_required package renaming policy]] that should be followed when renaming an existing package.}}
 In the event that it becomes necessary to rename or replace an existing package, the new package should make the change transparent to end users to the extent applicable.
 
 If a package is being renamed without any functional changes, or is a compatible enough replacement to an existing package (where "enough" means that it includes only changes of magnitude that are commonly found in version upgrade changes), provide clean upgrade paths and compatibility with:
@@ -302,6 +303,7 @@ If there is no standard naming for a package or other long term naming compatibi
 For packages that are not usually pulled in by using the package name as the dependency such as library only packages (which are pulled in through library soname depenencies), there's usually no need to add the Provides.  Note however that the -devel subpackages of lib packages are pulled in as build dependencies using the package name, so adding the Provides is often appropriate there.
 
 {{Anchor|DocumentationSubPackages}}
+
 == Documentation SubPackages ==
 Large documentation files should go in a subpackage. This subpackage must be named with the format: <code>%{name}-doc</code> .
 The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity.
