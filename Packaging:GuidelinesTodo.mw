@@ -59,6 +59,10 @@ Status should be one of:
 |writeup||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
 |-
 |writeup||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
+|-
+|ratify||SRPM Buildtime macros||abadger1999||2010-02-03||[[SRPM_Buildtime_macros]]
+|-
+|ratify||Emphasize correct SF.net SourceURL||[[User:till]]||2010-02-03||[[PackagingDrafts/SourceURL_sourceforge_downloads_admonition]]
 |}
 
 == Other TODO ==
