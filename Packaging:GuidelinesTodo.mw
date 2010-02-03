@@ -63,6 +63,8 @@ Status should be one of:
 |ratify||SRPM Buildtime macros||abadger1999||2010-02-03||[[SRPM_Buildtime_macros]]
 |-
 |ratify||Emphasize correct SF.net SourceURL||[[User:till]]||2010-02-03||[[PackagingDrafts/SourceURL_sourceforge_downloads_admonition]]
+|-
+|ratify||Python guideline update||abadger1999||2010-02-03 (vote taken on mailing list)|| https://fedoraproject.org/wiki/PackagingDrafts/Python3
 |}
 
 == Other TODO ==
