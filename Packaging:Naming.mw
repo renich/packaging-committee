@@ -416,7 +416,34 @@ python-tpg (python module named tpg)
 
 There is an exception to this rule. If the upstream source has "py" (or "Py") in its name, you can use that name for the package. So, for example, pygtk is acceptable.
 
+{{Anchor|Python3}}
+== Addon Packages (python3 modules) ==
+
+An rpm with a <code>python</code> prefix or suffix means a python2 rpm so we need a different prefix to denote python3 packages.  For this, we use <code>python3</code>.  We have two constraints that the python2 packages don't operate under:
+
+<ol>
+<li> We need to be clear about these modules being for python3 so we don't have an exception for packages that already have "py" in their names like python2 modules.</li>
+<li> Consumers of the packages need to be able to find them even if they don't know whether they're using the python2 or python3 version.</li>
+</ol>
+
+So all python3 modules '''MUST''' have python3 in their name.  Other than that, the module must be in the same format as the python2 package.  Some examples:
+{|
+! Fedora python 2 package !! Upstream name !! Proposed python 3 package name
+|-
+| python-lxml             || lxml          || python3-lxml
+|-
+| pygtk2                  || pygtk         || python3-pygtk
+|-
+| gstreamer-python        || gst-python    || gstreamer-python3
+|-
+| gnome-python2           || gnome-python  || gnome-python3
+|-
+| rpm-python              || (part of rpm) || rpm-python3
+|}
+
+
 {{Anchor|AddonR}}
+
 == Addon Packages (R modules) ==
 Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of <code>R-$NAME</code>. When in doubt, use the name of the module that you type to import it in R.
 
