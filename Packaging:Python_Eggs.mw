@@ -1,8 +1,6 @@
 = Python Eggs =
 
-Python packages have started to use setuptools in their package build scripts.  Packages which do this provide extra metadata about the package in the form of eggs.  This document explains how to package eggs.
-
-
+Python packages provide extra metadata about the package in the form of eggs.  This document explains how to package eggs.
 
 == Why Eggs ==
 Eggs have several uses including:
@@ -12,14 +10,7 @@ Eggs have several uses including:
 <li>Giving us a way to support multiple versions of a python module for compat libraries.
 </ol>
 
-== What are Eggs ==
-Eggs can be placed on disk in several formats:
-* As a module and a file with a .egg-info extension that contains the metadata.  Created by distutils in Fedora 9's python2.5.
-* As a module and a directory with a .egg-info extension that contains the metadata.  Created using the most common invocation of setup.py in our examples below.
-* As a directory with a .egg extension that contains the module and egg metadata.  Created when we use easy_install -m to allow installing multiple versions of a module.
-* As a single zip file with a .egg extension that contains the module and the egg metadata.
-
-In Fedora Packages, these will be installed to %{python_sitelib} or %{python_sitearch} directories.
+The egg metatada can be used at runtime so it cannot be replaced with the rpm database which is only useful at installtime or by tools specifically for Fedora.
 
 {{Anchor|WhenEggs}}
 == When to Provide Eggs ==
