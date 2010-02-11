@@ -454,8 +454,6 @@ See [http://lists.fedoraproject.org/pipermail/devel/2010-January/129217.html thi
 
 == Packaging eggs and setuptools concerns ==
 
-{{admon/note||To be moved from the [Packaging:Python/Eggs#What_are_eggs] page}}
-
 Eggs can mean several different things because they can be placed on disk in several formats:
 
 * A module and a file with a .egg-info extension that contains the metadata.  Created by distutils in Fedora 9 and above.
