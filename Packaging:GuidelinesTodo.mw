@@ -1,6 +1,3 @@
-<!-- page was renamed from PackagingGuidelinesTodo
--->
-
 == Action Items ==
 Status should be one of:
 * ratify -- Change needs be presented to FESCo for objections.
@@ -345,4 +342,4 @@ Emailed Jussi Lehtola about the required changes to packages listed which are st
 |Register VirtualProvides  ||PatriceDumas||failed vote||["PackagingDrafts/ProvidesList"]  idea is sound, but should be automatically generated.
 |}
 ----
-[[Category:Extras]]
+[[Category: Packaging guidelines]]
