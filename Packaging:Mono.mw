@@ -1,24 +1,3 @@
-<pre>#!html
-<style>
-.removal {
-
-color: #c00;
-text-decoration: line-through;
-}
-.addition {
-
-color: #0c0;
-}
-.justification {
-
-color: #00c;
-text-decoration: none;
-font-weight: bolder;
-}
-</style>
-</pre>
-
-= Mono Packaging =
 '''Revision:''' 0.3<BR>
 '''Last Revised:''' Monday Aug 27, 2007<BR>
 
@@ -142,3 +121,5 @@ Packagers should avoid redefining _libdir in their spec file.  Redefinition of t
 === Defining target ===
 
 Was done for a brief period when we attempted to package mono apps as noarch.  It was not necessary then (the actual fix was to stop using AC_CANONICAL_* in the configure.ac file) and it is definitely not needed now that we are no longer building noarch mono packages.
+
+[[Category:Packaging guidelines]]
