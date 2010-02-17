@@ -246,3 +246,5 @@ OSGi bundles contain metadata just like RPMs do.  This metadata can be used to a
 
 === rpmstubby ===
 <code>rpmstubby</code> is a small project that is part of the [http://eclipse.org/linuxtools linuxdistros project]  at eclipse.org.  Its aim is to make packaging Eclipse plugins as RPMs extremely simple.  It is still in its infancy, but specfiles for packages like <code>eclipse-mylyn</code> were originally stubbed out using it.  It is hoped that it can soon be provided as a tool to Fedora packagers.  Help is always welcome on the project and it can be checked out of svn here:  <code>svn://anonymous@dev.eclipse.org/svnroot/technology/org.eclipse.linuxtools/rpmstubby/trunk</code>.
+
+[[Category:Packaging guidelines]]
