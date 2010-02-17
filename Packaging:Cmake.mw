@@ -58,3 +58,5 @@ Nevertheless, RPATH issues might arise when cmake was used improperly. E.g. inst
 '''NOTE''': cmake has good documentation in two places:
 * http://www.cmake.org/HTML/Documentation.html
 * http://www.cmake.org/Wiki/CMake
+
+[[Category:Packaging guidelines]]
