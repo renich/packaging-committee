@@ -55,3 +55,5 @@ BuildArch:      noarch
 %attr(-,root,root) %{_libdir}/gcj/%{name}/foo-x.y.z.jar.*
 %endif
 </pre>  Note that the path has been stripped and <code>.*</code> has been appended.
+
+[[Category: Packaging guidelines]]
