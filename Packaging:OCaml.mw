@@ -1,7 +1,3 @@
-<!-- page was renamed from PackagingDrafts/OCaml
--->
-= OCaml Packaging Guidelines =
-
 This document seeks to document the conventions and customs surrounding the proper packaging of ocaml modules in Fedora.  It does not intend to cover all situations, but to codify those practices which have served the Fedora ocaml community well.
 
 
@@ -157,4 +153,6 @@ OCaml scripts do not need to be changed (unless resolving the security issue req
 
 = Footnotes =
 
-[[FootNote]
+[[FootNote]]
+
+[[Category:Packaging guidelines]]
