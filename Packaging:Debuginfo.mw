@@ -45,3 +45,5 @@ It is normal for noarch package builds to not produce a debuginfo package.  If i
 * http://mirrors.kernel.org/fedora/extras/development/i386/debug/?C=S;O=A
 * [[StackTraces]]
 * rpmlint >= 0.77
+
+[[Category:Packaging guidelines]]
