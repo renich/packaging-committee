@@ -92,3 +92,5 @@ With the subrelease scheme as documented above, it is very obvious from which JP
 * Fedora Java packages (which have a relationship to JPackage packages) must follow the subrelease versioning as defined in this document. 
 * No other packages fall under this policy (at this time).
 * Packagers of Fedora Java packages need to explicitly agree to this policy during package review.
+
+[[Category:Packaging guidelines]]
