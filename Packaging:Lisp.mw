@@ -132,3 +132,5 @@ All implementations should be modified to load common-lisp-controller's %{_sysco
 = Further reading =
 
 See http://www.cliki.net/common-lisp-controller and http://common-lisp.net/project/asdf/  for more details on common-lisp-controller and asdf.
+
+[[Category:Packaging guidelines]]
