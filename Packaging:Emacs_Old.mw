@@ -415,3 +415,5 @@ rm -rf $RPM_BUILD_ROOT
 
 %changelog
 </pre>
+
+[[Category:Packaging guidelines]]
