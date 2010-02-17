@@ -392,3 +392,4 @@ sed -i '/class-path/I d' META-INF/MANIFEST.MF
 '''Will this preserve the line ending as the [http://java.sun.com/docs/books/tutorial/deployment/jar/downman.html this page]  says it must?'''
 
 [[Category:Packaging guidelines]]
+[[Category:Java]]
