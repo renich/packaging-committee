@@ -164,5 +164,4 @@ A: RPMForge has a set of standard dist tags that they use. Specifically:
 </pre>
 RPMForge precedes the distribution value with a numeric value, designed to assist in upgrades between versions of Red Hat Linux, Red Hat Enterprise Linux, and Fedora. I really don't think that an upgrade path between RHEL and Fedora is viable, or something that we should attempt to promote. If Fedora used the same dist tags, we'd be implying that there was support for upgrading between drastically different distributions. It also adds an extra layer of complexity to the Release field, confusing users and new packagers.
 
-----
-[[Category:Extras]]
+[[Category:Packaging guidelines]]
