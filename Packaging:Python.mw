@@ -32,7 +32,7 @@ BuildRequires: python3-devel
 A package that has both python2 and python3 files will need to BuildRequire both.
 
 == Macros ==
-In Fedora less than 12 and RHEL less than 5, python2 packages that install python modules need to define <code>python_sitelib</code> or <code>python_sitearch</code> macros that tell where to find the python directory that modules are installed in.  This is not needed in Fedora 13 or with python3 modules as the macros are defined by <code>rpm</code> and the <code>python3-devel</code> package.  To define those conditionally you can use this:
+In Fedora 12 and older and RHEL 5 and older, python2 packages that install python modules need to define <code>python_sitelib</code> or <code>python_sitearch</code> macros that tell where to find the python directory that modules are installed in.  This is not needed in Fedora 13 or with python3 modules as the macros are defined by <code>rpm</code> and the <code>python3-devel</code> package.  To define those conditionally you can use this:
 
 <pre>
 %if ! (0%{?fedora} > 12 || 0%{?rhel} > 5)
