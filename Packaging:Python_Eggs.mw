@@ -61,7 +61,7 @@ BuildRequires: python-setuptools-devel
 When we need to provide eggs in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
 
 <pre>
-BuildRequires: python-setuptools-devel
+BuildRequires: python-setuptools
 
 [...] 
 
