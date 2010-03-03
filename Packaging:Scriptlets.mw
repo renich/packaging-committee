@@ -112,35 +112,62 @@ Requires(post): GConf2
 Requires(preun): GConf2
 ...
 %pre
-if [ "$1" -gt 1 ] ; then
-export GCONF_CONFIG_SOURCE=`gconftool-2 --get-default-source`
-gconftool-2 --makefile-uninstall-rule \
-%{_sysconfdir}/gconf/schemas/[NAME] .schemas >/dev/null || :
-fi
+%gconf_schema_prepare schema1 schema2
+%gconf_schema_obsolete schema3
 </pre>
-In this section we uninstall the old schemas when we upgrade.  The way we do this is first to get information about where gconf stores its values via the gconftool-2 --get-default-source line.  Then we uninstall the schema from that source.  If the package could be upgrading a package which had another name for the schema at one time, then we uncomment the lines to uninstall those as well.
+In this section we uninstall old schemas during upgrade using one of two macros.
 
-The next section is for installing the new schema:
+<code>%gconf_schema_prepare</code> is used for any current GConf schemas.  It
+takes care of uninstalling previous versions of schemas that this package
+currently installs.  It takes a space separated list of schema names without
+path or suffix that the package installs.  Note that behind the scenes, this
+macro works with the <code>%post</code> scriptlet to only process GConf schemas
+if changes have occurred.
+
+<code>%gconf_schema_obsolete</code> is used for schemas that this package
+previously provided but no longer does.  It will deregister the old schema if
+it is present on the system.  Nothing will happen if the old schema is not
+present.  This macro takes a space separated list of schemas to uninstall.  One
+example of using this might be if the package changed names.  If the old schema
+was named <code>foo.schemas</code> and the new schema is named
+<code>foobar.schemas</code> you'd use:
+
+<pre>
+%gconf_schema_prepare foobar
+%gconf_schema_obsolete foo
+</pre>
+
+The next section does the processing of the newly installed schemas:
 <pre>
 %post
-export GCONF_CONFIG_SOURCE=`gconftool-2 --get-default-source`
-gconftool-2 --makefile-install-rule \
-%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null || :
+%gconf_schema_upgrade schema1 schema2
 </pre>
-Here we do the same things as in the %pre section for upgrading except the gconftool-2 switch used is --makefile-install-rule to install the new schemas instead of the uninstall-rule to remove the old schemas.
 
-The last section deals with deleting the schemas on package removal:
+<code>%gconf_schema_upgrade</code> takes a space separated list of schemas that
+the package currently installs just like <code>%gconf_schema_prepare</code>.
+Behind the scenes, it does the actual work of registering the new version of
+the schema and deregistering the old version.
+
+The last section is for unregistering schemas when a package is removed:
 <pre>
 %preun
-if [ "$1" -eq 0 ] ; then
-export GCONF_CONFIG_SOURCE=`gconftool-2 --get-default-source`
-gconftool-2 --makefile-uninstall-rule \
-%{_sysconfdir}/gconf/schemas/[NAME] .schemas > /dev/null || :
-fi
+%gconf_schema_remove schema1 schema2
 </pre>
-This snippet is nearly the same as the one for upgrading.  Why can't we just combine this portion with the  %pre portion?  The answer is that we want to delete any old versions of the schema during an upgrade.  But this has to happen before we install the new version (in the %post script) otherwise we end up removing the schema that the upgrading package installs.  However, if it really is a removal that will leave no other instances of this package on the system, we have to clean up the schema before deleting it.
+When a package is upgraded rpm invokes the <code>%pre</code> scriptlet to register
+and deregister the schemas.  When a package is uninstalled, the
+<code>%preun</code> scriptlet is used.  <code>%gconf_schema_remove</code> takes
+the list of schemas that this package currently provides and removes them for us.
 
-'''Note:''' RHEL4 suffers from GConf [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=173869 Bug #173869] .  If you are building for EPEL-4, you need to add <code> killall -HUP gconfd-2 > /dev/null || : </code> after the gconftool-2 calls in all the scriptlets.
+=== Rebuilds for changes to macros ===
+When macros change, packages that make use of them have to be rebuilt to
+pick up the changes.  This repoquery command can be used to find the schema
+including packages to rebuild:
+<pre>
+repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
+</pre>
+
+=== EPEL Notes ===
+EPEL does not have macros.gconf2, so please follow the instructions found here: [[Packaging:EPEL#GConf2]]
 
 {{Anchor|info}}
 
