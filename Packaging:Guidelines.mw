@@ -916,6 +916,16 @@ Web applications packaged in Fedora should put their content into /usr/share/%{n
 
 Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: [[Packaging:Conflicts]] .
 
+Tools such as Alternatives and Environment Modules can also help prevent package conflicts.
+
+=== Alternatives ===
+
+The "alternatives" tool provides a means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks. For full details on how to properly use alternatives, see [[Packaging:Alternatives]].
+
+=== Environment Modules ===
+
+When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see [[Packaging:Environment Modules]].
+
 == No External Kernel Modules ==
 {{:Packaging:KernelModules}}
 
