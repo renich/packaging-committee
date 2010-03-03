@@ -1071,6 +1071,10 @@ Guidelines for lisp packages: [[Packaging:Lisp]]
 === Mono ===
 Guidelines for Mono packages: [[Packaging:Mono]] 
 
+{{Anchor|MPIGuidelines}}
+== MPI ==
+Guidelines for MPI packages: [[Packaging:MPI]]
+
 {{Anchor|OCamlGuidelines}}
 === OCaml ===
 Guidelines for OCaml packages: [[Packaging:OCaml]] 
