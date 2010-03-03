@@ -39,7 +39,7 @@ Status should be one of:
 |-
 |announce||Man pages|| FESCo, varekova|| ||[https://fedorahosted.org/fesco/ticket/291|FESCo ticket] [[Packaging:Guidelines#Man_pages Guideline]]
 |-
-|writeup||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
+|announce||MPI packaging||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/MPI]]
 |-
 |writeup||Environment modules||[[User:jussilehtola|Jussi Lehtola]]||2009-08-12||[[PackagingDrafts/EnvironmentModules]]
 |-
