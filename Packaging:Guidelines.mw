@@ -510,10 +510,10 @@ Packages which explicitly need to link against the static version must <code>Bui
 == Duplication of system libraries ==
 
 A package should not include or build against a local copy of a library that exists on a system. The package should be patched to use the system libraries.  This prevents old bugs and security holes from living on after the core system libraries have been fixed.  More rationale for this is on the [[Packaging:No Bundled Libraries|No Bundled Libraries]] page.
-{{Anchor|Rpath}}
 
+{{Anchor|Rpath}}
 == Beware of Rpath ==
-Sometimes, code will hardcode specific library paths when linking binaries (using the -rpath or -R flag). This is commonly referred to as an rpath, and in Fedora it is forbidden. Normally, the dynamic linker and loader (ld.so) resolve the executable's dependencies on shared libraries and load what is required. However, when -rpath or -R is used, the location information is then hardcoded into the binary and is examined by ld.so in the beginning of the execution. Since the Linux dynamic linker is usually smarter than a hardcoded path, we do not permit the use of rpath in Fedora.
+Sometimes, code will hardcode specific library paths when linking binaries (using the -rpath or -R flag). This is commonly referred to as an rpath. Normally, the dynamic linker and loader (ld.so) resolve the executable's dependencies on shared libraries and load what is required. However, when -rpath or -R is used, the location information is then hardcoded into the binary and is examined by ld.so in the beginning of the execution. Since the Linux dynamic linker is usually smarter than a hardcoded path, we usually do not permit the use of rpath in Fedora.
 
 There is a tool called ''check-rpaths'' which is included in the ''rpmdevtools'' package. It is a good idea to add it to the ''<code>%__arch_install_post</code>'' macro in your ''<code>~/.rpmmacros</code>'' config file:
 <pre>
@@ -527,6 +527,29 @@ When ''check-rpaths'' is run, you might see output like this:
 ERROR   0001: file '/usr/bin/xapian-tcpsrv' contains a standard rpath '/usr/lib64' in [/usr/lib64] 
 </pre>
 
+Any rpath flagged by check-rpaths '''MUST''' be removed.
+
+{{Anchor|AcceptableRpath}}
+=== Rpath for Internal Libraries ===
+
+When a program installs internal libraries they are often not installed in the system path.  These internal libraries are only used for the programs that are present in the package (for example, to factor out code that's common to the executables).  These libraries are not intended for use outside of the package.  When this occurs, it is acceptable for the programs within the package to use an rpath to find these libraries.
+
+Example:
+<pre>
+# Internal libraries for myapp are present in:
+%{_libdir}/myapp/
+%{_libdir}/myapp/libmyapp.so.0.3.4
+%{_libdir}/myapp/libmyapp.so
+
+# myapp has an rpath to %{_libdir}/myapp/
+readelf -d /usr/bin/myapp | grep RPATH
+ 0x0000000f (RPATH)                      Library rpath: [/usr/lib/myapp]
+</pre>
+
+{{admon/tip|Non-Internal Libraries|When programs outside of the package are supposed to link against the library, it is better to use the [[#AlternativeRpath| Alternative to Rpath]] or simply move the libraries into %{_libdir} instead.  That way the dynamic linker can find the libraries without having to link all the programs with an rpath.}}
+
+{{Anchor|AlternativeRpath}}
+=== Alternatives to Rpath ===
 Often, rpath is used because a binary is looking for libraries in a non-standard location (standard locations are /lib, /usr/lib, /lib64, /usr/lib64). If you are storing a library in a non-standard location (e.g. /usr/lib/foo/), you should include a custom config file in /etc/ld.so.conf.d/. For example, if I was putting 32 bit libraries of libfoo in /usr/lib/foo, I would want to make a file called "foo32.conf" in /etc/ld.so.conf.d/, which contained the following:
 <pre>
 /usr/lib/foo
