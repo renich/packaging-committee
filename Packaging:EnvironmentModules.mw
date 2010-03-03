@@ -1,3 +1,5 @@
+= Environment Modules =
+
 == Introduction ==
 
 When one has multiple programs serving the same purpose (for instance SMTP servers such as sendmail, exim and postfix; or print servers such as lprng and cups), it is usual to wrap these using alternatives. Alternatives provides a clean way to have many types of software serving the same purpose installed at the same time and have the commands such as <code>mail</code> and <code>lpr</code> point to the wanted versions.
