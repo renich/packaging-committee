@@ -686,6 +686,20 @@ Fedora's RPM includes a <code>%makeinstall</code> macro but it must '''NOT''' be
 
 Instead, Fedora packages should use: <code>make DESTDIR=%{buildroot} install</code> or <code>make DESTDIR=$RPM_BUILD_ROOT install</code>
 
+=== Source RPM Buildtime Macros ===
+All macros in <code>Summary:</code> and <code>%description</code> need to be expandable at srpm buildtime.  Because SRPMs are built without the package's BuildRequires installed, depending on macros defined outside of the spec file can easily lead to the unexpanded macros showing up in the built SRPM.  One way to check is to create a minimal chroot and build the srpm:
+
+<pre>
+mock --init
+mock --copyin [SRPM] /
+mock --shell bash
+rpm -ivh [SRPM]
+cd /builddir/build/SPECS
+rpmbuild -bs --nodeps [SRPM]
+rpm -qpiv /builddir/build/SRPMS/[SRPM]
+</pre>
+Check the <code>rpm</code> output for unexpanded macros (<code>%{foo}</code>) or missing information (when<code>%{?foo}</code> is expanded to the empty string).  Even easier is to simply avoid macros in <code>Summary:</code> and <code>%description</code> unless they are defined in the current spec file.
+
 == %global preferred over %define ==
 
 Use <code>%global</code> instead of <code>%define</code>, unless you really need only locally defined submacros within other macro definitions (a very rare case).
