@@ -167,7 +167,7 @@ repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 </pre>
 
 === EPEL Notes ===
-EPEL does not have macros.gconf2, so please follow the instructions found here: [[Packaging:EPEL#GConf2]]
+EPEL does not have macros.gconf2, so please follow the instructions found here: [[Packaging:EPEL#GConf]]
 
 {{Anchor|info}}
 
