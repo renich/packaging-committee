@@ -51,7 +51,7 @@ Status should be one of:
 |-
 |announce||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
 |-
-|writeup||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
+|announce||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
 |- 
 |writeup||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
 |-
