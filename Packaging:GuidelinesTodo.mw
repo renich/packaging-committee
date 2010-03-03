@@ -49,7 +49,7 @@ Status should be one of:
 |-
 |announce||GConf scriptlets||abadger1999||2009-05-12||[[GConf Scriptlets (draft)]] Improve GConf scriplet handling.
 |-
-|writeup||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
+|announce||RPath Relaxation||abadger1999||2009-10-07|| [[RPath Packaging Draft]]
 |-
 |writeup||Directory ownership||notting||2009-10-07|| [[User:Notting/DirectoryDraft]]
 |- 
