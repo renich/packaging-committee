@@ -277,8 +277,11 @@ Exemplary rationale for a versioned explicit dependency:
 Packagers should revisit an explicit dependency as appropriate to avoid 
 it becoming inaccurate and superfluous.  For instance in the example above, when no current Fedora release shipped with libfubar < 1.2.3-7, it is no longer necessary to list the explicit, versioned requirement.
 
+=== Filtering Auto-Generated Requires ===
+RPM attempts to auto-generate Requires (and Provides) at build time, but in some situations, the auto-generated Requires/Provides are not correct or not wanted. For more details on how to filter out auto-generated Requires or Provides, please see: [[Packaging:AutoProvidesAndRequiresFiltering]]
 
 {{Anchor|BuildRequires}}
+
 == BuildRequires ==
 
 In package development and testing, please verify that your package is not missing any necessary build dependencies. Having proper build requirements saves the time of all developers and testers as well as autobuild systems because they will not need to search for missing build requirements manually. It is also a safety feature that prevents builds with that would not otherwise fail, but would be missing crucial features. For example, a graphical application may exclude PNG support after its '''configure''' script detects that libpng is not installed.
