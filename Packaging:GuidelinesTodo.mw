@@ -57,7 +57,7 @@ Status should be one of:
 |-
 |announce||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
 |-
-|writeup||SRPM Buildtime macros||abadger1999||2010-02-03||[[SRPM_Buildtime_macros]]
+|announce||SRPM Buildtime macros||abadger1999||2010-02-03||[[SRPM_Buildtime_macros]]
 |-
 |writeup||Emphasize correct SF.net SourceURL||[[User:till]]||2010-02-03||[[PackagingDrafts/SourceURL_sourceforge_downloads_admonition]]
 |-
