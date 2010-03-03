@@ -1072,7 +1072,7 @@ Guidelines for lisp packages: [[Packaging:Lisp]]
 Guidelines for Mono packages: [[Packaging:Mono]] 
 
 {{Anchor|MPIGuidelines}}
-== MPI ==
+=== MPI ===
 Guidelines for MPI packages: [[Packaging:MPI]]
 
 {{Anchor|OCamlGuidelines}}
