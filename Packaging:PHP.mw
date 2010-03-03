@@ -38,7 +38,7 @@ Note that web applications that happen to be written in PHP do not belong under 
 
 == File Placement ==
 
-Non-PEAR PHP extensions should put their Class files in /usr/share/php.
+Non-PEAR PHP software which provides shared libraries should put its PHP source files for such shared libraries in a subfolder of /usr/share/php, named according to the name of the software. For example, a library called "Whizz_Bang" (with a RPM called php-something-Whizz-Bang) would put the PHP source files for its shared libraries in /usr/share/php/Whizz_Bang. 
 
 == Requires and Provides ==
 
@@ -78,21 +78,28 @@ Requires: php-channel(channelname)
 Provides:     php-pear(channelname/foo) = %{version}
 </pre>
 
+=== C extensions (PECL and others) ===
+
+To be certain that a binary extension will run correctly with a particular version of PHP, it is necessary to check that a particular package has both API and ABIs matching the installed version of PHP. The mechanism for doing this has evolved over time and is as follows:
+
+For '''Fedora''' (all current versions):
+<pre>
+BuildRequires: php-devel
+Requires:      php(zend-abi) = %{php_zend_api}
+Requires:      php(api) = %{php_core_api}
+</pre>
+{{admon/important|Packaging note|Details on what to do for EPEL branches EL-4 and EL-5 can be found here: [[Packaging:EPEL#PHP_ABI_Check_Handling]]}}
+
 === PECL Packages ===
 
-A PECL package '''MUST''' have:
+PECL extension '''MUST''' have ABI check (see previous)
+
+A PECL package '''MUST''' also have:
 
 <pre>
-BuildRequires: php-devel, php-pear
+BuildRequires: php-pear
 Requires(post): %{__pecl}
 Requires(postun): %{__pecl}
-
-%if %{?php_zend_api}0
-Requires:     php(zend-abi) = %{php_zend_api}
-Requires:     php(api) = %{php_core_api}
-%else
-Requires:     php-api = %{php_apiver}
-%endif
 
 Provides:     php-pecl(foo) = %{version}
 </pre>
@@ -192,6 +199,8 @@ if [ $1 -eq 0 ]  ; then
 fi
 %endif
 </pre>
+
+{{admon/important|Packaging note|These scriptlets are not correct on EPEL, please see: [[Packaging:EPEL#PHP_PECL_Module_Scriptlets]]}}
 
 === Other Modules ===
 
