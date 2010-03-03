@@ -428,7 +428,7 @@ An rpm with a <code>python</code> prefix or suffix means a python2 rpm so we nee
 
 So all python3 modules '''MUST''' have python3 in their name.  Other than that, the module must be in the same format as the python2 package.  Some examples:
 {|
-! Fedora python 2 package !! Upstream name !! Proposed python 3 package name
+! Fedora python 2 package !! Upstream name !! Fedora Python 3 package name
 |-
 | python-lxml             || lxml          || python3-lxml
 |-
