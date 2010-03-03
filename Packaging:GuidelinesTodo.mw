@@ -55,7 +55,7 @@ Status should be one of:
 |- 
 |announce||Revised Emacs add-on guidelines||[[User:jgu|jgu]]|| 2009-12-02 ||[[PackagingDrafts/EmacsPackagingRevised]]
 |-
-|writeup||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
+|announce||PHP guidelines||[[User:Remi|Remi]]|| 2009-12-02 ||[[PackagingDrafts/PHP]]
 |-
 |ratify||SRPM Buildtime macros||abadger1999||2010-02-03||[[SRPM_Buildtime_macros]]
 |-
