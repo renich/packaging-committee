@@ -366,7 +366,7 @@ An example of this are the gettext and libgcj packages. gettext is usually a dev
 {{Anchor|Exceptions}}
 === Exceptions ===
 
-There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.  The derived list of all deps pulled in by this list is on [[Packaging:FullExceptionList]] .
+There is no need to include the following packages or their dependencies as Build<code></code>Requires because they would occur too often. These packages are considered the minimum build environment.
 
 <pre>
 bash
@@ -395,6 +395,7 @@ which
 </pre>
 
 {{Anchor|summary}}
+
 == Summary and description ==
 The summary should be a short and concise description of the package. The description expands upon this. Do not include installation instructions in the description; it is not a manual. If the package requires some manual configuration or there are other important instructions to the user, refer the user to the documentation in the package. Add a ''README.Fedora'', or similar, if you feel this is necessary. Also, please make sure that there are no lines in the description longer than 80 characters.
 
