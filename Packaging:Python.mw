@@ -141,7 +141,7 @@ These settings are enough to properly byte compile any package that builds pytho
 
 <pre>
 # Turn off the brp-python-bytecompile script
-%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile!/bin/true!g')
+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')
 # Buildrequire both python2 and python3
 BuildRequires: python2-devel python3-devel
 [...]
