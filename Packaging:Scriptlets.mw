@@ -107,6 +107,7 @@ Unfortunately, this configure switch only works if the upstream packager has ada
 
 Here's the second part:
 <pre>
+BuildRequires: GConf2
 Requires(pre): GConf2
 Requires(post): GConf2
 Requires(preun): GConf2
