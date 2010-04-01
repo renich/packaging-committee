@@ -181,13 +181,10 @@ Fedora (as of F-10) does not require the presence of the BuildRoot tag in the sp
 {{Anchor|Clean}}
 
 == %clean ==
-Each package must have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
-<BR>
-In the past, some packages checked that <code>%{buildroot}</code> was not <code>/</code> before deleting it. This is not necessary in Fedora, for several reasons:
-* All Fedora packages are required to have a sane ''BuildRoot'', see: [[Packaging:Guidelines#BuildRoot]]
-* In Fedora 10 (and newer), rpm sets a sane ''BuildRoot'' by default (and ignores any spec defined ''BuildRoot'')
+The %clean section is not required for F-13 and above.  Each package for F-12 and below (or EPEL) MUST have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
 
 {{Anchor|Requires}}
+
 == Requires ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
 
