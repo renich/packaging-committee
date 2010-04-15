@@ -111,7 +111,7 @@ If a Fedora package does not successfully compile, build or work on an architect
 
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages must follow the FHS. Any deviation from the FHS should be rationalized when the package is reviewed.
 
-There are notable exceptions to this guideline for libexecdir (as specified in the [http://www.gnu.org/prep/standards/standards.html#index-libexecdir-139|GNU Coding Standards]) and /usr/target for cross-compilers.
+There are notable exceptions to this guideline for libexecdir (as specified in the [http://www.gnu.org/prep/standards/standards.html#index-libexecdir-139 GNU Coding Standards]) and /usr/target for cross-compilers.
 
 {{Anchor|libexecdir}}
 === Libexecdir ===
