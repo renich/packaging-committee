@@ -111,7 +111,7 @@ If a Fedora package does not successfully compile, build or work on an architect
 
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages must follow the FHS. Any deviation from the FHS should be rationalized when the package is reviewed.
 
-There are notable exceptions to this guideline for libexecdir (as specified in the [[http://www.gnu.org/prep/standards/standards.html#Directory-Variables|GNU Coding Standards]]) and /usr/target for cross-compilers.
+There are notable exceptions to this guideline for libexecdir (as specified in the [http://www.gnu.org/prep/standards/standards.html#index-libexecdir-139|GNU Coding Standards]) and /usr/target for cross-compilers.
 
 {{Anchor|libexecdir}}
 === Libexecdir ===
@@ -120,6 +120,7 @@ The [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  does not inclu
 Fedora's rpm includes a macro for libexecdir, <code>%{_libexecdir}</code>. Packagers are highly encouraged to store libexecdir files in a package-specific subdirectory of <code>%{_libexecdir}</code>, such as <code>%{_libexecdir}/%{name}</code>.
 
 {{Anchor|rpmlint}}
+
 == Use rpmlint ==
 Run rpmlint on the rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. The rpmlint package is available in the Fedora repositories.
 
