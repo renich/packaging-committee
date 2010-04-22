@@ -718,13 +718,14 @@ Here is an example of proper usage of <code>%find_lang</code>, in <code>foo.spec
 
 %build
 %configure --with-cheese
+make %{?_smp_mflags}
 
 %install
-make DESTDIR=$RPM_BUILD_ROOT install
+make DESTDIR=%{buildroot} install
 %find_lang %{name}
 
 %clean
-rm -rf $RPM_BUILD_ROOT
+rm -rf %{buildroot}
 
 %files -f %{name}.lang
 %defattr(-,root,root,-)
@@ -757,6 +758,7 @@ Using <code>%find_lang</code> helps keep the spec file simple, and helps avoid s
 Keep in mind that usage of <code>%find_lang</code> in packages containing locales is a MUST.
 
 {{Anchor|Timestamps}}
+
 == Timestamps ==
 When adding file copying commands in the spec file, consider using a command that preserves the files' timestamps, eg. <code>cp -p</code> or <code>install -p</code>.
 
