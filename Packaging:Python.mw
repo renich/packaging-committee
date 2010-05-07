@@ -120,7 +120,7 @@ Or even:
 
 === Bytecompiling with the correct python version ===
 
-When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>{%python_sitelib}</code> and <code>%{python_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.1 runtime needs to be below <code>%{_usr}/lib/python3.1/site-packages</code>
+When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python_sitelib}</code> and <code>%{python_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.1 runtime needs to be below <code>%{_usr}/lib/python3.1/site-packages</code>
 
 The <code>brp-python-bytecompile</code> script tries to figure this out for you.  The script determines which interpreter to use when byte compiling the module by following these steps:
 
