@@ -38,8 +38,7 @@ Group:            Applications/Engineering
 Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
 BuildRoot:        %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Requires(post):   R-core
-Requires(postun): R-core
+Requires:         R-core
 
 %description
 R Interface to foo, enables bar!
@@ -98,8 +97,6 @@ Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
 BuildRoot:        %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:        noarch
-Requires(post):   R-core
-Requires(postun): R-core
 Requires:         R-core
 
 %description
