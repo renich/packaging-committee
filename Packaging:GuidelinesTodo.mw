@@ -9,9 +9,11 @@ Status should be one of:
 |- style="color: white; background-color: #3074c2; font-weight: bold" 
 |Status||Task Name||Owner||Meeting Date||Notes
 |-
-|ratify||Complex Font Template fix||abadger1999||2010-02-24||[[Fix_Complex_Font_Template(draft)]]
+|writeup||Complex Font Template fix||abadger1999||2010-02-24||[[Fix_Complex_Font_Template(draft)]]
 |-
-|ratify|| Which files to include in python modules ||abadger1999||2010-02-24||[[No_py_removal%28draft%29]]
+|writeup|| Which files to include in python modules ||abadger1999||2010-02-24||[[No_py_removal%28draft%29]]
+|-
+|ratify|| RPMMacros improvements || [[User:till]]||2010-05-12|| [[PackagingDrafts/RPMMacros_sharedstatedir_optflags_and_admonitions]]
 |}
 
 == Other TODO ==
