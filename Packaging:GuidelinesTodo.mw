@@ -13,7 +13,7 @@ Status should be one of:
 |-
 |writeup|| Which files to include in python modules ||abadger1999||2010-02-24||[[No_py_removal%28draft%29]]
 |-
-|ratify|| RPMMacros improvements || [[User:till]]||2010-05-12|| [[PackagingDrafts/RPMMacros_sharedstatedir_optflags_and_admonitions]]
+|writeup|| RPMMacros improvements || [[User:till]]||2010-05-12|| [[PackagingDrafts/RPMMacros_sharedstatedir_optflags_and_admonitions]]
 |}
 
 == Other TODO ==
