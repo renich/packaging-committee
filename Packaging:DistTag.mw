@@ -44,6 +44,7 @@ Red Hat Enterprise Linux:
 3 (all variants): .el3
 4 (all variants): .el4
 5 (all variants): .el5
+6 (all variants): .el6
 
 Fedora, Fedora Core:
 1: .fc1
@@ -58,6 +59,7 @@ Fedora, Fedora Core:
 10: .fc10
 11: .fc11
 12: .fc12
+13: .fc13
 
 Development:
 
