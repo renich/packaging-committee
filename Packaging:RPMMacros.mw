@@ -65,4 +65,4 @@ The macros are usually used with <code>rpmbuild --define</code> to specify which
 * <code>%{_buildrootdir}</code> does not exist in EPEL 4 & 5
 }}
 
-[[Categories:Packaging guidelines]]
+[[Category:Packaging guidelines]]
