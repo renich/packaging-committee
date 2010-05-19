@@ -175,14 +175,7 @@ The <code>%py_byte_compile</code> macro takes two arguments.  The first is the p
 
 {{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python}</code>}}
 
-=== Including pyos ===
-In the past it was common practice to %ghost .pyo files in order to save a small amount of space on the users filesystem.  However, this has two issues:
-<ol>
-<li>With SELinux, if a user is running python -O [APP]  it will try to write the .pyos when they don't exist.  This leads to AVC denial records in the logs.</li>
-<li>If the system administrator runs python -OO [APP]  the .pyos will get created with no docstrings.  Some programs require docstrings in order to function.  On subsequent runs with python -O [APP]  python will use the cached .pyos even though a different optimization level has been requested.  The only way to fix this is to find out where the .pyos are and delete them.</li>
-</ol>
 
-The current method of dealing with pyo files is to '''include them as is; no %ghosting'''.
 
 == Common SRPM vs split SRPMs ==
 
