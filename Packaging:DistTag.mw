@@ -96,7 +96,7 @@ Keep in mind that <code>%{dist}</code> should '''never''' be used in the Name or
 
 Along with <code>%{dist}</code>, there are several "helper" variables defined by the buildsystem. These variables are:
 
-<code>%{rhel}</code>: This variable is only defined on Red Hat Enterprise Linux builds. If defined, it is set to the release number of Red Hat Enterprise Linux present at build time. (Not currently used.)
+<code>%{rhel}</code>: This variable is only defined on Red Hat Enterprise Linux builds. If defined, it is set to the release number of Red Hat Enterprise Linux present at build time.
 
 <code>%{fedora}</code>: This variable is only defined on Fedora builds. If defined, it is set to the release number of Fedora present at build time.
 
