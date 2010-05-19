@@ -1,7 +1,6 @@
+== Valid RPM Macros ==
 
-= Valid RPM Macros =
-
-Here are the definitions for some common specfile macros as they are defined on Fedora Core 11 (rpm-4.7.0-1.fc11). For definitions of more macros, examine the output of "<code>rpm --showrc</code>". To see the expanded definition of a macro use the command <code>rpm --eval "%{macro}"</code>.  Note that neither command will take into account macros defined inside specfiles, but both will take into account macros defined in your <code>~/.rpmmacros</code> file and macros defined on the command line.
+Here are the definitions for some common specfile macros as they are defined on Fedora 13 (rpm-4.8.0-14.fc13). For definitions of more macros, examine the output of "<code>rpm --showrc</code>". To see the expanded definition of a macro use the command <code>rpm --eval "%{macro}"</code>.  Note that neither command will take into account macros defined inside specfiles, but both will take into account macros defined in your <code>~/.rpmmacros</code> file and macros defined on the command line.
 
 Keep in mind that some of these macros may evaluate differently on older Fedora or EPEL releases. 
 
@@ -11,22 +10,48 @@ Keep in mind that some of these macros may evaluate differently on older Fedora 
 %{_prefix}            /usr
 %{_exec_prefix}       %{_prefix}
 %{_bindir}            %{_exec_prefix}/bin
-%{_lib}               lib (lib64 on 64bit systems)
 %{_libdir}            %{_exec_prefix}/%{_lib}
 %{_libexecdir}        %{_exec_prefix}/libexec
 %{_sbindir}           %{_exec_prefix}/sbin
 %{_sharedstatedir}    /var/lib
-%{_datadir}           %{_prefix}/share
+%{_datarootdir}       %{_prefix}/share
+%{_datadir}           %{_datarootdir}
 %{_includedir}        %{_prefix}/include
-%{_oldincludedir}     /usr/include
 %{_infodir}           /usr/share/info
 %{_mandir}            /usr/share/man
 %{_localstatedir}     /var
 %{_initddir}          %{_sysconfdir}/rc.d/init.d
 </pre>
-Note: On releases older than Fedora 10 (and EPEL), <code>%{_initddir}</code> does not exist. Instead, you should use the deprecated <code>%{_initrddir}</code> macro.
+{{admon/important|Differences in EPEL 4 & 5|
+* <code>%{_initddir}</code> does not exist in EPEL 4 & 5, use the deprecated <code>%{_initrddir}</code> macro instead
+* <code>%{_sharedstatedir}</code> expands to <code>%{_prefix}/com</code> in EPEL 4 & 5
+}}
+
+=== Other macros and variables for paths ===
+These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The <code>%{_buildroot}</code> macro or the <code>$RPM_BUILD_ROOT</code> variable is the directory that should be assumed to be the root file system when installing files. Is is used as the value for the <code>DESTDIR</code> variable.
+<pre>
+%{_var}               /var
+%{_tmppath}           %{_var}/tmp
+%{_usr}               /usr
+%{_usrsrc}            %{_usr}/src
+%{_lib}               lib (lib64 on 64bit multilib systems)
+%{_docdir}            %{_datadir}/doc
+%{buildroot}          %{_buildrootdir}/%{name}-%{version}-%{release}.%{_arch}
+$RPM_BUILD_ROOT       %{buildroot}
+</pre>
+
+=== Build flags macros and variables ===
+These macros should be used as flags for the compiler or linker. Note that the values for the macros below reflect the settings on Fedora 13 (i686) with redhat-rpm-config installed.
+
+<pre>
+%{__global_cflags}   -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4
+%{optflags}          %{__global_cflags} -m32 -march=i686 -mtune=atom -fasynchronous-unwind-tables
+$RPM_OPT_FLAGS       %{optflags}
+</pre>
+
 
 === RPM directory macros ===
+The macros are usually used with <code>rpmbuild --define</code> to specify which directories rpmbuild should use, it is unusual to use them within SPEC files.
 <pre>
 %{_topdir}            %{getenv:HOME}/rpmbuild
 %{_builddir}          %{_topdir}/BUILD
@@ -36,28 +61,8 @@ Note: On releases older than Fedora 10 (and EPEL), <code>%{_initddir}</code> doe
 %{_srcrpmdir}         %{_topdir}/SRPMS
 %{_buildrootdir}      %{_topdir}/BUILDROOT
 </pre>
-Note: On releases older than Fedora 10 (and EPEL), <code>%{_buildrootdir}</code> does not exist.
-
-=== Build flags macros ===
-<pre>
-%{_global_cflags}     -O2 -g -pipe
-%{_optflags}          %{__global_cflags} -m32 -march=i386 -mtune=pentium4 # if redhat-rpm-config is installed
-</pre>
-
-=== Other macros ===
-<pre>
-%{_var}               /var
-%{_tmppath}           %{_var}/tmp
-%{_usr}               /usr
-%{_usrsrc}            %{_usr}/src
-%{_docdir}            %{_datadir}/doc
-</pre>
-
-== Reference ==
-Here are macros from other distributions to aid you in package conversion:
-
-* [[Extras/ReferencePLDRPMMacros| PLD RPM Macros]] 
-* [[Extras/ReferenceMandrakeRPMMacros| Mandrake RPM Macros]] 
-----
+{{admon/important|Differences in EPEL 4 & 5|
+* <code>%{_buildrootdir}</code> does not exist in EPEL 4 & 5
+}}
 
 [[Categories:Packaging guidelines]]
