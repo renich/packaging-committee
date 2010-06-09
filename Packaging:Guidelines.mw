@@ -481,7 +481,11 @@ Packages which explicitly need to link against the static version must <code>Bui
 
 * If a library you depend on '''only''' provides a static version your package can link against it provided that you <code>BuildRequire</code> the ''*-static'' subpackage. Packagers in such a situation should be aware that if a shared library becomes available, that you should adjust your package to use the shared library.
 
+==== Programs which have been granted exceptions ====
+* yaboot has permission to link statically since it's a boot loader that uses e2fsprogs-libs to read the filesystem
+
 {{Anchor|SystemLibraryDuplication}}
+
 == Duplication of system libraries ==
 
 A package should not include or build against a local copy of a library that exists on a system. The package should be patched to use the system libraries.  This prevents old bugs and security holes from living on after the core system libraries have been fixed.  More rationale for this is on the [[Packaging:No Bundled Libraries|No Bundled Libraries]] page.
