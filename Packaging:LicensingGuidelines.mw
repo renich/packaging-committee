@@ -1,9 +1,9 @@
 = Licensing Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  <BR>
-'''Revision:''' 0.06<BR>
+'''Revision:''' 0.07<BR>
 '''Initial Draft:''' Thursday August 2, 2007<BR>
-'''Last Revised:''' Monday October 19, 2008<BR>
+'''Last Revised:''' Wednesday July 7, 2010<BR>
 
 
 
@@ -14,10 +14,23 @@ All software in Fedora must be under licenses in the [http://fedoraproject.org/w
 
 If code is multiple licensed, and at least one of the licenses is approved for Fedora, that code can be included in Fedora under the approved license(s) (but only under the terms of the approved license(s)).
 
-{{Anchor|LicenseText}}
+{{Anchor|License Text}}
+== License Text ==
+If (and only if) the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package must be included in <code>%doc</code>. If the source package does not include the text of the license(s), the packager should contact upstream and encourage them to correct this mistake.
+
+{{Anchor|Subpackage Licensing}}
+=== Subpackage Licensing ===
+If a subpackage is dependent (either implicitly or explicitly) upon a base package (where a base package is defined as a resulting binary package from the
+same source RPM which contains the appropriate license texts as %doc), it is not necessary for that subpackage to also include those license texts as %doc.
+
+However, if a subpackage is independent of any base package (it does not require it, either implicitly or explicitly), it must include copies of any license texts
+(as present in the source) which are applicable to the files contained within the subpackage.
+
+{{Anchor|Clarification}}
+=== License Clarification ===
+In cases where the licensing is unclear, it may be necessary to contact the copyright holders to confirm the licensing of code or content. In those situations, it is _always_ preferred to ask upstream to resolve the licensing confusion by documenting the licensing and releasing an updated tarball. However, this is not always possible to achieve. In such cases, it is acceptable to receive confirmation of licensing via email. A copy of the email, containing full headers, must be included as a source file (marked as %doc) in the package. This file is considered part of the license text.
 
 {{Anchor|LicenseField}}
-
 == License: field ==
 Every Fedora package must contain a <code>License:</code> entry. Maintainers should be aware that the contents of the <code>License:</code> field are understood to not be legally binding (only the source code itself is), but maintainers must make every possible effort to be accurate when filling the <code>License:</code> field.
 
@@ -28,14 +41,6 @@ If a source package generates multiple binary packages, the License: field may d
 {{Anchor|ValidLicenseShortNames}}
 === Valid License Short Names ===
 The <code>License:</code> field must be filled with the appropriate license Short License identifier(s) from the "Good License" tables on the [[Licensing|  Fedora Licensing]]  page. If your license does not appear in the tables, it needs to be sent to fedora-legal-list@redhat.com (note that this list is moderated, only members may directly post). If the license is approved, it will be added to the appropriate table.
-
-{{Anchor|License Text}}
-=== License Text ===
-If (and only if) the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package must be included in <code>%doc</code>. If the source package does not include the text of the license(s), the packager should contact upstream and encourage them to correct this mistake.
-
-{{Anchor|Clarification}}
-=== License Clarification ===
-In cases where the licensing is unclear, it may be necessary to contact the copyright holders to confirm the licensing of code or content. In those situations, it is _always_ preferred to ask upstream to resolve the licensing confusion by documenting the licensing and releasing an updated tarball. However, this is not always possible to achieve. In such cases, it is acceptable to receive confirmation of licensing via email. A copy of the email, containing full headers, must be included as a source file (marked as %doc) in the package. This file is considered part of the license text.
 
 {{Anchor|Distributable}}
 === "Distributable" ===
