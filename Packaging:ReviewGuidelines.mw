@@ -4,9 +4,9 @@
 This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://www.redhat.com/mailman/listinfo/fedora-packaging fedora-packaging list] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.29<BR>
+'''Revision:''' 0.30<BR>
 '''Initial Draft:''' Monday Jun 27, 2005<BR>
-'''Last Revised:''' Friday Jan 9, 2009<BR>
+'''Last Revised:''' Thursday, Jul 8, 2010<BR>
 
 == Package Review Process ==
 Contributors and reviewers should follow the [[Package Review Process]].
@@ -37,7 +37,7 @@ There are many many things to check for a review. This list is provided to assis
 * '''MUST''': Packages must NOT bundle copies of system libraries.<ref name="no_bundle">[[Packaging:Guidelines#Duplication_of_system_libraries|Packaging Guidelines: Duplication of System Libraries]]</ref><BR>
 * '''MUST''': If the package is designed to be relocatable, the packager must state this fact in the request for review, along with the rationalization for relocation of that specific package. Without this, use of Prefix: /usr is considered a blocker. <ref>[[Packaging/Guidelines#RelocatablePackages|Packaging Guidelines: Relocatable Packages]]</ref><BR>
 * '''MUST''': A package must own all directories that it creates. If it does not create a directory that it uses, then it should require a package which does create that directory.  <ref>[[Packaging/Guidelines#FileAndDirectoryOwnership|Packaging Guidelines: File And Directory Ownership]]</ref><BR>
-* '''MUST''': A Fedora package must not list a file more than once in the spec file's %files listings. <ref>[[Packaging/Guidelines#DuplicateFiles|Packaging Guidelines: Duplicate Files]]</ref><BR>
+* '''MUST''': A Fedora package must not list a file more than once in the spec file's %files listings. (Notable exception: license texts in specific situations)<ref>[[Packaging/Guidelines#DuplicateFiles|Packaging Guidelines: Duplicate Files]]</ref><BR>
 * '''MUST''': Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. <ref>[[Packaging/Guidelines#FilePermissions|Packaging Guidelines: File Permissions]]</ref><BR>
 * '''MUST''': Each package must consistently use macros. <ref>[[Packaging/Guidelines#macros|Packaging Guidelines: Macros]]</ref><BR>
 * '''MUST''': The package must contain code, or permissable content. <ref>[[Packaging/Guidelines#CodeVsContent|Packaging Guidelines: Code Vs. Content]]</ref><BR>
