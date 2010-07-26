@@ -66,6 +66,9 @@ RPM's dependency generator can often throw in additional dependencies and will o
 Filtering can be done entirely in the SPEC file, in the %prep section:
 
 <pre>
+%prep
+%setup -q -n Foo-%{version}
+
 cat << \EOF > %{name}-prov
 #!/bin/sh
 %{__perl_provides} $* |\
