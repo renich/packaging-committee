@@ -45,9 +45,9 @@ All D package need ldc for build and macro file is in ldc package, every package
 
 ==== Compiler options ====
 %{_d_optflags} need be used for ldc options<BR>
-%{_d_optflags} define options -release -w -g<BR>
--release disables asserts, invariants, contracts and boundscheck<BR>
--w enable warnings<BR>
--g generate debug information<BR>
+%{_d_optflags} define options ''-release -w -g''<BR>
+-release ''disables asserts, invariants, contracts and boundscheck''<BR>
+-w ''enable warnings''<BR>
+-g ''generate debug information''<BR>
 
 [[Category:Packaging guidelines]]
