@@ -37,7 +37,17 @@ $(LIB_PRE)DerelictAL.$(LIB_EXT) :
 </pre>
 
 === Macros ===
+All D package need ldc for build and macro file is in ldc package, every package must have ldc in BuildRequire
+
+==== Include directories ====
 %{_d_includedir} need be used for devel file<BR>
+%{_d_includedir} define /usr/include/d/ directory
+
+==== Compiler options ====
 %{_d_optflags} need be used for ldc options<BR>
+%{_d_optflags} define options -release -w -g<BR>
+-release disables asserts, invariants, contracts and boundscheck<BR>
+-w enable warnings<BR>
+-g generate debug information<BR>
 
 [[Category:Packaging guidelines]]
