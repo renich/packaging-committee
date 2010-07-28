@@ -40,8 +40,8 @@ $(LIB_PRE)DerelictAL.$(LIB_EXT) :
 All D package need ldc for build and macro file is in ldc package, every package must have ldc in BuildRequire
 
 ==== Include directories ====
-'''%{_d_includedir}''' need be used for devel file<BR>
-'''%{_d_includedir}''' define ''/usr/include/d/'' directory
+%{_d_includedir} need be used for devel file<BR>
+%{_d_includedir} define ''/usr/include/d/'' directory
 
 ==== Compiler options ====
 %{_d_optflags} need be used for ldc options<BR>
