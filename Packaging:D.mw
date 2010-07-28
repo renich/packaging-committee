@@ -50,4 +50,56 @@ All D package need ldc for build and macro file is in ldc package, every package
 -w ''enable warnings''<BR>
 -g ''generate debug information''<BR>
 
+== SPEC template ==
+here an template for D package with static libraries
+<pre>
+Name:
+Version:
+Release:        1%{?dist}
+Summary:        Development/Libraries
+
+
+Group:
+License:
+URL:
+Source0:
+BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+
+BuildRequires: ldc
+Requires:      tango
+
+%description
+
+%package devel
+Provides:       %{name}-static =  %{version}-%{release}
+Summary:        Support for developing D application
+Group:          Development/Libraries
+
+%prep
+%setup -q
+
+
+%build
+%configure
+make %{?_smp_mflags}
+
+
+%install
+rm -rf %{buildroot}
+make install DESTDIR=%{buildroot}
+
+
+%clean
+rm -rf %{buildroot}
+
+
+%files devel
+%defattr(-,root,root,-)
+%doc README.txt LICENSE.txt
+%{_d_includedir}/%{name}
+%{_libdir}/%{name}/<static-libraries.a>
+%changelog
+
+</pre>
+
 [[Category:Packaging guidelines]]
