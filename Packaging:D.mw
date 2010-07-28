@@ -6,10 +6,10 @@
 === File Locations ===
 
 ==== Libraries ====
-D packages should install assemblies to %{_libdir} rather than /usr/lib or %{_datadir}.
+D packages must install assemblies to %{_libdir} rather than /usr/lib or %{_datadir}.
 
 ===== Header =====
-D package should install header file like .d or .di to %{_d_includedir}/%{name}
+D package must install header file like .d or .di to %{_d_includedir}/%{name}
 
 === Libraries ===
 At this time in D programming only OS X support shared lirbraries. So wait this feature or help ldc project. Feel free.<BR>
