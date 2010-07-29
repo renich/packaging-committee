@@ -52,7 +52,7 @@ All D package need ldc for build and macro file is in ldc package, every package
 
 ==== Lib directories ====
 %{_d_libdir} lib directory path used for static library (and later i hope shared library)
-%{_d_libdir} define ''/usr/lib64/d'' directory
+%{_d_libdir} define ''/usr/lib64/d'' or ''/usr/lib/d'' directory
 
 == SPEC template ==
 here an template for D package with static libraries
