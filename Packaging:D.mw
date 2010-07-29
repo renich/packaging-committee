@@ -6,7 +6,7 @@
 === File Locations ===
 
 ==== Libraries ====
-D packages must install assemblies to %{_libdir} rather than /usr/lib or %{_datadir}.
+D packages must install assemblies to %{_d_libdir} rather than /usr/lib or %{_datadir}.
 
 ===== Header =====
 D package must install header file like .d or .di to %{_d_includedir}/%{name}
