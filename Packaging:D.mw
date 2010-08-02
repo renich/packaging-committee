@@ -41,10 +41,11 @@ All D package need ldc for build and macro file is in ldc package, every package
 
 ==== Compiler options ====
 %{_d_optflags} need be used for ldc options<BR>
-%{_d_optflags} define options ''-release -w -g''<BR>
+%{_d_optflags} define options ''-release -w -g -O2''<BR>
 -release ''disables asserts, invariants, contracts and boundscheck''<BR>
 -w ''enable warnings''<BR>
 -g ''generate debug information''<BR>
+-O2 ''for make a good optimisation''
 
 ==== Include directories ====
 %{_d_includedir} need be used for devel file<BR>
