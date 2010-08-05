@@ -57,20 +57,23 @@ All D package need ldc for build and macro file is in ldc package, every package
 
 == SPEC ==
 === Tips ===
-==== If only static library ===
+==== If only static library ====
+===== Define gmacro =====
 If you package do not contain a shared library but only static library you shoul write at top of spec file:
  %global debug_package %{nil}
 
 Because GNU strip can't extract debug symbols from static lib achieves.
 
-
+===== Provides static libraries =====
+When a package only provides static libraries you can place all the static library files in the *-devel subpackage. When doing this you also must have a virtual Provide for the *-static package.
+Then  the root package could be empty, in the template for example they are no %file foo and foo-devel package contain static librarie.
 
 === Template ===
 here an template for D package with static libraries
 <pre>
 %global debug_package %{nil}
 
-Name:
+Name:           foo
 Version:
 Release:        1%{?dist}
 Summary:        Development/Libraries
