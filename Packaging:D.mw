@@ -57,10 +57,13 @@ All D package need ldc for build and macro file is in ldc package, every package
 
 == SPEC ==
 === Tips ===
+==== If only static library ===
 If you package do not contain a shared library but only static library you shoul write at top of spec file:
  %global debug_package %{nil}
 
 Because GNU strip can't extract debug symbols from static lib achieves.
+
+
 
 === Template ===
 here an template for D package with static libraries
