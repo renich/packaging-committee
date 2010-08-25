@@ -1,94 +1,64 @@
 '''Revision:''' 0.1<BR>
 '''Last Revised:''' Wednesday Jul 28, 2010<BR>
 
-== Packaging Tips ==
+== ldc ==
+All D packages depend on ldc to build, so every package must have ldc as BuildRequires. In addition, the ldc package includes some useful macros for D packages. 
 
-=== File Locations ===
+=== Compiler options ===
+<code>%{_d_optflags}</code> must be used with ldc (normal <code>%{optflags}</code> do not apply to ldc, only to gcc).
 
-==== Libraries ====
-D packages must install assemblies to %{_d_libdir} rather than /usr/lib or %{_datadir}.
-
-===== Header =====
-D package must install header file like .d or .di to %{_d_includedir}/%{name}
-
-=== Libraries ===
-At this time in D programming only OS X support shared lirbraries. So wait this feature or help ldc project. Feel free.<BR>
-For build static librarie in D you need use ar and ranlib tools. ldc compiler support GNU strip.<BR>
-short example from makefile:<BR>
+<code>%{_d_optflags}</code> is defined as:
 <pre>
-DC=ldc
-HD=-Hd $(IMPORT_DEST)
-DFLAGS_REQ=-c -I ../DerelictUtil
-AL_SRC= \
-    derelict/openal/al.d \
-    derelict/openal/alfuncs.d \
-    derelict/openal/altypes.d   
-    
-PACKAGE_PATH=derelict/openal
-
-all : DerelictAL
-
-$(LIB_PRE)DerelictAL.$(LIB_EXT) :
-	$(DC) $(DFLAGS) $(DFLAGS_REQ) $(AL_SRC) $(HD)/$(PACKAGE_PATH)
-	$(AR) rcs $@ $^
-	$(RANLIB) $@
-	$(CP) $@ $(LIB_DEST)
-	$(RM) $@
+-release -w -g -O2
 </pre>
 
-=== Macros ===
-All D package need ldc for build and macro file is in ldc package, every package must have ldc in BuildRequire
-
-==== Compiler options ====
-%{_d_optflags} need be used for ldc options<BR>
-%{_d_optflags} define options ''-release -w -g -O2''<BR>
 -release ''disables asserts, invariants, contracts and boundscheck''<BR>
--w ''enable warnings''<BR>
--g ''generate debug information''<BR>
--O2 ''for make a good optimisation''
+-w ''enables warnings''<BR>
+-g ''generates debug information''<BR>
+-O2 ''is the optimisation level''
 
-==== Include directories ====
-%{_d_includedir} need be used for devel file<BR>
-%{_d_includedir} define ''/usr/include/d/'' directory
+=== Header Files ===
+D packages contain header files, which end with .d or .di. These header files must be installed into <code>%{_d_includedir}/%{name}</code>.
 
-==== Lib directories ====
-%{_d_libdir} lib directory path used for static library (and later i hope shared library)
-%{_d_libdir} define ''/usr/lib64/d'' or ''/usr/lib/d'' directory
+<code>%{_d_includedir}</code> is defined as:
+<pre>
+/usr/include/d/
+</pre>
 
-== SPEC ==
-=== Tips ===
-==== If only static library ====
-===== Define global macro =====
-If your package do not contain a shared library but only static library you shoul write at top of spec file:
- %global debug_package %{nil}
+== Libraries ==
+At this time, Linux does not support shared libraries for D code (only OSX does). 
+As a result, D packages are explicitly excluded from the restrictions against packaging static libraries.
 
-Because GNU strip can't extract debug symbols from static lib achieves.
+To build static libraries in D, you use the same tools that you would for C, specifically, ar, ranlib, and strip.
 
-===== Provides static libraries =====
-When a package only provides static libraries you can place all the static library files in the *-devel subpackage. When doing this you also must have a virtual Provide for the *-static package.
-Then  the root package could be empty, in the template for example they are no %file foo and foo-devel package contain static librarie.
+If your D package contains static libraries, you must disable debuginfo generation, by adding this line to the top of your spec file:
+<pre>
+%global debug_package %{nil}
+</pre>
+Otherwise, it would generate an empty debuginfo package.
 
-=== Template ===
-here an template for D package with static libraries
+All static libraries must be placed in the *-devel subpackage. When doing this, you must also have 
+<code>Provides: %{name}-static = %{version}-%{release}</code> in the devel package definition.
+
+It is possible that this will leave the root package empty, if this is the case, do not list a %files section for the root package, only for the -devel package. This is illustrated in the example template below.
+
+== Template ==
 <pre>
 %global debug_package %{nil}
 
 Name:           foo
-Version:
+Version:        1.2.3
 Release:        1%{?dist}
-Summary:        Development/Libraries
-
-
-Group:
-License:
-URL:
-Source0:
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-
-BuildRequires: ldc
-Requires:      tango
+Summary:        Does foo in D
+Group:          Development/Libraries
+License:        LGPLv2+
+URL:            http://anywhere.com/
+Source0:        http://anywhere.com/%{name}-%{version}.tar.bz2
+BuildRequires:  ldc
+Requires:       tango
 
 %description
+Foo and bar.
 
 %package devel
 Provides:       %{name}-static =  %{version}-%{release}
@@ -105,22 +75,18 @@ make %{?_smp_mflags}
 
 
 %install
-rm -rf %{buildroot}
 make install DESTDIR=%{buildroot}
-
 
 %clean
 rm -rf %{buildroot}
 
-
 %files devel
 %defattr(-,root,root,-)
 %doc README.txt LICENSE.txt
-%{_d_includedir}/%{name}
-%{_d_libdir}/%{name}/<static-libraries.a>
+%{_d_includedir}/%{name}/
+%{_libdir}/*.a
 
 %changelog
-
+* Wed Aug 25 2010 John Doe <jdoe@anywhere.com> 1.2.3-1
+- initial package
 </pre>
-
-[[Category:Packaging guidelines]]
