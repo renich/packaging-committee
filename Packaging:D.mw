@@ -73,6 +73,7 @@ make %{?_smp_mflags}
 
 %install
 make install DESTDIR=%{buildroot}
+install -m 0644 lib/* %{_libdir}
 
 %clean
 rm -rf %{buildroot}
