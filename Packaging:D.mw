@@ -72,13 +72,13 @@ make %{?_smp_mflags}
 
 
 %install
-mkdir -p %{_libdir}
-mkdir -p %{_d_includedir}/%{name}/
+mkdir -p %{buildroot}%{_libdir}
+mkdir -p %{buildroot}%{_d_includedir}/%{name}/
 
 make install DESTDIR=%{buildroot}
 
-install -m 0644 lib/*     %{_libdir}
-install -m 0644 include/* %{_d_includedir}/%{name}/
+install -m 0644 lib/*     %{buildroot}%{_libdir}
+install -m 0644 include/* %{buildroot}%{_d_includedir}/%{name}/
 
 %clean
 rm -rf %{buildroot}
