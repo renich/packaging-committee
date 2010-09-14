@@ -227,7 +227,7 @@ Rpm gives you the ability to depend on files instead of packages.  Whenever poss
 
 {{Anchor|ExplicitRequires}}
 === Explicit Requires ===
-Packages must not contain explicit ''Requires'' on libraries except when absolutely 
+Explicit Requires are Requires added manually by the packager in the spec file.  Packages must not contain explicit ''Requires'' on libraries except when absolutely 
 necessary. When explicit library ''Requires'' are necessary, there should be a spec file comment justifying it.
 
 We generally rely on rpmbuild to automatically add dependencies on library SONAMEs. 
