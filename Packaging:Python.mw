@@ -482,6 +482,9 @@ The following are a summary of the guidelines for reviewers to go over when a py
 * '''Must''': When building multiple versions (for a compat package) one of the packages must contain a default version that is usable via "import MODULE" with no prior setup.
 * '''Should''': A package which is used by another package via an egg interface should provide egg info.
 
+== Filtering Requires: and Provides: ==
+RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out.  See [[Packaging:AutoProvidesAndRequiresFiltering]] for details.
+
 == PyGTK2 and Numpy ==
 {{admon/note||This is a temporary workaround which may be resolved in the future. It will no longer be necessary when [[http://bugzilla.gnome.org/show_bug.cgi?id=591745 gnome bug #591745]] is fixed.}}
 
