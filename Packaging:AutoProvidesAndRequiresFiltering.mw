@@ -98,7 +98,7 @@ To filter this out, we could use:
 %filter_setup
 </pre>
 
-=== Arch-specific perl-* package ===
+=== Arch-specific extensions to scripting languages ===
 
 e.g. to ensure an arch-specific perl-* package won't provide or require things that it shouldn't, we could use an invocation as such:
 
@@ -106,6 +106,15 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 # we don't want to provide private Perl extension libs
 %filter_provides_in %{perl_vendorarch}/.*\.so$ 
 %filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\.so$ 
+
+# actually set up the filtering
+%filter_setup
+</pre>
+
+The recipe for python-* is very similar:
+<pre>
+# we don't want to provide private python extension libs
+%filter_provides_in %{python_sitearch}/.*\.so$ 
 
 # actually set up the filtering
 %filter_setup
