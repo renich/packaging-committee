@@ -29,3 +29,5 @@ install -m 644 %{SOURCE1} $RPM_BUILD_ROOT/etc/httpd/conf.d
 sed -e "s/@PHP_APIVER@/%{apiver}/;s/@PHP_ZENDVER@/%{zendver}/;s/@PHP_PDOVER@/%{pdover}/" \
     < %{SOURCE3} > macros.php
 </pre>
+
+[[Category:Packaging guidelines]]
