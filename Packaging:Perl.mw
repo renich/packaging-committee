@@ -58,9 +58,9 @@ Some packages link to libperl.so, usually to provide embedded perl functionality
 {{Anchor|depfiltering}}
 
 == Filtering Requires: and Provides ==
-RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[Packaging:AutoProvidesAndRequiresFiltering]] for information.
+RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] for information.
 
-{{admon/note| Updating deprecated methods|In the past, several other methods were given for doing this filtering. Those should be considered deprecated and packages should be updated to use the macros on [[Packaging:AutoProvidesAndRequiresFiltering]] as time and the natural rebuild cycle permits.}}
+{{admon/note| Updating deprecated methods|In the past, several other methods were given for doing this filtering. Those should be considered deprecated and packages should be updated to use the macros on [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] as time and the natural rebuild cycle permits.}}
 
 {{Anchor|manualdeps}}
 
