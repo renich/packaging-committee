@@ -681,6 +681,9 @@ rpm -qpiv /builddir/build/SRPMS/[SRPM]
 </pre>
 Check the <code>rpm</code> output for unexpanded macros (<code>%{foo}</code>) or missing information (when<code>%{?foo}</code> is expanded to the empty string).  Even easier is to simply avoid macros in <code>Summary:</code> and <code>%description</code> unless they are defined in the current spec file.
 
+=== Improper use of %_sourcedir ===
+Packages which use files itemized as Source# files, must refer to those files by their <code>Source#</code> macro name, and must not use <code>$RPM_SOURCE_DIR</code> or <code>%{sourcedir}</code> to refer to those files.  See [[Packaging:RPM_Source_Dir]] for full details.
+
 == %global preferred over %define ==
 
 Use <code>%global</code> instead of <code>%define</code>, unless you really need only locally defined submacros within other macro definitions (a very rare case).
