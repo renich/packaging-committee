@@ -11,9 +11,12 @@
 
 {{Anchor|Conflicts}}
 == Conflicts ==
-Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. These guidelines illustrate how conflicts should be handled in Fedora, specifically concerning when and when not to use the <code>Conflicts:</code> field.
+Whenever possible, Fedora packages should avoid conflicting with each other. Conflicts result in a transaction set where the user has to decipher the error message and make some sort of decision. The transaction set doesn't provide information to the user about why two packages conflict to help them make an informed decision.
+
+As Fedora packagers, we try to make it so both packages will install and run. Unfortunately, this is not always possible but we can usually make it so that both packages can install and the user can decide which package to enable when they configure the new package.. In the few remaining cases, we have to use <code>Conflicts:</code> tags. These guidelines illustrate how conflicts should be handled in Fedora, specifically concerning when and when not to use the <code>Conflicts:</code> field. 
 
 {{Anchor|AcceptableUsesOfConflicts}}
+
 == Acceptable Uses of Conflicts: ==
 As a general rule, Fedora packages must NOT contain any usage of the <code>Conflicts:</code> field. This field is commonly misused, when a <code>Requires:</code> would usually be more appropriate. It confuses depsolvers and end-users for no good reason. However, there are some cases in which using the <code>Conflicts:</code> field is appropriate and acceptable.
 
