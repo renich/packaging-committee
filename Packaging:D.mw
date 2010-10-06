@@ -14,6 +14,8 @@ All D packages depend on ldc to build, so every package must have ldc as BuildRe
 -g ''generates debug information''<BR>
 -O2 ''is the optimisation level''
 
+Some D packages use Makefiles, which usually use the $DFLAGS variable in the same way that C packages with Makefiles use $CFLAGS. In this case, <code>export DFLAGS="%{_d_optflags}"</code> is usually appropriate. In other cases, the build script in the D package has an option to pass in <code>%{_d_optflags}</code>. It is the responsibility of the packager to ensure that <code>%{_d_optflags}</code> are used with ldc when the package is built.
+
 === Header Files ===
 D packages contain header files, which end with .d or .di. These header files must be installed into <code>%{_d_includedir}/%{name}</code>.
 
