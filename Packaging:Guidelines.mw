@@ -914,7 +914,7 @@ gnucash places many files under the /usr/share/gnucash directory
 
 Solution: the <code>gnucash</code> package should own the <code>/usr/share/gnucash</code> directory
 
-=== The directory is also owned by a package implementing required functionality of your package. ===
+=== The directory is also owned by a package implementing required functionality of your package ===
 
 An example:
 
@@ -926,7 +926,7 @@ gdm depends on pam to function normally, and would Require: pam (either implicit
 
 Solution: the <code>pam</code> package should own the <code>/etc/pam.d</code> directory, and <code>gdm</code> should <code>Require:</code> the <code>pam</code> package.
 
-=== The directory is owned by a package which is not required for your package to function. ===
+=== The directory is owned by a package which is not required for your package to function ===
 
 Some packages create and own directories with the intention of permitting other packages to store appropriate files, but those other packages do not need that original package to be present to function properly.
 
@@ -954,7 +954,7 @@ bzr places files into /etc/bash_completion.d
 Solution: Both the git and bzr packages should own the /etc/bash_completion.d directory as bash-completion is optional functionality and the installation of git or bzr should not force the installation of bash-completion.
 {{admon/important|Rule of Thumb|When determining whether this exception applies, packagers and reviewers should ask this question: Do the files in this common directory enhance or add functionality to another package, where that other package is not necessary to be present for the primary functionality of this package?}}
 
-=== The package you depend on to provide a directory may choose to own a different directory in a later version and your package will run unmodified with that later version. ===
+=== The package you depend on to provide a directory may choose to own a different directory in a later version and your package will run unmodified with that later version ===
 
 An example involving Perl modules:
 
