@@ -905,7 +905,7 @@ In all cases we are guarding against unowned directories being present on a syst
 
 Here are examples that describe how to handle most cases of directory ownership.
 
-=== The directory is wholly contained in your package, or involves core functionality of your package. ===
+=== The directory is wholly contained in your package, or involves core functionality of your package ===
 
 An example:
 <pre>
