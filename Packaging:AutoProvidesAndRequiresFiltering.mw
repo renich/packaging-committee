@@ -22,7 +22,7 @@ As it stands, filtering these auto-generated requires and provides is difficult 
 * removing items from the requires stream (post-scan filtering)
 * removing items from the provides stream (post-scan filtering)
 
-'''Macros defining the filtering system: [http://fedorapeople.org/~cweyl/macros.filtering macros.filtering]'''
+These macros are available in all non-EOL Fedora and RHEL6 or higher.
 
 == Usage ==
 
