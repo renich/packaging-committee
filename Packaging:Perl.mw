@@ -58,62 +58,12 @@ Some packages link to libperl.so, usually to provide embedded perl functionality
 {{Anchor|depfiltering}}
 
 == Filtering Requires: and Provides ==
+RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[Packaging:AutoProvidesAndRequiresFiltering]] for information.
 
-RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality.  To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out.  There are two main ways to do this:
-
-=== In %prep (preferred) ===
-
-Filtering can be done entirely in the SPEC file, in the %prep section:
-
-<pre>
-%prep
-%setup -q -n Foo-%{version}
-
-cat << \EOF > %{name}-prov
-#!/bin/sh
-%{__perl_provides} $* |\
-sed -e '/perl(unwanted_provide)/d'
-EOF
-
-%global __perl_provides %{_builddir}/%{name}-%{version}/%{name}-prov
-chmod +x %{__perl_provides}
-
-
-cat << \EOF > %{name}-req
-#!/bin/sh
-%{__perl_requires} $* |\
-sed -e '/perl(unwanted_require)/d'
-EOF
-
-%global __perl_requires %{_builddir}/%{name}-%{version}/%{name}-req
-chmod +x %{__perl_requires}
-</pre>
-
-=== External filtering ===
-
-Or the script can be placed in an external file and referenced from the specfile.  This is worse than the above because the full path of the to-be-overridden script needs to be hardcoded into the file, ignoring the system rpmbuild config.  It is, however, the method used by a significant number of existing packages.
-
-<pre>
-Source98: filter-provides.sh
-Source99: filter-requires.sh
-
-%global __perl_provides %{SOURCE98}
-%global __perl_requires %{SOURCE99}
-</pre>
-where filter-provides.sh contains:
-<pre>
-#!/bin/sh
-/usr/lib/rpm/perl.prov $* |
-sed -e '/perl(unwanted_provide)/d'
-</pre>
-and filter-requires.sh contains:
-<pre>
-#!/bin/sh
-/usr/lib/rpm/perl.req $* |
-sed -e '/perl(unwanted_require)/d'
-</pre>
+{{admon/note| In the past, several other methods were given for doing this filtering. Those should be considered deprecated and packages should be updated to use the macros on [[Packaging:AutoProvidesAndRequiresFiltering]] as time and the natural rebuild cycle permits.}}
 
 {{Anchor|manualdeps}}
+
 == Manual Requires and Provides ==
 
 Under some circumstances, RPM's automatic dependency generator can miss dependencies that should be added.
