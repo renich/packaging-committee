@@ -93,6 +93,28 @@ These macros were not defined in EPEL5.  People wanting to share one spec file w
 }
 </pre>
 
+=== Simplified macros for common cases ===
+
+In some cases, the filtering of extraneous <code>Provides:</code> is fairly generic to all packages which provide similar things.  There are simple macros that setup filters correctly for those cases so that you can do the filtering with one line.  If you need to filter a bit more than the simple macro provides, you still have the option to use the macros listed above.
+
+==== Perl ====
+Perl extension modules can be filtered using this macro:
+
+<pre>
+%{?perl_default_filter}
+</pre>
+
+This is equivalent to:
+
+<pre>
+%filter_provides_in %{perl_vendorarch}/.*\\.so$ 
+%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\\.so$ 
+%filter_from_provides /perl(UNIVERSAL)/d; /perl(DB)/d 
+%filter_provides_in %{_docdir} 
+%filter_requires_in %{_docdir} 
+%filter_setup 
+</pre>
+
 == Examples ==
 
 
@@ -115,14 +137,11 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 
 <pre>
 # we don't want to provide private Perl extension libs
-%{?filter_setup:
-%filter_provides_in %{perl_vendorarch}/.*\.so$ 
-%filter_provides_in -P %{perl_archlib}/(?!CORE/libperl).*\.so$ 
-%filter_setup
+%{?perl_default_filter}
 }
 </pre>
 
-The recipe for python-* is very similar:
+A recipe for python:
 <pre>
 # we don't want to provide private python extension libs
 %{?filter_setup:
