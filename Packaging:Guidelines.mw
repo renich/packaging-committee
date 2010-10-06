@@ -888,15 +888,17 @@ If you are unsure if something is considered approved content, ask on fedora-dev
 {{Anchor|FileAndDirectoryOwnership}}
 == File and Directory Ownership ==
 
-Your package should own all of the files that are installed as part of the %install process.  Packages must not own files already owned by other packages. The rule of thumb here is that the first package to be installed  should own the files that other packages may rely upon. This means, for example, that no package in Fedora should ever share ownership with any of the files owned by the <code>filesystem</code> or <code>man</code> package. If you feel that you have a good reason to own a file or that another package owns, then please present that at package review time.
+Your package should own all of the files that are installed as part of the %install process.  Packages must not own files already owned by other packages. The rule of thumb here is that the first package to be installed should own the files that other packages may rely upon. This means, for example, that no package in Fedora should ever share ownership with any of the files owned by the <code>filesystem</code> or <code>man</code> package. If you feel that you have a good reason to own a file or that another package owns, then please present that at package review time.
 
-Directory ownership is a little more complex than file ownership.  Although the rule of thumb is the same: own all the directories you create but none of the directories of packages you depend on, there are several instances where it's desirable for multiple packages to own a directory. 
+Directory ownership is a little more complex than file ownership. Packages must own all directories they put files in, except for:
+* any directories owned by the <code>filesystem</code>, <code>man</code>, or other explicitly created <code>-filesystem</code> packages
+* any directories owned by other packages in your package's natural dependency chain
+
+In this context, a package's "natural dependency chain" is defined as the set of packages necessary for that package to function normally. To be specific, you do not need to require a package for the sole fact that it happens to own a directory that your package places files in. If your package already requires that package for other reasons, then your package should not also own that directory.
 
 In all cases we are guarding against unowned directories being present on a system.  Please see [[Packaging:UnownedDirectories]] for the details.
 
 {{admon/important|Note on multiple ownership| Note that when co-owning directories, you <b>must</b> ensure that the ownership and permissions on the directory match in all packages that own it.}}
-
-{{admon/important|Note on directories| If a directory is explicitly required by packages in Fedora (such as <code>/usr/lib/mozilla/plugins</code>), only one package should own it, so that dependency solving is deterministic.}}
 
 Here are examples that describe how to handle most cases of directory ownership.
 
@@ -909,18 +911,6 @@ gnucash places many files under the /usr/share/gnucash directory
 
 Solution: the <code>gnucash</code> package should own the <code>/usr/share/gnucash</code> directory
 
-=== The package places files in many directories that are part of a larger environment's infrastructure. ===
-
-An example:
-<pre>
-kdeutils places files in (among other places)
- /usr/share/applications/kde4
- /usr/share/kde4/apps
- /usr/share/kde4/services
-</pre>
-
-Solution: the infrastructure directories above should be placed in a <code>kde-filesystem</code> package, and <code>kdeutils</code> should <code>Require:</code> the <code>kde-filesystem</code> package.
-
 === The directory is also owned by a package implementing required functionality of your package. ===
 
 An example:
@@ -928,13 +918,29 @@ An example:
 <pre>
 pam owns the /etc/pam.d directory
 gdm places files into /etc/pam.d
+gdm depends on pam to function normally, and would Require: pam (either implicitly or explicitly) separate from the directory ownership.
 </pre>
 
 Solution: the <code>pam</code> package should own the <code>/etc/pam.d</code> directory, and <code>gdm</code> should <code>Require:</code> the <code>pam</code> package.
 
-=== Multiple packages own files in a common directory but none of them needs to require the others. ===
+=== The directory is owned by a package which is not required for your package to function. ===
+
+Some packages create and own directories with the intention of permitting other packages to store appropriate files, but those other packages do not need that original package to be present to function properly.
 
 An example:
+
+<pre>
+gtk-doc owns the /usr/share/gtk-doc/ directory
+evolution puts files into /usr/share/gtk-doc/
+evolution does not need gtk-doc in order to function properly.
+Nothing in evolution's dependency chain owns /usr/share/gtk-doc/
+</pre>
+
+Solution: the <code>evolution</code> package should own the <code>/usr/share/gtk-doc</code> directory. There is no need to add an explicit Requires on gtk-doc solely for the directory ownership.
+
+{{admon/important|An exception|Sometimes, it may be preferable for such directories to be owned by an "artificial filesystem" package, such as <code>mozilla-filesystem</code>. These packages are designed to be explicitly required when other packages store files in their directories, thus, in such situations, these packages should explicitly Require the artificial filesystem package and not multiply own those directories. Packagers should consider the number of affected directories and packages when determining whether to create artificial filesystem packages, and use their own best judgement to determine if this is necessary or not.}}
+
+Another example:
 
 <pre>
 bash-completion owns the /etc/bash_completion.d directory and uses the files placed there to configure itself.
@@ -947,24 +953,10 @@ Solution: Both the git and bzr packages should own the /etc/bash_completion.d di
 
 === The package you depend on to provide a directory may choose to own a different directory in a later version and your package will run unmodified with that later version. ===
 
-One common example of this is a Perl module.  Assume ''perl-A-B'' depends on ''perl-A'' and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.  The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the ''perl-A'' package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A.  So the ''perl-A-B'' package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
+An example involving Perl modules:
 
-{{Anchor|DuplicateFiles}}
-=== Duplicate Files ===
-A Fedora package must not list a file more than once in the spec file's %files listings.  If you think your package is a valid exception to this, please bring it to the attention of the Packaging Committee so they can improve on this Guideline.
-
-One notable exception to this rule is around license texts. There are certain situations where it is required to duplicate the license text across multiple %files section within a package. For more details, please refer to [[Packaging:LicensingGuidelines#Subpackage_Licensing]].
-{{Anchor|FilePermissions}}
-
-=== File Permissions ===
-Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. Here is a good default:
-<pre>
-%files
-%defattr(-,root,root,-)
-</pre>
-Unless you have a very good reason to deviate from that, you should use <code>%defattr(-,root,root,-)</code> for all <code>%files</code> sections in your package.
-
-{{Anchor|UsersAndGroups}}
+Assume <code>perl-A-B</code> depends on <code>perl-A</code> and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.  
+The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the <code>perl-A</code> package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A.  So the <code>perl-A-B</code> package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
 
 == Users and Groups ==
 
