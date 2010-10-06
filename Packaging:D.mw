@@ -67,6 +67,7 @@ Group:          Development/Libraries
 
 
 %build
+export DFLAGS="%{_d_optflags}"
 %configure
 make %{?_smp_mflags}
 
