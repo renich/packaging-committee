@@ -68,8 +68,7 @@ Group:          Development/Libraries
 
 %build
 %configure
-make %{?_smp_mflags} INCLUDEDIR=%{d_includedir}
-
+make %{?_smp_mflags}
 
 %install
 mkdir -p %{buildroot}%{_libdir}
