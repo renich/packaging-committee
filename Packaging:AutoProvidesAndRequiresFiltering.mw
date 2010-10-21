@@ -134,7 +134,6 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 <pre>
 # we don't want to provide private Perl extension libs
 %{?perl_default_filter}
-}
 </pre>
 
 A recipe for python:
