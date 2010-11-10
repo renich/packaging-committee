@@ -122,7 +122,7 @@ Fedora's rpm includes a macro for libexecdir, <code>%{_libexecdir}</code>. Packa
 {{Anchor|rpmlint}}
 
 == Use rpmlint ==
-Run rpmlint on the rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. The rpmlint package is available in the Fedora repositories.
+Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. The rpmlint package is available in the Fedora repositories.
 
 === Rpmlint Errors ===
 
