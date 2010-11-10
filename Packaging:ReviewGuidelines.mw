@@ -19,7 +19,7 @@ There are many many things to check for a review. This list is provided to assis
 
 {{admon/warning|MUST Items|Items marked as '''MUST''' are things that the package (or reviewer) '''MUST''' do. If a package fails a '''MUST''' item, that is considered a blocker. No package with blockers can be approved on a review. Those items must be fixed before approval can be given. }}
 
-* '''MUST''': rpmlint must be run on every package. The output should be posted in the review.<ref>[[Packaging/Guidelines#rpmlint|Packaging Guidelines: Use rpmlint]]</ref> <BR>
+* '''MUST''': rpmlint must be run on the source rpm and all binary rpms the build produces. The output should be posted in the review.<ref>[[Packaging/Guidelines#rpmlint|Packaging Guidelines: Use rpmlint]]</ref> <BR>
 * '''MUST''': The package must be named according to the [[Packaging/NamingGuidelines| Package Naming Guidelines]] .<BR>
 * '''MUST''': The spec file name must match the base package <code>%{name}</code>, in the format <code>%{name}.spec</code> unless your package has an exemption. <ref>[[Packaging/NamingGuidelines#Spec_file_name| Naming Guidelines: Spec File Naming]]</ref> . <BR>
 * '''MUST''': The package must meet the [[Packaging/Guidelines|  Packaging Guidelines]] .<BR>
