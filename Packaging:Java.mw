@@ -2,49 +2,51 @@ These guidelines are laid out in order of relevance to packaging.
 
 == Introduction ==
 
-=== Background ===
-Traditionally, Java implementations have been available under a non-free license.  Free software clean room implementations of the class library largely centred around GNU Classpath.  GCJ, a Java frontend for GCC, allowed for native compilation of Java software.  In 2007, Sun released its reference implementation of Java under the GPL+Classpath exception as OpenJDK.  This included the bytecode interpreter, just-in-time (JIT) compiler (Hotspot), and the majority of its class library.  Due to the remaining small proprietary encumbrances, a project known as IcedTea was formed to build OpenJDK with entirely free tools, and provides Free software plugs for the encumbered pieces of the class libraries.  Recent (early 2008) developments have enabled Fedora to ship a package under the OpenJDK name.
-
 === The Basics ===
-The term Java means many things to many people:  a class library, a bytecode interpreter, a JIT compiler, a language specification, etc.  For the vast majority of users and developers, Java is a programming language and runtime environment that is architecture- and OS-agnostic.  The normal flow of code is <code>.java</code> (source file)  <code>.class</code> (Java bytecode)  <code>.jar</code> (a zip archive).  In the majority of cases, a user executes a Java program by specifying a class name containing a main method (just like C and C++).  Often, this is done by invoking the <code>java</code> binary with a list of JAR files specifying the classpath like so:
+The term Java means many things to many people:  a class library, a bytecode interpreter, a JIT compiler, a language specification, etc.  For the vast majority of users and developers, Java is a programming language and runtime environment that is architecture- and OS-agnostic.  The normal flow of code is <code>.java</code> (source file) <code>.class</code> (Java bytecode) <code>.jar</code> (a zip archive).  In the majority of cases, a user executes a Java program by specifying a class name containing a main method (just like C and C++).  Often, this is done by invoking the <code>java</code> binary with a list of JAR files specifying the classpath like so:
 
 <code>java [-cp <jar1:jar2:jar3>]  <main-class> [<args>] </code>
 
 == Java Packaging ==
 The [http://www.jpackage.org JPackage Project]  has defined standard file system locations and conventions for use in Java packages.  Many distributions have inherited these conventions and in the vast majority of cases, Fedora follows them verbatim.  We include relevant sections of the JPackage guidelines here but caution that the canonical document will always reside upstream:  [http://www.jpackage.org/cgi-bin/viewvc.cgi/src/jpackage-utils/doc/jpackage-1.5-policy.xhtml?revision=HEAD&root=jpackage JPackage Guidelines]  .  Over time, we would like to remove any divergences in these documents, but where they are different, these Fedora guidelines will take precedence for Fedora packages.
 
+TODO: Find the proper jpackage link and fix it.
+
 === Package naming ===
 
-Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines]]  .  Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
+Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines]].
+
+Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
 
 ==== Release tags ====
-For now, refer to the [[Packaging/JPackagePolicy]]  for release tags.  That document should eventually be folded into this one.
+Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines#Package_Version | Package versioning guidelines]] .
 
-=== Jar file naming ===
+=== JAR file installation ===
 
-# If a package provides a single JAR file it must have the same name as the package itself.
+The following applies to all JAR files except [[#JNI|JNI-using JAR files]], [[#GCJ|GCJ files]] and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
 
-ex. <code>jaf.jar</code>
+==== Split JAR files ====
 
-# If the project name and the commonly used JAR filename differ, a symbolic link with the usual name must also be provided.
+If a project offers the choice of packaging it as a single monolithic jar or several ones, the split packaging '''should''' be preferred.
 
-ex. Single JAR complete naming.  Project name is <code>jaf</code>, common name is <code>activation</code>.
+==== Filenames ====
 
-<code>activation.jar  jaf.jar</code>
+* If the package provides a '''single''' JAR and the filename provided by the build is <code>%{name}.jar</code> or <code>%{name}-%{version}.jar</code> then filename <code>%{name}.jar</code> '''MUST''' be used.
+* If the package provides a '''single''' JAR and the filename provided by the build is neither <code>%{name}-%{version}.jar</code> nor <code>%{name}.jar</code> then this file '''MUST''' be installed as <code>%{name}.jar</code> and a symbolic link with the usual name must be provided.
+* If the package provides more than '''one''' JAR file, the filenames assigned by the build '''MUST''' be used (without versions).
+* If the project usually provides alternative JAR file names by installing symbolic links then such symlinks '''MAY''' be installed in the same directory as the JAR files.
 
-# If the package provides several JAR files, the filenames assigned by the build must be used.  Above symlinking rules apply.
+==== Installation directory ====
 
-ex.   <pre>ant-1.5.3.jar
-ant-optional-1.5.3.jar</pre>
+* All JAR files '''MUST''' go into <code>%{_javadir}</code> or a Java-version specific directory <code>%{_javadir}-<i>*</i></code> as appropriate[http://lists.fedoraproject.org/pipermail/packaging/2010-January/006792.html].
 
-# If the number of provided JAR files exceeds '''two''', you must place them into a sub-directory.
+* If the number of provided JAR files exceeds '''two''', you '''MUST''' place them into a sub-directory named <code>%{name}</code>.
 
-# If a project offers the choice of packaging it as a single monolithic jar or several ones, the split packaging should be preferred.
+=== Javadoc installation ===
 
-=== Directory structure ===
-All JAR files '''MUST''' go into <code>%{_javadir}</code>.  Exceptions include [[JNI|  JNI-using JAR files]] , and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
-
-Java API documentation uses a system known as javadoc.  All javadocs '''MUST''' be installed into <code>%{_javadocdir</code>}.
+* Java API documentation uses a system known as javadoc.  All javadocs '''MUST''' be created and installed into a directory of <code>%{_javadocdir}/%{name}</code>. 
+* Directory or symlink <code>%{_javadocdir}/%{name}-%{version}</code> '''SHOULD NOT''' exist.
+* The javadoc subpackage '''MUST''' be declared <code>noarch</code> even if main package is architecture specific.
 
 === BuildRequires and Requires ===
 At a minimum, Java packages '''MUST''':
@@ -63,8 +65,9 @@ For historical reasons, when specifying versions 1.6.0 or greater, an epoch of 1
 === build-classpath ===
 <code>build-classpath</code> is a script that can be used to generate classpaths from generic names of JAR files.  Example:
 
-<pre>export CLASSPATH=$(build-classpath commons-logging commons-net)
+<pre>export CLASSPATH=$(build-classpath commons-logging commons-net xbean/xbean-reflect)
 </pre>
+{{admon/note|Additional information|You can use either package names (all jar files will be included) or jar filenames with path prefix to select only some jar files from whole package.}}
 
 === build-jar-repository ===
 <code>build-jar-repository</code> is similar to <code>build-classpath</code> but instead of producing a classpath entry, it creates symlinks in a given directory.  Example:
@@ -106,9 +109,11 @@ install javadoc:javadoc
 %install
 rm -rf $RPM_BUILD_ROOT
 install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
-install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/maven2/poms
-install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_datadir}/maven2/poms/JPP-maven-archiver.pom
-%add_to_maven_depmap org.apache.maven maven-archiver %{version} JPP maven-archiver
+install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
+install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
+# artifactId and jarName are usually %{name} for single module projects
+%add_to_maven_depmap [groupId] [artifactId] %{version} JPP[/optional_subDir] [jarName]
+
 ...
 %post
 %update_maven_depmap
@@ -118,24 +123,76 @@ install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_datadir}/maven2/poms/JPP-maven-archiv
 ...
 </pre>
 
+{{admon/note|Note:|Multimodule Maven projects should use javadoc:aggregate instead of javadoc:javadoc.}}
+
+{{admon/important|Important|Please read [[Java/JPPMavenReadme]] for details about mvn-jpp and %add_to_maven_depmap usage. }}
+
 === Wrapper Scripts ===
-Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir</code>}.  These can be as simple as this example:
+Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir}</code>.  These can be as simple as this example:
 
-<pre>#!/bin/bash
-. /usr/share/java-utils/java-functions
+<pre>#!/bin/sh
+if [ -f /usr/share/java-utils/java-functions ] ;
+then 
+  . /usr/share/java-utils/java-functions
+else
+  echo "Can't find functions library, aborting"
+  exit 1
+fi
 
+# Configuration
 MAIN_CLASS=MyCoolApp
 
+# Set parameters
 set_classpath "mycoolapp"
 
+# Let's start
 run "$@"
 </pre>
 
+Specify your script as additional source
+
+<pre>
+...
+Source1:          %{name}.jtidy.script
+...
+</pre>
+
+and install it into %{_bindir}
+
+<pre>
+%install
+...
+# shell script
+mkdir -p %{buildroot}%{_bindir}
+cp -ap %{SOURCE1} %{buildroot}%{_bindir}/%{name}
+...
+</pre>
+
+Don't forget set file permissions correctly:
+
+<pre>
+%files
+...
+%attr(755, root, root) %{_bindir}/*
+...
+</pre>
+
 === GCJ ===
+Building GCJ AOT bits is discouraged unless you have a very strong reason to include them in the packages.
+Even when AOT bits are built and included in packages it is recommended to not require java-1.5.0-gcj because this will force every single user to install it even if one wants to use another JVM.
+
 Please refer to [[Packaging/GCJGuidelines]]  for GCJ-specific guidelines.
 
 === -devel packages ===
 <code>-devel</code> packages don't really make sense for Java packages.  Header files do not exist for Java packages.
+
+
+=== Maven pom.xml files and depmaps ===
+If upstream project is shipping Maven pom.xml files, these '''MUST''' be installed with the corresponding %add_to_maven_depmaps calls.
+
+If upstream project does not ship pom.xml file [[http://repo1.maven.org/maven2/ official maven repo]] should be checked and if there are pom.xml files they '''SHOULD''' be installed.
+
+{{admon/tip|Tip|[[http://mvnrepository.com/ Mvnrepository site]] can be used to ease}}
 
 == Specfile Template ==
 === ant ===
@@ -143,13 +200,13 @@ Please refer to [[Packaging/GCJGuidelines]]  for GCJ-specific guidelines.
 Name:           # see normal package guidelines
 Version:        # see normal package guidelines
 Release:        1%{?dist}
-Summary:        # see normal package guidelines (SNPG)
+Summary:        # see normal package guidelines
 
-Group:          # SNPG
-License:        # SNPG
-URL:            # SNPG
-Source0:        # SNPG
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+Group:          # see normal package guidelines
+License:        # see normal package guidelines
+URL:            # see normal package guidelines
+Source0:        # see normal package guidelines
+BuildArch:      noarch
 
 BuildRequires:  jpackage-utils
 
@@ -165,48 +222,28 @@ Requires:       java
 
 %package javadoc
 Summary:        Javadocs for %{name}
-Group:          Development Documentation
-Requires:       %{name} = %{version}-%{release}
+Group:          Documentation
 Requires:       jpackage-utils
 
 %description javadoc
 This package contains the API documentation for %{name}.
 
-%package manual
-Summary:        Manual for %{name}
-Group:          Development Documentation
-Requires:       jpackage-utils
-Requires:       %{name} = %{version}-%{release}
-
-%description manual
-The manual for %{name}.
-
 %prep
 %setup -q
 
-
 find -name '*.class' -exec rm -f '{}' \;
 find -name '*.jar' -exec rm -f '{}' \;
-
-
 
 %build
 ant
 
 %install
-rm -rf $RPM_BUILD_ROOT
 
 mkdir -p $RPM_BUILD_ROOT%{_javadir}
-cp -p [build path to jar]   \
-$RPM_BUILD_ROOT%{_javadir}/%{name}-%{version}.jar
-
+cp -p [build path to jar] $RPM_BUILD_ROOT%{_javadir}/%{name}.jar
 
 mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
-cp -rp [javadoc directory]  \
-$RPM_BUILD_ROOT%{_javadocdir}/%{name}
-
-%clean
-rm -rf $RPM_BUILD_ROOT
+cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 
 %files
 %defattr(-,root,root,-)
@@ -217,9 +254,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(-,root,root,-)
 %{_javadocdir}/%{name}
 
-%files manual
-%defattr(-,root,root,-)
-%doc [manual directory] /*
 
 %changelog
 </pre>
@@ -229,13 +263,14 @@ rm -rf $RPM_BUILD_ROOT
 Name:           # see normal package guidelines
 Version:        # see normal package guidelines
 Release:        1%{?dist}
-Summary:        # see normal package guidelines (SNPG)
+Summary:        # see normal package guidelines
 
-Group:          # SNPG
-License:        # SNPG
-URL:            # SNPG
-Source0:        # SNPG
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+Group:          # see normal package guidelines
+License:        # see normal package guidelines
+URL:            # see normal package guidelines
+Source0:        # see normal package guidelines
+
+BuildArch:      noarch
 
 BuildRequires:  jpackage-utils
 
@@ -243,13 +278,13 @@ BuildRequires:  java-devel
 
 BuildRequires:  maven2
 
-BuildRequires:    maven2-plugin-compiler
-BuildRequires:    maven2-plugin-install
-BuildRequires:    maven2-plugin-jar
-BuildRequires:    maven2-plugin-javadoc
-BuildRequires:    maven2-plugin-release
-BuildRequires:    maven2-plugin-resources
-BuildRequires:    maven2-plugin-surefire
+BuildRequires:    maven-compiler-plugin
+BuildRequires:    maven-install-plugin
+BuildRequires:    maven-jar-plugin
+BuildRequires:    maven-javadoc-plugin
+BuildRequires:    maven-release-plugin
+BuildRequires:    maven-resources-plugin
+BuildRequires:    maven-surefire-plugin
 
 Requires:       jpackage-utils
 
@@ -262,21 +297,11 @@ Requires:       java
 
 %package javadoc
 Summary:        Javadocs for %{name}
-Group:          Development/Documentation
-Requires:       %{name}-%{version}-%{release}
+Group:          Documentation
 Requires:       jpackage-utils
 
 %description javadoc
 This package contains the API documentation for %{name}.
-
-%package manual
-Summary:        Manual for %{name}
-Group:          Development/Documentation
-Requires:       jpackage-utils
-Requires:       %{name}-%{version}-%{release}
-
-%description manual
-The manual for %{name}.
 
 %prep
 %setup -q
@@ -286,30 +311,23 @@ The manual for %{name}.
 export MAVEN_REPO_LOCAL=$(pwd)/.m2/repository
 mkdir -p $MAVEN_REPO_LOCAL
 
-mvn-jpp \
--Dmaven.repo.local=$MAVEN_REPO_LOCAL \
-install javadoc:javadoc
+mvn-jpp -Dmaven.repo.local=$MAVEN_REPO_LOCAL \
+        install javadoc:javadoc # or javadoc:aggregate
 
 %install
-rm -rf $RPM_BUILD_ROOT
 
 mkdir -p $RPM_BUILD_ROOT%{_javadir}
-cp -p [build path to jar]   \
-$RPM_BUILD_ROOT%{_javadir}/%{name}-%{version}.jar
-
+cp -p [build path to jar] $RPM_BUILD_ROOT%{_javadir}/%{name}.jar
 
 mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
-cp -rp [javadoc directory]  \
-$RPM_BUILD_ROOT%{_javadocdir}/%{name}
+cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 
-install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/maven2/poms
+install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
 install -pm 644 [path to pom]  \
-$RPM_BUILD_ROOT%{_datadir}/maven2/poms/JPP-%{name}.pom
+        $RPM_BUILD_ROOT%{_mavenpomdir}/JPP-%{name}.pom
 
-%add_to_maven_depmap org.apache.maven %{name} %{version} JPP %{name}
+%add_to_maven_depmap project_group_id project_artifact_id %{version} JPP %{name}
 
-%clean
-rm -rf $RPM_BUILD_ROOT
 
 %post
 %update_maven_depmap
@@ -319,8 +337,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(-,root,root,-)
-%{_datadir}/maven2/poms
-%{_mavendepmapfragdir}
+%{_mavenpomdir}/*
+%{_mavendepmapfragdir}/*
 %{_javadir}/*
 %doc
 
@@ -328,38 +346,37 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(-,root,root,-)
 %{_javadocdir}/%{name}
 
-%files manual
-%defattr(-,root,root,-)
-%doc [manual directory] /*
-
 %changelog
 
 </pre>
 
+{{admon/important|Depmap information|Last two arguments to %add_to_maven_depmap macro represent location of installed jar file. Using ".. jpp/foo bar" as last two arguments will mean that groupId/artifactId of package will resolve to jar file %{_javadir}/foo/bar.jar.}}
+
 For detailed instructions on the JPackage/Fedora maven, see the JPackage Maven rpm readme located [http://fedoraproject.org/wiki/Java/JPPMavenReadme here] .
 
 {{Anchor|JNI}}
+
 == Packaging JAR files that use JNI ==
 
 === Applicability ===
 
 Java programs that wish to make calls into native libraries do so via the Java Native Interface (JNI).  A Java package uses JNI if it contains a .so
 
-{{Template:Warning}} Note that GCJ packages contain <code>.so</code>s in <code>%{_libdir}/gcj/%{name</code>} but they are not JNI .sos.
+{{Template:Warning}} Note that GCJ packages contain <code>.so</code>s in <code>%{_libdir}/gcj/%{name}</code> but they are not JNI .sos.
 
 === Guideline ===
 
-JAR files that require JNI shared objects '''MUST''' be installed in <code>%{_libdir}/%{name</code>}.  The JNI shared objects themselves must also be installed in <code>%{_libdir}/%{name}</code>.  If the JNI-using code calls <code>System.loadLibrary</code> you'll have to patch it to use <code>System.load</code>, passing it the full path to the dynamic shared object.  If the package installs a wrapper script you'll need to manually add <code>%{_libdir}/%{name}/<jar filename></code> to <code>CLASSPATH</code>.  If you are depending on a JNI-using JAR file, you'll need to add it manually -- <code>build-classpath</code> will not find it.
+JAR files that require JNI shared objects '''MUST''' be installed in <code>%{_libdir}/%{name}</code>.  The JNI shared objects themselves must also be installed in <code>%{_libdir}/%{name}</code>.  If the JNI-using code calls <code>System.loadLibrary</code> you'll have to patch it to use <code>System.load</code>, passing it the full path to the dynamic shared object.  If the package installs a wrapper script you'll need to manually add <code>%{_libdir}/%{name}/<jar filename></code> to <code>CLASSPATH</code>.  If you are depending on a JNI-using JAR file, you'll need to add it manually -- <code>build-classpath</code> will not find it.
 
 === Rationale ===
 
-This is less convenient, but cleaner from a packaging point-of-view, than putting the JAR file in <code>%{_javadir</code>}, and putting the JNI shared object in  <code>%{_libdir</code>} to be loaded from the default library path.  First, JNI shared objects are <code>dlopen</code>'d, and <code>dlopen</code>'d shared objects should not be placed directly in <code>%{_libdir</code>} since they are application-private data, and not libraries meant to be linked to directly -- that is, not meant to be shared. Second, placing the JAR file in <code>%{_javadir</code>} causes the build-classpath script to always load it, even when running on a runtime environment of the wrong arch, meaning that the <code>System.loadLibrary</code> line would fail.
+This is less convenient, but cleaner from a packaging point-of-view, than putting the JAR file in <code>%{_javadir}</code>, and putting the JNI shared object in  <code>%{_libdir}</code> to be loaded from the default library path.  First, JNI shared objects are <code>dlopen</code>'d, and <code>dlopen</code>'d shared objects should not be placed directly in <code>%{_libdir}</code> since they are application-private data, and not libraries meant to be linked to directly -- that is, not meant to be shared. Second, placing the JAR file in <code>%{_javadir}</code> causes the build-classpath script to always load it, even when running on a runtime environment of the wrong arch, meaning that the <code>System.loadLibrary</code> line would fail.
 
 The plan is to eventually eliminate patching of the <code>System.loadLibrary</code> line and wrapper script by making <code>jpackage-utils</code> multilib aware.  This involves the following changes:  creating <code>%{_libdir}/java</code> and <code>%{_libdir}/jni</code> directories; giving JNI-containing packages the ability to require an architecture-specific runtime environment; adding support for specifying the required runtime architecture in a wrapper script; modifying <code>jpackage-utils</code>'s runtime scripts to search <code>%{_libdir}/java</code>; modifying IcedTea to look for JNI shared objects in <code>%{_libdir}/jni</code>.
 
-The <code>%{_jnidir</code>} rpm macro defines the main JNI jar repository. Like <code>%{_javadir</code>} it is declined in <code>-ext</code> and <code>-x.y.z</code> variants. It follows exactly the same rules as the <code>%{_javadir</code>}-derived tree structure, except that it hosts JAR files that use JNI.
+The <code>%{_jnidir}</code> rpm macro defines the main JNI jar repository. Like <code>%{_javadir}</code> it is declined in <code>-ext</code> and <code>-x.y.z</code> variants. It follows exactly the same rules as the <code>%{_javadir}</code>-derived tree structure, except that it hosts JAR files that use JNI.
 
-<code>%{_jnidir</code>} usually expands into <code>/usr/lib/java</code>.
+<code>%{_jnidir}</code> usually expands into <code>/usr/lib/java</code>.
 
 == Things to avoid ==
 === Pre-built JAR files / Other bundled software ===
@@ -389,7 +406,6 @@ Use <code>sed</code> to remove <code>class-path</code> elements in <code>MANIFES
 <pre>
 sed -i '/class-path/I d' META-INF/MANIFEST.MF
 </pre>
-'''Will this preserve the line ending as the [http://java.sun.com/docs/books/tutorial/deployment/jar/downman.html this page]  says it must?'''
 
 [[Category:Packaging guidelines]]
 [[Category:Java]]
