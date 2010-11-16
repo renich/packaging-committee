@@ -1,13 +1,13 @@
 This document seeks to document the conventions and customs surrounding the proper packaging of perl modules in Fedora.  It does not intend to cover all situations, but to codify those practices which have served the Fedora perl community well.
 
-= Perl SIG =
+== Perl SIG ==
 People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel mailing list], where are discussed latest issues.
 
 New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
 {{Anchor|licensetag}}
 
-= License tag =
+== License tag ==
 
 Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
 
@@ -19,7 +19,7 @@ License:  GPL+ or Artistic
 
 {{Anchor|DirectoryOwnership}}
 
-= Directory Ownership =
+== Directory Ownership ==
 
 As specified in the [[Packaging:Guidelines#File_and_Directory_Ownership | general Packaging Guidelines]], perl packages are expected to share ownership of certain directories.
 
@@ -40,7 +40,7 @@ In general, a noarch Perl package must own:
 
 {{Anchor|requiresandprovides}}
 
-= Perl Requires and Provides =
+== Perl Requires and Provides ==
 
 Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given perl module.  Packages should use this methodology, and not require the package name directly.  For example, a package requiring the perl module Readonly should not explicitly require <code>perl-Readonly</code>, but rather <code>perl(Readonly)</code>, which the <code>perl-Readonly</code> package provides.
 
@@ -51,7 +51,7 @@ It is recommended to buildrequire core modules '''explicitly''', because they ca
 
 {{Anchor|corebrs}}
 
-== Versioned MODULE_COMPAT_ Requires ==
+=== Versioned MODULE_COMPAT_ Requires ===
 
 All perl modules must include the versioned MODULE_COMPAT Requires:
 
@@ -68,19 +68,19 @@ On the other hand, perl-5.10.1 implements some incompatible changes to module tr
 In the future, it is possible that perl-5.12.2 will provide not only perl(:MODULE_COMPAT_5.12.[012]), but also perl(:MODULE_COMPAT_5.10.[123]), if the backward compatibility with all versions >= 5.10.1 is maintained.
 
 {{Anchor|libperl}}
-=== Packages that link to libperl ===
+==== Packages that link to libperl ====
 Some packages link to libperl.so, usually to provide embedded perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires, because the automaticaly generated dependency on libperl.so does not include any interface version number.
 
 {{Anchor|depfiltering}}
 
-== Filtering Requires: and Provides ==
+=== Filtering Requires: and Provides ===
 RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] for information.
 
 {{admon/note| Updating deprecated methods|In the past, several other methods were given for doing this filtering. Those should be considered deprecated and packages should be updated to use the macros on [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] as time and the natural rebuild cycle permits.}}
 
 {{Anchor|manualdeps}}
 
-== Manual Requires and Provides ==
+=== Manual Requires and Provides ===
 
 Under some circumstances, RPM's automatic dependency generator can miss dependencies that should be added.
 This is usually as a result of using language constructs that the dependency script wasn't expecting.
@@ -112,7 +112,7 @@ package DBD::Pg;</pre>
 So it's wise to examine the Provides: of your packages to check that they are sane and complete.
 If something is missing, it can be fixed either by using manual Provides: entries, or by patching the source to use a format that RPM can parse correctly.
 
-= URL tag =
+== URL tag ==
 
 For CPAN-based packages the URL tag should use a non-versioned search.cpan.org URL.  E.g., if one were packaging the module Net::XMPP, the URL would be:
 
@@ -120,7 +120,7 @@ For CPAN-based packages the URL tag should use a non-versioned search.cpan.org U
 URL:            http://search.cpan.org/dist/Net-XMPP/
 </pre>
 
-= Testing and Test Suites =
+== Testing and Test Suites ==
 
 Perl packages typically have a large, healthy test suite.  It is policy to run as much of the test suite as possible, subject to the technical limitations of the buildsystem.  This means, at the least:
 
@@ -128,7 +128,7 @@ Perl packages typically have a large, healthy test suite.  It is policy to run a
 * Any "optional" tests should be enabled
 * Any modules needed for the tests but not yet in Fedora that could be included in Fedora should also be submitted for review
 
-== When to *not* test ==
+=== When to *not* test ===
 
 There are a couple caveats here:
 
@@ -139,7 +139,7 @@ There are a couple caveats here:
 
 Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package perl-JSON-Any (JSON::Any) provides a common interface to JSON, JSON::XS, JSON::PC, JSON::Syck and JSON::DWIM; JSON::PC and JSON::DWIM are not currently in Fedora and do not need to be packaged as, e.g. JSON::XS enables JSON::Any.
 
-== Conditionally enabling/disabling tests ==
+== Conditionally enabling/=disabling tests ===
 
 One common way to disable a test for mock but enable it locally is to use a <code>_with_foo</code> macro test.  e.g.:
 
@@ -151,7 +151,7 @@ One common way to disable a test for mock but enable it locally is to use a <cod
 
 With this construct, an offending test will be removed and not executed, unless "--with network_tests" is passed to <code>rpmbuild</code> or %_with_network_tests is defined somewhere, e.g. in a user's <code>$HOME/.rpmmacros</code>.  This approach preserves the test suite for local builds while working within the technical limitations of the buildsystem.
 
-= Makefile.PL vs Build.PL =
+== Makefile.PL vs Build.PL ==
 
 Perl modules typically utilize one of two different buildsystems:
 
@@ -162,22 +162,22 @@ The two different styles are easily recognizable:  Ext<code></code>Utils::Make<c
 
 See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 
-= .h files in module packages =
+== .h files in module packages ==
 
 It is not uncommon for binary module packages to include .h files, see e.g. <code>perl-DBI</code>, <code>perl-Glib</code>, <code>perl-Gtk2</code>.  For a variety of reasons these should not be split off into a -devel package.
 
 
 
-= cpanspec =
+== cpanspec ==
 
 <code>cpanspec</code> is an excellent little tool to assist in creating Fedora-compliant packages from CPAN-based modules.  Its use as a starting point is recommended (but certainly not mandated).
 
 For more information, see: [[Perl/cpanspec]]
 
-= Updates of packages =
+== Updates of packages ==
 Summary of tools used for updates and helpful comments can be found here [[Perl/updates]].
 
-= Useful tips =
+== Useful tips ==
 Some modules try to pull in modules from cpan. Instead of patching makefile, you can easily add
 PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
 
@@ -188,3 +188,4 @@ make %{?_smp_mflags}
 </pre>
 
 [[Category:Perl]]
+[[Category:Packaging guidelines]]
