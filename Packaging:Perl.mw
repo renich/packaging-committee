@@ -1,59 +1,75 @@
-= Perl Packaging =
-
 This document seeks to document the conventions and customs surrounding the proper packaging of perl modules in Fedora.  It does not intend to cover all situations, but to codify those practices which have served the Fedora perl community well.
 
+= Perl SIG =
+People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel mailing list], where are discussed latest issues.
 
+New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
 {{Anchor|licensetag}}
+
 = License tag =
 
 Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
 
-Note also that under the new [[Licensing|  license tag guidelines]] , it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as perl itself."
+Note also that under the new [[Licensing|  license tag guidelines]], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as perl itself."
 
 <pre>
 License:  GPL+ or Artistic
 </pre>
 
 {{Anchor|DirectoryOwnership}}
-= Directory Ownership =
-As specified in the [[Guidelines#FileAndDirectoryOwnership|  general Packaging Guidelines]] , perl packages are permitted to share ownership of directories.
 
-As an example, assume that <code>perl-A-B</code> depends on <code>perl-A</code> and installs files into /usr/lib/perl5/vendor_perl/5.10.0/i386-linux-thread-multi/A/B. The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.10.0/i386-linux-thread-multi for as long as it remains compatible with version 5.10.0, but a future upgrade of the <code>perl-A</code> package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.11.0/i386-linux-thread-multi/A. So the <code>perl-A-B</code> package needs to own /usr/lib/perl5/vendor_perl/5.10.0/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
+= Directory Ownership =
+
+As specified in the [[Packaging:Guidelines#File_and_Directory_Ownership | general Packaging Guidelines]], perl packages are expected to share ownership of certain directories.
+
+In general, a noarch Perl package must own:
+
+<pre>
+# For noarch packages: vendorlib
+%{perl_vendorlib}/*
+</pre>
+
+...and a arch-specific Perl package must own:
+
+<pre>
+# For arch-specific packages: vendorarch
+%{perl_vendorarch}/*
+%exclude %dir %{perl_vendorarch}/auto/
+</pre>
 
 {{Anchor|requiresandprovides}}
+
 = Perl Requires and Provides =
 
-Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given perl module.  Packages should use this methodology, and not require the package name directly.  E.g. a package requires the perl module Readonly, a package should not explicitly require the package <code>perl-Readonly</code>, but rather <code>perl(Readonly)</code>, which the <code>perl-Readonly</code> package provides.
+Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given perl module.  Packages should use this methodology, and not require the package name directly.  For example, a package requiring the perl module Readonly should not explicitly require <code>perl-Readonly</code>, but rather <code>perl(Readonly)</code>, which the <code>perl-Readonly</code> package provides.
 
-{{Template:Warning}} NOTE: Explicitly requiring <code>perl-devel</code>, even when wrapped in a conditional construct, is strongly discouraged, and is generally considered a blocker at review and a packaging bug.  Instead, see the next section on requiring core modules -- making sure that these core modules are BR'ed when used will pull in the correct development perl packages.
+It is recommended to buildrequire core modules '''explicitly''', because they can move between sub-packages or disappear from core perl.
+
+{{admon/caution|Do not explicitly buildrequire "perl-devel"|Explicitly requiring <code>perl-devel</code>, even when wrapped in a conditional construct, is strongly discouraged, and is generally considered a blocker at review and a packaging bug.  Instead, see the next section on requiring core modules -- making sure that these core modules are BR'ed when used will pull in the correct development perl packages.}}
 
 
 {{Anchor|corebrs}}
-== Core modules as buildrequires ==
 
-Historically, buildrequiring a core module (that is, one provided by the perl package itself) has been frowned upon.  However, with the perl/perl-devel split, a number of core modules are now packages seperately from the perl package, and now need to be explicitly buildrequired:
-
-* perl(CPAN)
-* perl(Ext<code></code>Utils::Embed)
-* perl(Ext<code></code>Utils::Make<code></code>Maker)
-* perl(Test::Harness)
-* perl(Test::More)
-* perl(Test::Simple)
-
-{{Anchor|module_compat}}
 == Versioned MODULE_COMPAT_ Requires ==
+
 All perl modules must include the versioned MODULE_COMPAT Requires:
 
 <pre>
 Requires:  perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 </pre>
 
-This is to ensure that perl packages have a dependency on a perl which provides the appropriate versioned directory structure (otherwise, the modules won't be found).
+This is to ensure that perl packages have a dependency on the particular version of Perl it was built against, or on a newer version of Perl that provides backward compatibility with it.
+
+For example, perl-5.8.8 provided not only perl(:MODULE_COMPAT_5.8.8), but also perl(:MODULE_COMPAT_5.8.7), etc., because backward compatibility was guaranteed for Fedora Perl 5.8.x.
+
+On the other hand, perl-5.10.1 implements some incompatible changes to module tree layout and libperl.so build options.  Once the compatibility aids are removed, perl-5.10.1 and above will no longer provide perl(:MODULE_COMPAT_5.10.0).
+
+In the future, it is possible that perl-5.12.2 will provide not only perl(:MODULE_COMPAT_5.12.[012]), but also perl(:MODULE_COMPAT_5.10.[123]), if the backward compatibility with all versions >= 5.10.1 is maintained.
 
 {{Anchor|libperl}}
 === Packages that link to libperl ===
-Some packages link to libperl.so, usually to provide embedded perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires.
+Some packages link to libperl.so, usually to provide embedded perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires, because the automaticaly generated dependency on libperl.so does not include any interface version number.
 
 {{Anchor|depfiltering}}
 
@@ -119,8 +135,9 @@ There are a couple caveats here:
 * Optional tests do not need to be enabled if they will cause circular build deps
 * Tests which require network or display access should be disabled for the buildsystem, but with a method provided for local builds
 * Tests which do not test package functionality should still be invoked, but their exclusion not be considered a blocker (e.g. Test::Pod::Coverage, Test::Kwalitee and the like)
+* Author, "release candidate", or smoke tests do not need to be enabled e.g. tests using Perl::Critic
 
-Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package perl-JSON-Any (JSON::Any) provides a common interface to JSON, JSON::XS, JSON::PC, JSON::Syck and JSON::DWIM; JSON::PC and JSON::DWIM are not currently in Fedora and do not need to be packaged.
+Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package perl-JSON-Any (JSON::Any) provides a common interface to JSON, JSON::XS, JSON::PC, JSON::Syck and JSON::DWIM; JSON::PC and JSON::DWIM are not currently in Fedora and do not need to be packaged as, e.g. JSON::XS enables JSON::Any.
 
 == Conditionally enabling/disabling tests ==
 
@@ -149,15 +166,25 @@ See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 
 It is not uncommon for binary module packages to include .h files, see e.g. <code>perl-DBI</code>, <code>perl-Glib</code>, <code>perl-Gtk2</code>.  For a variety of reasons these should not be split off into a -devel package.
 
-= Set inital-cc to 'perl-sig' =
 
-It's common practice to set the [https://www.redhat.com/mailman/listinfo/fedora-perl-devel-list Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list.
 
 = cpanspec =
 
 <code>cpanspec</code> is an excellent little tool to assist in creating Fedora-compliant packages from CPAN-based modules.  Its use as a starting point is recommended (but certainly not mandated).
 
-For more information, see: [[Perl/cpanspec]] 
+For more information, see: [[Perl/cpanspec]]
+
+= Updates of packages =
+Summary of tools used for updates and helpful comments can be found here [[Perl/updates]].
+
+= Useful tips =
+Some modules try to pull in modules from cpan. Instead of patching makefile, you can easily add
+PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
+
+<pre>
+%build
+PERL5_CPANPLUS_IS_RUNNING=1 %{__perl} Makefile.PL INSTALLDIRS=vendor
+make %{?_smp_mflags}
+</pre>
 
 [[Category:Perl]]
-[[Category:Packaging guidelines]]
