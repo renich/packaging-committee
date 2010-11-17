@@ -319,3 +319,4 @@ fi
 %posttrans
 gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 </pre>
+[[Category:Packaging guidelines]]
