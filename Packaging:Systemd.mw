@@ -1,0 +1,593 @@
+= NOTE =
+Work in progress, not even close to useful or complete.
+
+== Fedora systemd Services ==
+This document describes the guidelines for systemd services, for use and inclusion in Fedora packages. 
+
+== Unit Files ==
+The systemd equivalent for an SysV initscript is called a Unit file.
+
+=== Naming ===
+Unit files have a naming scheme of foobar.service. When considering what basename to use, keep the following advice in mind:
+
+* Unit files should be named after the software implementation that they support, as opposed to the generic type of software. So, a good name would be "apache-httpd.service", and a bad name would be "httpd.service", as there are multiple httpd implementations, but only one Apache httpd.
+* Unit files should have the same base name as the SysV initscript, so if the SysV initscript is /etc/rc.d/init.d/foobar, then the unit file must be /lib/systemd/system/foobar.service. This will enable automatic fallback in systemd: if a native unit file doesn't exist by a specific name it will fall back to the SysV file of the same service. If the SysV initscript was named poorly (e.g. httpd), then you should provide a compatibility symlink for the old SysV basename (apache-httpd.service -> httpd.service).
+
+It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
+
+=== Format ===
+Every .service file must begin with a [Unit] section:
+
+<pre>
+[Unit]
+Description=A brief human readable string describing the service (not the service file!)
+After=syslog.target
+</pre>
+
+The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one. 
+
+The After= line is only necessary if the service can log to syslog (most can, so if in doubt, include it). 
+
+Next, the .service file must have a [Service] section:
+
+<pre>
+[Service]
+Type=...
+BusName=...
+ExecStart=...
+ExecReload=...
+</pre>
+
+The Type= setting is very important. For D-Bus services this should be "dbus", for traditional services "forking" is usually a good idea, for services not offering any interfaces to other services "simple" is best. For "one-short" scripts "oneshot" is ideal, often combined with RemainAfterExit=. See http://0pointer.de/public/systemd-man/systemd.service.html for further discussion on the topic. Since "simple" is the default type, .service files which would normally set Type=simple may simply omit the Type line altogether.
+
+BusName= should be set for all services connecting to D-Bus. (i.e. it is a must for those where Type=dbus, but might make sense otherwise, too) Omit this option if your service does not take a name on the bus.
+
+ExecStart= is necessary for all services. This line defines the string that you would run to start the service daemon, along with any necessary options.
+
+ExecReload= should be specified for all services supporting reload. It is highly recommended to add code here that synchronously reloads the configuration file here (i.e. /bin/kill -HUP $MAINPID is usually a poor choice, due to its asynchronous nature). Omit this option if your service does not support reloading.
+
+Finally, the .service file must have an [Install] section:
+
+<pre>
+[Install]
+WantedBy=...
+</pre>
+
+The recommended parameters for WantedBy are either multi-user.target (for most system services) or graphical.target (for services related to the UI).
+
+For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
+
+Strictly speaking ExecStart= (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).
+
+=== Support for /etc/sysconfig files ===
+If your service supports /etc/sysconfig files, then you must use 
+
+Use EnvironmentFile= to support /etc/sysconfig files. You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words) /etc/rc.d/init.d. A rpm macro exists for this directory, <code>%_initddir</code>. Note: The <code>%_initddir</code> macro does not exist on Fedora 9 or older releases, or on RHEL 5 or older. For those releases, you should use the deprecated <code>%_initrddir</code> macro.
+
+
+
+=== Filesystem locations ==
+Packages with Systemd unit files '''must''' put them into %{_unitdir}. %{_unitdir} evaluates to /lib/systemd/system/ on all Fedora systems. Unit files are architecture independent (hence, not %{_lib}) and needed early in the boot process.
+
+
+
+Use EnvironmentFile= to support /etc/sysconfig files. You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words) /etc/rc.d/init.d. A rpm macro exists for this directory, <code>%_initddir</code>. Note: The <code>%_initddir</code> macro does not exist on Fedora 9 or older releases, or on RHEL 5 or older. For those releases, you should use the deprecated <code>%_initrddir</code> macro.
+
+
+== Initscript packaging ==
+Initscripts must not be marked as %config files.
+
+Although init files live in /etc, they are scripts to be executed, not configured.  Any configuration should be made available through /etc/sysconfig/<service> rather than in the init script itself.  A valid exception to this rule would be existing packages where configuration is still done via the init file.  In this case, the init file could be marked as %config following the rules from the [[Packaging/Guidelines#Config|  Configuration files]]  section to preserve a users configuration upon upgrade, hopefully so that the user can migrate said configuration to a new /etc/sysconfig/<service> config file.
+
+Init scripts should also have 0755 permissions.
+
+{{Anchor|InitscriptScriptlets}}
+=== Initscripts in spec file scriptlets ===
+
+<pre>
+Requires(post): chkconfig
+Requires(preun): chkconfig
+# This is for /sbin/service
+Requires(preun): initscripts
+...
+%post
+# This adds the proper /etc/rc*.d links for the script
+/sbin/chkconfig --add <script>
+
+%preun
+if [ $1 = 0 ] ; then
+    /sbin/service <script> stop >/dev/null 2>&1
+    /sbin/chkconfig --del <script>
+fi
+</pre>
+
+'if [ $1 = 0 ] ' checks that this is the actual deinstallation of
+the package, as opposed to just removing the old package on upgrade.
+These statements stop the service, and remove the /etc/rc*.d links.
+
+<pre>
+# This is for /sbin/service
+Requires(postun): initscripts
+...
+%postun
+if [ "$1" -ge "1" ] ; then
+    /sbin/service <script> condrestart >/dev/null 2>&1 || :
+fi
+</pre>
+
+'if [ "$1" -ge "1" ]  checks that this is an upgrade of the package.
+If so, restart the service if it's running. (This may not be appropriate
+for all services.)
+
+=== Why don't we.... ===
+
+* run 'chkconfig <service> on'?
+
+If a service should be enabled by default, make this the default
+in the init script. Doing otherwise will cause the service to be
+turned on on upgrades if the user explicitly disabled it.
+
+Note that the default for most network-listening scripts is
+off. This is done for better security. We have multiple tools
+that can enable services, including GUIs.
+
+* start the service after installation?
+
+Installations can be in changeroots, in an installer context, or
+in other situations where you don't want the services started.
+
+== Initscript template ==
+Below is the template for Fedora SysV-style initscripts. The sections are explained in detail below.
+
+<pre>
+#!/bin/sh
+#
+# <daemonname> <summary>
+#
+# chkconfig:   <default runlevel(s)> <start> <stop>
+# description: <description, split multiple lines with \
+#              a backslash>
+
+### BEGIN INIT INFO
+# Provides: 
+# Required-Start: 
+# Required-Stop: 
+# Should-Start: 
+# Should-Stop: 
+# Default-Start: 
+# Default-Stop: 
+# Short-Description: 
+# Description:      
+### END INIT INFO
+
+# Source function library.
+. /etc/rc.d/init.d/functions
+
+exec="/path/to/<daemonname>"
+prog="<service name>"
+config="<path to major config file>"
+
+[ -e /etc/sysconfig/$prog ] && . /etc/sysconfig/$prog
+
+lockfile=/var/lock/subsys/$prog
+
+start() {
+    [ -x $exec ] || exit 5
+    [ -f $config ] || exit 6
+    echo -n $"Starting $prog: "
+    # if not running, start it up here, usually something like "daemon $exec"
+    retval=$?
+    echo
+    [ $retval -eq 0 ] && touch $lockfile
+    return $retval
+}
+
+stop() {
+    echo -n $"Stopping $prog: "
+    # stop it here, often "killproc $prog"
+    retval=$?
+    echo
+    [ $retval -eq 0 ] && rm -f $lockfile
+    return $retval
+}
+
+restart() {
+    stop
+    start
+}
+
+reload() {
+    restart
+}
+
+force_reload() {
+    restart
+}
+
+rh_status() {
+    # run checks to determine if the service is running or use generic status
+    status $prog
+}
+
+rh_status_q() {
+    rh_status >/dev/null 2>&1
+}
+
+
+case "$1" in
+    start)
+        rh_status_q && exit 0
+        $1
+        ;;
+    stop)
+        rh_status_q || exit 0
+        $1
+        ;;
+    restart)
+        $1
+        ;;
+    reload)
+        rh_status_q || exit 7
+        $1
+        ;;
+    force-reload)
+        force_reload
+        ;;
+    status)
+        rh_status
+        ;;
+    condrestart|try-restart)
+        rh_status_q || exit 0
+        restart
+        ;;
+    *)
+        echo $"Usage: $0 {start|stop|status|restart|condrestart|try-restart|reload|force-reload}"
+        exit 2
+esac
+exit $?
+</pre>
+
+== Chkconfig Header ==
+Every Fedora SysV-style initscript must contain a chkconfig header. This header is composed of two parts, a "# chkconfig:" line, and a "# description:" line.
+
+=== # chkconfig: line ===
+The <code>chkconfig: </code> line in a SysV-style initscript is used to determine the runlevels in which the service should be started by default. It is also used to set the "priority", or order in which the services are started within a runlevel. All Fedora SysV-style initscripts must have this line.
+
+<pre>
+# chkconfig: <startlevellist> <startpriority> <endpriority>
+</pre>
+
+* <startlevellist> is a list of the runlevels for which the service should be started by default. Only services which are really required for a vital system should define runlevels here. If no runlevels are defined, a <code>-</code> should be used in place of the runlevels list.
+* <startpriority> is the "priority" weight for starting the service. Services are started in numerical order, starting at 0.
+* <endpriority> is the "priority" weight for stopping the service. Services are stopped in numerical order, starting at 0. By default, you should set the <endpriority> equal to 100 - <startpriority>.
+
+For example:
+<pre>
+# chkconfig: 2345 20 80 
+</pre>
+
+This means that the service will start by default on runlevels 2, 3, 4, and 5, with a startup priority of 20, and a shutdown priority of 80.
+
+More commonly, the service is off by default on all runlevels, which looks like this:
+<pre>
+# chkconfig: - 20 80
+</pre>
+=== # description: line ===
+The second line in the chkconfig header contains a description for the service. All Fedora SysV-style initscripts must have this line.
+
+<pre>
+# description: <description of service>
+</pre>
+
+The description of service may be more than one line long, continued with '\' characters.  The initial comment and following whitespace on any additional lines are ignored, but should be used.
+
+For example:
+<pre>
+# description: Saves and restores system entropy pool for \
+#              higher quality random number generation.
+</pre>
+
+== LSB Header ==
+LSB Headers are not required for Fedora SysV-style initscripts, but they may be used. There is no requirement in the LSB certification for any system scripts to be LSB compliant, and it can cause issues with ordering.
+
+If LSB Headers are used in a Fedora SysV-style initscript, it must follow these guidelines.
+
+The LSB Header is composed of the following sections:
+* <code># Provides:</code>
+* <code># Required-Start:</code>
+* <code># Required-Stop:</code>
+* <code># Should-Start:</code>
+* <code># Should-Stop:</code>
+* <code># Default-Start:</code>
+* <code># Default-Stop:</code>
+* <code># Short-Description:</code>
+* <code># Description:</code>
+
+=== Boundary Comments ===
+The LSB Header is bounded by comments, specifically, the beginning of the header is marked with:
+<pre>
+### BEGIN INIT INFO
+</pre>
+
+The end of the LSB Header is marked with:
+<pre>
+### END INIT INFO
+</pre>
+
+All LSB Header entries must have these boundary comments.
+
+=== Facility Names ===
+
+Boot facilities are used to indicate dependencies in initialization scripts. Facility names are assigned to scripts by the Provides: keyword. Facility names that begin with a dollar sign ('$') are reserved system facility names. Facility names are only recognized in the context of the initscript comment block (LSB Header) and are not available in the body of the init script. In particular, the use of the leading '$' character does not imply system facility names are subject to shell variable expansion, since they appear inside comments.
+
+LSB compliant init implementations are supposed to provide the following system facility names:
+
+* $local_fs:: all local file systems are mounted
+* $network:: basic networking support is available. Example: a server program could listen on a socket.
+* $named:: IP name-to-address translation, using the interfaces described in this specification, are available to the level the system normally provides them. Example: if a DNS query daemon normally provides this facility, then that daemon has been started.
+* $portmap:: daemons providing SunRPC/ONCRPC portmapping service as defined in RFC 1833: Binding Protocols for ONC RPC Version 2 (if present) are running.
+* $remote_fs:: all remote file systems are available. In some configurations, file systems such as /usr may be remote. Many applications that require $local_fs will probably also require $remote_fs.
+* $syslog:: system logger is operational.
+* $time:: the system time has been set, for example by using a network-based time program such as ntp or rdate, or via the hardware Real Time Clock.
+
+Other (non-system) facilities may be defined in the <code># Provides:</code> line in the LSB Header.
+
+=== # Provides: line ===
+The <code># Provides:</code> line in the LSB Header lists any boot facilities that this service provides. Other services can reference these boot facilities in their <code># Required-Start:</code> and <code># Required-Stop:</code> lines.
+
+<pre>
+# Provides: boot_facility_1 [boot_facility_2...]
+</pre>
+
+When an initscript is run with a start argument, the boot facility or facilities specified by the Provides keyword shall be deemed present and hence init scripts which require those boot facilities should be started later. When an initscript is run with a stop argument, the boot facilities specified by the Provides keyword are deemed no longer present.
+
+In Fedora, a <code># Provides:</code> line listing the name of the service that the initscript starts is not needed as the name of the service is implicitly Provided.
+
+=== # Required-Start: line ===
+The <code># Required-Start:</code> line in the LSB Header lists any boot facilities which must be available during startup of this service.
+
+<pre>
+# Required-Start: boot_facility_1 [boot_facility_2...]
+</pre>
+
+This line is optional, if an initscript has no need for requiring other boot facilities before starting, it should be omitted.
+
+=== # Required-Stop: line ===
+The <code># Required-Stop:</code> line in the LSB Header lists any boot facilities which should '''NOT''' be stopped before shutting down this service.
+
+<pre>
+# Required-Stop: boot_facility_1 [boot_facility_2...]
+</pre>
+
+This line is optional, if an initscript has no need for requiring that other boot facilities must be stopped only after it has shutdown, then the line should be omitted.
+
+=== # Should-Start: line ===
+The <code># Should-Start:</code> line in the LSB Header lists any facilities, which, if present, should be available during startup of this service. The intent is to allow for "optional" dependencies which do not cause the service to fail if a facility is not available.
+
+<pre>
+# Should-Start: boot_facility_1 [boot_facility_2...]
+</pre>
+
+This line is optional, if an initscript has no use for starting other optional dependencies before hand, it should be omitted.
+
+=== # Should-Stop: line ===
+The <code># Should-Stop:</code> line in the LSB Header lists any facilities, which, if present, should only be stopped after shutting down this service. The intent is to allow for "optional" dependencies which do not cause the service to fail if a facility is not available.
+
+<pre>
+# Should-Stop: boot_facility_1 [boot_facility_2...]
+</pre>
+
+This line is optional, if an initscript has no use for preventing other optional dependencies from stopping until after it has shutdown, the line should be omitted.
+
+=== How LSB Provides actually work in Fedora ===
+Fedora uses chkconfig for script enablement (chkconfig --add) and script activation/deactivation (chkconfig on/chkconfig off). When these tasks occur, the LSB dependencies are read, and the start and stop priorities of the scripts are then adjusted to satisfy those dependencies.
+
+What this means:
+
+* LSB header dependencies are honored (albeit in a static mechanism)
+* If you use LSB headers, your start and stop priority may end up being different than what is in the <code># chkconfig:</code> line
+
+=== # Default-Start: line ===
+The <code># Default-Start:</code> line in the LSB Header lists the runlevels for which the service will be enabled by default. These runlevels are space-separated, unlike the Chkconfig header.
+
+<pre>
+# Default-Start: run_level_1 [run_level_2...]
+</pre>
+
+Each Fedora SysV-style initscript which needs to start by default in any runlevel must include this line in the LSB Header, and it must match the list of runlevels defined for startup in the Chkconfig header. Only services which are really required for a vital system should define runlevels here. If the service does not start by default in any runlevel, this line should be omitted.
+
+For example, if a service starts by default in runlevels 3, 4, and 5 only, the LSB Header in the initscript would specify:
+
+<pre>
+# Default-Start: 3 4 5
+</pre>
+
+More commonly, the service does not start by default in any runlevel. In this case, the line should be omitted.
+
+=== # Default-Stop: line ===
+The <code># Default-Stop:</code> line in the LSB Header lists the runlevels for which the service will not be started by default. These runlevels are space-separated, and must contain all of the numeric runlevels not used in the <code># Default-Start:</code> line.
+
+<pre>
+# Default-Stop: run_level_1 [run_level_2...]
+</pre>
+
+Each Fedora SysV-style initscript which needs to start by default in any runlevel must include this line in the LSB Header (if the <code># Default-Start:</code> line is present, then there must also be a <code># Default-Stop:</code> line.). If the service does not start by default in any runlevel, this line should be omitted.
+
+For example, if a service starts by default in runlevels 3, 4, and 5 only, then the <code># Default-Stop:</code> line in the LSB Header must specify runlevels 0, 1, 2, and 6:
+
+<pre>
+# Default-Stop: 0 1 2 6
+</pre>
+
+Note that the runlevels must be explicitly set in the <code># Default-Stop:</code> line, there are no automatic default settings derived from the <code># Default-Start:</code> line.
+
+=== # Short-Description: line ===
+The <code># Short-Description:</code> line in the LSB Header provides a brief summary of the actions of the init script. This must be no longer than a single, 80 character line of text.
+
+<pre>
+# Short-Description: This service is a mail server.
+</pre>
+
+All Fedora SysV-style initscripts must contain the <code># Short-Description:</code> line in the LSB Header. It can be considered roughly equivalent to the <code>Summary:</code> field in an RPM spec file.
+
+=== # Description: line ===
+The <code># Description:</code> line in the LSB Header provides a more complete description of the actions of the initscript. It may span mulitple lines, where each continuation line must begin with a '#' followed by tab character or a '#' followed by at least two space characters. The multiline description is terminated by the first line that does not match this criteria.
+
+Example:
+<pre>
+# Description: Bluetooth services for service discovery, authentication,
+#              Human Interface Devices, etc.
+</pre>
+
+All Fedora SysV-style initscripts must contain the <code># Description:</code> line in the LSB Header. It can be considered roughly equivalent to the <code>%description</code> section in an RPM spec file. It must contain the same text as the <code># description:</code> line in the chkconfig header.
+
+=== LSB Header Example ===
+Here is a complete LSB Header to illustrate the correct use of the LSB Headers:
+
+<pre>
+### BEGIN INIT INFO
+# Provides: OurDB
+# Required-Start: $local_fs $network $remote_fs
+# Required-Stop: $local_fs $network $remote_fs
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: start and stop OurDB
+# Description: OurDB is a very fast and reliable database
+#              engine used for illustrating init scripts
+### END INIT INFO
+</pre>
+
+LSB Headers are not required for Fedora SysV-style initscripts, but if it is used in the initscript, then <code>#Provides:</code>, <code># Short-Description:</code>, and <code># Description:</code> are required to be present.
+
+== Initialization of Environment Variables ==
+Since initscripts may be run manually by a system administrator with non-standard environment variable values for PATH, USER, LOGNAME, etc., init scripts should not depend on the values of these environment variables. They should be set to known/default values if they are needed.
+
+== Required Actions ==
+All SysV-style initscripts in Fedora must have implementations of the following actions:
+
+* start: starts the service
+* stop: stops the service
+* restart: stop and restart the service if the service is already running, otherwise just start the service
+* condrestart (and try-restart): restart the service if the service is already running, if not, do nothing
+* reload: reload the configuration of the service without actually stopping and restarting the service (if the service does not support this, do nothing)
+* force-reload: reload the configuration of the service and restart it so that it takes effect
+* status: print the current status of the service
+* usage: by default, if the initscript is run without any action, it should list a "usage message" that has all actions (intended for use)
+
+=== condrestart and try-restart ===
+Fedora SysV-style initscripts must support both the '''condrestart''' and '''try-restart''' action. These two actions are intended to serve an identical purpose, and must not differ in behavior. In fact, it is highly recommended that packagers implement '''condrestart''' and '''try-restart''' as equivalent options in the case statement:
+
+<pre>
+condrestart|try-restart)
+    rh_status_q || exit 0
+    restart
+    ;;
+</pre>
+
+== Initscripts must be on their best behavior ==
+Fedora SysV-style initscripts must behave sensibly if they are started when the service is already running, or stopped when the service is not running. They must not kill unrelated (but perhaps, similarly-named) user processes as a result of their normal actions. The best way to achieve this is to use the init-script functions provided by /etc/rc.d/init.d/functions :
+
+<pre>
+# Source function library.
+. /etc/rc.d/init.d/functions
+</pre>
+
+If a service reloads its configuration automatically (as in the case of cron, for example), the reload action of the initscript must behave as if the configuration was reloaded successfully. The restart, condrestart, try-restart, reload and force-reload actions may be atomic; that is if a service is known not to be operational after a restart or reload, the script may return an error without any further action.
+
+== Exit Codes for the Status Action ==
+If the status action is requested, the initscript must return the correct exit status code, from this list:
+
+<pre>
+0:	program is running or service is OK
+1:	program is dead and /var/run pid file exists
+2:	program is dead and /var/lock lock file exists
+3:	program is not running
+4:	program or service status is unknown
+5-99:	reserved for future LSB use
+100-149:	reserved for distribution use
+150-199:	reserved for application use
+200-254:	reserved
+</pre>
+
+Fedora does not currently define any distribution specific status codes.
+
+== Exit Codes for non-Status Actions ==
+For all other initscript actions, the init script must return an exit status of zero if the action was successful. In addition to straightforward success, the following situations are also to be considered successful:
+
+* restarting a service (instead of reloading it) with the '''force-reload''' argument
+* running '''start''' on a service already running
+* running '''stop''' on a service already stopped or not running
+* running '''restart''' on a service already stopped or not running
+* running '''condrestart''' or '''try-restart''' on a service already stopped or not running
+
+In case of an error while processing any non-Status initscript action, the initscript must print an error message and exit with the appropriate non-zero status code:
+
+<pre>
+1:	generic or unspecified error (current practice)
+2:	invalid or excess argument(s)
+3:	unimplemented feature (for example, "reload")
+4:	user had insufficient privilege
+5:	program is not installed
+6:	program is not configured
+7:	program is not running
+8-99:	reserved for future LSB use
+100-149:	reserved for distribution use
+150-199:	reserved for application use
+200-254:	reserved
+</pre>
+
+Fedora does not currently define any distribution specific status codes.
+
+== Other Actions ==
+You are not prohibited from adding other commands, but you should list all commands which you intend to be used interactively to the usage message.
+
+== Functions in /etc/init.d/functions ==
+Here are some commonly used functions provided by /etc/init.d/functions:
+
+=== daemon function ===
+Starts a daemon, if it is not already running.  Does other useful things like keeping the daemon from dumping core if it terminates unexpectedly.
+<pre>
+daemon  [ --check <name> ]  [ --user <username>] 
+        [+/-nicelevel]  program [arguments]  [&] 
+
+        --check <name>:
+           Check that <name> is running, as opposed to simply the
+           first argument passed to daemon().
+        --user <username>:
+           Run command as user <username>
+</pre>
+
+=== killproc function ===
+Sends a signal to the program; by default it sends a SIGTERM, and if the process doesn't die, it sends a SIGKILL a few seconds later.
+It also tries to remove the pidfile, if it finds one.
+<pre>
+killproc program [signal] 
+</pre>
+
+=== pidofproc function ===
+Tries to find the pid of a program; checking likely pidfiles, and using the pidof program.  Used mainly from within other functions in this file, but also available to scripts.
+<pre>
+pidofproc program
+</pre>
+
+=== status function ===
+Prints status information.  Assumes that the program name is the same as the servicename.
+
+<pre>
+status program
+</pre>
+
+Note that this is different from the Status action, this is a function that is usually used when the Status action is executed:
+
+<pre>
+case "$1" in
+
+...
+
+  status)
+        status hcid
+        RETVAL=$?
+        ;;
+
+...
+</pre>
