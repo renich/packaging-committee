@@ -154,7 +154,6 @@ Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdi
 
 == %files section ==
 Systemd unit .service files must not be marked as %config files. Any configuration should be made available through /etc/sysconfig/<service> rather than in the init script itself.
-Init scripts must have 0755 permissions.
 
 == Unit files in spec file scriptlets ==
 
