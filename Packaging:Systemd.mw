@@ -13,8 +13,7 @@ Unit files have a naming scheme of foobar.service. When considering what basenam
 
 It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
 
-== Format ==
-{{admon/question|Organization|Make a section Unit files.  s/Format/Basic Format/, also include sysconfig files, s/Options to avoid/Other fields/, Example unit file --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+== Unit Files ==
 
 {{admon/note|Case Sensitivity|All fields in a unit file are case sensitive.}}
 
