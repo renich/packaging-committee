@@ -1,19 +1,19 @@
 = Fedora systemd Services =
 This document describes the guidelines for systemd services, for use and inclusion in Fedora packages.
 
-= Unit Files =
+== Unit Files ==
 The systemd equivalent for an SysV initscript is called a Unit file. Each package that contains software that wants/needs to start a service at boot must have a systemd unit file.
 
 {{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file, but are not required to do so. This format is considered legacy, but Fedora still contains init mechanisms such as upstart which do not support the systemd unit file format. If present, the SysV initscript(s) must go into an optional subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts can be found here: [[Packaging:SysVInitScript]]}}
 
-== Naming ==
+=== Naming ===
 Unit files have a naming scheme of foobar.service. When considering what basename to use, keep the following advice in mind:
 
 * Unit files must be named after the software implementation that they support, as opposed to the generic type of software. So, a good name would be "apache-httpd.service", and a bad name would be "httpd.service", as there are multiple httpd implementations, but only one Apache httpd.
 
 It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
 
-== Unit Files ==
+=== Basic format ===
 
 {{admon/note|Case Sensitivity|All fields in a unit file are case sensitive.}}
 
@@ -59,7 +59,7 @@ For more information regarding these options see http://0pointer.de/public/syste
 
 Strictly speaking ExecStart= (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).
 
-== Support for /etc/sysconfig files ==
+=== Support for /etc/sysconfig files ===
 If your service supports /etc/sysconfig files, then you must use EnvironmentFile=/etc/sysconfig/foobar in your .service file, in the [Service] section.
 
 Example:
@@ -73,8 +73,8 @@ ExecReload=/usr/sbin/httpd ${OPTIONS} -k restart
 
 You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words)
 
-== Options to avoid ==
-{{admon/question||What sections do each of these tags go in? --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+=== Fields to avoid ===
+{{admon/question||What sections do each of these fields go in? --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 For most services, we do not want to use requirement dependencies such as Requires= or Wants=. Instead exclusively use ordering dependencies: Before= and After=. This is used to implement loose coupling: if someone asks two services to start at the same time, systemd will properly order their startup but not make it strictly necessary to run one if the other is started.
 
 If you use a requirement dependency, use Wants= rather than Requires=, to make things a little bit more robust. If you use a requirement dependency in almost all cases you should also add an ordering dependency, as ordering and requirement dependencies are orthogonal in systemd.
@@ -93,7 +93,7 @@ Avoid using StandardOutput=kmsg. Use StandardOutput=syslog instead. (same for St
 
 {{admon/question||Little more about what StandardOutput/StandardError is for. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
-== Example Unit file ==
+=== Example Unit file ===
 This is an example systemd unit .service file for ABRT:
 
 <pre>
