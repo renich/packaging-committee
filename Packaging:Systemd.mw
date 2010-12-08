@@ -159,8 +159,7 @@ In general, it is also recommended to supply native systemd units for all servic
 Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdir} evaluates to /lib/systemd/system/ on all Fedora systems. Unit files are architecture independent (hence, not %{_lib}) and needed early in the boot process.
 
 == %files section ==
-{{admon/question||s/initscript/unit file/ --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-Systemd unit .service files must not be marked as %config files. Any configuration should be made available through /etc/sysconfig/<service> rather than in the init script itself.
+Systemd unit .service files must not be marked as %config files. Any configuration should be made available through /etc/sysconfig/<service> rather than in the unit file itself.
 
 == Unit files in spec file scriptlets ==
 {{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
