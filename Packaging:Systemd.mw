@@ -1,23 +1,26 @@
 = Fedora systemd Services =
-This document describes the guidelines for systemd services, for use and inclusion in Fedora packages. 
+This document describes the guidelines for systemd services, for use and inclusion in Fedora packages.
 
 = Unit Files =
 The systemd equivalent for an SysV initscript is called a Unit file. Each package that contains software that wants/needs to start a service at boot must have a systemd unit file.
 
 {{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file, but are not required to do so. This format is considered legacy, but Fedora still contains init mechanisms such as upstart which do not support the systemd unit file format. The guidelines for SysV initscripts can be found here: [[Packaging:SysVInitScript]]}}
+{{admon/question||Add that alternate initscripts go in a subpackage to not confuse sysadmins. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 == Naming ==
 Unit files have a naming scheme of foobar.service. When considering what basename to use, keep the following advice in mind:
 
 * Unit files must be named after the software implementation that they support, as opposed to the generic type of software. So, a good name would be "apache-httpd.service", and a bad name would be "httpd.service", as there are multiple httpd implementations, but only one Apache httpd.
 
-* If the package also includes a SysV initscript, it must have the same base name as the systemd unit file. For example, if the unit file is /lib/systemd/system/foobar.service, then the SysV initscript must be /etc/rc.d/init.d/foobar. If systemd cannot find a native unit file by a specified name it will attempt to fall back to the SysV file with the same specified name. 
+* If the package also includes a SysV initscript, it must have the same base name as the systemd unit file. For example, if the unit file is /lib/systemd/system/foobar.service, then the SysV initscript must be /etc/rc.d/init.d/foobar. If systemd cannot find a native unit file by a specified name it will attempt to fall back to the SysV file with the same specified name.
 
 It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
 
-{{admon/question||Change bullet two -- in original draft, it meant "name the unit file the same as the sysv init script that was previously in the package". add note about compat symlink.  --[[User:Toshio|abadger1999]] 07:29, 8 December 2010 (UTC)}}
+{{admon/question||Change bullet two -- in original draft, it meant "name the unit file the same as the sysv init script that was previously in the package". add note about compat symlink.  --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 == Format ==
+{{admon/question|Organization|Make a section Unit files.  s/Format/Basic Format/, also include sysconfig files, s/Options to avoid/Other fields/, Example unit file --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||Are these case-sensitive? --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 Every .service file must begin with a [Unit] section:
 
 <pre>
@@ -26,9 +29,10 @@ Description=A brief human readable string describing the service (not the servic
 After=syslog.target
 </pre>
 
-The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one. 
+The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
 
-The After= line is only necessary if the service can log to syslog (most can, so if in doubt, include it). 
+{{admon/question||Better <code>After</code> line: "<code>After</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)" --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+The After line is only necessary if the service can log to syslog (most can, so if in doubt, include it).
 
 Next, the .service file must have a [Service] section:
 
@@ -72,10 +76,13 @@ ExecStart=/usr/sbin/httpd ${OPTIONS}
 ExecReload=/usr/sbin/httpd ${OPTIONS} -k restart
 </pre>
 
-You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words) 
+You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words)
 
 == Options to avoid ==
+{{admon/question||What sections do each of these tags go in? --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 For most services, we do not want to use requirement dependencies such as Requires= or Wants=. Instead exclusively use ordering dependencies: Before= and After=. This is used to implement loose coupling: if two services are started at the same time their startup is properly ordered, but do not make it strictly necessary to run one if the other is started.
+
+{{admon/question||"if someone asks two services to start at the same time systemd will properly order their startup but not make it strictly necessary to run one if the other is started." --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 If you use a requirement dependency, use Wants= rather than Requires=, to make things a little bit more robust. If you use a requirement dependency in almost all cases you should also add an ordering dependency, as ordering and requirement dependencies are orthogonal in systemd.
 
@@ -90,6 +97,8 @@ Avoid referring to runlevelX.target units in all lines taking unit names (such a
 Avoid Names=. Usually it is a better idea to symlink an additional name in the file system. Note that a name listed in Names= is only useful when a service file is already loaded. However, systemd loads only the service files actually referred to in another loaded service, and uses the filenames during the search. Hence a name in Names= is not useful as a search key, but a symlink in the file system is. Also do not put a (redundant) Names=foobar.service line into a file called foobar.service. We want to keep our service files short.
 
 Avoid using StandardOutput=kmsg. Use StandardOutput=syslog instead. (same for StandardError=).
+
+{{admon/question||Little more about what StandardOutput/StandardError is for and why syslog is a a good target. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 == Example Unit file ==
 This is an example systemd unit .service file for ABRT:
@@ -109,9 +118,12 @@ WantedBy=multi-user.target
 </pre>
 
 == Bus Activation ==
+{{admon/question|Clarify language|Split some sentences to make the information clearer. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 In order to allow parallel startup of a D-Bus service and its consumers it is essential that D-Bus services can be bus activated, and that the D-Bus activation is forwarded to systemd so that you end up with a single service instance only. That means all existing D-Bus services that have previously not been started via bus activation but have been started via SysV scripts should be updated to be capable of bus activation. This is easily implemented by dropping a D-Bus .service file in /usr/share/dbus/system-services/ which uses the SystemdService= directive to redirect activation to systemd. See the D-Bus documentation for more information. (Don't be confused by the fact that both systemd and D-Bus use the .service file suffix, they are different things, though the D-Bus .service often refers to the systemd .service file for the same program with the SystemdService= directive.)
 
 Note that traditionally bus activated services could not be disabled. systemd does not change this, however in some cases where making it possible to disable a service is desirable (e.g. avahi, NetworkManager), you can easily implement that by directing the D-Bus service to a symlinked alias name of the real service file which is controlled via systemctl enable/disable and which then points to the real service. Example: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service, and then make /etc/systemd/system/dbus-org.freedesktop.Avahi.service a symlink → /lib/systemd/system/avahi-daemon.service. A full example for the Avahi case:
+
+{{admon/question||Also show what the dbus service file looks like if we make it so that it is not disablable (so we have an idea of before and after)) --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 Here is the D-Bus .service file for Avahi (/usr/share/dbus-1/system-services/org.freedesktop.Avahi.service):
 <pre>
@@ -155,12 +167,16 @@ In general, it is also recommended to supply native systemd units for all servic
 Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdir} evaluates to /lib/systemd/system/ on all Fedora systems. Unit files are architecture independent (hence, not %{_lib}) and needed early in the boot process.
 
 == %files section ==
+{{admon/question||s/initscript/unit file/ --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 Systemd unit .service files must not be marked as %config files. Any configuration should be made available through /etc/sysconfig/<service> rather than in the init script itself.
 
 == Unit files in spec file scriptlets ==
-
+{{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||s/Also, a package must never turn on a service on upgrade if it was explicitly disabled./On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 Most systemd services must be disabled by default, especially if they listen on the network. Also, a package must never turn on a service on upgrade if it was explicitly disabled.
- 
+
+{{admon/question||These are the recommended scriptlets to conform to these requirements: --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+
 Fedora provides a set of scriptlets to simplify handling the setup of systemd services at package install/upgrade/removal.
 
 <pre>
@@ -189,7 +205,11 @@ if [ $1 -ge 1 ] ; then
 fi
 </pre>
 
+{{admon/question||When upgrading from sysvinit package to a unit file package, we need to run daemon-reload (otherwise, systemd will think we're still using the init script, not the unit file).  That means we should run it unconditionally in %post.  That also means for many packages we'll be running daemon-reload twice. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||daemon-reload isn't being run properly.  For instance, go from a unit file package to a non-unitfile package and systemd won't be able to start the sysv script until systemctl daemon-reload is run --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
+
+
 
 == Why don't we.... ==
 
