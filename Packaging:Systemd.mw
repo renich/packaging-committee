@@ -164,12 +164,9 @@ Systemd unit .service files must not be marked as %config files. Any configurati
 
 == Unit files in spec file scriptlets ==
 {{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-{{admon/question||s/Also, a package must never turn on a service on upgrade if it was explicitly disabled./On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-Most systemd services must be disabled by default, especially if they listen on the network. Also, a package must never turn on a service on upgrade if it was explicitly disabled.
+Most systemd services must be disabled by default, especially if they listen on the network. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
 
-{{admon/question||These are the recommended scriptlets to conform to these requirements: --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-
-Fedora provides a set of scriptlets to simplify handling the setup of systemd services at package install/upgrade/removal.
+These are the recommended scriptlets to conform to these requirements
 
 <pre>
 Requires(post): systemd-units
@@ -200,8 +197,6 @@ fi
 {{admon/question||When upgrading from sysvinit package to a unit file package, we need to run daemon-reload (otherwise, systemd will think we're still using the init script, not the unit file).  That means we should run it unconditionally in %post.  That also means for many packages we'll be running daemon-reload twice. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 {{admon/question||daemon-reload isn't being run properly.  For instance, go from a unit file package to a non-unitfile package and systemd won't be able to start the sysv script until systemctl daemon-reload is run --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
-
-
 
 == Why don't we.... ==
 
