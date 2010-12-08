@@ -88,9 +88,9 @@ Avoid referring to runlevelX.target units in all lines taking unit names (such a
 
 Avoid Names=. Usually it is a better idea to symlink an additional name in the file system. Note that a name listed in Names= is only useful when a service file is already loaded. However, systemd loads only the service files actually referred to in another loaded service, and uses the filenames during the search. Hence a name in Names= is not useful as a search key, but a symlink in the file system is. Also do not put a (redundant) Names=foobar.service line into a file called foobar.service. We want to keep our service files short.
 
-Avoid using StandardOutput=kmsg. Use StandardOutput=syslog instead. (same for StandardError=).
+Avoid using StandardOutput=kmsg. Use StandardOutput=syslog instead. (same for StandardError=). syslog is a better target, because it can be properly handled in logging, as opposed to written to the console, via kmsg (where it may never be seen).
 
-{{admon/question||Little more about what StandardOutput/StandardError is for and why syslog is a a good target. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||Little more about what StandardOutput/StandardError is for. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
 == Example Unit file ==
 This is an example systemd unit .service file for ABRT:
