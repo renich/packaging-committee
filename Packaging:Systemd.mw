@@ -16,7 +16,7 @@ It is our intention to unify service names of well-known software across distrib
 == Format ==
 {{admon/question|Organization|Make a section Unit files.  s/Format/Basic Format/, also include sysconfig files, s/Options to avoid/Other fields/, Example unit file --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 
-{{admon/note|Case Sensitivitiy|All fields in a unit file are case sensitive.}}
+{{admon/note|Case Sensitivity|All fields in a unit file are case sensitive.}}
 
 Every .service file must begin with a [Unit] section:
 
