@@ -26,8 +26,7 @@ After=syslog.target
 
 The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
 
-{{admon/question||Better <code>After</code> line: "<code>After</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)" --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-The After line is only necessary if the service can log to syslog (most can, so if in doubt, include it).
+<code>After</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)
 
 Next, the .service file must have a [Service] section:
 
