@@ -78,6 +78,8 @@ License: MPLv1.1 or GPLv2+
 === Multiple Licensing Scenarios ===
 If your package contains files which are under multiple, distinct, and independent licenses, then the spec must reflect this by using "and" as a separator. Fedora maintainers are highly encouraged to avoid this scenario whenever reasonably possible, by dividing files into subpackages (subpackages can each have their own <code>License:</code> field).
 
+{{admon/note|Bundled Libraries?|If the license field of your RPM Spec file contains two or more licenses, be sure to read [[Packaging:No_Bundled_Libraries]] to ensure you're meeting the packaging guidelines.}}
+
 Example:
 Package bar-utils contains some files under the Python License, some other files under the GNU Lesser General Public License v2 or later, and one file under the BSD License (no advertising). The package spec must have:
 <pre>
