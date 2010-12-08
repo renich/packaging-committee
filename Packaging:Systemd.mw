@@ -15,6 +15,8 @@ Unit files have a naming scheme of foobar.service. When considering what basenam
 
 It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
 
+{{admon/question||Change bullet two -- in original draft, it meant "name the unit file the same as the sysv init script that was previously in the package". add note about compat symlink.  --[[User:Toshio|abadger1999]] 07:29, 8 December 2010 (UTC)}}
+
 == Format ==
 Every .service file must begin with a [Unit] section:
 
