@@ -46,7 +46,7 @@ All program binaries and program libraries included in Fedora packages must be b
 * Security: Pre-packaged program binaries and program libraries not built from the source code could contain parts that are malicious, dangerous, or just broken. Also, these are functionally impossible to patch.
 * Compiler Flags: Pre-packaged program binaries and program libraries not built from the source code were probably not compiled with standard Fedora compiler flags for security and optimization.
 
-Content binaries (such as .mo, .pdf, .png, .ps files) are ''not'' required to be rebuilt from the source code.
+Content binaries (such as .pdf, .png, .ps files) are ''not'' required to be rebuilt from the source code.
 
 If you are in doubt as to whether something is considered a program binary or a program library, here is some helpful criteria:
 * Is it executable? If so, it is probably a program binary.
