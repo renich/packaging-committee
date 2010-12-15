@@ -25,6 +25,28 @@ Information on other options is available on the [http://0pointer.de/public/syst
 
 == Example spec file ==
 
+In the spec file, the packager needs to install the tmpfiles.d conf file and also make sure the directory is included in the rpm.
+<pre>
+# tmpfiles.d configuration for apache's /var/run directory
+Source1:  httpd.conf
+Requires: initscripts
+[...]
+
+%install
+mkdir -p %{buildroot}%{_sysconfdir}/tmpfiles.d
+install -m 0644 %{source1} %{buildroot}%{_sysconfdir}/tmpfiles.d/
+
+# The next two lines may not be needed if the upstream's install script creates them
+mkdir -p %{buildroot}%{_localstatedir}/run/
+install -d -m 0710 %{buildroot}%{_localstatedir}/run/httpd/
+[...]
+
+%files
+%defattr(0644, root, root, 0755)
+%dir %{_localstatedir}/run/httpd/
+%config(noreplace) %{_sysconfdir}/tmpfiles.d/httpd.conf
+</pre>
+
 == Why not create the directories with XXXXXX instead? ==
 There are multiple ways to try creating the directories but most suffer some disadvantage that tmpfiles.d addresses:
 
