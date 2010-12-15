@@ -47,6 +47,8 @@ install -d -m 0710 %{buildroot}%{_localstatedir}/run/httpd/
 %config(noreplace) %{_sysconfdir}/tmpfiles.d/httpd.conf
 </pre>
 
+Files that the program places directly into <code>/var/run</code> or <code>/var/lock</code> or into subdirectories of those may be listed in the %files section as <code>%ghost</code> but this is not required as the files will be cleaned up on every reboot.
+
 == Why not create the directories with XXXXXX instead? ==
 There are multiple ways to try creating the directories but most suffer some disadvantage that tmpfiles.d addresses:
 
