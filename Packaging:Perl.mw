@@ -139,7 +139,7 @@ There are a couple caveats here:
 
 Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package perl-JSON-Any (JSON::Any) provides a common interface to JSON, JSON::XS, JSON::PC, JSON::Syck and JSON::DWIM; JSON::PC and JSON::DWIM are not currently in Fedora and do not need to be packaged as, e.g. JSON::XS enables JSON::Any.
 
-== Conditionally enabling/=disabling tests ===
+== Conditionally enabling/disabling tests ==
 
 One common way to disable a test for mock but enable it locally is to use a <code>_with_foo</code> macro test.  e.g.:
 
