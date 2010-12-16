@@ -24,8 +24,8 @@ When packaging *any* mono application which generates libraries which gacutil th
 
 <pre>
 %install
-%{__rm} -rf %{buildroot}
-%{__mkdir_p} %{buildroot}%{_libdir}/mono/gac/
+rm -rf %{buildroot}
+mkdir -p %{buildroot}%{_libdir}/mono/gac/
 gacutil -i bin/mono-1.0/release/MySql.Data.dll -f -package mysql-connector-net -root %{buildroot}%{_libdir}
 
 %files
