@@ -17,5 +17,3 @@ Packages which bundle specific subsets of third-party source code with the sole 
 
 === Explicit Exceptions ===
 Packages which have been given an explicit exception are exempt from these guidelines. See: [[Packaging:No_Bundled_Libraries]]
-
-[[Category: Packaging guidelines]]
