@@ -19,7 +19,7 @@ The format of the line is as follows:
 * <code>0710</code> are the permissions to apply to the directory when it is created
 * <code>root</code> is the owner of the directory
 * <code>apache</code> is the group that owns the directory
-* <code>1s</code> the last field is for age which specifies to delete some files in the directory.  For installing directories in <code>/var/run</code> and <code>/var/lock</code> this can be set to a very low number (here, 1 second) as the files should always be cleaned up on boot
+* <code>1s</code> the last field is for age which specifies to delete some files in the directory automatically in regular intervals. This is mostly useful for directories such as /tmp and is seldom used by packages.
 
 Information on other options is available on the [http://0pointer.de/public/systemd-man/tmpfiles.d.html tmpfiles.d man page] should you need to do something more advanced.
 
