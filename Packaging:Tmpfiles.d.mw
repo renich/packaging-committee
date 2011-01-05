@@ -9,12 +9,12 @@ Configuring tmpfiles.d just involves dropping a file into <code>%{_sysconfdir}/t
 For example, the httpd package needs a few directories to be created in <code>/var/run</code> in order for apache to run.  The packager needs to create a file named <code>apache.conf</code> that is installed as <code>%{_sysconfdir}/tmpfiles.d/apache.conf</code>.  The file has the following lines:
 
 <pre>
-d /var/run/httpd 0710 root apache 1s
+D /var/run/httpd 0710 root apache 1s
 </pre>
 
 The format of the line is as follows:
 
-* <code>d</code> specifies that a directory is to be created if it doesn't exist
+* <code>D</code> specifies that a directory is to be created if it doesn't exist; empties it if it does exist.
 * <code>/var/run/httpd</code> is the filesystem path to create
 * <code>0710</code> are the permissions to apply to the directory when it is created
 * <code>root</code> is the owner of the directory
