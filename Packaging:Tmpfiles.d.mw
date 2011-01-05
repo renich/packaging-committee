@@ -55,6 +55,8 @@ There are multiple ways to try creating the directories but most suffer some dis
 ===  Have the daemon create the directory when it starts up ===
 Many times, daemons run as an unprivileged user who would not be allowed to create new directories directly into <code>/var/run</code> or <code>/var/lock</code>.
 
+{{admon/question|Get dwalsh input|  mzcalero suggests stating something like "If your daemon must run with root privleges anyway, then the daemon can create the directories when it starts.  Be aware that if the daemon needs to use multiple SELinux labels on the created files then the code will need to explicitly tell selinux how to correctly label the directories" but there's some confusion of whether this is accurate:  [11:37:12] <mezcalero> abadger1999: but well, the full rule is actually even more complex, i.e. i thinkt the file type matters, but the name definitely doesn't or so. and often it even is fine if two files created in /var/run are labelled the same.   dwalsh needs to weigh in.}}
+
 === Have the init script create the directory when it starts up the daemon ===
 
 Since the init script is run by root, before the daemon drops privileges, why not create the directories there?
