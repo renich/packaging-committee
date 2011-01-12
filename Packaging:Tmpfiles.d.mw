@@ -6,19 +6,19 @@ tmpfiles.d is a service provided by both systemd and upstart for managing tempor
 
 Configuring tmpfiles.d just involves dropping a file into <code>%{_sysconfdir}/tmpfiles.d/</code> that tells the init system what directories need to be created.
 
-For example, the httpd package needs a few directories to be created in <code>/var/run</code> in order for apache to run.  The packager needs to create a file named <code>apache.conf</code> that is installed as <code>%{_sysconfdir}/tmpfiles.d/apache.conf</code>.  The file has the following lines:
+For example, if the package needs a few directories to be created in <code>/var/run</code> in order for it to run, the packager needs to create a file named <code>%{name}.conf</code> that is installed as <code>%{_sysconfdir}/tmpfiles.d/%{name}.conf</code>.  That file has the following lines:
 
 <pre>
-D /var/run/httpd 0710 root apache -
+D /var/run/NAME 0710 root GROUP -
 </pre>
 
 The format of the line is as follows:
 
 * <code>D</code> specifies that a directory is to be created if it doesn't exist; empties it if it does exist.
-* <code>/var/run/httpd</code> is the filesystem path to create
+* <code>/var/run/NAME</code> is the filesystem path to create.  Substitute NAME with the name of the directory that's needed
 * <code>0710</code> are the permissions to apply to the directory when it is created
-* <code>root</code> is the owner of the directory
-* <code>apache</code> is the group that owns the directory
+* <code>root</code> is the owner of the directory.  You can change this if needed.
+* <code>GROUP</code> is the group that owns the directory.  GROUP with the group that should own the directory.
 * <code>-</code> the last field is for age (if used should be a time specification such as <code>1min</code>) which specifies to delete some files in the directory automatically in regular intervals. This is mostly useful for directories such as /tmp and is seldom used by packages.
 
 Information on other options is available on the [http://0pointer.de/public/systemd-man/tmpfiles.d.html tmpfiles.d man page] should you need to do something more advanced.
@@ -28,7 +28,7 @@ Information on other options is available on the [http://0pointer.de/public/syst
 In the spec file, the packager needs to install the tmpfiles.d conf file and also make sure the directory is included in the rpm.
 <pre>
 # tmpfiles.d configuration for apache's /var/run directory
-Source1:  httpd.conf
+Source1:  %{name}.conf
 Requires: initscripts
 [...]
 
@@ -38,13 +38,13 @@ install -m 0644 %{source1} %{buildroot}%{_sysconfdir}/tmpfiles.d/
 
 # The next two lines may not be needed if the upstream's install script creates them
 mkdir -p %{buildroot}%{_localstatedir}/run/
-install -d -m 0710 %{buildroot}%{_localstatedir}/run/httpd/
+install -d -m 0710 %{buildroot}%{_localstatedir}/run/%{name}/
 [...]
 
 %files
 %defattr(0644, root, root, 0755)
-%dir %{_localstatedir}/run/httpd/
-%config(noreplace) %{_sysconfdir}/tmpfiles.d/httpd.conf
+%dir %{_localstatedir}/run/%{name}/
+%config(noreplace) %{_sysconfdir}/tmpfiles.d/%{name}.conf
 </pre>
 
 Files that the program places directly into <code>/var/run</code> or <code>/var/lock</code> or into subdirectories of those may be listed in the %files section as <code>%ghost</code> but this is not required as the files will be cleaned up on every reboot.
