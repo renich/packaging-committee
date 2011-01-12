@@ -27,14 +27,14 @@ Information on other options is available on the [http://0pointer.de/public/syst
 
 In the spec file, the packager needs to install the tmpfiles.d conf file and also make sure the directory is included in the rpm.
 <pre>
-# tmpfiles.d configuration for apache's /var/run directory
-Source1:  %{name}.conf
+# tmpfiles.d configuration for the /var/run directory
+Source1:  %{name}-tmpfiles.conf
 Requires: initscripts
 [...]
 
 %install
 mkdir -p %{buildroot}%{_sysconfdir}/tmpfiles.d
-install -m 0644 %{source1} %{buildroot}%{_sysconfdir}/tmpfiles.d/
+install -m 0644 %{source1} %{buildroot}%{_sysconfdir}/tmpfiles.d/%{name}.conf
 
 # The next two lines may not be needed if the upstream's install script creates them
 mkdir -p %{buildroot}%{_localstatedir}/run/
