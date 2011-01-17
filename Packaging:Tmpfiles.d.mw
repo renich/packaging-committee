@@ -34,7 +34,7 @@ Requires: initscripts
 
 %install
 mkdir -p %{buildroot}%{_sysconfdir}/tmpfiles.d
-install -m 0644 %{source1} %{buildroot}%{_sysconfdir}/tmpfiles.d/%{name}.conf
+install -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/tmpfiles.d/%{name}.conf
 
 # The next two lines may not be needed if the upstream's install script creates them
 mkdir -p %{buildroot}%{_localstatedir}/run/
