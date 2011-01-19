@@ -66,7 +66,7 @@ Example:
 <pre>
 [Service]
 Type=forking
-EnvironmentFile=/etc/sysconfig/httpd
+EnvironmentFile=-/etc/sysconfig/httpd
 ExecStart=/usr/sbin/httpd ${OPTIONS}
 ExecReload=/usr/sbin/httpd ${OPTIONS} -k restart
 </pre>
