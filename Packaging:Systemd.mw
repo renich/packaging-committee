@@ -153,6 +153,32 @@ The Alias= line ensures that the existance of the /etc/systemd/system/dbus-org.f
 
 In general, it is also recommended to supply native systemd units for all services that are already bus activatable, so that these services can be controlled and supervised centrally like any other service with tools such as systemctl. A similar logic like the one shown above should apply.
 
+Here's another example for a D-Bus bus-activable service, this time one that is unconditionally available for activation and cannot be disabled via "systemctl disable". The ConsoleKit bus activation file /usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service:
+
+<pre>
+[D-BUS Service]
+Name=org.freedesktop.ConsoleKit
+Exec=/usr/sbin/console-kit-daemon --no-daemon
+User=root
+SystemdService=console-kit-daemon.service
+</pre>
+
+And the matching systemd unit file /lib/systemd/system/console-kit-daemon.service:
+
+<pre>
+[Unit]
+Description=Console Manager
+After=syslog.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.ConsoleKit
+ExecStart=/usr/sbin/console-kit-daemon --no-daemon
+</pre>
+
+As you notice the indirection via a dbus-xxx.service unit alias is not done here since this is necessary only to make it possible to disable the service.
+</pre>
+
 = Packaging =
 
 == Filesystem locations ==
