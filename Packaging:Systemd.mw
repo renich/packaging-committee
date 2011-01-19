@@ -210,6 +210,7 @@ Where httpd is the package name and 0.47.11-1 is the first package version that 
 
 {{admon/question||When upgrading from sysvinit package to a unit file package, we need to run daemon-reload (otherwise, systemd will think we're still using the init script, not the unit file).  That means we should run it unconditionally in %post.  That also means for many packages we'll be running daemon-reload twice. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 {{admon/question||daemon-reload isn't being run properly.  For instance, go from a unit file package to a non-unitfile package and systemd won't be able to start the sysv script until systemctl daemon-reload is run --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||I wonder if trigger is best solution. Triggers usually bring errors, make specfile less readable. Would it be working after someone decides switch back to upstart? --[[User:Mmaslano]] 19 Jan 2011}}
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
 
 == Why don't we.... ==
