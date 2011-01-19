@@ -177,7 +177,6 @@ ExecStart=/usr/sbin/console-kit-daemon --no-daemon
 </pre>
 
 As you notice the indirection via a dbus-xxx.service unit alias is not done here since this is necessary only to make it possible to disable the service.
-</pre>
 
 = Packaging =
 
