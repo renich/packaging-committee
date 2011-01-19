@@ -115,8 +115,6 @@ In order to allow parallel startup of a D-Bus service and its consumers it is es
 
 Note that traditionally bus activated services could not be disabled. systemd does not change this, however in some cases where making it possible to disable a service is desirable (e.g. avahi, NetworkManager), you can easily implement that by directing the D-Bus service to a symlinked alias name of the real service file which is controlled via systemctl enable/disable and which then points to the real service. Example: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service, and then make /etc/systemd/system/dbus-org.freedesktop.Avahi.service a symlink → /lib/systemd/system/avahi-daemon.service. A full example for the Avahi case:
 
-{{admon/question||Also show what the dbus service file looks like if we make it so that it is not disablable (so we have an idea of before and after)) --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-
 Here is the D-Bus .service file for Avahi (/usr/share/dbus-1/system-services/org.freedesktop.Avahi.service):
 <pre>
 [D-BUS Service]
