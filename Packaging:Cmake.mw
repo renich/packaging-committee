@@ -8,27 +8,12 @@ More and more projects are moving to cmake, especially with KDE4 making the jump
 {{Anchor|cmakeMacros}}
 == RPM Macros ==
 
-<pre>
-<!-- /etc/rpm/macros.cmake:
--->
+If cmake is installed, see /etc/rpm/macros.cmake
 
-%_cmake_lib_suffix64 -DLIB_SUFFIX=64
-%__cmake %{_bindir}/cmake
-
-%cmake \
-CFLAGS="${CFLAGS:-%optflags}" ; export CFLAGS ; \
-CXXFLAGS="${CXXFLAGS:-%optflags}" ; export CXXFLAGS ; \
-FFLAGS="${FFLAGS:-%optflags}" ; export FFLAGS ; \
-%__cmake \\\
-%if "%{?_lib}" == "lib64" \
-%{?_cmake_lib_suffix64} \\\
-%endif \
--DCMAKE_INSTALL_PREFIX:PATH=%{_prefix} \\\
--DBUILD_SHARED_LIBS:BOOL=ON
-</pre>
-
+If kde-filesystem is installed, see /etc/rpm/macros.kde4
 
 {{Anchor|cmakeUsage}}
+
 == Specfile Usage ==
 
 <pre>
