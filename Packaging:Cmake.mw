@@ -14,12 +14,13 @@ If kde-filesystem is installed, see /etc/rpm/macros.kde4
 
 {{Anchor|cmakeUsage}}
 
+{{Anchor|cmakeUsage}}
 == Specfile Usage ==
 
 <pre>
 %build
 %cmake .
-make VERBOSE=1 %{?_smp_mflags}
+make %{?_smp_mflags}
 
 
 %install
@@ -31,8 +32,6 @@ make install DESTDIR=$RPM_BUILD_ROOT
 ctest
 </pre>
 
-
-{{Anchor|cmakeNotes}}
 == Notes ==
 '''NOTE''': <code>-DCMAKE_SKIP_RPATH:BOOL=ON</code>.  With recent cmake-2.4, it should not be used. This cmake version handles RPATHs issues correctly (set them in build-dir, remove them during installation). Setting <code>CMAKE_SKIP_RPATH</code> for this version would avoid RPATHs in build-dir too. This might link binaries against system-libraries (e.g. when a previous version of the package was installed) instead of the libraries which were created by the build.
 
