@@ -425,7 +425,9 @@ python-tpg (python module named tpg)
 
 There is an exception to this rule. If the upstream source has "py" (or "Py") in its name, you can use that name for the package. So, for example, pygtk is acceptable.
 
+When a module has a dot in its name, the [[#Separators| usual rule]] about changing "." to "-" applies.
 {{Anchor|Python3}}
+
 == Addon Packages (python3 modules) ==
 
 An rpm with a <code>python</code> prefix or suffix means a python2 rpm so we need a different prefix to denote python3 packages.  For this, we use <code>python3</code>.  We have two constraints that the python2 packages don't operate under:
