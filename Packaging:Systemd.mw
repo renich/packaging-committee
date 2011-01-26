@@ -204,10 +204,7 @@ if [ $1 -eq 2 ]; then
            fi
         fi
 fi
-if [ $1 -eq 1 ]; then
-        # Package install, not upgrade
-        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-fi
+/bin/systemctl daemon-reload >/dev/null 2>&1 || :
 
 %preun
 if [ $1 -eq 0 ] ; then
