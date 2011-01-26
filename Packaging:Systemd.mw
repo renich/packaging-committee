@@ -196,6 +196,14 @@ Requires(preun): systemd-units
 Requires(postun): systemd-units
 
 %post
+if [ $1 -eq 2 ]; then
+        # Package upgrade
+        if [ -f %{_initddir}/httpd ] ; then
+           if /sbin/chkconfig httpd ; then
+              /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
+           fi
+        fi
+fi
 if [ $1 -eq 1 ]; then
         # Package install, not upgrade
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
@@ -215,21 +223,6 @@ if [ $1 -ge 1 ] ; then
         /bin/systemctl try-restart httpd.service >/dev/null 2>&1 || :
 fi
 </pre>
-
-To facilitate upgrades from older packages carrying SysV scripts, add the following scriptlet:
-
-<pre>
-Requires(triggerun): systemd-units
-
-...
-
-%triggerun -- httpd < 0.47.11-1
-if /sbin/chkconfig httpd ; then
-        /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
-fi
-</pre>
-
-Where httpd is the package name and 0.47.11-1 is the first package version that carries systemd units. This will enable the systemd unit if the SysV service was enabled. 
 
 {{admon/question||When upgrading from sysvinit package to a unit file package, we need to run daemon-reload (otherwise, systemd will think we're still using the init script, not the unit file).  That means we should run it unconditionally in %post.  That also means for many packages we'll be running daemon-reload twice. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
 {{admon/question||daemon-reload isn't being run properly.  For instance, go from a unit file package to a non-unitfile package and systemd won't be able to start the sysv script until systemctl daemon-reload is run --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
