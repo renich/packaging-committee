@@ -25,7 +25,7 @@ When naming a package, the name should match the upstream tarball or project nam
 Additionally, it is possible that the upstream name does not fall into the [[#CommonCharacterSet|  Common Character Set]] . If this is the case, refer to: [[#Transliteration|  When Upstream Naming is outside of the specified character set]] .
 
 === Separators ===
-When naming packages for Fedora, the maintainer must use the dash '-' as the delimiter for name parts. The maintainer must NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.
+When naming packages for Fedora, the maintainer must use the dash '-' as the delimiter for name parts. The maintainer must NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.  Version numbers used in compat libraries do  not need to omit the dot '.' or change it into a dash '-'.
 
 There are a few exceptions to the no underscore '_' rule.
 * httpd, pam, and SDL addon packages are excluded, refer to "'''[[#AddonHttpdPamSDL|  Addon Packages (httpd, pam and SDL)]] '''".
@@ -71,7 +71,7 @@ For many reasons, it is sometimes advantageous to keep multiple versions of a pa
 <BR>openssl occasionally has multiple versions in Fedora for backwards compatibility.<BR>
 The most current version of openssl has <code>Name: openssl</code> <BR>
 The previous version of openssl has <code>Name: openssl096b</code> <BR>
-Note that we do not use delimiters in the name in this situation, we remove the period '.' from the version number and attach it to the name.
+Note that we do not use delimiters in the name in this situation.  We attach the version number to the name, optionally removing the dot from the version.
 
 === Documentation Packages with Embedded OS versioning ===
 Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
