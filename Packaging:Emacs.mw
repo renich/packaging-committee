@@ -167,10 +167,6 @@ package to use %{pkgname} with XEmacs.
 %install
 
 
-%clean
-rm -rf $RPM_BUILD_ROOT
-
-
 %post
 
 
@@ -250,10 +246,6 @@ package to use %{pkgname} with GNU Emacs.
 
 
 %install
-
-
-%clean
-rm -rf $RPM_BUILD_ROOT
 
 
 %post
