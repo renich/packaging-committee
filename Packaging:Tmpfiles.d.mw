@@ -1,6 +1,8 @@
 == Overview ==
 tmpfiles.d is a service provided by both systemd and upstart for managing temporary files and directories.  In this guideline we mainly concentrate on how it is used to populate <code>/var/run</code> and <code>/var/lock</code>.  In Fedora 15 and above, <code>/var/run</code> and <code>/var/lock</code> are tmpfs filesystems.  As such, they are created empty on every reboot.  For files intended to be placed into those directories, this should normally not pose any problems.  For directories, however, we often need to create the directories ahead of time.  This is best done using the tmpfiles.d mechanism that both upstart and systemd share.
 
+{{admon/note|EPEL difference|tmpfiles.d is not supported in EL-5 or older.}}
+
 == tmpfiles.d configuration ==
 
 Configuring tmpfiles.d just involves dropping a file into <code>%{_sysconfdir}/tmpfiles.d/</code> that tells the init system what directories need to be created.
