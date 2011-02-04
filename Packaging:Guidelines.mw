@@ -1204,6 +1204,8 @@ Man pages are the traditional method of getting help on a unix system.  Packages
 == Test Suites ==
 If the source code of the package provides a test suite, it should be executed in the <code>%check</code> section, whenever it is practical to do so.
 
+== Tmpfiles.d ==
+There are specific guidelines for handling tmpfiles.d configurations and directories (in /tmp and /var/tmp): [[Packaging:Tmpfiles.d]]
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
