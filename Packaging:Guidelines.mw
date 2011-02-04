@@ -252,7 +252,18 @@ Second, the Epoch must be listed when adding a versioned dependency to achieve r
 
 rpm --query --qf "%{EPOCH}\n" packagename
 
-Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm. If the foo-devel package has a foo-config script, you can try doing a foo-config --libs and foo-config --cflags to get strong hints what packages should be marked as foo's requirements. For example:
+Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific. 
+
+A dependency is made arch-specific by appending the macro %{?_isa} to the package name. For example: 
+<pre>
+Requires: foo
+</pre>
+becomes:
+<pre>
+Requires: foo%{?_isa}
+</pre>
+
+If the foo-devel package has a foo-config script, you can try doing a foo-config --libs and foo-config --cflags to get strong hints what packages should be marked as foo's requirements. For example:
 
 <pre>
 $ gtk-config --cflags
@@ -263,7 +274,7 @@ $ gtk-config --libs
 
 This means that gtk+-devel should contain
 
-Requires: glib-devel libXi-devel libXext-devel libX11-devel
+Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}
 
 {{Anchor|PreReq}}
 === PreReq ===
@@ -277,8 +288,7 @@ Rpm gives you the ability to depend on files instead of packages.  Whenever poss
 
 {{Anchor|ExplicitRequires}}
 === Explicit Requires ===
-Explicit Requires are Requires added manually by the packager in the spec file.  Packages must not contain explicit ''Requires'' on libraries except when absolutely 
-necessary. When explicit library ''Requires'' are necessary, there should be a spec file comment justifying it.
+Explicit Requires are Requires added manually by the packager in the spec file.  Packages must not contain explicit ''Requires'' on libraries except when absolutely necessary. When explicit library ''Requires'' are necessary, there should be a spec file comment justifying it. Explicit library dependencies should typically be arch-specific (unless the packages involved are noarch). 
 
 We generally rely on rpmbuild to automatically add dependencies on library SONAMEs. 
 Modern package management tools are capable of resolving such dependencies to determine 
@@ -295,7 +305,7 @@ Exemplary rationale for a versioned explicit dependency:
 <pre>
   # The automatic dependency on libfubar.so.1 is insufficient,
   # as we strictly need at least the release that fixes two segfaults.
-  Requires: libfubar >= 0:1.2.3-7
+  Requires: libfubar%{?_isa} >= 0:1.2.3-7
 </pre>
 
 Packagers should revisit an explicit dependency as appropriate to avoid 
@@ -483,12 +493,16 @@ A reasonable exception is when the main package itself is a development tool not
 {{Anchor|RequiringBasePackage}}
 
 == Requiring Base Package ==
-Subpackages are often extensions for their base package and in that case they should require their base package. It is almost always better to over specify the version, so it's best practice to just use a fully versioned dependency: Requires: %{name} = %{version}-%{release}. Devel packages are an example of a package that must require their base packages using a fully versioned dependency.  -libs subpackages which only contain shared libraries do not normally need to explicitly depend on %{name} = %{version}-%{release}, as they usually do not need the base package to be functional libraries. 
+Subpackages are often extensions for their base package and in that case they should require their base package. It is almost always better to over specify the version, so it is best practice to just use a fully versioned dependency: Requires: %{name}%{?_isa} = %{version}-%{release}. Devel packages are an example of a package that must require their base packages using a fully versioned dependency. -libs subpackages which only contain shared libraries do not normally need to explicitly depend on %{name}%{?_isa} = %{version}-%{release}, as they usually do not need the base package to be functional libraries.
 
 If you end up in a situation where the main package depends on the subpackage and the subpackage on the main package you should think carefully about why you don't have everything in the main package.
 
-{{Anchor|SharedLibraries}}
+When a subpackage requires the base package, it must do so using a fully versioned arch-specific (for non-noarch packages) dependency: 
+<pre>
+Requires: %{name}%{?_isa} = %{version}-%{release}
+</pre>
 
+{{Anchor|SharedLibraries}}
 == Shared Libraries ==
 Whenever possible (and feasible), Fedora Packages containing libraries should build them as shared libraries. In addition, every binary RPM package which contains shared library files (not just symlinks) in any of the dynamic linker's default paths, must call ldconfig in <code>%post</code> and <code>%postun</code>. If the package has multiple subpackages with libraries, each subpackage should also have a <code>%post/%postun</code> section that calls <code>/sbin/ldconfig</code>. An example of the correct syntax for this is:
 <pre>
