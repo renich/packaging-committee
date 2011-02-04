@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging:ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 1.00<BR>
+'''Revision:''' 1.01<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Tuesday July 21, 2009<BR>
+'''Last Revised:''' Friday Feb 4, 2011<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -1200,6 +1200,10 @@ Cons:
 
 == Man pages ==
 Man pages are the traditional method of getting help on a unix system.  Packages should contain man pages for all binaries/scripts.  If it doesn't, work with upstream to add them.  Sometimes, other distributions (notably Debian), have man pages for programs.  You can use those as a starting point.
+
+== Test Suites ==
+If the source code of the package provides a test suite, it should be executed in the <code>%check</code> section, whenever it is practical to do so.
+
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
