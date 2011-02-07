@@ -9,4 +9,4 @@ Ada projects files '''MUST''' be placed in %{_libdir}/gnat/ directory  of if pro
 
 
 
-[Category:Packaging guidelines drafts]]
+[[ Category:Packaging guidelines drafts ]]
