@@ -20,7 +20,7 @@ All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard 
 
 Ada projects files '''MUST''' be placed in <code>%{_libdir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_libdir}/gnat/%{name}</code>.
 
-The '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
+Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 
 === Rpmlint and Ada packages ===
 rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages can be disregarded. 
