@@ -35,7 +35,7 @@ The '''-devel''' package '''SHALL NOT''' provide any *.o files.
 :The -devel package '''SHALL''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. The '*.ali' files '''SHOULD''' reside in <code>%{libdir}/%{name}/*.ali</code>. 
 <!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 * GNAT project file
-: The -devel package for each library '''SHALL''' provide a GNAT project file named <code>%{_libdir}/gnat/%{name}.gpr </code>. You '''SHOULD''' point ADA_PROJECT_PATH="/usr/lib64/gnat" to build in packages depends on %{name}
+: The -devel package for each library '''SHALL''' provide a GNAT project file named <code>%{_libdir}/gnat/%{name}.gpr </code>. You '''SHOULD''' point ADA_PROJECT_PATH="%{_libdir}/gnat" to build in packages depends on %{name}
 <!-- TODO CHECK IT: The project file SHALL have an Externally_Built attribute equal to ‘true’. :Example -->
 
 [[ Category:Packaging guidelines drafts ]]
