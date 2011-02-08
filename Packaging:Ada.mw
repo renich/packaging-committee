@@ -3,7 +3,7 @@
 
 === Introdution ===
 
-This document describes all there is to know about Ada in Fedora.  This Guidelines based on [http://fedoraproject.org/wiki/Packaging/Guidelines PackagingGuidelines] and [http://gnade.sourceforge.net/ GNADE (GNat Ada Database Environment)]
+This document describes all there is to know about Ada in Fedora. 
 
 === Compilation ===
 
@@ -26,6 +26,7 @@ rpmlint is a program that checks packages for common problems. For ada packages,
 === Devel packages ===
 
 Ada packages '''MUST''' package Ada specification files (*.ads), Ada body files (*.adb) and GNAT project (*.gpr) files in '''-devel''' package.
+The '''devel''' package SHALL provide all source files (specs and bodies) necessary for compilation of code that uses the library. 
 The '''-devel''' package '''SHALL NOT''' provide any *.o files. 
 * Ada Library information
 :The -devel package '''SHALL''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. The '*.ali' files '''SHOULD''' reside in <code>%{libdir}/%{name}/*.ali</code>. 
