@@ -5,6 +5,11 @@
 
 This document describes all there is to know about Ada in Fedora. 
 
+=== Ada libraries === 
+
+The Policy for Ada libraries is mostly interesting if you want to package libraries. 
+If you only want to use libraries, see  http://fedoraproject.org/wiki/Packaging/Guidelines#Shared_Libraries
+
 === Files placing ===
 
 Ada programs in Fedora '''MUST''' be compiled, if possible, using the default Ada compiler in Fedora gcc-gnat. As usual, standard Fedora optimization flags <code>%{optflags}</code> '''MUST''' be used in the compilation. If possible project '''SHOULD''' have makefile and configure script
