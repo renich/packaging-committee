@@ -3,7 +3,7 @@
 
 === Introdution ===
 
-This document describes all there is to know about Ada in Fedora. 
+This document describes all there is to know about Ada in Fedora.  This Guidelines based on [http://fedoraproject.org/wiki/Packaging/Guidelines PackagingGuidelines] and [http://gnade.sourceforge.net/ GNADE (GNat Ada Database Environment)]
 
 === Compilation ===
 
