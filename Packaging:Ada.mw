@@ -8,7 +8,7 @@ This document describes all there is to know about Ada in Fedora.
 === Ada libraries === 
 
 The Policy for Ada libraries is mostly interesting if you want to package libraries. 
-If you only want to use libraries, see  http://fedoraproject.org/wiki/Packaging/Guidelines#Shared_Libraries
+If you only want to use libraries, see  [http://fedoraproject.org/wiki/Packaging/Guidelines#Shared_Libraries Package Libraries ]
 
 === Files placing ===
 
