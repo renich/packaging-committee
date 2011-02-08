@@ -23,7 +23,7 @@ Ada projects files '''MUST''' be placed in <code>%{_libdir}/gnat/</code> directo
 Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 
 === Rpmlint and Ada packages ===
-rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages can be disregarded. 
+rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. 
 
 === Devel packages ===
 
