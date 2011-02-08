@@ -24,7 +24,7 @@ Rpmlint is a program that checks packages for common problems. For ada packages,
 
 * Ada packages '''MUST''' package Ada specification files (*.ads), Ada body files (*.adb), Ada Library information (*.ali) and GNAT project (*.gpr) files in '''-devel''' package. 
 * The '''-devel''' package '''MUST''' depend on '''fedora-gnat-common''' package
-* The '''devel''' package '''MUST''' provide all source files (specs and bodies) necessary for compilation of code that uses the library. The '''devel''' package '''MUST''' depends on fedora-gnat-project-common package
+* The '''-devel''' package '''MUST''' provide all source files (specs and bodies) necessary for compilation of code that uses the library. The '''-devel''' package '''MUST''' depends on fedora-gnat-project-common package
 * The directory with all Ada source files '''MUST NOT''' contain any Makefiles or any other files that might be necessary to recompile the library. 
 * The '''-devel''' package '''SHOULD NOT''' provide any *.o files. 
 * Ada Library information
