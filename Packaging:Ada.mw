@@ -18,7 +18,9 @@ If you only want to use libraries, see  [http://fedoraproject.org/wiki/Packaging
 
 All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir} </code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
 
-Ada projects files '''MUST''' be placed in <code>%{_libdir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_libdir}/gnat/%{name}</code>. 
+Ada projects files '''MUST''' be placed in <code>%{_libdir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_libdir}/gnat/%{name}</code>.
+
+The '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 
 === Rpmlint and Ada packages ===
 rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages can be disregarded. 
