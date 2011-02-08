@@ -6,23 +6,25 @@ This document describes all there is to know about Ada in Fedora.
 
 === Compilation ===
 
-Ada programs in Fedora '''MUST''' be compiled using the default Ada compiler in Fedora gcc-gnat. As usual, standard Fedora optimization flags <code>%{optflags}</code> '''MUST''' be used in the compilation. If possible project '''SHOULD''' have makefile and configure script
+Ada programs in Fedora '''MUST''' be compiled using the default Ada compiler in Fedora gcc-gnat. As usual, standard Fedora optimization flags <code>%{optflags}</code> '''MUST''' be used in the compilation. 
+If possible project '''SHOULD''' have makefile and configure script
 
 === Files placing ===
 
-All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
-Ada projects files '''MUST''' be placed in <code>%{_datadir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_gnatdir}/gnat/%{name}</code>.
+* All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
+* Ada projects files '''MUST''' be placed in <code>%{_datadir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_gnatdir}/gnat/%{name}</code>.
 {{Admon/note | Note| Currently in Fedora /lib/gnat dir for projects files is using  but I think Debian way (/usr/share/ada) is a better way (according FHS, for example). There is one ada package in Fedora (GtkAda). Only GtkAda in Fedora-14 uses /usr/lib/gnat to store *.gpr}}
-Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
+* Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 <!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 
 === Rpmlint and Ada packages ===
-rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. 
+Rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. 
 
 === Devel packages ===
 
-Ada packages '''MUST''' package Ada specification files (*.ads), Ada body files (*.adb), Ada Library information (*.ali) and GNAT project (*.gpr) files in '''-devel''' package. The '''-devel''' package '''MUST''' depend on '''fedora-gnat-common''' package
-The '''devel''' package '''MUST''' provide all source files (specs and bodies) necessary for compilation of code that uses the library. The '''devel''' package '''MUST''' depends on fedora-gnat-project-common package
+* Ada packages '''MUST''' package Ada specification files (*.ads), Ada body files (*.adb), Ada Library information (*.ali) and GNAT project (*.gpr) files in '''-devel''' package. 
+* The '''-devel''' package '''MUST''' depend on '''fedora-gnat-common''' package
+* The '''devel''' package '''MUST''' provide all source files (specs and bodies) necessary for compilation of code that uses the library. The '''devel''' package '''MUST''' depends on fedora-gnat-project-common package
 The directory with all Ada source files '''MUST NOT''' contain any Makefiles or any other files that might be necessary to recompile the library. 
 The '''-devel''' package '''SHOULD NOT''' provide any *.o files. 
 * Ada Library information
