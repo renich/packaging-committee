@@ -16,11 +16,12 @@ If you only want to use libraries, see  [http://fedoraproject.org/wiki/Packaging
 
 === Files placing ===
 
-All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir} </code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
+All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
 
-Ada projects files '''MUST''' be placed in <code>%{_libdir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_libdir}/gnat/%{name}</code>.
-
+Ada projects files '''MUST''' be placed in <code>%{_datadir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_gnatdir}/gnat/%{name}</code>.
+<!-- Currently in Fedora uses /lib/gnat for project files but I think Debian way (/usr/share/ada) is a better way -->
 Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
+<!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 
 === Rpmlint and Ada packages ===
 rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. 
@@ -32,8 +33,8 @@ The '''devel''' package '''MUST''' provide all source files (specs and bodies) n
 The directory with all Ada source files '''MUST NOT''' contain any Makefiles or any other files that might be necessary to recompile the library. 
 The '''-devel''' package '''SHALL NOT''' provide any *.o files. 
 * Ada Library information
-:The -devel package '''SHALL''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. The '*.ali' files '''SHOULD''' reside in <code>%{libdir}/%{name}/*.ali</code>. 
-<!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
+:The -devel package '''SHALL''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. 
+
 * GNAT project file
 : The -devel package for each library '''SHALL''' provide a GNAT project file named <code>%{_libdir}/gnat/%{name}.gpr </code>. You '''SHOULD''' point ADA_PROJECT_PATH="%{_libdir}/gnat" to build in packages depends on %{name}
 <!-- TODO CHECK IT: The project file SHALL have an Externally_Built attribute equal to ‘true’. :Example -->
