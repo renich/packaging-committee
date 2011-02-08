@@ -6,9 +6,7 @@ This document describes all there is to know about Ada in Fedora.
 
 === Compilation ===
 
-Ada programs in Fedora '''MUST''' be compiled, if possible, using the default Ada compiler in Fedora gcc-gnat. As usual, standard Fedora optimization flags <code>%{optflags}</code> '''MUST''' be used in the compilation. If possible project '''SHOULD''' have makefile and configure script
-
-
+Ada programs in Fedora '''MUST''' be compiled using the default Ada compiler in Fedora gcc-gnat. As usual, standard Fedora optimization flags <code>%{optflags}</code> '''MUST''' be used in the compilation. If possible project '''SHOULD''' have makefile and configure script
 
 === Files placing ===
 
