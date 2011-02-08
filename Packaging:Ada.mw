@@ -18,7 +18,8 @@ If possible project '''SHOULD''' have makefile and configure script
 <!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 
 === Rpmlint and Ada packages ===
-Rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. 
+Rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. [https://bugzilla.redhat.com/show_bug.cgi?id=132149#c7 bugzilla ]
+<!-- http://gcc.gnu.org/ml/gcc/2005-03/msg00642.html -->
 
 === Devel packages ===
 
