@@ -19,5 +19,6 @@ rpmlint is a program that checks packages for common problems. For ada packages,
 === Devel packages ===
 
 Ada packages '''MUST''' package '*.ads', '*.adb' and '*.gpr' files in '''-devel''' package.
+The '''-devel''' package '''SHALL NOT''' provide any *.o files. 
 
 [[ Category:Packaging guidelines drafts ]]
