@@ -20,10 +20,9 @@ rpmlint is a program that checks packages for common problems. For ada packages,
 
 Ada packages '''MUST''' package '*.ads', '*.adb' and '*.gpr' files in '''-devel''' package.
 The '''-devel''' package '''SHOULD NOT''' provide any *.o files. 
-==== Ada Library information ====
+* Ada Library information
 The -devel package '''SHOULD''' provide Ada Library Information '*.ali' files that gcc-gnat creates when compiling the shared (relocatable, not static) library. The '*.ali' files '''SHOULD''' reside in <code>%{libdir}/%{name}/*.ali</code>. 
 <!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
-
-
+* GNAT project file
 
 [[ Category:Packaging guidelines drafts ]]
