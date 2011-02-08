@@ -1,4 +1,3 @@
-
 == Packaging of Ada programs ==
 
 === Introdution ===
@@ -30,12 +29,12 @@ rpmlint is a program that checks packages for common problems. For ada packages,
 Ada packages '''MUST''' package Ada specification files (*.ads), Ada body files (*.adb), Ada Library information (*.ali) and GNAT project (*.gpr) files in '''-devel''' package. The '''-devel''' package '''MUST''' depend on '''fedora-gnat-common''' package
 The '''devel''' package '''MUST''' provide all source files (specs and bodies) necessary for compilation of code that uses the library. The '''devel''' package '''MUST''' depends on fedora-gnat-project-common package
 The directory with all Ada source files '''MUST NOT''' contain any Makefiles or any other files that might be necessary to recompile the library. 
-The '''-devel''' package '''SHALL NOT''' provide any *.o files. 
+The '''-devel''' package '''SHOULD NOT''' provide any *.o files. 
 * Ada Library information
-:The -devel package '''SHALL''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. 
+:The -devel package '''SHOULD''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. 
 
 * GNAT project file
-: The -devel package for each library '''SHALL''' provide a GNAT project file named <code>%{_libdir}/gnat/%{name}.gpr </code>. You '''SHOULD''' point ADA_PROJECT_PATH="%{_libdir}/gnat" to build in packages depends on %{name}
+: The -devel package for each library '''SHOULD''' provide a GNAT project file named <code>%{_libdir}/gnat/%{name}.gpr </code>. You '''SHOULD''' point ADA_PROJECT_PATH="%{_libdir}/gnat" to build in packages depends on %{name}
 <!-- TODO CHECK IT: The project file SHALL have an Externally_Built attribute equal to ‘true’. :Example -->
 
 [[ Category:Packaging guidelines drafts ]]
