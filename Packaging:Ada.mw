@@ -17,7 +17,7 @@ If you only want to use libraries, see  [http://fedoraproject.org/wiki/Packaging
 
 All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
 Ada projects files '''MUST''' be placed in <code>%{_datadir}/gnat/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_gnatdir}/gnat/%{name}</code>.
-{{Admon/note | Note| Currently in Fedora /lib/gnat dir for projects files is using  but I think Debian way (/usr/share/ada) is a better way (according FHS, for example). Only GtkAda in Fedora-14 uses /usr/lib/gnat to store *.gpr}}
+{{Admon/note | Note| Currently in Fedora /lib/gnat dir for projects files is using  but I think Debian way (/usr/share/ada) is a better way (according FHS, for example). There is one ada package in Fedora (GtkAda). Only GtkAda in Fedora-14 uses /usr/lib/gnat to store *.gpr}}
 Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 <!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 
