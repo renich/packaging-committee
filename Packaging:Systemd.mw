@@ -181,8 +181,7 @@ Note that the creation/removal of the alias symlinks should be done with "system
 
 In general, it is also recommended to supply native systemd units for all services that are already bus activatable, so that these services can be controlled and supervised centrally like any other service with tools such as systemctl. A similar logic like the one shown above should apply.
 
-See the D-Bus documentation for more information.
-{{admon/question|link| Link to dbus documentation refered to here}}
+See the D-Bus documentation for more information about bus activation: http://dbus.freedesktop.org/doc/dbus-specification.html#message-bus-starting-services
 
 = Packaging =
 
