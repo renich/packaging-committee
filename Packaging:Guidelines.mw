@@ -248,7 +248,7 @@ Sometimes we know that a package requires eg. gtk+-devel 1.2 or newer to build (
 
 First, if the lowest possible requirement is so old that nobody has a version older than that installed on any target distribution release, there's no need to include the version in the dependency at all. In that case we know the available software is new enough. For example, the version in gtk+-devel 1.2 dependency above is unnecessary for all Red Hat Linux distributions since (at least) release 6.2. As a rule of thumb, if the version is not required, don't add it just for fun.
 
-Second, the Epoch (if used) must be listed when adding a versioned dependency to achieve robust epoch-version-release comparison. See [[#Use_Of_Epoch]] for details. A quick way to check the Epoch of package foo is to run:
+Second, the Epoch (if used) must be listed when adding a versioned dependency to achieve robust epoch-version-release comparison. See [[#Use_Of_Epochs]] for details. A quick way to check the Epoch of package foo is to run:
 
 rpm --query --qf "%{EPOCH}\n" packagename
 
