@@ -114,10 +114,32 @@ In order to allow parallel startup of a D-Bus service and its consumers it is es
 
 {{admon/note||systemd and D-Bus both use the .service file suffix but they are different things.  In a systemd driven init process, the D-Bus .service file will often refer to the systemd .service file for the same program with the <code>SystemdService=</code> directive.}}
 
-Traditionally, bus activated services could not be disabled.  systemd allows you to disable services by making D-Bus invoke a systemd service as an intermediary for the real service.
-{{admon/question||Still need to make below clearer: Move non-disablable method first; change so that both examples refer to same service.  Split some sentences for clarity.}}
+Here's an example for a D-Bus bus-activable service. The ConsoleKit bus activation file /usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service:
 
-you can easily implement disabling by directing the D-Bus service to a symlinked alias name of the real service file which is controlled via systemctl enable/disable and which then points to the real service. Example: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service, and then make /etc/systemd/system/dbus-org.freedesktop.Avahi.service a symlink → /lib/systemd/system/avahi-daemon.service. A full example for the Avahi case:
+<pre>
+[D-BUS Service]
+Name=org.freedesktop.ConsoleKit
+Exec=/usr/sbin/console-kit-daemon --no-daemon
+User=root
+SystemdService=console-kit-daemon.service
+</pre>
+
+And the matching systemd unit file /lib/systemd/system/console-kit-daemon.service:
+
+<pre>
+[Unit]
+Description=Console Manager
+After=syslog.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.ConsoleKit
+ExecStart=/usr/sbin/console-kit-daemon --no-daemon
+</pre>
+
+Traditionally, bus activated services could not be disabled.  systemd allows you to disable services by making D-Bus invoke a systemd service as an intermediary for the real service.
+
+You can easily implement disabling by directing the D-Bus service to a symlinked alias name of the real service file which is controlled via systemctl enable/disable and which then points to the real service. Example: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service, and then make dbus-org.freedesktop.Avahi.service an optional alias of avahi-daemon.service that can be controlled via Alias= in the [Install] section of the service. This is then read by "systemctl enable" and "systemctl disable" to create resp. remove a symlink to make the service available under this additional name. A full example for the Avahi case:
 
 {{admon/question||Are we (packagers) not supposed to create the symlink?  Is that an implementation detail of systemd's enable/disable?  The wording around the Alias= line below seems to imply that.  If this is so, then we probably need to think of how to do the enabling as a conditionalized %post scriptlet (seems like it might work just like enabling other systemd services)}}
 
@@ -156,31 +178,6 @@ Alias=dbus-org.freedesktop.Avahi.service
 The Alias= line ensures that the existance of the /etc/systemd/system/dbus-org.freedesktop.Avahi.service symlink can be controlled by "systemctl enable" and "systemctl disable".
 
 In general, it is also recommended to supply native systemd units for all services that are already bus activatable, so that these services can be controlled and supervised centrally like any other service with tools such as systemctl. A similar logic like the one shown above should apply.
-
-Here's another example for a D-Bus bus-activable service, this time one that is unconditionally available for activation and cannot be disabled via "systemctl disable". The ConsoleKit bus activation file /usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service:
-
-<pre>
-[D-BUS Service]
-Name=org.freedesktop.ConsoleKit
-Exec=/usr/sbin/console-kit-daemon --no-daemon
-User=root
-SystemdService=console-kit-daemon.service
-</pre>
-
-And the matching systemd unit file /lib/systemd/system/console-kit-daemon.service:
-
-<pre>
-[Unit]
-Description=Console Manager
-After=syslog.target
-
-[Service]
-Type=dbus
-BusName=org.freedesktop.ConsoleKit
-ExecStart=/usr/sbin/console-kit-daemon --no-daemon
-</pre>
-
-As you notice the indirection via a dbus-xxx.service unit alias is not done here since this is necessary only to make it possible to disable the service.
 
 See the D-Bus documentation for more information.
 {{admon/question|link| Link to dbus documentation refered to here}}
