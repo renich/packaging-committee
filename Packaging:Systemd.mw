@@ -138,9 +138,11 @@ BusName=org.freedesktop.ConsoleKit
 ExecStart=/usr/sbin/console-kit-daemon --no-daemon
 </pre>
 
-Traditionally, bus activated services could not be disabled.  systemd allows you to disable services by making D-Bus invoke a systemd service as an intermediary for the real service.
+As you can see SystemdService= is used in the D-Bus activation file to bind the systemd service to the D-Bus service.
 
-You can easily implement disabling by directing the D-Bus service to a symlinked alias name of the real service file which is controlled via systemctl enable/disable and which then points to the real service. Example: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service, and then make dbus-org.freedesktop.Avahi.service an optional alias of avahi-daemon.service that can be controlled via Alias= in the [Install] section of the service. This is then read by "systemctl enable" and "systemctl disable" to create resp. remove a symlink to make the service available under this additional name. A full example for the Avahi case:
+Traditionally, bus activated D-Bus services could not be disabled without uninstalling them entirely.  systemd allows you to disable services by making D-Bus invoke an alias systemd service name (that can be created or removed to enable/disable activation) as an intermediary for the real service.
+
+You can easily implement disabling by directing the D-Bus service to an alias name of the real service file (in the filesystem this shows up as a symlink placed in /etc/systemd/system to the real service file). This alias is then controlled via "systemctl enable" and "systemctl disable". Example for Avahi, a service that needs to be disabable: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service in the D-Bus activation file, and then make dbus-org.freedesktop.Avahi.service an optional alias of avahi-daemon.service that can be controlled via the Alias= directive in the [Install] section of the systemd service file. This directive is then read by "systemctl enable" and "systemctl disable" to create resp. remove a symlink to make the service available resp. unavailable under this additional name. A full example for the Avahi case:
 
 {{admon/question||Are we (packagers) not supposed to create the symlink?  Is that an implementation detail of systemd's enable/disable?  The wording around the Alias line below seems to imply that.  If this is so, then we probably need to think of how to do the enabling as a conditionalized %post scriptlet (seems like it might work just like enabling other systemd services)}}
 
