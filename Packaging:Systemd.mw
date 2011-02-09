@@ -67,8 +67,8 @@ Example:
 [Service]
 Type=forking
 EnvironmentFile=-/etc/sysconfig/httpd
-ExecStart=/usr/sbin/httpd ${OPTIONS}
-ExecReload=/usr/sbin/httpd ${OPTIONS} -k restart
+ExecStart=/usr/sbin/httpd $OPTIONS
+ExecReload=/usr/sbin/httpd $OPTIONS -k restart
 </pre>
 
 You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words)
