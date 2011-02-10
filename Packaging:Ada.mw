@@ -14,10 +14,9 @@ If possible project '''SHOULD''' have makefile and configure script
 === Files placing ===
 
 * All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
-* Ada projects files '''MUST''' be placed in <code>%{_datadir}/gpr/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_gnatdir}/ada/%{name}</code>.
+* Ada projects files '''MUST''' be placed in <code>%{_datadir}/gpr/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_datadir}/gpr/%{name}</code>.
 {{Admon/note | Note| Currently in Fedora /lib/gnat dir for projects files is using  but  /usr/share/gpr is a better way (according FHS, for example).}}
 * Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
-<!-- Probably, %{_libdir}/adalib/%{name} is a better way ? -->
 
 === Rpmlint and Ada packages ===
 Rpmlint is a program that checks packages for common problems. For ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded. [https://bugzilla.redhat.com/show_bug.cgi?id=132149#c7 bugzilla ]
