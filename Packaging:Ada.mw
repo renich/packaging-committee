@@ -14,8 +14,8 @@ If possible project '''SHOULD''' have makefile and configure script
 === Files placing ===
 
 * All Ada include files '*.adb'  and '*.ads' '''MUST''' be placed in the standard include directory: either directly in <code>%{_includedir}</code>, or if headers have general names or upstream recommends having an own directory, in e.g. <code>%{_includedir}/%{name}</code>. 
-* Ada projects files '''MUST''' be placed in <code>%{_datadir}/gpr/</code> directory  of if project have several '*.gpr' files in e.g. <code>  %{_datadir}/gpr/%{name}</code>.
-{{Admon/note | Note| Currently in Fedora /lib/gnat dir for projects files is using  but  /usr/share/gpr is a better way (according FHS, for example).}}
+* GNAT projects files '''MUST''' be placed in the <code>%{_GNAT_project_dir}</code> directory or a subdirectory thereof. A subdirectory, for example <code>%{_GNAT_project_dir}/%{name}</code>, may be a good idea if there are lots of project files in the same package or if they have generic names. Otherwise they should usually be placed directly in <code>%{_GNAT_project_dir}</code>.
+{{Admon/note | Note| The current value of <code>%{_GNAT_project_dir}</code> is <code>/usr/lib/gnat</code>. We intend to change it to <code>/usr/share/gpr</code>, which is more in line with FHS, if we can get GNAT to use that directory.}}
 * Ada Library Information '*.ali' files SHOULD reside in %{libdir}/%{name}/*.ali.
 
 === Rpmlint and Ada packages ===
@@ -32,7 +32,7 @@ Rpmlint is a program that checks packages for common problems. For ada packages,
 :The -devel package '''SHOULD''' provide Ada Library Information (*.ali) files that gcc-gnat creates when compiling the shared (relocatable, not static) library. 
 
 * GNAT project file
-: The -devel package for each library '''SHOULD''' provide a GNAT project file named <code>%{_datadir}/ada/%{name}.gpr </code>. 
+: The -devel package for each library '''SHOULD''' provide a GNAT project file named <code>%{_GNAT_project_dir}/%{name}.gpr</code>. 
 <!-- MACROS: You '''SHOULD''' point ADA_PROJECT_PATH="%{_datadir}/ada" to build in packages depends on %{name} -->
 <!-- TODO CHECK IT: The project file SHALL have an Externally_Built attribute equal to ‘true’. :Example -->
 
