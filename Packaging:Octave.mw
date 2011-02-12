@@ -17,138 +17,143 @@ There are two types of Octave packages: arch-specific and noarch.
 === Arch specific Octave spec template ===
 
 <pre>
-%define pkg foo
-%{!?octave_api: %define octave_api %(octave-config -p API_VERSION || echo 0)}
+%global octpkg image
 
-Name:           octave-%{pkg}
-Version:        1.2.1
+Name:           octave-%{octpkg}
+Version:        1.0.13
 Release:        1%{?dist}
-Summary:        Foo Interface for Octave
+Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
 URL:            http://octave.sourceforge.net
-Source0:        http://downloads.sourceforge.net/octave/%{pkg}-%{version}.tar.gz
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
 Requires:       octave(api) = %{octave_api}
-Obsoletes:      octave-forge < 20071015
 
-BuildRequires:  octave-devel >= 2.9.14
-BuildRequires:  gcc-c++ libstdc++-devel
+BuildRequires:  octave-devel
+BuildRequires:  gcc-c++
 
-%define octave_distpkg %{?_vendor:%_vendor}%{?!_vendor:distributions}
 
 %description
-Provides Foo interface for Octave.
+The Octave-forge Image package provides functions for processing images. The
+package also provides functions for feature extraction, image statistics,
+spatial and geometric transformations, morphological operations, linear
+filtering, and much more. 
+
 
 %prep
-%setup -q -n %{pkg}-%{version}
+%setup -q -n %{octpkg}-%{version}
+
 
 %build
-unset TERM
-%configure
-make TMPDIR=%{_tmppath} %{?_smp_mflags}
+pushd src
+%octave_pkg_build
+
 
 %install
-unset TERM
 rm -rf %{buildroot}
-make install TMPDIR=%{_tmppath} DESTDIR=%{buildroot} DISTPKG=%{octave_distpkg}
+%octave_pkg_install
+
 
 %clean
 rm -rf %{buildroot}
 
 %post
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin install
+%octave_cmd pkg rebuild
 
 %preun
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin uninstall
+%octave_pkg_preun
 
 %postun
-octave -q -H --no-site-file --eval "pkg('rebuild');"
+%octave_cmd pkg rebuild
 
 %files
 %defattr(-,root,root)
-%{_libexecdir}/octave/packages/%{pkg}-%{version}
-%dir %{_datadir}/octave/packages/%{pkg}-%{version}
-%{_datadir}/octave/packages/%{pkg}-%{version}/*.m
-%dir %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/COPYING
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/DESCRIPTION
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/.autoload
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/INDEX
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/on_uninstall.m
+%{octpkglibdir}
+%dir %{octpkgdir}
+%{octpkgdir}/*.m
+%doc %{octpkgdir}/doc-cache
+%dir %{octpkgdir}/packinfo
+%doc %{octpkgdir}/packinfo/COPYING
+%doc %{octpkgdir}/packinfo/DESCRIPTION
+%{octpkgdir}/packinfo/.autoload
+%{octpkgdir}/packinfo/INDEX
+%{octpkgdir}/packinfo/on_uninstall.m
+
 
 %changelog
-* Tue Sep 25 2007 Orion Poplawski <orion@cora.nwra.com> 1.2.1-1
-- Octave package template
+* Sat Feb 12 2011 Orion Poplawski <orion@cora.nwra.com> 1.0.13-1
+- Initial Fedora package
 </pre>
 
 === Noarch Octave spec template ===
 
 <pre>
-%define pkg foo
+%global octpkg image
 
-Name:           octave-%{pkg}
-Version:        1.2.1
+Name:           octave-%{octpkg}
+Version:        1.0.13
 Release:        1%{?dist}
-Summary:        Foo Interface for Octave
+Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
 URL:            http://octave.sourceforge.net
-Source0:        http://downloads.sourceforge.net/octave/%{pkg}-%{version}.tar.gz
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-
-Requires:       octave
-Obsoletes:      octave-forge < 20071015
-
-BuildRequires:  octave-devel >= 2.9.14
-BuildRequires:  gcc-c++ libstdc++-devel
+Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
-%define octave_distpkg %{?_vendor:%_vendor}%{?!_vendor:distributions}
+Requires:       octave
+
+BuildRequires:  octave-devel
+BuildRequires:  gcc-c++
+
 
 %description
-Provides Foo interface for Octave.
+The Octave-forge Image package provides functions for processing images. The
+package also provides functions for feature extraction, image statistics,
+spatial and geometric transformations, morphological operations, linear
+filtering, and much more. 
+
 
 %prep
-%setup -q -n %{pkg}-%{version}
+%setup -q -n %{octpkg}-%{version}
+
 
 %build
 
+
 %install
-unset TERM
 rm -rf %{buildroot}
-make install PACKAGE=%SOURCE0 TMPDIR=%{_tmppath} \
-DESTDIR=%{buildroot} DISTPKG=%{octave_distpkg}
+%octave_pkg_install
+
 
 %clean
 rm -rf %{buildroot}
 
 %post
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin install
+%octave_cmd pkg rebuild
 
 %preun
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin uninstall
+%octave_pkg_preun
 
 %postun
-octave -q -H --no-site-file --eval "pkg('rebuild');"
+%octave_cmd pkg rebuild
 
 %files
 %defattr(-,root,root)
-%dir %{_datadir}/octave/packages/%{pkg}-%{version}
-%{_datadir}/octave/packages/%{pkg}-%{version}/*.m
-%dir %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/COPYING
-%doc %{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/DESCRIPTION
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/.autoload
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/INDEX
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/dist_admin
-%{_datadir}/octave/packages/%{pkg}-%{version}/packinfo/on_uninstall.m
+%dir %{octpkgdir}
+%{octpkgdir}/*.m
+%doc %{octpkgdir}/doc-cache
+%dir %{octpkgdir}/packinfo
+%doc %{octpkgdir}/packinfo/COPYING
+%doc %{octpkgdir}/packinfo/DESCRIPTION
+%{octpkgdir}/packinfo/.autoload
+%{octpkgdir}/packinfo/INDEX
+%{octpkgdir}/packinfo/on_uninstall.m
+
 
 %changelog
-* Tue Sep 25 2007 Orion Poplawski <orion@cora.nwra.com> 1.2.1-1
-- Octave package template
+* Sat Feb 12 2011 Orion Poplawski <orion@cora.nwra.com> 1.0.13-1
+- Initial Fedora package
 </pre>
 
 === Summary of differences between arch-specific and noarch octave packages ===
@@ -156,7 +161,7 @@ octave -q -H --no-site-file --eval "pkg('rebuild');"
 * Noarch packages set <code>BuildArch: noarch</code>
 * Don't require a specific api version
 * No build step needed, just install from the source tar ball
-* Noarch packages don't install anything into %{_libexecdir}/octave/packages
+* Noarch packages don't install anything into %{octpkglibdir}
 
 == Octave packaging tips ==
 
