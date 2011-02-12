@@ -214,6 +214,8 @@ Limitations in the pkg function of octave (pkg.m) means that versioning of octav
 === unset TERM ===
 Due to an issue with octave emitting an escape sequence (due to readline library) on startup, you need to unset the TERM variable in the %build and %install sections.
 
+NOTE: This may no longer be necessary.  If it is, it will be added to the %octave_cmd macro.
+
 === Updating the octave package database ===
 Octave maintains a list of installed packages in /usr/share/octave/octave_packages that needs to be updated on package install and removal.  This file is in an octave plain-text format. 
 
