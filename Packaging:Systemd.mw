@@ -203,20 +203,22 @@ Requires(preun): systemd-units
 Requires(postun): systemd-units
 
 %post
-if [ $1 -eq 2 ]; then
+if [ $1 -eq 1 ] ; then 
+        # Initial installation 
+        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
+elif [ $1 -eq 2 ]; then
         # Package upgrade
         if [ -f %{_initddir}/httpd ] ; then
-           if /sbin/chkconfig httpd ; then
-              /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
-           fi
+                if /sbin/chkconfig httpd ; then
+                        /bin/systemctl --no-reload enable httpd.service >/dev/null 2>&1 || :
+                fi
         fi
 fi
-/bin/systemctl daemon-reload >/dev/null 2>&1 || :
 
 %preun
 if [ $1 -eq 0 ] ; then
         # Package removal, not upgrade
-        /bin/systemctl disable httpd.service > /dev/null 2>&1 || :
+        /bin/systemctl --no-reload disable httpd.service > /dev/null 2>&1 || :
         /bin/systemctl stop httpd.service > /dev/null 2>&1 || :
 fi
 
