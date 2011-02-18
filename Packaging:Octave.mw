@@ -60,13 +60,12 @@ Release:        1%{?dist}
 Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
-URL:            http://octave.sourceforge.net
+URL:            http://octave.sourceforge.net/image/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
 Requires:       octave(api) = %{octave_api}
 
 BuildRequires:  octave-devel
-BuildRequires:  gcc-c++
 
 
 %description
@@ -81,7 +80,6 @@ filtering, and much more.
 
 
 %build
-pushd src
 %octave_pkg_build
 
 
@@ -103,7 +101,7 @@ rm -rf %{buildroot}
 %octave_cmd pkg rebuild
 
 %files
-%defattr(-,root,root)
+%defattr(-,root,root,-)
 %{octpkglibdir}
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
@@ -132,14 +130,13 @@ Release:        1%{?dist}
 Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
-URL:            http://octave.sourceforge.net
+URL:            http://octave.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
-Requires:       octave
+Requires:       octave(api) = %{octave_api}
 
 BuildRequires:  octave-devel
-BuildRequires:  gcc-c++
 
 
 %description
@@ -174,7 +171,7 @@ rm -rf %{buildroot}
 %octave_cmd pkg rebuild
 
 %files
-%defattr(-,root,root)
+%defattr(-,root,root,-)
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
 %doc %{octpkgdir}/doc-cache
