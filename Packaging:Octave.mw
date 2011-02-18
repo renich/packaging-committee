@@ -134,7 +134,7 @@ URL:            http://octave.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
-Requires:       octave(api) = %{octave_api}
+Requires:       octave
 
 BuildRequires:  octave
 
