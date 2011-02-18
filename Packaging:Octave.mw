@@ -106,12 +106,7 @@ rm -rf %{buildroot}
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
 %doc %{octpkgdir}/doc-cache
-%dir %{octpkgdir}/packinfo
-%doc %{octpkgdir}/packinfo/COPYING
-%doc %{octpkgdir}/packinfo/DESCRIPTION
-%{octpkgdir}/packinfo/.autoload
-%{octpkgdir}/packinfo/INDEX
-%{octpkgdir}/packinfo/on_uninstall.m
+%{octpkgdir}/packinfo
 
 
 %changelog
@@ -172,12 +167,7 @@ rm -rf %{buildroot}
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
 %doc %{octpkgdir}/doc-cache
-%dir %{octpkgdir}/packinfo
-%doc %{octpkgdir}/packinfo/COPYING
-%doc %{octpkgdir}/packinfo/DESCRIPTION
-%{octpkgdir}/packinfo/.autoload
-%{octpkgdir}/packinfo/INDEX
-%{octpkgdir}/packinfo/on_uninstall.m
+%{octpkgdir}/packinfo
 
 
 %changelog
