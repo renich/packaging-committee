@@ -192,7 +192,6 @@ rm -rf %{buildroot}
 
 * Noarch packages set <code>BuildArch: noarch</code>
 * Don't require a specific api version
-* No build step needed, just install from the source tar ball
 * Noarch packages don't install anything into %{octpkglibdir}
 
 == Octave packaging tips ==
