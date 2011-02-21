@@ -28,7 +28,6 @@ If the upstream source package comes with a build system, for example a GNAT pro
 Here's an example of what a project file installed with a library may look like:
 
 <pre>
-with "common"
 with "directories";
 project Example is
    for Library_Name use "example";
