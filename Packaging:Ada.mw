@@ -23,7 +23,7 @@ If the upstream source package comes with a build system, for example a GNAT pro
 
 * The -devel package '''MUST''' contain one or more GNAT project files to be imported by other projects that use the library.
 * Project files '''MUST''' be architecture-independent. This means that the same project file must point to libraries in /usr/lib or /usr/lib64 depending on what target architecture the compiler is currently compiling for. This '''SHOULD''' be done by importing the "directories" project (that is, the project file directories.gpr) and using the variable Directories.Libdir which is defined there. The value of Directories.Libdir is set to either "/usr/lib" or "/usr/lib64" depending on the hardware platform.
-* Project files SHOULD NOT contain hard-coded directory names, neither absolute nor relative; they should get them from some source. The source MAY be an Autoconf-generated configuration script or other build system. Project files that aren't pre-processed by such a build system SHOULD use the variable Directories.Includedir rather than a hard-coded "/usr/include".
+* Project files '''SHOULD NOT''' contain hard-coded directory names, neither absolute nor relative; they should get them from some source. The source MAY be an Autoconf-generated configuration script or other build system. Project files that aren't pre-processed by such a build system SHOULD use the variable Directories.Includedir rather than a hard-coded "/usr/include".
 * If the "directories" project is used, then the -devel package '''MUST''' have an explicit "<code>Requires: fedora-gnat-project-common >= 2</code>".
 * Project files '''MUST''' have an Externally_Built attribute equal to "true".
 Here's an example of what a project file installed with a library may look like:
