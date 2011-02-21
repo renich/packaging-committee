@@ -6,7 +6,7 @@ This document describes the current policies for packaging Ada programs and libr
 
 == Compilation ==
 
-Ada code in Fedora '''MUST''' be compiled using GNAT, the default Ada compiler in Fedora. (The package is called gcc-gnat.) The RPM macro %{GNAT_optflags} '''MUST''' be used in the compilation. It contains the standard Fedora optimization flags adapted to GNAT.
+Ada code in Fedora '''MUST''' be compiled using GNAT, the default Ada compiler in Fedora. All packages that contain Ada code MUST build-require the gcc-gnat package to ensure that the compiler is available. The RPM macro %{GNAT_optflags} '''MUST''' be used in the compilation. It contains the standard Fedora optimization flags adapted to GNAT.
 
 All packages that contain Ada code '''MUST''' build-require the fedora-gnat-project-common package to ensure that the necessary RPM macros are defined.
 
