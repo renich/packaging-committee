@@ -213,13 +213,18 @@ if [ $1 -eq 1 ] ; then
 elif [ $1 -ge 2 ] ; then
     # Package upgrade
     if [ -f %{_initddir}/httpd ] ; then
-        ### FIXME: well want a loop that makes these changes for all sysv runlevels
+        ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
         if /sbin/chkconfig --level 3 httpd ; then
             ln -sf ../frobozz.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
         fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
         ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
+        # Or maybe only if the service was configured to run in the "runlevel" that we're currently in?
+        # /bin/systemctl try-restart httpd.service > /dev/null 2>&1 || :
+
+        # Unregister with the SystemV init system
+        /sbin/chkconfig --del httpd
     fi
 fi
 
@@ -256,6 +261,11 @@ elif [ $1 -ge 2 ] ; then
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
         ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
+        # Or maybe only if the service was configured to run in the "runlevel" that we're currently in?
+        # /bin/systemctl try-restart httpd.service > /dev/null 2>&1 || :
+
+        # Unregister with the SystemV init system
+        /sbin/chkconfig --del httpd
     fi
 fi
 </pre>
