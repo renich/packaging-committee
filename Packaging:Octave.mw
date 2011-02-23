@@ -88,9 +88,6 @@ rm -rf %{buildroot}
 %octave_pkg_install
 
 
-%clean
-rm -rf %{buildroot}
-
 %post
 %octave_cmd pkg rebuild
 
