@@ -232,6 +232,22 @@ fi
 
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
 
+If your service should be enabled by default (which is the exception) then use the following %post scriptlet instead of the one shown above:
+<pre>
+%post
+if [ $1 -eq 1 ] ; then 
+        # Initial installation 
+        /bin/systemctl enable your-service.service >/dev/null 2>&1 || :
+elif [ $1 -ge 2 ] ; then
+        # Package upgrade
+        if [ -f %{_initddir}/your-service ] ; then
+                if /sbin/chkconfig your-service ; then
+                        /bin/systemctl --no-reload enable your-service.service >/dev/null 2>&1 || :
+                fi
+        fi
+fi
+</pre>
+
 == Why don't we.... ==
 
 * Enable most services by default?
