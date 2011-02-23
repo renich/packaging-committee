@@ -15,9 +15,9 @@ If the upstream source package comes with a build system, for example a GNAT pro
 == Devel packages ==
 
 * Ada library packages '''MUST''' have a -devel subpackage containing all the files that are necessary for compilation of code that uses the library. This includes Ada specification files (*.ads), Ada body files (*.adb), Ada library information files (*.ali) and GNAT project files (*.gpr).
-* The -devel package '''SHOULD NOT''' contain all the source files of the library, only those that are necessary for compilation of code that uses the library.
-* The -devel package '''SHOULD NOT''' contain any makefiles or other files that are only used for recompiling the library.
-* The -devel package '''SHOULD NOT''' contain any *.o files.
+* The -devel package '''MUST NOT''' contain all the source files of the library, only those that are necessary for compilation of code that uses the library.
+* The -devel package '''MUST NOT''' contain any makefiles or other files that are only used for recompiling the library.
+* The -devel package '''MUST NOT''' contain any *.o files.
 
 === GNAT project files ===
 
