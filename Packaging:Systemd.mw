@@ -46,7 +46,7 @@ ExecStart= is necessary for all services. This line defines the string that you 
 
 ExecReload= should be specified for all services supporting reload. It is highly recommended to add code here that synchronously reloads the configuration file here (i.e. /bin/kill -HUP $MAINPID is usually a poor choice, due to its asynchronous nature). Omit this option if your service does not support reloading.
 
-Finally, the .service file must have an [Install] section:
+Finally, the .service file should have an [Install] section:
 
 <pre>
 [Install]
