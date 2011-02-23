@@ -208,29 +208,33 @@ Requires(postun): systemd-units
 
 %post
 if [ $1 -eq 1 ] ; then 
-        # Initial installation 
-        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
+    # Initial installation 
+    /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 elif [ $1 -ge 2 ] ; then
-        # Package upgrade
-        if [ -f %{_initddir}/httpd ] ; then
-                if /sbin/chkconfig httpd ; then
-                        /bin/systemctl --no-reload enable httpd.service >/dev/null 2>&1 || :
-                fi
+    # Package upgrade
+    if [ -f %{_initddir}/httpd ] ; then
+        ### FIXME: well want a loop that makes these changes for all sysv runlevels
+        if /sbin/chkconfig --level 3 httpd ; then
+            ln -sf ../frobozz.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
         fi
+        # Previous SysVinit packages won't have a %postun that will invoke this
+        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
+        ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
+    fi
 fi
 
 %preun
 if [ $1 -eq 0 ] ; then
-        # Package removal, not upgrade
-        /bin/systemctl --no-reload disable httpd.service > /dev/null 2>&1 || :
-        /bin/systemctl stop httpd.service > /dev/null 2>&1 || :
+    # Package removal, not upgrade
+    /bin/systemctl --no-reload disable httpd.service > /dev/null 2>&1 || :
+    /bin/systemctl stop httpd.service > /dev/null 2>&1 || :
 fi
 
 %postun
 /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -ge 1 ] ; then
-        # Package upgrade, not uninstall
-        /bin/systemctl try-restart httpd.service >/dev/null 2>&1 || :
+    # Package upgrade, not uninstall
+    /bin/systemctl try-restart httpd.service >/dev/null 2>&1 || :
 fi
 </pre>
 
@@ -240,15 +244,19 @@ If your service should be enabled by default (which is the exception, see below)
 <pre>
 %post
 if [ $1 -eq 1 ] ; then 
-        # Initial installation 
-        /bin/systemctl enable your-service.service >/dev/null 2>&1 || :
+    # Initial installation 
+    /bin/systemctl enable your-service.service >/dev/null 2>&1 || :
 elif [ $1 -ge 2 ] ; then
-        # Package upgrade
-        if [ -f %{_initddir}/your-service ] ; then
-                if /sbin/chkconfig your-service ; then
-                        /bin/systemctl --no-reload enable your-service.service >/dev/null 2>&1 || :
-                fi
+    # Package upgrade
+    if [ -f %{_initddir}/httpd ] ; then
+        ### FIXME: well want a loop that makes these changes for all sysv runlevels
+        if /sbin/chkconfig --level 3 httpd ; then
+            ln -sf ../frobozz.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
         fi
+        # Previous SysVinit packages won't have a %postun that will invoke this
+        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
+        ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
+    fi
 fi
 </pre>
 
