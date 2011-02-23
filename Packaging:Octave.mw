@@ -131,7 +131,7 @@ BuildArch:      noarch
 
 Requires:       octave
 
-BuildRequires:  octave
+BuildRequires:  octave-devel
 
 
 %description
@@ -145,13 +145,11 @@ Actuarial functions for Casualty and Property lines.
 %build
 %octave_pkg_build
 
+
 %install
 rm -rf %{buildroot}
 %octave_pkg_install
 
-
-%clean
-rm -rf %{buildroot}
 
 %post
 %octave_cmd pkg rebuild
