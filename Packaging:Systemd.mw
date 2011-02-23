@@ -215,7 +215,7 @@ elif [ $1 -ge 2 ] ; then
     if [ -f %{_initddir}/httpd ] ; then
         ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
         if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../frobozz.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
+            ln -sf ../httpd.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
         fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
@@ -256,7 +256,7 @@ elif [ $1 -ge 2 ] ; then
     if [ -f %{_initddir}/httpd ] ; then
         ### FIXME: well want a loop that makes these changes for all sysv runlevels
         if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../frobozz.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
+            ln -sf ../httpd.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
         fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
