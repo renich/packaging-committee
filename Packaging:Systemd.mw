@@ -221,6 +221,38 @@ elif [ $1 -ge 2 ] ; then
         # in graphical things that are in multi-user (since graphical includes multi-user)
         ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
         # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
+        for pair in '0:poweroff' '1:rescue' '6:reboot' do ;
+            # anything set to run here can be mapped directly to a systemd target
+            runlvl=${pair%%:*}
+            target=${pair##*:}
+            if chkconfig --level $runlvl ; then
+                ln -sf ../httpd.service /etc/systemd/system/$target.target.wants/ 2>&1 >/dev/null
+        done
+        ### FIXME: Think about: Maybe we want to just ignore runlevel 2 and 4
+        multiuser=0
+        for runlvl in 2 3 4 ; do
+            # All of these map to the multi-user target in systemd
+            if chkconfig --level $runlvl ; then
+                multiuser=1
+            fi
+        done
+        if $multiuser then ;
+            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
+        fi
+        if chkconfig --level 5 ;
+            # If it's already in multi-user, it will be inherited automatically
+            if test $multiuser -eq 0 ; then
+                ln -sf ../httpd.service /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
+            fi
+        else
+            # if multi-user then
+            # Need to decide how to deal with this case.
+            # Possibility 1) Do not support this as systemd tries to have graphical be a strict
+            # superset of multi-user.  release note this and what it means in this case.
+            # Option 2) Try to mask out the service in graphical with something like this:
+            # ln -sf /dev/null /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
+        fi
+
         if /sbin/chkconfig --level 3 httpd ; then
             ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
         fi
