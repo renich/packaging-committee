@@ -214,32 +214,33 @@ if [ $1 -eq 1 ] ; then
 elif [ $1 -ge 2 ] ; then
     # Package upgrade
     if [ -f %{_initddir}/httpd ] ; then
-        ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
-        # We also need to map the runlevels to the proper systemd targets:
-        # (0 => poweroff, 1 => rescue, (2, 3, 4) => multi-user, 5 => graphical, 6=> reboot)
-        # If we're going to macroize this, then we might as well also write code to not duplicate
-        # in graphical things that are in multi-user (since graphical includes multi-user)
         ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
         # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
+        ### FIXME: Thoughts: 0 and 6 -- Doesn't seem that anything in Fedora uses these
+        # (We have a little bit of stuff for shutdown directly in the rc scripts instead, I think).
+        # So we could eliminate those.
+        # 1 -- we have some; notting isn't sure that those are valid.  Not sure how to check the
+        # whole distro, I have three services set to on for my machine he has two on his.
+        # cpuspeed 
         for pair in '0:poweroff' '1:rescue' '6:reboot' do ;
             # anything set to run here can be mapped directly to a systemd target
             runlvl=${pair%%:*}
             target=${pair##*:}
-            if chkconfig --level $runlvl ; then
+            if chkconfig --level $runlvl httpd; then
                 ln -sf ../httpd.service /etc/systemd/system/$target.target.wants/ 2>&1 >/dev/null
         done
         ### FIXME: Think about: Maybe we want to just ignore runlevel 2 and 4
         multiuser=0
         for runlvl in 2 3 4 ; do
             # All of these map to the multi-user target in systemd
-            if chkconfig --level $runlvl ; then
+            if chkconfig --level $runlvl httpd; then
                 multiuser=1
             fi
         done
         if $multiuser then ;
             ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
         fi
-        if chkconfig --level 5 ;
+        if chkconfig --level 5 httpd;
             # If it's already in multi-user, it will be inherited automatically
             if test $multiuser -eq 0 ; then
                 ln -sf ../httpd.service /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
@@ -253,9 +254,6 @@ elif [ $1 -ge 2 ] ; then
             # ln -sf /dev/null /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
         fi
 
-        if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
-        fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
         ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
