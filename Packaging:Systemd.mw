@@ -197,6 +197,7 @@ Systemd unit .service files must not be marked as %config files. If the user wan
 
 == Unit files in spec file scriptlets ==
 {{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
+{{admon/question||Since we turned over which services may autostart to fesco, we need to revise the next paragraph.  The current fesco plans allow a great many more things to autostart than previously.  It's probably more accurate to say that most services can be on by default if the configuration files they ship with follows certain rules and then link to the fesco document. --[[User:Toshio|abadger1999]] 02:12, 24 February 2011 (UTC)}}
 Most systemd services must be disabled by default, especially if they listen on the network. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
 
 These are the recommended scriptlets to conform to these requirements
@@ -214,8 +215,14 @@ elif [ $1 -ge 2 ] ; then
     # Package upgrade
     if [ -f %{_initddir}/httpd ] ; then
         ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
+        # We also need to map the runlevels to the proper systemd targets:
+        # (0 => poweroff, 1 => rescue, (2, 3, 4) => multi-user, 5 => graphical, 6=> reboot)
+        # If we're going to macroize this, then we might as well also write code to not duplicate
+        # in graphical things that are in multi-user (since graphical includes multi-user)
+        ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
+        # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
         if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../httpd.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
+            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
         fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
@@ -250,13 +257,19 @@ If your service should be enabled by default (which is the exception, see below)
 %post
 if [ $1 -eq 1 ] ; then 
     # Initial installation 
-    /bin/systemctl enable your-service.service >/dev/null 2>&1 || :
+    /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
 elif [ $1 -ge 2 ] ; then
     # Package upgrade
     if [ -f %{_initddir}/httpd ] ; then
-        ### FIXME: well want a loop that makes these changes for all sysv runlevels
+        ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
+        # We also need to map the runlevels to the proper systemd targets:
+        # (0 => poweroff, 1 => rescue, (2, 3, 4) => multi-user, 5 => graphical, 6=> reboot)
+        # If we're going to macroize this, then we might as well also write code to not duplicate
+        # in graphical things that are in multi-user (since graphical includes multi-user)
+        ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
+        # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
         if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../httpd.service /lib/systemd/system/runlevel3.target.wants/ 2>&1 >/dev/null
+            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
         fi
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
