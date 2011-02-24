@@ -216,19 +216,8 @@ elif [ $1 -ge 2 ] ; then
     if [ -f %{_initddir}/httpd ] ; then
         ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
         # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
-        ### FIXME: Thoughts: 0 and 6 -- Doesn't seem that anything in Fedora uses these
-        # (We have a little bit of stuff for shutdown directly in the rc scripts instead, I think).
-        # So we could eliminate those.
-        # 1 -- we have some; notting isn't sure that those are valid.  Not sure how to check the
-        # whole distro, I have three services set to on for my machine he has two on his.
-        # cpuspeed 
-        for pair in '0:poweroff' '1:rescue' '6:reboot' do ;
-            # anything set to run here can be mapped directly to a systemd target
-            runlvl=${pair%%:*}
-            target=${pair##*:}
-            if chkconfig --level $runlvl httpd; then
-                ln -sf ../httpd.service /etc/systemd/system/$target.target.wants/ 2>&1 >/dev/null
-        done
+        if chkconfig --level 1 httpd ; then
+            ln -sf ../httpd.service /etc/systemd/system/rescue.target.wants/ 2>&1 >/dev/null
         ### FIXME: Think about: Maybe we want to just ignore runlevel 2 and 4
         multiuser=0
         for runlvl in 2 3 4 ; do
