@@ -214,20 +214,17 @@ if [ $1 -eq 1 ] ; then
 elif [ $1 -ge 2 ] ; then
     # Package upgrade
     if [ -f %{_initddir}/httpd ] ; then
+        # Purposefully ignore runlevels 0 and 6 (there aren't any packages in Fedora that implement
+        # init scripts that start on shutdown) and  2 and 4 (for custom runlevels, the user needs
+        # implement a custom target of their own).
         ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
         # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
         if chkconfig --level 1 httpd ; then
             ln -sf ../httpd.service /etc/systemd/system/rescue.target.wants/ 2>&1 >/dev/null
-        ### FIXME: Maybe we want to just ignore runlevel 2 and 4?
         multiuser=0
-        for runlvl in 2 3 4 ; do
-            # All of these map to the multi-user target in systemd
-            if chkconfig --level $runlvl httpd; then
-                multiuser=1
-            fi
-        done
-        if [ $multiuser -eq 1 ] ; then
+        if chkconfig --level 3 httpd; then
             ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
+            multiuser=1
         fi
         if chkconfig --level 5 httpd;
             # If it's already in multi-user, it will be inherited automatically
@@ -237,8 +234,8 @@ elif [ $1 -ge 2 ] ; then
         else
             if [ $multiuser -eq 1 ] ; then
                 ### FIXME: Need to decide how to deal with this case.
-                # Possibility 1) Do not support this as systemd tries to have graphical be a strict
-                # superset of multi-user.  release note this and what it means in this case.
+                # Option 1) Do not support this as systemd tries to have graphical be a strict
+                # superset of multi-user.  Release note this and what it means in this case.
                 # Option 2) Try to mask out the service in graphical with something like this:
                 # ln -sf /dev/null /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
             fi
