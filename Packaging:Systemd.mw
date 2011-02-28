@@ -220,16 +220,16 @@ elif [ $1 -ge 2 ] ; then
         ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
         # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
         if chkconfig --level 1 httpd ; then
-            ln -sf ../httpd.service /etc/systemd/system/rescue.target.wants/ 2>&1 >/dev/null
+            ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/rescue.target.wants/ 2>&1 >/dev/null
         multiuser=0
         if chkconfig --level 3 httpd; then
-            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
+            ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
             multiuser=1
         fi
         if chkconfig --level 5 httpd;
             # If it's already in multi-user, it will be inherited automatically
             if [ $multiuser -eq 0 ] ; then
-                ln -sf ../httpd.service /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
+                ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
             fi
         else
             if [ $multiuser -eq 1 ] ; then
@@ -243,7 +243,7 @@ elif [ $1 -ge 2 ] ; then
 
         # Previous SysVinit packages won't have a %postun that will invoke this
         /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-        ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
+        ### FIXME: It seems we need a systemctl try-restart in here for the same reasons?
         # Or maybe only if the service was configured to run in the "runlevel" that we're currently in?
         # /bin/systemctl try-restart httpd.service > /dev/null 2>&1 || :
 
