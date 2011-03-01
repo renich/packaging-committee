@@ -48,9 +48,15 @@ The scriptlets in %pre and %post are respectively run before and after a package
 # %pre of new package
 # (package install)
 # %post of new package
+# %triggerin of other packages (set off by installing new package)
+# %triggerin of new package (if any are true)
+# %triggerun of old package (if it's set off by uninstalling the old package)
+# %triggerun of other packages (set off by uninstalling old package)
 # %preun of old package
 # (removal of old package)
 # %postun of old package
+# %triggerpostun of old package (if it's set off by uninstalling the old package)
+# %triggerpostun of other packages (if they're setu off by uninstalling the old package)
 # %posttrans of new package
 
 = Snippets =
