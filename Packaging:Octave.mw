@@ -42,6 +42,7 @@ XXX Will the packages be multilib?
 # preun script - we need to remove our uninstall protection and perhaps
 # run the package's own uninstall script.
 %_octave_pkg_preun
+XXX Why does just this one macro begin with an underscore?
 </pre>
 
 == Octave packaging tips ==
