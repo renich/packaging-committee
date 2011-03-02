@@ -118,12 +118,14 @@ rm -rf %{buildroot}
 
 %post
 %octave_cmd pkg rebuild
+XXX Is this the literal string "pkg" or the package name?
 
 %preun
 %octave_pkg_preun
 
 %postun
 %octave_cmd pkg rebuild
+XXX Is this the literal string "pkg" or the package name?
 
 %files
 %defattr(-,root,root,-)
