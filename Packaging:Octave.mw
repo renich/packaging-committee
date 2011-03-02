@@ -22,6 +22,9 @@ The following macros are defined in /etc/rpm/macros.octave in the octave package
 %octshareprefix %{_datadir}/octave
 %octprefix %{octshareprefix}/packages
 %octarchprefix %{_libexecdir}/octave/packages
+XXX Can this go in _libdir instead?
+XXX Will the packages be multilib?
+
 %octpkgdir %{octshareprefix}/%{octpkg}-%{version}
 %octpkglibdir %{octarchprefix}/%{octpkg}-%{version}
 
