@@ -202,6 +202,7 @@ Most systemd services must be disabled by default, especially if they listen on 
 
 These are the recommended scriptlets to conform to these requirements
 
+{{admon/question|Architectural decisions|The following scriptlets should be changed somewhat but the exact way forward is blocked on whether we want to preserve user configuration of service start or not.  The two options are [[User:Toshio/Systemd_scriptlet_options| on this page]]}}
 <pre>
 Requires(post): systemd-units
 Requires(preun): systemd-units
