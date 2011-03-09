@@ -223,55 +223,18 @@ Most systemd services must be disabled by default, especially if they listen on 
 
 These are the recommended scriptlets to conform to these requirements
 
-{{admon/question|Architectural decisions|The following scriptlets should be changed somewhat but the exact way forward is blocked on whether we want to preserve user configuration of service start or not.  The two options are [[User:Toshio/Systemd_scriptlet_options| on this page]]}}
+{{admon/warning|Only for new services!|At the moment, these Fedora Guidelines are only for new services.  Normally this coincides with new packages.  Converting existing services from SystemVinit to systemd will require additional scriptlets.  To not hold up adoption of new services with systemd unit files, FPC has approved these guidelines without the ability to migrate.  The additional information necessary to allow migration to proceed will be available shortly.  Draft implementations are being worked out here: [[User:Toshio/Systemd_scriptlet_options]]}}
+
 <pre>
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units
 
+[...]
 %post
 if [ $1 -eq 1 ] ; then 
     # Initial installation 
     /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-elif [ $1 -ge 2 ] ; then
-    # Package upgrade
-    if [ -f %{_initddir}/httpd ] ; then
-        # Purposefully ignore runlevels 0 and 6 (there aren't any packages in Fedora that implement
-        # init scripts that start on shutdown) and  2 and 4 (for custom runlevels, the user needs
-        # implement a custom target of their own).
-        ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
-        # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
-        if chkconfig --level 1 httpd ; then
-            ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/rescue.target.wants/ 2>&1 >/dev/null
-        multiuser=0
-        if chkconfig --level 3 httpd; then
-            ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
-            multiuser=1
-        fi
-        if chkconfig --level 5 httpd;
-            # If it's already in multi-user, it will be inherited automatically
-            if [ $multiuser -eq 0 ] ; then
-                ln -sf /lib/systemd/system/httpd.service /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
-            fi
-        else
-            if [ $multiuser -eq 1 ] ; then
-                ### FIXME: Need to decide how to deal with this case.
-                # Option 1) Do not support this as systemd tries to have graphical be a strict
-                # superset of multi-user.  Release note this and what it means in this case.
-                # Option 2) Try to mask out the service in graphical with something like this:
-                # ln -sf /dev/null /etc/systemd/system/graphical.target.wants/ 2>&1 >/dev/null
-            fi
-        fi
-
-        # Previous SysVinit packages won't have a %postun that will invoke this
-        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-        ### FIXME: It seems we need a systemctl try-restart in here for the same reasons?
-        # Or maybe only if the service was configured to run in the "runlevel" that we're currently in?
-        # /bin/systemctl try-restart httpd.service > /dev/null 2>&1 || :
-
-        # Unregister with the SystemV init system
-        /sbin/chkconfig --del httpd
-    fi
 fi
 
 %preun
@@ -291,34 +254,12 @@ fi
 
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
 
-If your service should be enabled by default (which is the exception, see below) then use the following %post scriptlet instead of the one shown above:
+If your service should be enabled by default (which is the exception, see below) then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
 %post
 if [ $1 -eq 1 ] ; then 
     # Initial installation 
     /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
-elif [ $1 -ge 2 ] ; then
-    # Package upgrade
-    if [ -f %{_initddir}/httpd ] ; then
-        ### FIXME: we'll want a loop that makes these changes for all sysv runlevels
-        # We also need to map the runlevels to the proper systemd targets:
-        # (0 => poweroff, 1 => rescue, (2, 3, 4) => multi-user, 5 => graphical, 6=> reboot)
-        # If we're going to macroize this, then we might as well also write code to not duplicate
-        # in graphical things that are in multi-user (since graphical includes multi-user)
-        ### FIXME: Current chkconfig breaks the check.  Talk with notting about what fix to
-        # implement: https://bugzilla.redhat.com/show_bug.cgi?id=616857
-        if /sbin/chkconfig --level 3 httpd ; then
-            ln -sf ../httpd.service /etc/systemd/system/multi-user.target.wants/ 2>&1 >/dev/null
-        fi
-        # Previous SysVinit packages won't have a %postun that will invoke this
-        /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-        ### FIXME: Do we need a systemctl try-restart in here for the same reasons?
-        # Or maybe only if the service was configured to run in the "runlevel" that we're currently in?
-        # /bin/systemctl try-restart httpd.service > /dev/null 2>&1 || :
-
-        # Unregister with the SystemV init system
-        /sbin/chkconfig --del httpd
-    fi
 fi
 </pre>
 
