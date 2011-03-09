@@ -19,7 +19,8 @@ It is our intention to unify service names of well-known software across distrib
 
 {{admon/note|Case Sensitivity|All fields in a unit file are case sensitive.}}
 
-Every .service file must begin with a [Unit] section:
+==== [Unit] ====
+Every <code>.service</code> file must begin with a [Unit] section:
 
 <pre>
 [Unit]
@@ -29,9 +30,10 @@ After=syslog.target
 
 The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
 
-<code>After</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)
+<code>After=</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)
 
-Next, the .service file must have a [Service] section:
+==== [Service] ====
+Next, the .service file must have a <code>[Service]</code> section:
 
 <pre>
 [Service]
@@ -40,14 +42,15 @@ ExecStart=...
 ExecReload=...
 </pre>
 
-The Type= setting is very important. For D-Bus services this should be "dbus", for traditional services "forking" is usually a good idea, for services not offering any interfaces to other services "simple" is best. For "one-shot" scripts "oneshot" is ideal, often combined with RemainAfterExit=. See http://0pointer.de/public/systemd-man/systemd.service.html for further discussion on the topic. Since "simple" is the default type, .service files which would normally set Type=simple may simply omit the Type line altogether.
+The <code>Type=</code> setting is very important. For D-Bus services this should be "dbus", for traditional services "forking" is usually a good idea, for services not offering any interfaces to other services "simple" is best. For "one-shot" scripts "oneshot" is ideal, often combined with <code>RemainAfterExit=</code>. See http://0pointer.de/public/systemd-man/systemd.service.html for further discussion on the topic. Since "simple" is the default type, <code>.service</code> files which would normally set Type=simple may simply omit the Type line altogether.
 
-BusName= should be set for all services connecting to D-Bus. (i.e. it is a must for those where Type=dbus, but might make sense otherwise, too) Omit this option if your service does not take a name on the bus.
+<code>BusName=</code> should be set for all services connecting to D-Bus. (i.e. it is a must for those where Type=dbus, but might make sense otherwise, too) Omit this option if your service does not take a name on the bus.
 
-ExecStart= is necessary for all services. This line defines the string that you would run to start the service daemon, along with any necessary options.
+<code>ExecStart=</code> is necessary for all services. This line defines the string that you would run to start the service daemon, along with any necessary options.
 
-ExecReload= should be specified for all services supporting reload. It is highly recommended to add code here that synchronously reloads the configuration file here (i.e. /bin/kill -HUP $MAINPID is usually a poor choice, due to its asynchronous nature). Omit this option if your service does not support reloading.
+<code>ExecReload=</code> should be specified for all services supporting reload. It is highly recommended to add code here that synchronously reloads the configuration file here (i.e. <code>/bin/kill -HUP $MAINPID</code> is usually a poor choice, due to its asynchronous nature). Omit this option if your service does not support reloading.
 
+==== [Install] ====
 Finally, the .service file should have an [Install] section:
 
 <pre>
@@ -55,11 +58,11 @@ Finally, the .service file should have an [Install] section:
 WantedBy=...
 </pre>
 
-The recommended parameters for WantedBy are either multi-user.target (for most system services) or graphical.target (for services related to the UI).  when the user (or our scriptlets) invoke <code>systemctl enable</code> the service will be set to start in these targets.
+The recommended parameters for <code>WantedBy=</code> are either <code>multi-user.target</code> (for most system services) or <code>graphical.target</code> (for services related to the UI).  When the user (or our scriptlets) invoke <code>systemctl enable</code> the service will be set to start in these targets.
 
 For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
 
-Strictly speaking ExecStart= (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).
+{{admon/note||Strictly speaking <code>ExecStart=</code> (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).}}
 
 === Support for /etc/sysconfig files ===
 If your service supports /etc/sysconfig files, then you must use EnvironmentFile=/etc/sysconfig/foobar in your .service file, in the [Service] section.
