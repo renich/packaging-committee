@@ -55,7 +55,7 @@ Finally, the .service file should have an [Install] section:
 WantedBy=...
 </pre>
 
-The recommended parameters for WantedBy are either multi-user.target (for most system services) or graphical.target (for services related to the UI).
+The recommended parameters for WantedBy are either multi-user.target (for most system services) or graphical.target (for services related to the UI).  when the user (or our scriptlets) invoke <code>systemctl enable</code> the service will be set to start in these targets.
 
 For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
 
