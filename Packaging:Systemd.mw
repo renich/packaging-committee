@@ -62,7 +62,7 @@ The recommended parameters for <code>WantedBy=</code> are either <code>multi-use
 
 For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
 
-{{admon/note||Strictly speaking <code>ExecStart=</code> (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).}}
+{{admon/note||Strictly speaking <code>ExecStart</code> (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).}}
 
 === Support for /etc/sysconfig files ===
 If your service supports /etc/sysconfig files, then you must use EnvironmentFile=/etc/sysconfig/foobar in your .service file, in the [Service] section.
