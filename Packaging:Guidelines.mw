@@ -712,6 +712,8 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 == Macros ==
 Use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ).
 
+Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, <code>rm</code> should be used in preference to <code>%{__rm}</code>, but <code>%{__python}</code> is acceptable. 
+
 Having macros in a Source: or Patch: line is a matter of style.  Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used.  In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid.  spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
 If you need to determine the actual string when it contains macros, you can use rpm. For example, to determine the actual Source: value, you can run:
