@@ -113,7 +113,20 @@ ExecStart=/usr/sbin/abrtd -d -s
 WantedBy=multi-user.target
 </pre>
 
-== Bus Activation ==
+== Activation ==
+Systemd allows for three forms of "activated services".  These are services that are not (or not necessarily) started explicitly by the user but start when certain other events happen or certain state becomes true.  The three forms of activation are [[#Hardware activation]], [[#Socket activation]], and [[#DBus activation]].
+
+=== Hardware activation ===
+Hardware activation occurs when a service is installed but only turns on if a certain type of hardware is installed.  Enabling of the service is normally done with a udev rule.  At this time we do not have further guidance on how to write those udev rules.  The service itself installs its <code>.service</code> files in the normal places and are installed by the normal systemd scriptlets.  These services should never be enabled by the package as they will be enabled by udev.
+{{admon/question|| Link systemd scriptlets to the scriptlets section for systemd}}
+
+=== Socket activation ===
+Socket activation occurs when the upstream for a service has done some minor coding to let systemd listen for connections to a specific socket and, when systemd receives a connection, it starts the service.  This is similar in function to inetd and some, but not all, services coded to work with inetd will work with socket activation.  Similar to inetd, using socket activation for on-demand loading will impose a startup time penalty so we currently do not use it like this in Fedora.
+
+However socket activation can also be used to allow parallel startup of services.  If a service has socket activation, then it can be started in parallel with a service that depends on it and systemd will keep the service that needs it waiting until the socket activatable service can process the request.
+{{admon/question||Need to fill in a little more from my notes here}}
+
+=== DBus activation ===
 In order to allow parallel startup of a D-Bus service and its consumers it is essential that D-Bus services can be bus activated and the D-Bus activation request is forwarded from the D-Bus system bus to systemd so that you end up with only a single instance of the service, even if a service is triggered by both boot-up and activation.  If historically your D-Bus service was not bus-activated but started via a SysV init script, it should be updated to use bus activation.  This may be implemented by dropping a D-Bus <code>.service</code> file in <code>/usr/share/dbus/system-services/</code> and use the <code>SystemdService=</code> directive therein to redirect the activation to systemd. 
 
 {{admon/note|.service|systemd and D-Bus both use the .service file suffix but they are different things. In a systemd driven init process, the D-Bus .service file will often refer to the systemd .service file for the same program with the <code>SystemdService</code> directive.}}
