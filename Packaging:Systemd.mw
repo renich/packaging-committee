@@ -128,7 +128,7 @@ Socket activation occurs when a service allows systemd to listen for connections
 
 
 {{admon/note||
-Currently we do not have guidance on how to write socket files as this is something that needs both upstream code and they can add a proper <code>.socket</code> file at the same time.}}
+Currently we do not have guidance on how to write socket files as this is something that needs upstream code and they can add a proper <code>.socket</code> file at the same time.}}
 
 However, socket activation can also be used to allow parallel startup of services.  If a service supports systemd socket activation as described above and we additionally start it explicitly on boot, then systemd will start it but allow things that depend on it to startup at the same time.  If the dependent service makes a request to the socket activatable service before it has come up, then systemd will cause the request to wait until the socket activatable service has come up and can process the request.  To achieve this effect, the service must be socket activatable as described above, the <code>.service</code> file for the service needs to have a <code>Wants=</code> line for the <code>.socket</code>, and the service must autostart.  Since Fedora currently doesn't want any services to do on-demand loading, all socket activated services must autostart.
 
