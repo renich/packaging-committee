@@ -12,7 +12,7 @@ If you are interested in packaging Octave packages, you should check here for up
 
 == RPM macros ==
 
-The following macros are defined in /etc/rpm/macros.octave in the octave package for help in packaging:
+The following macros are defined in /etc/rpm/macros.octave in the octave 3.4.0 (Fedora 15+) package for help in packaging:
 
 <pre>
 # Octave binary API provided
