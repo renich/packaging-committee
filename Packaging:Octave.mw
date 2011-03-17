@@ -23,7 +23,6 @@ The following macros are defined in /etc/rpm/macros.octave in the octave package
 %octprefix %{octshareprefix}/packages
 %octarchprefix %{_libexecdir}/octave/packages
 XXX Can this go in _libdir instead?
-XXX Will the packages be multilib?
 
 %octpkgdir %{octshareprefix}/%{octpkg}-%{version}
 %octpkglibdir %{octarchprefix}/%{octpkg}-%{version}
@@ -41,8 +40,7 @@ XXX Will the packages be multilib?
 
 # preun script - we need to remove our uninstall protection and perhaps
 # run the package's own uninstall script.
-%_octave_pkg_preun
-XXX Why does just this one macro begin with an underscore?
+%octave_pkg_preun
 </pre>
 
 == Octave packaging tips ==
@@ -57,12 +55,6 @@ octave-gsl (Octave package named gsl)
 </pre>
 
 Limitations in the pkg function of octave (pkg.m) means that versioning of octave packages requires that the package version must have a MAJOR.MINOR.MICRO format. Failing to use this format results in octave not recognising binary package components in %prefix/libexec.
-
-=== unset TERM ===
-Due to an issue with octave emitting an escape sequence (due to readline library) on startup, you need to unset the TERM variable in the %build and %install sections.
-
-NOTE: This may no longer be necessary.  If it is, it will be added to the %octave_cmd macro.
-XXX Can we verify whether this is still necessary, or if it needs to be mentioned at all?
 
 === Updating the octave package database ===
 Octave maintains a list of installed packages in /usr/share/octave/octave_packages that needs to be updated on package install and removal.  This file is in an octave plain-text format. 
@@ -123,14 +115,12 @@ rm -rf %{buildroot}
 
 %post
 %octave_cmd pkg rebuild
-XXX Is this the literal string "pkg" or the package name?
 
 %preun
 %octave_pkg_preun
 
 %postun
 %octave_cmd pkg rebuild
-XXX Is this the literal string "pkg" or the package name?
 
 %files
 %defattr(-,root,root,-)
