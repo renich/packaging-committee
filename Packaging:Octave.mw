@@ -153,7 +153,7 @@ BuildArch:      noarch
 
 Requires:       octave
 
-BuildRequires:  octave-devel
+BuildRequires:  octave
 
 
 %description
