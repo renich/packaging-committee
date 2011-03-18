@@ -89,6 +89,8 @@ URL:            http://octave.sourceforge.net/image/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
 Requires:       octave(api) = %{octave_api}
+Requires(post): octave
+Requires(postun): octave
 
 BuildRequires:  octave-devel
 
@@ -152,6 +154,8 @@ Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar
 BuildArch:      noarch
 
 Requires:       octave
+Requires(post): octave
+Requires(postun): octave
 
 BuildRequires:  octave
 
