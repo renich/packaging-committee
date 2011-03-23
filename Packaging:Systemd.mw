@@ -218,8 +218,7 @@ Systemd unit .service files must not be marked as %config files. If the user wan
 
 == Unit files in spec file scriptlets ==
 {{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-{{admon/question||Since we turned over which services may autostart to fesco, we need to revise the next paragraph.  The current fesco plans allow a great many more things to autostart than previously.  It's probably more accurate to say that most services can be on by default if the configuration files they ship with follows certain rules and then link to the fesco document. --[[User:Toshio|abadger1999]] 02:12, 24 February 2011 (UTC)}}
-Most systemd services must be disabled by default, especially if they listen on the network. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
+Services can either be enabled or disabled by default. To determine which case your specific service falls into, please refer to FESCo's policy here: https://fedoraproject.org/wiki/User:Kevin/DefaultServices. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
 
 These are the recommended scriptlets to conform to these requirements
 
