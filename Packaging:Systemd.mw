@@ -255,7 +255,6 @@ Note that /bin/systemctl daemon-reload will automatically detect new systemd uni
 If your service should be enabled by default, then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
 %post
-/bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -eq 1 ] ; then 
     # Initial installation
     /bin/systemctl enable apache-httpd.service >/dev/null 2>&1 || :
