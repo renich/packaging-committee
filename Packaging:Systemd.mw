@@ -253,7 +253,7 @@ if [ $1 -ge 1 ] ; then
 fi
 </pre>
 
-The systemd equivalent to the old sysv <code>chkconfig --add <service></code> command is <code>systemctl load name.service</code>.
+The systemd equivalent to the old SysV '<code>chkconfig --add <service></code>' command is '<code>systemctl load name.service</code>'.
 
 If your service should be enabled by default (which is the exception, see below) then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
