@@ -232,34 +232,37 @@ Requires(postun): systemd-units
 
 [...]
 %post
+/bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -eq 1 ] ; then 
     # Initial installation 
-    /bin/systemctl daemon-reload >/dev/null 2>&1 || :
+    /bin/systemctl load apache-httpd.service >/dev/null 2>&1 || :
 fi
 
 %preun
 if [ $1 -eq 0 ] ; then
     # Package removal, not upgrade
-    /bin/systemctl --no-reload disable httpd.service > /dev/null 2>&1 || :
-    /bin/systemctl stop httpd.service > /dev/null 2>&1 || :
+    /bin/systemctl --no-reload disable apache-httpd.service > /dev/null 2>&1 || :
+    /bin/systemctl stop apache-httpd.service > /dev/null 2>&1 || :
 fi
 
 %postun
 /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -ge 1 ] ; then
     # Package upgrade, not uninstall
-    /bin/systemctl try-restart httpd.service >/dev/null 2>&1 || :
+    /bin/systemctl try-restart apache-httpd.service >/dev/null 2>&1 || :
 fi
 </pre>
 
-Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary.
+The systemd equivalent to the old sysv <code>chkconfig --add <service><code> command is <code>systemctl load name.service<code>.
 
 If your service should be enabled by default (which is the exception, see below) then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
 %post
+/bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -eq 1 ] ; then 
-    # Initial installation 
-    /bin/systemctl enable httpd.service >/dev/null 2>&1 || :
+    # Initial installation
+    /bin/systemctl load apache-httpd.service >/dev/null 2>&1 || :
+    /bin/systemctl enable apache-httpd.service >/dev/null 2>&1 || :
 fi
 </pre>
 
