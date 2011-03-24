@@ -89,7 +89,10 @@ ant
 </pre>
 
 === maven ===
-<code>maven</code> is a tool used by many Java packages.  In Fedora, the package is called <code>maven2</code>.  Packages built using <code>maven</code> ship with <code>pom.xml</code> files.  They '''MUST''':
+<code>maven</code> is a tool used by many Java packages. 
+
+=== maven2 ===
+In Fedora 14 and older (including EPEL), the package is called <code>maven2</code>.  Packages built using <code>maven</code> ship with <code>pom.xml</code> files.  They '''MUST''':
 
 <pre>Requires(post): jpackage-utils
 Requires(postun): jpackage-utils</pre>
@@ -106,8 +109,8 @@ mvn-jpp \
 -Dmaven.repo.local=$MAVEN_REPO_LOCAL \
 install javadoc:javadoc
 ...
+
 %install
-rm -rf $RPM_BUILD_ROOT
 install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
 install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
 install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
@@ -127,55 +130,56 @@ install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
 
 {{admon/important|Important|Please read [[Java/JPPMavenReadme]] for details about mvn-jpp and %add_to_maven_depmap usage. }}
 
-=== Wrapper Scripts ===
-Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir}</code>.  These can be as simple as this example:
+=== maven3 ===
+In Fedora 15 and newer, maven 3 is used and the package is called <code>maven</code>.  Packages built using <code>maven</code> ship with <code>pom.xml</code> files.  They '''MUST''':
 
-<pre>#!/bin/sh
-if [ -f /usr/share/java-utils/java-functions ] ;
-then 
-  . /usr/share/java-utils/java-functions
-else
-  echo "Can't find functions library, aborting"
-  exit 1
-fi
+<pre>Requires(post): jpackage-utils
+Requires(postun): jpackage-utils</pre>
 
-# Configuration
-MAIN_CLASS=MyCoolApp
-
-# Set parameters
-set_classpath "mycoolapp"
-
-# Let's start
-run "$@"
-</pre>
-
-Specify your script as additional source
+and '''SHOULD''' contain common sections such as the following:
 
 <pre>
 ...
-Source1:          %{name}.jtidy.script
+%build
+mvn-rpmbuild install javadoc:aggregate 
+...
+
+%install
+install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
+install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
+install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
+# artifactId and jarName are usually %{name} for single module projects
+%add_to_maven_depmap [groupId] [artifactId] %{version} JPP[/optional_subDir] [jarName]
+
+...
+%post
+%update_maven_depmap
+
+%postun
+%update_maven_depmap
 ...
 </pre>
 
-and install it into %{_bindir}
+Useful mvn-rpmbuild customisations: 
+* -Dmaven.local.depmap.file=FILE.xml - xml file that defines alternative dependency maps 
+* -Dmaven.local.debug=true makes custom resolver output more debugging information 
+
+{{admon/important|Important|Fedora 15+ have both Maven 3.X and Maven 2.2.1 (packages maven and maven2 respectively). Only maven package contains mvn-rpmbuild. Maven 2 is considered deprecated and is included to ensure backward compatibility. Use of maven2 is strongly discouraged in Fedora 15 and newer.}} 
+
+{{admon/important|Important|Please read [[Java/JPPMavenReadme]] for details about mvn-rpmbuild and %add_to_maven_depmap usage. }} 
+
+=== Wrapper Scripts ===
+Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir}</code>.  
+
+The jpackage-utils package contains a convenience <code>%jpackage_script</code> macro that can be used to create scripts that work for the majority of packages.  See its definition and documentation in <code>/etc/rpm/macros.jpackage</code>.  One thing to pay attention to is the 6th argument to it - whether to prefer a JRE over a full SDK when looking up a JVM to invoke - most packages that don't require the full Java SDK will want to set that to <code>true</code> to avoid unexpected results when looking up a JVM when some of the installed JRE's don't have the corresponding SDK (*-devel package) installed. 
 
 <pre>
 %install
 ...
-# shell script
-mkdir -p %{buildroot}%{_bindir}
-cp -ap %{SOURCE1} %{buildroot}%{_bindir}/%{name}
+%jpackage_script com.sun.msv.driver.textui.Driver "" "" msv-msv:msv-xsdlib:relaxngDatatype:isorelax msv true 
 ...
 </pre>
-
-Don't forget set file permissions correctly:
-
-<pre>
-%files
-...
-%attr(755, root, root) %{_bindir}/*
-...
-</pre>
+The previous example installs the "msv" script (5th argument) with main class being com.sun.msv.driver.textui.Driver (1st argument). No optional flags (2nd argument) or options (3rd argument) are used. This script will add several libraries to classpath before executing main class (4th argument, jars separated with ":"). <code>build-classpath</code> is run on every part of 4th argument to create full classpaths. 
 
 === GCJ ===
 Building GCJ AOT bits is discouraged unless you have a very strong reason to include them in the packages.
@@ -192,10 +196,11 @@ If upstream project is shipping Maven pom.xml files, these '''MUST''' be install
 
 If upstream project does not ship pom.xml file [[http://repo1.maven.org/maven2/ official maven repo]] should be checked and if there are pom.xml files they '''SHOULD''' be installed.
 
-{{admon/tip|Tip|[[http://mvnrepository.com/ Mvnrepository site]] can be used to ease}}
+{{admon/tip|Tip|[http://mvnrepository.com/ Mvnrepository site] can be used to ease}}
 
 == Specfile Template ==
 === ant ===
+
 <pre>
 Name:           # see normal package guidelines
 Version:        # see normal package guidelines
@@ -258,7 +263,11 @@ cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 %changelog
 </pre>
 
-=== maven ===
+
+
+=== maven 2 ===
+{{admon/important|Important|Fedora 15+ have both Maven 3.X and Maven 2.2.1 packaged (packages maven and maven2 respectively). Maven 2 is considered deprecated and is included to ensure backward compatibility. Use of maven2 is strongly discouraged, however, older Fedora releases (and EPEL) still require its use.}} 
+
 <pre>
 Name:           # see normal package guidelines
 Version:        # see normal package guidelines
@@ -313,6 +322,99 @@ mkdir -p $MAVEN_REPO_LOCAL
 
 mvn-jpp -Dmaven.repo.local=$MAVEN_REPO_LOCAL \
         install javadoc:javadoc # or javadoc:aggregate
+
+%install
+
+mkdir -p $RPM_BUILD_ROOT%{_javadir}
+cp -p [build path to jar] $RPM_BUILD_ROOT%{_javadir}/%{name}.jar
+
+mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
+cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
+
+install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
+install -pm 644 [path to pom]  \
+        $RPM_BUILD_ROOT%{_mavenpomdir}/JPP-%{name}.pom
+
+%add_to_maven_depmap project_group_id project_artifact_id %{version} JPP %{name}
+
+
+%post
+%update_maven_depmap
+
+%postun
+%update_maven_depmap
+
+%files
+%defattr(-,root,root,-)
+%{_mavenpomdir}/*
+%{_mavendepmapfragdir}/*
+%{_javadir}/*
+%doc
+
+%files javadoc
+%defattr(-,root,root,-)
+%{_javadocdir}/%{name}
+
+%changelog
+
+</pre>
+
+{{admon/important|Depmap information|Last two arguments to %add_to_maven_depmap macro represent location of installed jar file. Using ".. jpp/foo bar" as last two arguments will mean that groupId/artifactId of package will resolve to jar file %{_javadir}/foo/bar.jar.}}
+
+For detailed instructions on the JPackage/Fedora maven, see the JPackage Maven rpm readme located [http://fedoraproject.org/wiki/Java/JPPMavenReadme here] .
+
+=== maven 3 ===
+{{admon/important|Important|Only Fedora 15 and newer releases have Maven 3. For older releases and EPEL, refer to the maven 2 template.}} 
+
+<pre>
+Name:           # see normal package guidelines
+Version:        # see normal package guidelines
+Release:        1%{?dist}
+Summary:        # see normal package guidelines
+
+Group:          # see normal package guidelines
+License:        # see normal package guidelines
+URL:            # see normal package guidelines
+Source0:        # see normal package guidelines
+
+BuildArch:      noarch
+
+BuildRequires:  jpackage-utils
+
+BuildRequires:  java-devel
+
+BuildRequires:  maven
+
+BuildRequires:    maven-compiler-plugin
+BuildRequires:    maven-install-plugin
+BuildRequires:    maven-jar-plugin
+BuildRequires:    maven-javadoc-plugin
+BuildRequires:    maven-release-plugin
+BuildRequires:    maven-resources-plugin
+BuildRequires:    maven-surefire-plugin
+
+Requires:       jpackage-utils
+
+Requires(post):       jpackage-utils
+Requires(postun):     jpackage-utils
+
+Requires:       java
+
+%description
+
+%package javadoc
+Summary:        Javadocs for %{name}
+Group:          Documentation
+Requires:       jpackage-utils
+
+%description javadoc
+This package contains the API documentation for %{name}.
+
+%prep
+%setup -q
+
+%build
+mvn-rpmbuild install javadoc:aggregate
 
 %install
 
