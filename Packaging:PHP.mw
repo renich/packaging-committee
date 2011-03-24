@@ -134,7 +134,7 @@ fi
 
 The php-pear package in Fedora Core 5 and above (version 1:1.4.9-1.2) provides several useful macros:
 * %{pear_phpdir}
-* %{pear_docdir} (%{_docdir}/pear)
+* %{pear_docdir} (This evaluates to %{_docdir}/pear.)
 * %{pear_testdir}
 * %{pear_datadir}
 * %{pear_xmldir}
