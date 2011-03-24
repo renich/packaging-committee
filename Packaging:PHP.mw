@@ -134,12 +134,12 @@ fi
 
 The php-pear package in Fedora Core 5 and above (version 1:1.4.9-1.2) provides several useful macros:
 * %{pear_phpdir}
-* %{pear_docdir}
+* %{pear_docdir} (%{_docdir}/pear)
 * %{pear_testdir}
 * %{pear_datadir}
 * %{pear_xmldir}
 
-These defintions for the .spec should be of interest:
+These definitions for the .spec should be of interest:
 <pre>
 BuildRequires:    php-pear >= 1:1.4.9-1.2
 Provides:         php-pear(PackageName) = %{version}
