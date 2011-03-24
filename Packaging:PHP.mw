@@ -38,7 +38,9 @@ Note that web applications that happen to be written in PHP do not belong under 
 
 == File Placement ==
 
-Non-PEAR PHP software which provides shared libraries should put its PHP source files for such shared libraries in a subfolder of /usr/share/php, named according to the name of the software. For example, a library called "Whizz_Bang" (with a RPM called php-something-Whizz-Bang) would put the PHP source files for its shared libraries in /usr/share/php/Whizz_Bang. 
+Non-PEAR PHP software which provides shared libraries should put its PHP source files for such shared libraries in a subfolder of /usr/share/php, named according to the name of the software. For example, a library called "Whizz_Bang" (with a RPM called php-something-Whizz-Bang) would put the PHP source files for its shared libraries in /usr/share/php/Whizz_Bang.
+
+PEAR documentation provided by upstream are installed in %{pear_docdir}, should stay there, and must be marked as %doc.
 
 == Requires and Provides ==
 
