@@ -98,7 +98,6 @@ For packaging purposes, we have to disable schema installation during build, and
 Disabling the GConf installation during the package creation can be done like so:
 <pre>
 %install
-rm -rf $RPM_BUILD_ROOT
 export GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL=1
 make install DESTDIR=$RPM_BUILD_ROOT
 ...
