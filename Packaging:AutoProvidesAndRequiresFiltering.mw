@@ -24,6 +24,8 @@ As it stands, filtering these auto-generated requires and provides is difficult 
 
 These macros are available in all non-EOL Fedora and RHEL6 or higher.
 
+{{admon/note|EPEL|These filtering mechanisms will not work on RHEL 5 or older. For details on how to do Provides and Requires Filtering for EPEL 4 and 5, see [[EPEL:Packaging#Perl_Provides_and_Requires_Filtering]].}}
+
 == Usage ==
 
 These filtering macros '''MUST''' only be used with packages which meet one of the following criteria:
