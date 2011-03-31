@@ -1,8 +1,6 @@
 = Guidelines for cmake =
 
-More and more projects are moving to cmake, especially with KDE4 making the jump.  It seems like it is time to start collecting cmake best practices for generating Fedora RPMS using cmake
-
-
+This document provides cmake best-practices for generating Fedora RPMS using cmake
 
 
 {{Anchor|cmakeMacros}}
@@ -12,7 +10,6 @@ If cmake is installed, see /etc/rpm/macros.cmake
 
 If kde-filesystem is installed, see /etc/rpm/macros.kde4
 
-{{Anchor|cmakeUsage}}
 
 {{Anchor|cmakeUsage}}
 == Specfile Usage ==
