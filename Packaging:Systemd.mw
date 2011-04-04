@@ -247,7 +247,7 @@ fi
 /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ $1 -ge 1 ] ; then
     # Package upgrade, not uninstall
-    /bin/systemctl reload-or-try-restart apache-httpd.service >/dev/null 2>&1 || :
+    /bin/systemctl try-restart apache-httpd.service >/dev/null 2>&1 || :
 fi
 </pre>
 Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary. However, if the service is not enabled by default, systemctl will not list your service until it is either manually started (<code>systemctl start foo.service</code>) or manually enabled (<code>systemctl enable foo.service</code>).
