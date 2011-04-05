@@ -87,12 +87,12 @@ License:        GPLv2+
 URL:            http://octave.sourceforge.net/image/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
+BuildRequires:  octave-devel
+
 Requires:       octave(api) = %{octave_api}
 Requires(post): octave
 Requires(postun): octave
-
-BuildRequires:  octave-devel
-
+Obsoletes:      octave-forge <= 20090607
 
 %description
 The Octave-forge Image package provides functions for processing images. The
@@ -152,12 +152,12 @@ URL:            http://octave.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
+BuildRequires:  octave
+
 Requires:       octave
 Requires(post): octave
 Requires(postun): octave
-
-BuildRequires:  octave
-
+Obsoletes:      octave-forge <= 20090607
 
 %description
 Actuarial functions for Casualty and Property lines.
@@ -203,5 +203,9 @@ rm -rf %{buildroot}
 * Noarch packages set <code>BuildArch: noarch</code>
 * Don't require a specific api version
 * Noarch packages don't install anything into %{octpkglibdir}
+
+=== Obsoletes notes ===
+
+Packages that used to be in the octave-forge package need to have the Obsoletes line above.  Packages that were not do not.
 
 [[Category:Packaging guidelines drafts]]
