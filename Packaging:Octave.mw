@@ -67,7 +67,7 @@ If these files are not present in any given ''NAMEOFPACKAGE'' directory, then oc
 Octave will use the contents of octave_packages to modify its path at startup, allowing octave to find plugins.
 
 === Documentation files ===
-All package files are installed into the octave directories.  The COPYING and DESCRIPTION files are documentation and need to be marked as %doc.  The others are not.
+All package files are installed into the octave directories.
 
 == Spec Templates for Octave packages ==
 
