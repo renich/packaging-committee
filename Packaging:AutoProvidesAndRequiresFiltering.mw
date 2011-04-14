@@ -22,66 +22,11 @@ As it stands, filtering these auto-generated requires and provides is difficult 
 * removing items from the requires stream (post-scan filtering)
 * removing items from the provides stream (post-scan filtering)
 
-There are three different filtering mechanisms available:
-* The recommended mechanism, available beginning with rpm 4.9.0 (Fedora 15 and newer).
-* A version with some drawbacks, needed for Fedora 13, Fedora 14 and EPEL 6.
-* An old method needed for EPEL 4 and 5, which is not covered by this document.  See [[EPEL:Packaging#Perl_Provides_and_Requires_Filtering]].
+These macros are available in all non-EOL Fedora and RHEL6 or higher.
 
-== RPM 4.9 method ==
-=== Usage ===
-These filtering macros can be used with any package.
+{{admon/note|EPEL|These filtering mechanisms will not work on RHEL 5 or older. For details on how to do Provides and Requires Filtering for EPEL 4 and 5, see [[EPEL:Packaging#Perl_Provides_and_Requires_Filtering]].}}
 
-==== Location of macro invocation ====
-It's strongly recommended that these filtering macros be invoked before %description, but after any other definitions.  This will keep them in a consistent place across packages, and help prevent them from being mixed up with other sections.
-
-==== Printing files/directories from being scanned for provides (pre-scan filtering) ====
-The '''%__provides_exclude_from''' macro is used to specify a regular
-expression matching files or directories that should not be scanned for any
-"provides" information.  You can only define it once, so if you need to match
-multiple locations you will need to construct a compound pattern.  Note that the
-buildroot (i.e. '''%{buildroot}'' or '''$RPM_BUILD_ROOT''') is stripped from
-the pathname before comparison.
-
-XXX What regexp language is in use?
-XXX Is there any means of or need to escape characters from macros before using them in these patterns?
-XXX Is "macro" the proper term for these things?
-XXX Include example of a compound pattern.  Depends on the regexp language in use.
-
-We can filter by regex:
-<pre>
-%define __provides_exclude_from %{perl_vendorarch}/.*\.so$
-</pre>
-
-Or by anything matching, say, a directory:
-<pre>
-%define __provides_exclude_from %{_docdir}
-</pre>
-
-==== Preventing files/directories from being scanned for requires (pre-scan filtering)
-The '''%__requires_exclude_from''' macro is used to specify a regular
-expression matching files or directories that should not be scanned for any
-"requires" information; it does for requires what the %__provides_exclude_from
-macro does for provides and is defined in the same fashion.
-
-==== Removing items from the provides stream (post-scan filtering) ====
-Post-scan provides filtering is specified with the '''%__provides_exclude'' macro.  Simply set this macro to a regular expression and all matching "provides" will be removed.
-
-For example, if we're finding that the auto-prov system is finding an incorrect provide, we can filter it:
-<pre>
-%define __provides_exclude bad-provide
-</pre>
-
-Since this macro can only be defined a single time, if multiple provides must be filtered, you must construct a pattern which matches them all:
-<pre>
-%define __provides_exclude (bad-provide|another-erroneous-provide)
-</pre>
-
-
-==== Removing items from the requires stream (post-scan filtering) ====
-The '''%__requires_exclude''' macro is used to filter "requires"; it does for requires what the %__provides_exclude macro does for provides and is invoked in the same fashion.
-
-== Fedora 13, 14 and EPEL6 method ==
-=== Usage ===
+== Usage ==
 
 These filtering macros '''MUST''' only be used with packages which meet one of the following criteria:
 * Noarch packages
@@ -89,11 +34,11 @@ These filtering macros '''MUST''' only be used with packages which meet one of t
 
 They are not permitted in any other cases, because the macros interfere with the "coloring" of elf32/64 executables done internally by RPM to support multilib installs.
 
-==== Location of macro invocation ====
+=== Location of macro invocation ===
 
 It's strongly recommended that these filtering macros be invoked before %description, but after any other definitions.  This will keep them in a consistent place across packages, and help prevent them from being mixed up with other sections.
 
-==== Preventing files/directories from being scanned for provides (pre-scan filtering) ====
+=== Preventing files/directories from being scanned for provides (pre-scan filtering) ===
 
 The '''%filter_provides_in''' macro is used to define the files or directories that should not be scanned for any "provides" information.  This macro may be safely invoked multiple times, and can handle regular expressions.  The -P flag can be passed to specify that a PCRE is being used.
 
@@ -108,11 +53,11 @@ Or by anything matching, say, a directory:
 %filter_provides_in %{_docdir}
 </pre>
 
-==== Preventing files/directories from being scanned for requires (pre-scan filtering) ====
+=== Preventing files/directories from being scanned for requires (pre-scan filtering) ===
 
 The '''%filter_requires_in''' macro is used to define the files or directories that should not be scanned for any "requires" information; it does for requires what the %filter_provides_in macro does for provides and is invoked in the same fashion.
 
-==== Removing items from the provides stream (post-scan filtering) ====
+=== Removing items from the provides stream (post-scan filtering) ===
 
 Post-scan provides filtering is invoked through the '''%filter_from_provides'''.  This macro can be fed a sed expression to filter from the stream of auto-found provides.
 
@@ -124,11 +69,11 @@ For example, if we're finding that the auto-prov system is finding an incorrect 
 
 Note that we should always specify this in terms of a regexp.
 
-==== Removing items from the requires stream (post-scan filtering) ====
+=== Removing items from the requires stream (post-scan filtering) ===
 
 The '''%filter_from_requires''' macro is used to filter "requires"; it does for requires what the %filter_from_provides macro does for provides and is invoked in the same fashion.
 
-==== General filter setup ====
+=== General filter setup ===
 
 The '''%filter_setup''' macro must be invoked after defining any specific overrides; this macro does all the heavy lifting of implementing the filtering desired:
 
@@ -146,11 +91,11 @@ These macros were not defined in EPEL5.  People wanting to share one spec file w
 }
 </pre>
 
-==== Simplified macros for common cases ====
+=== Simplified macros for common cases ===
 
 In some cases, the filtering of extraneous <code>Provides:</code> is fairly generic to all packages which provide similar things.  There are simple macros that setup filters correctly for those cases so that you can do the filtering with one line.  If you need to filter a bit more than the simple macro provides, you still have the option to use the macros listed above.
 
-===== Perl =====
+==== Perl ====
 Perl extension modules can be filtered using this macro:
 
 <pre>
@@ -168,10 +113,10 @@ This is equivalent to:
 %filter_setup 
 </pre>
 
-=== Examples ===
+== Examples ==
 
 
-==== Pidgin plugin package ====
+=== Pidgin plugin package ===
 
 On a x86_64 machine, the pidgin-libnotify provides pidgin-libnotify.so()(64bit), which it shouldn't, as this library is not inside the paths searched by the system for libraries; that is, it's a private, not global, "provides" and as such must not be exposed globally by RPM.
 
@@ -184,7 +129,7 @@ To filter this out, we could use:
 }
 </pre>
 
-==== Arch-specific extensions to scripting languages ====
+=== Arch-specific extensions to scripting languages ===
 
 e.g. to ensure an arch-specific perl-* package won't provide or require things that it shouldn't, we could use an invocation as such:
 
@@ -202,7 +147,7 @@ A recipe for python:
 }
 </pre>
 
-==== %_docdir filtering ====
+=== %_docdir filtering ===
 
 By policy, nothing under %_docdir is allowed to either "provide" or "require" anything.  We can prevent this from happening by preventing anything under %_docdir from being scanned:
 
