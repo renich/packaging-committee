@@ -68,7 +68,6 @@ During <code>%install</code> or when listing <code>%files</code> you can use the
 
 <pre>
 %files
-%defattr(-,root,root,-)
 # A pure python2 module
 %{python_sitelib}/foomodule/
 # A compiled python2 extension module
@@ -377,7 +376,6 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %files
-%defattr(-,root,root,-)
 %doc psfl.txt zpl.txt docs
 %{python_sitelib}/*
 %{_bindir}/easy_install
@@ -385,7 +383,6 @@ rm -rf $RPM_BUILD_ROOT
 
 %if 0%{?with_python3}
 %files -n python3-setuptools
-%defattr(-,root,root,-)
 %doc psfl.txt zpl.txt docs
 %{python3_sitelib}/*
 %{_bindir}/easy_install-3.1
