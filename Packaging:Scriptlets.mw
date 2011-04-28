@@ -184,12 +184,12 @@ Programs which use GSettings install schema information including default values
 
 <pre>
 %postun
-glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
-
-%post
-if [ $1 -eq 1 ] ; then
-    glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
+if [ $1 -eq 0 ] ; then
+     glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 fi
+
+%posttrans
+glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 </pre>
 
 == gdk-pixbuf loaders ==
