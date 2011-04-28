@@ -719,7 +719,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 {{Anchor|macros}}
 
 == Macros ==
-Use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ).
+Packagers are strongly encouraged to use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach: 
+* The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two. 
+* %{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path. 
 
 Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, <code>rm</code> should be used in preference to <code>%{__rm}</code>, but <code>%{__python}</code> is acceptable. 
 
