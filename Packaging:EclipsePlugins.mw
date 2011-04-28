@@ -184,11 +184,9 @@ build/rpmBuild/org.eclipse.plugin.b_feature.zip
 rm -rf $RPM_BUILD_ROOT
 
 %files
-%defattr(-,root,root,-)
 %{_datadir}/eclipse/dropins/plugin-a
 
 %files b
-%defattr(-,root,root,-)
 %{_datadir}/eclipse/dropins/plugin-b
 
 %changelog
