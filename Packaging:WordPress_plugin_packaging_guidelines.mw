@@ -90,13 +90,11 @@ rm -rf %{buildroot}
 
 
 %files
-%defattr(-,root,root,-)
 %doc README.fedora
 %{_datadir}/wordpress/wp-content/plugins/%{plugin_name}
 
 
 %files -n wordpress-mu-plugin-%{plugin_name}
-%defattr(-,root,root,-)
 %doc README.fedora.mu
 %{_datadir}/wordpress-mu/wp-content/plugins/%{plugin_name}
 
