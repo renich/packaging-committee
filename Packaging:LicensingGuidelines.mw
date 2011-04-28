@@ -101,7 +101,6 @@ License: GPLv2+ and BSD
 * Noting the license above the appropriate %files section:
 <pre>
 %files
-%defattr(-,root,root,-)
 %doc Changes
 # Python
 %{_bindir}/cobra-util
