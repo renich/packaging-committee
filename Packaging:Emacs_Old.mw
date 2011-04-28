@@ -306,31 +306,26 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %files
-%defattr(-,root,root,-)
 %doc
 
 
 %files -n emacs-%{pkg}
-%defattr(-,root,root,-)
 %{emacs_lispdir}/%{pkg}/*.elc
 %{emacs_startdir/*.el
 %dir %{emacs_lispdir}/%{pkg}
 
 
 %files -n emacs-%{pkg}-el
-%defattr(-,root,root,-)
 %{emacs_lispdir}/%{pkg}/*.el
 
 
 %files -n xemacs-%{pkg}
-%defattr(-,root,root,-)
 %{xemacs_lispdir}/%{pkg}/*.elc
 %{xemacs_startdir}/*.el
 %dir %{xemacs_lispdir}/%{pkg}
 
 
 %files -n xemacs-%{pkg}-el
-%defattr(-,root,root,-)
 %{xemacs_lispdir}/%{pkg}/*.el
 
 
@@ -403,14 +398,12 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %files
-%defattr(-,root,root,-)
 %doc
 %{emacs_lispdir}/%{pkg}/*.elc
 %{emacs_startdir}/*.el
 %dir %{emacs_lispdir}/%{pkg}
 
 %files -n %{name}-el
-%defattr(-,root,root,-)
 %{emacs_lispdir}/%{pkg}/*.el
 
 %changelog
