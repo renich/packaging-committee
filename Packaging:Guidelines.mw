@@ -806,7 +806,6 @@ In some cases, the application may use a different "name" for its locales. You m
 After <code>%find_lang</code> is run, it will generate a file in the active directory (by default, the top level of the source dir). This file will be named based on what you passed as the option to the <code>%find_lang</code> macro. Usually, it will be named <code>%{name}.lang</code>. You should then use this file in the <code>%files</code> list to include the locales detected by <code>%find_lang</code>. To do this, you should include it with the -f parameter to <code>%files</code>.
 <pre>
 %files -f %{name}.lang
-%defattr(-,root,root,-)
 %{_bindir}/foobar
 ...
 </pre>
@@ -831,7 +830,6 @@ make DESTDIR=%{buildroot} install
 rm -rf %{buildroot}
 
 %files -f %{name}.lang
-%defattr(-,root,root,-)
 %doc LICENSE README
 %{_bindir}/foobar
 
@@ -1070,14 +1068,10 @@ One notable exception to this rule is around license texts. There are certain si
 {{Anchor|FilePermissions}}
 === File Permissions ===
 
-Permissions on files must be set properly. Executables should be set with executable permissions, for example. Every <code>%files</code> section must include a <code>%defattr(...)</code> line. Here is a good default:
+Permissions on files must be set properly. Executables should be set with executable permissions, for example. 
 
-<pre>
-%files
-%defattr(-,root,root,-)
-</pre>
+In the past (pre rpm 4.4), it was necessary to have a <code>%defattr</code> section at the beginning of each <code>%files</code> section, but this is now the default and no longer necessary to explicitly include.
 
-Unless you have a very good reason to deviate from that, you should use <code>%defattr(-,root,root,-)</code> for all <code>%files</code> sections in your package.
 {{Anchor|UsersAndGroups}}
 
 == Users and Groups ==
