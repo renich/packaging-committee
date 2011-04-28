@@ -217,49 +217,7 @@ Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdi
 Systemd unit .service files must not be marked as %config files. If the user wants to reconfigure a .service file he should copy the .service file from /lib/systemd/system to /etc/systemd/system and edit it there. Unit files in /etc/systemd/system override those in /lib/systemd/system if they carry the same name.
 
 == Unit files in spec file scriptlets ==
-{{admon/question||Add to scriptletsnippets instead and leave a link here. --[[User:Toshio|abadger1999]] 15:49, 8 December 2010 (UTC)}}
-Services can either be enabled or disabled by default. To determine which case your specific service falls into, please refer to FESCo's policy here: [[Starting_services_by_default]]. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
-
-These are the recommended scriptlets to conform to these requirements
-
-{{admon/warning|Only for new services!|At the moment, these Fedora Guidelines are only for new services.  Normally this coincides with new packages.  Converting existing services from SystemVinit to systemd will require additional scriptlets.  To not hold up adoption of new services with systemd unit files, FPC has approved these guidelines without the ability to migrate.  The additional information necessary to allow migration to proceed will be available shortly.  Draft implementations are being worked out here: [[User:Toshio/Systemd_scriptlet_options]]}}
-
-<pre>
-Requires(post): systemd-units
-Requires(preun): systemd-units
-Requires(postun): systemd-units
-
-[...]
-%post
-if [ $1 -eq 1 ] ; then 
-    # Initial installation 
-    /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-fi
-
-%preun
-if [ $1 -eq 0 ] ; then
-    # Package removal, not upgrade
-    /bin/systemctl --no-reload disable apache-httpd.service > /dev/null 2>&1 || :
-    /bin/systemctl stop apache-httpd.service > /dev/null 2>&1 || :
-fi
-
-%postun
-/bin/systemctl daemon-reload >/dev/null 2>&1 || :
-if [ $1 -ge 1 ] ; then
-    # Package upgrade, not uninstall
-    /bin/systemctl try-restart apache-httpd.service >/dev/null 2>&1 || :
-fi
-</pre>
-Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary. However, if the service is not enabled by default, systemctl will not list your service until it is either manually started (<code>systemctl start foo.service</code>) or manually enabled (<code>systemctl enable foo.service</code>).
-
-If your service should be enabled by default, then use the following <code>%post</code> scriptlet instead of the one shown above:
-<pre>
-%post
-if [ $1 -eq 1 ] ; then 
-    # Initial installation
-    /bin/systemctl enable apache-httpd.service >/dev/null 2>&1 || :
-fi
-</pre>
+Information on proper handling of unit files in spec file scriptlets can be found here: [[:Packaging:ScriptletSnippets#Systemd]]
 
 == Why don't we.... ==
 
