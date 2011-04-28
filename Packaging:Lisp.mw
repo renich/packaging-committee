@@ -93,7 +93,6 @@ done
 %{__rm} -rf %{buildroot}
 
 %files
-%defattr(-,root,root,-)
 %doc
 %{_datadir}/common-lisp/source/@NAME@
 %{_datadir}/common-lisp/systems/@NAME@.asd
