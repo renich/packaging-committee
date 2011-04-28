@@ -127,9 +127,10 @@ System services may need to store run-time variable data somewhere before <code>
 
 For now, applications can use <code>/run</code> or <code>/var/run</code> almost interchangably. <code>/run</code> <b>MUST</b> be used when the application can be started during boot before <code>/var</code> may be mounted.
 
-{{admon/note|| [[http://bugs.freestandards.org/show_bug.cgi?id=718| FHS ticket for /run]]}}
+{{admon/note|| [[http://bugs.freestandards.org/show_bug.cgi?id=718 | FHS ticket for /run]]}}
 
 {{Anchor|rpmlint}}
+
 === Binaries in /bin and /sbin ===
 
 Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
