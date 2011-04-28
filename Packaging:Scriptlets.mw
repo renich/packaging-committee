@@ -383,6 +383,8 @@ Packages in this scenario need to include all of the above scriptlets from "New 
 # should fire just after this package is installed.
 Requires(post): systemd-sysv
 
+...
+
 ### A sysv => systemd migration contains all of the same scriptlets as a
 ### systemd package.  These are additional scriptlets
 
