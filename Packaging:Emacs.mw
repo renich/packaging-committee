@@ -233,31 +233,26 @@ package to use %{pkgname} with XEmacs.
 
 
 %files
-%defattr(-,root,root,-)
 %doc
 
 
 %files -n emacs-%{pkg}
-%defattr(-,root,root,-)
 %{_emacs_sitelispdir}/%{pkg}/*.elc
 %{_emacs_sitestartdir/*.el
 %dir %{_emacs_sitelispdir}/%{pkg}
 
 
 %files -n emacs-%{pkg}-el
-%defattr(-,root,root,-)
 %{_emacs_sitelispdir}/%{pkg}/*.el
 
 
 %files -n xemacs-%{pkg}
-%defattr(-,root,root,-)
 %{_xemacs_sitelispdir}/%{pkg}/*.elc
 %{_xemacs_sitestartdir}/*.el
 %dir %{_xemacs_sitelispdir}/%{pkg}
 
 
 %files -n xemacs-%{pkg}-el
-%defattr(-,root,root,-)
 %{_xemacs_sitelispdir}/%{pkg}/*.el
 
 
@@ -314,14 +309,12 @@ package to use %{pkgname} with GNU Emacs.
 
 
 %files
-%defattr(-,root,root,-)
 %doc
 %{_emacs_sitelispdir}/%{pkg}/*.elc
 %{_emacs_sitestartdir}/*.el
 %dir %{_emacs_sitelispdir}/%{pkg}
 
 %files -n %{name}-el
-%defattr(-,root,root,-)
 %{_emacs_sitelispdir}/%{pkg}/*.el
 
 %changelog
