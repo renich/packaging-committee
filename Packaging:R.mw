@@ -62,7 +62,6 @@ rm -rf $RPM_BUILD_ROOT%{_libdir}/R/library/R.css
 rm -rf $RPM_BUILD_ROOT
 
 %files
-%defattr(-, root, root, -)
 %dir %{_libdir}/R/library/%{packname}
 %doc %{_libdir}/R/library/%{packname}/doc
 %doc %{_libdir}/R/library/%{packname}/html
@@ -121,7 +120,6 @@ rm -rf $RPM_BUILD_ROOT%{_datadir}/R/library/R.css
 rm -rf $RPM_BUILD_ROOT
 
 %files
-%defattr(-, root, root, -)
 %dir %{_datadir}/R/library/%{packname}
 %doc %{_datadir}/R/library/%{packname}/doc
 %doc %{_datadir}/R/library/%{packname}/html
