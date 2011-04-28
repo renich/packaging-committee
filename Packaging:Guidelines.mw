@@ -1294,6 +1294,10 @@ Guidelines for MPI packages: [[Packaging:MPI]]
 === OCaml ===
 Guidelines for OCaml packages: [[Packaging:OCaml]] 
 
+{{Anchor|OctaveGuidelines}}
+=== Octave ===
+Guidelines for Octave packages: [[Packaging:Octave]]
+
 {{Anchor|OpenOffice.orgGuidelines}}
 === OpenOffice.org ===
 Guidelines for OpenOffice.org extension packages: [[Packaging:OpenOffice.orgExtensions]] 
