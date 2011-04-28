@@ -90,12 +90,10 @@ The files section would then look something like this:
 
 <pre>
 %files -f %{name}.files
-%defattr(-,root,root,-)
 %doc LICENSE README
 %{pkg_docdir}
 
 %files -n %{name}-prof -f %{name}-prof.files
-%defattr(-,root,root,-)
 </pre>
 
 === Install scripts ===
