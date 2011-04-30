@@ -28,7 +28,7 @@ The scriptlets also take an argument, passed into them by the controlling rpmbui
 | %posttrans || $1 == 0 || $1 == 0 ||   (N/A)
 |}
 
-Note that these values will vary if there are multiple versions of the same package installed (This mostly occurs with parallel installable packages such as the kernel.  However, it can also occur when errors prevent a package upgrade form completing.)  So it is a good idea to use this construct:
+Note that these values will vary if there are multiple versions of the same package installed (This mostly occurs with parallel installable packages such as the kernel.  However, it can also occur when errors prevent a package upgrade from completing.)  So it is a good idea to use this construct:
 <pre>
 %pre
 if [ $1 -gt 1 ] ; then
@@ -41,6 +41,7 @@ Except in some really exceptional cases (if any), we want all scriptlets to exit
 Non-zero exit codes from scriptlets break installs/upgrades/erases so that no further actions will be taken for that package in a transaction (see scriptlet ordering below), which may for example prevent an old version of a package from being erased on upgrades, leaving behind duplicate rpmdb entries and possibly stale, unowned files on the filesystem. There are some cases where letting the transaction to proceed when some things in scriptlets failed may result in partially broken setup. It is however often limited to that package only whereas letting a transaction to proceed with some packages dropped out on the fly is more likely to result in broader system wide problems.
 
 {{Anchor|order}}
+
 = Scriptlet Ordering =
 The scriptlets in %pre and %post are respectively run before and after a package is installed.  The scriptlets %preun and %postun are run before and after a package is uninstalled.  The scriptlets %pretrans and %posttrans are run at start and end of a transaction.  On upgrade, the scripts are run in the following order:
 
