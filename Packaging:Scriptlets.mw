@@ -28,7 +28,7 @@ The scriptlets also take an argument, passed into them by the controlling rpmbui
 | %posttrans || $1 == 0 || $1 == 0 ||   (N/A)
 |}
 
-Note that these values will vary if there are multiple versions of the same package installed (This mostly occurs with parallel installable packages such as the kernel.  However, it can also occur when errors prevent a package upgrade from completing.)  So it is a good idea to use this construct:
+Note that these values will vary if there are multiple versions of the same package installed (This mostly occurs with parallel installable packages such as the kernel and multilib packages.  However, it can also occur when errors prevent a package upgrade from completing.)  So it is a good idea to use this construct:
 <pre>
 %pre
 if [ $1 -gt 1 ] ; then
