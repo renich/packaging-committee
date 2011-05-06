@@ -212,7 +212,7 @@ See the D-Bus documentation for more information about bus activation: http://db
 == Filesystem locations ==
 Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdir} evaluates to /lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not %{_lib}) and needed early in the boot process.
 
-Please note that in order for %{_unitdir} to exist, your package must have:
+Please note that in order for the %{_unitdir} macro to exist, your package must have:
 <pre>
 BuildRequires: systemd-units
 </pre>
