@@ -242,7 +242,6 @@ The scriptlets to maintain the cache file are:
 gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
 
 %post
-%post
 # We run this after every install or upgrade because of a cornercase
 # when installing the second architecture of a multilib package 
 gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules || :
