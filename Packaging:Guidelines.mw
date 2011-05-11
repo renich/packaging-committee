@@ -1120,11 +1120,12 @@ Distributions must take care not to remove locally placed files in these
 directories without administrator permission."
 </pre>
 
-/srv is a poorly implemented section of the FHS, and its intended use case is unclear. At this time, no Fedora package can have any directories or files under /srv.
+The FHS is explicitly handing control of the directory structure under <code>/srv</code> to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under <code>/srv</code> or come preconfigured to use specific files or directories under <code>/srv</code>.
 
-It is important to note that a Fedora package, once installed, and run by a user, can use /srv as a default location for data. The package simply must not own any directories or files in /srv.
+It is important to note that a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
 
 {{Anchor|Bundling}}
+
 == Bundling of multiple projects ==
 Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
 
