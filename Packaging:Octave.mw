@@ -124,7 +124,6 @@ rm -rf %{buildroot}
 %octave_cmd pkg rebuild
 
 %files
-%defattr(-,root,root,-)
 %{octpkglibdir}
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
@@ -186,7 +185,6 @@ rm -rf %{buildroot}
 %octave_cmd pkg rebuild
 
 %files
-%defattr(-,root,root,-)
 %dir %{octpkgdir}
 %{octpkgdir}/*.m
 %doc %{octpkgdir}/doc-cache
