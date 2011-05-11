@@ -7,7 +7,7 @@
 
 The purpose of this document is to promote good practice in packaging add-ons for GNU Emacs and XEmacs, and to encourage the submission of more Emacs add-on packages to the package collection by providing easy to use spec file templates.
 
-This document refers to packaging for Fedora 8 onwards.
+This document refers to packaging for Fedora 8 until Fedora 12, inclusive.  [[Packaging:Emacs]] should be used for any modern Fedora version.
 
 == Packaging add-ons for (X)Emacs ==
 
