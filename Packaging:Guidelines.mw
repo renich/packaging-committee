@@ -656,10 +656,12 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 
 {{Anchor|Init}}
 {{Anchor|Initscripts}}
-== Initscripts ==
+== Systemd ==
 
 As of Fedora 15, Systemd unit files are supported in Fedora. There are detailed guidelines for Systemd unit files here:
 [[Packaging:Systemd]]
+
+=== Initscripts ===
 
 Older versions of Fedora supported SystemV-style initscripts. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
 
