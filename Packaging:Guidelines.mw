@@ -663,7 +663,7 @@ As of Fedora 15, Systemd unit files are supported in Fedora. There are detailed 
 
 === Initscripts ===
 
-Older versions of Fedora supported SystemV-style initscripts. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
+Older versions of Fedora supported SystemV-style initscripts, but they are now considered obsolete for Fedora 15+. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
 
 {{Anchor|desktop}}
 
