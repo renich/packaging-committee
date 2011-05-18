@@ -658,9 +658,13 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 {{Anchor|Initscripts}}
 == Initscripts ==
 
-Currently, only SystemV-style initscripts are supported in Fedora. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
+As of Fedora 15, Systemd unit files are supported in Fedora. There are detailed guidelines for Systemd unit files here:
+[[Packaging:Systemd]]
+
+Older versions of Fedora supported SystemV-style initscripts. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
 
 {{Anchor|desktop}}
+
 == Desktop files ==
 
 If a package contains a GUI application, then it needs to also include a properly installed .desktop file.  For the purposes of these guidelines, a GUI application is defined as any application which draws an X window and runs from within that window.  Installed .desktop files MUST follow the [http://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html desktop-entry-spec]  , paying particular attention to validating correct usage of Name, GenericName, [http://standards.freedesktop.org/menu-spec/latest/apa.html Categories]  ,
