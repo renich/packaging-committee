@@ -9,11 +9,14 @@ The systemd equivalent for an SysV initscript is called a Unit file. Each packag
 {{admon/note|Upstream Support|systemd unit files ideally are reusable across distributions and shipped along the upstream packages. Please consider working with upstream to integrate the systemd files you prepare in the upstream sources. Information for developers on how to integrate systemd support best with their build system you may find on http://0pointer.de/public/systemd-man/daemon.html}}
 
 === Naming ===
-Unit files for services have a naming scheme of foobar.service. When considering what basename to use, keep the following advice in mind:
 
-* Unit files must be named after the software implementation that they support, as opposed to the generic type of software. So, a good name would be "apache-httpd.service", and a bad name would be "httpd.service", as there are multiple httpd implementations, but only one Apache httpd.
+Unit files for services have a naming scheme of foobar.service. When considering what basename to use, keep in mind that we'd like to use the same service names for software across distributions. We'd also like to ship the service files in the upstream packages. These desires create a few guides for naming a unit file:
 
-It is our intention to unify service names of well-known software across distributions, so that we can eventually ship the service files in the upstream packages. Hence it is a good idea to discuss service names with maintainers of the same packages in other distributions and agree on a common name.
+* Follow upstream if they're already distributing a <code>.service</code> file and it's not likely to conflict with other packages.
+* Look at packages in other distros or talk with the maintainers of those packages and upstream to try to come up with a common name.
+* Unit files should be named after the software implementation that they support as opposed to the generic type of software. So, a good name would be <code>apache-httpd.service</code> and bad names would be <code>httpd.service</code> or <code>apache.service</code> as there are multiple httpd implementations and multiple projects produced by the apache foundation.
+
+For backwards compatibility you may also want to create a symlink from an older, name to the new name. In the above example, for instance, Fedora has always used <code>httpd</code> for the service. When creating the new <code>apache-httpd.service</code> file, also create a symlink named <code>httpd.service</code> that points at <code>apache-httpd.service</code>. Then end users that are used to using <code>service httpd</code> will have it continue to work.
 
 === Basic format ===
 
