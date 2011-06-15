@@ -53,7 +53,7 @@ Packagers should keep usage of Conflicts: to a bare minimum. Only upgrading from
 It is acceptable to use <code>Conflicts:</code> in some cases involving compat packages. These are the cases where it is not feasible to patch applications to look in alternate locations for the -compat files, so the foo-devel and foo-compat-devel packages need to <code>Conflict:</code>. Whenever possible, this should be avoided.
 
 {{Anchor|ConflictingFiles}}
-== Conflicting Files ==
+== Common Conflicting Files Cases and Solutions ==
 There are many types of files which can conflict between multiple packages. Fedora strongly discourages using <code>Conflicts:</code> to resolve these cases. Here are some suggestions which can be used to resolve these conflicts (note that not all file conflict cases are listed, nor are all possible solutions):
 
 {{Anchor|ManPageNameConflicts}}
@@ -72,7 +72,8 @@ There are many types of files which can conflict between multiple packages. Fedo
 {{Anchor|BinaryNameConflicts}}
 === Binary Name Conflicts ===
 * Convince upstream to rename the binaries to something less generic (or just less conflicting).
-* In the case where the conflicting binaries provide the same functionality, you can then rename the binaries with a prefix, and use "alternatives" to let the end user to select which generic name is the default. Note that this is usually not the case.
+* In the case where the conflicting binaries provide the same functionality, you can then rename the binaries with a prefix, and use [[Packaging:Alternatives]] to let the system administrator select which generic name is the default. Note that this is usually not the case.
+* In cases where the binaries provide similar functionality [[Packaging:EnvironmentModules]] may be an option.  This is more flexible than alternatives and is for things that each individual on a system may want to choose between rather than a system administrator.
 
 === Approaching Upstream ===
 
