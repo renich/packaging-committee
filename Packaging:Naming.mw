@@ -87,14 +87,6 @@ If your package is named foo-1.0.0-1.src.rpm, then the spec file should be named
 
 There is normally no need to include the <code>%{version}</code> in the spec file name. If you are packaging multiple versions of a package for simultaneous use, they should already reflect the version in the <code>%{name}.spec</code> scheme (refer to [[#MultiplePackages|  Multiple Packages with the same base name]]  for details).  In normal cases adding the version can cause the spec file's history to be lost when a package's version is upgraded.
 
-As a special exception, there are a few packages which are allowed to have a version in their spec filename.  This is because they had the version in their name when they were merged from Fedora Core's cvs and removing the version at that time would have *lost* history:
-* gcc
-* [Please ask the packaging committee to add your package if you think it should also fall under this exception.] 
-
-This exception will go away when any of the following criteria are met:
-1. We move the packages to a revision control system which is able to preserve history across a file rename.
-1. The package spec file is going to be renamed anyway (for example, gcc41.spec is currently in cvs.  When gcc is upgraded to gcc-4.2, the new spec will be created as gcc.spec '''not''' gcc42.spec)
-
 == Package Versioning ==
 
 In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  This example shows that the Fedora-14 package will properly upgrade the Fedora-13 package.
