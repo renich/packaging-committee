@@ -352,7 +352,11 @@ Packages of erlang modules (thus they rely on erlang as a parent) have their own
 erlang-esdl (erlang module named esdl)
 </pre>
 
+== Addon Packages (gnome shell extensions) ==
+Packages that extend gnome shell should begin with the prefix <code>gnome-shell-extension-</code>.  In particular, this prefix should not be pluralized (ie: it should '''not''' be <code>gnome-shell-extensions</code>).
+
 {{Anchor|AddonOCaml}}
+
 == Addon Packages (OCaml modules) ==
 OCaml modules, libraries and syntax extensions should be named ocaml-foo.  Examples include: ocaml-extlib, ocaml-ssl.
 
