@@ -408,7 +408,7 @@ Requires(post): systemd-sysv
 %{_bindir}/systemd-sysv-convert --save httpd >/dev/null 2>&1 ||:
 
 # If the package is allowed to autostart:
-/bin/systemctl enable apache-httpd.service >/dev/null 2>&1
+/bin/systemctl --no-reload enable apache-httpd.service >/dev/null 2>&1 ||:
 
 # Run these because the SysV package being removed won't do them
 /sbin/chkconfig --del httpd >/dev/null 2>&1 || :
