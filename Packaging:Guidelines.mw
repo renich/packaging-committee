@@ -833,9 +833,6 @@ make %{?_smp_mflags}
 make DESTDIR=%{buildroot} install
 %find_lang %{name}
 
-%clean
-rm -rf %{buildroot}
-
 %files -f %{name}.lang
 %doc LICENSE README
 %{_bindir}/foobar
