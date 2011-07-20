@@ -404,7 +404,7 @@ Requires(post): systemd-sysv
 # Save the current service runlevel info
 # User must manually run systemd-sysv-convert --apply httpd
 # to migrate them to systemd targets
-%{_bindir}/systemd-sysv-convert --save httpd >/dev/null 2>&1 ||:
+/usr/bin/systemd-sysv-convert --save httpd >/dev/null 2>&1 ||:
 
 # If the package is allowed to autostart:
 /bin/systemctl --no-reload enable apache-httpd.service >/dev/null 2>&1 ||:
