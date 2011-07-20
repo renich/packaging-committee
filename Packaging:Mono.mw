@@ -1,5 +1,5 @@
-'''Revision:''' 0.3<BR>
-'''Last Revised:''' Monday Aug 27, 2007<BR>
+'''Revision:''' 0.4<BR>
+'''Last Revised:''' Wednesday July 20, 2011<BR>
 
 
 == Glossary ==
@@ -12,9 +12,11 @@
 
 === File Locations ===
 
-Mono packages should install assemblies to %{_libdir} rather than /usr/lib or %{_datadir}.  In most cases the preference is for %{_libdir}/PACKAGENAME.  We use %{_libdir} because we do not consider mono packages to be noarch.
+For a while, Fedora considered mono packages to be architecture-specific, and installed assemblies to %{_libdir}. However, after discussions with upstream, we now consider mono packages to be architecture (and platform) independent. This means that mono packages should be correctly installed into the GAC in /usr/lib or installed into /usr/lib/PACKAGENAME.
 
-The main reason for this is that mono can ahead-of-time compile its assemblies into ELF shared objects.  These AOTs have to exist in the same directory as their DLL/EXE counterparts otherwise mono cannot use them.  Even if we, as packagers, choose not to create the AOT files when we build the mono rpms, the system administrator can choose to create them after install.  Since there's no way to place the mono assemblies into an arch independent directory and the AOTs into arch dependent directories, the whole thing has to go into an arch dependent tree.
+As a notable exception, any ELF binary libraries generated in a mono package must be correctly installed into %{_libdir}, because these files are architecture-specific.
+
+Also, even though we consider mono packages to be architecture independent, they must not be marked as "noarch". Although the assemblies are the same, the files may differ due to strings referring to the build architecture.
 
 === gacutil in a spec file ===
 
@@ -25,12 +27,12 @@ When packaging *any* mono application which generates libraries which gacutil th
 <pre>
 %install
 rm -rf %{buildroot}
-mkdir -p %{buildroot}%{_libdir}/mono/gac/
-gacutil -i bin/mono-1.0/release/MySql.Data.dll -f -package mysql-connector-net -root %{buildroot}%{_libdir}
+mkdir -p %{buildroot}/usr/lib/mono/gac/
+gacutil -i bin/mono-1.0/release/MySql.Data.dll -f -package mysql-connector-net -root %{buildroot}/usr/lib
 
 %files
-%{_libdir}/mono/gac/MySql.Data
-%{_libdir}/mono/mysql-connector-net/MySql.Data.dll
+/usr/lib/mono/gac/MySql.Data
+/usr/lib/mono/mysql-connector-net/MySql.Data.dll
 </pre>
 
 gacutil format
