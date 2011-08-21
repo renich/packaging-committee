@@ -2,7 +2,7 @@
 This document describes the guidelines for systemd services, for use and inclusion in Fedora packages.
 
 == Unit Files ==
-The systemd equivalent for an SysV initscript is called a Unit file. Each package that contains software that wants/needs to start a service at boot must have a systemd unit file.
+The systemd equivalent for an SysV initscript is called a Unit file. Each package that contains software that wants/needs to start a service at boot <b>MUST</b> have a systemd unit file.
 
 {{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file, but are not required to do so. This format is considered legacy, but Fedora still contains init mechanisms such as upstart which do not support the systemd unit file format. If present, the SysV initscript(s) must go into an optional subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts can be found here: [[Packaging:SysVInitScript]]}}
 
