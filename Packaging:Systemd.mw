@@ -1,17 +1,37 @@
 = Fedora systemd Services =
 This document describes the guidelines for systemd services, for use and inclusion in Fedora packages.
 
+== Definitions ==
+
+Since systemd includes some concepts which are extensions of previous concepts, the following definitions may be useful:
+
+<b>Service</b>: A process or task executed and controlled by the init system (e.g. systemd).<BR>
+<b>Traditional Service</b>: A service which is explicitly started or stopped, either by the init system at boot or manually by a superuser.  In systemd, one of several types of service controlled by a <code>.service</code> file.<BR>
+<b>Activated service</b>: A service that is not (or not necessarily) started explicitly by the user but start when certain other events happen or certain state becomes true.<BR>
+<b>Socket-activated Service</b>: A service which is waiting for traffic across a socket before activating.  In systemd, controlled by a <code>.socket</code> file.<BR>
+<b>D-Bus service</b>: A service which activates in response to a message from the D-Bus system bus.<BR>
+<b>Unit file</b>: The systemd equivalent of a SysV initscript.<BR>
+
 == Unit Files ==
-The systemd equivalent for an SysV initscript is called a Unit file. Each package that contains software that wants/needs to start a service at boot <b>MUST</b> have a systemd unit file.
+Each package that contains software that wants/needs to start a traditional
+service at boot <b>MUST</b> have a systemd unit file.
 
+Ideally, systemd unit files are reusable across distributions and shipped with
+the upstream packages. Please consider working with upstream to integrate the
+systemd files you prepare in the upstream sources. Information for developers
+on how to integrate systemd support best with their build system you may find
+on http://0pointer.de/public/systemd-man/daemon.html
 
-Ideally, systemd unit files are reusable across distributions and shipped with the upstream packages. Please consider working with upstream to integrate the systemd files you prepare in the upstream sources. Information for developers on how to integrate systemd support best with their build system you may find on http://0pointer.de/public/systemd-man/daemon.html
-
-{{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file, but are not required to do so. This format is considered legacy, but Fedora still contains init mechanisms such as upstart which do not support the systemd unit file format. If present, the SysV initscript(s) must go into an optional subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts can be found here: [[Packaging:SysVInitScript]]}}
+{{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file,
+but are not required to do so. This format is considered legacy, but Fedora
+still contains init mechanisms such as upstart which do not support the systemd
+unit file format. If present, the SysV initscript(s) must go into an optional
+subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts
+can be found here: [[Packaging:SysVInitScript]]}}
 
 === Naming ===
 
-Unit files for services have a naming scheme of foobar.service. When considering what basename to use, keep in mind that we'd like to use the same service names for software across distributions. We'd also like to ship the service files in the upstream packages. These desires create a few guides for naming a unit file:
+Unit files for traditional services have a naming scheme of foobar.service. When considering what basename to use, keep in mind that we'd like to use the same service names for software across distributions. We'd also like to ship the <code>.service</code> files in the upstream packages. These desires create a few guides for naming a unit file:
 
 * Follow upstream if they're already distributing a <code>.service</code> file and it's not likely to conflict with other packages.
 * Look at packages in other distros or talk with the maintainers of those packages and upstream to try to come up with a common name.
@@ -24,20 +44,20 @@ For backwards compatibility you may also want to create a symlink from an older,
 {{admon/note|Case Sensitivity|All fields in a unit file are case sensitive.}}
 
 ==== [Unit] ====
-Every <code>.service</code> file must begin with a [Unit] section:
+Every <code>.service</code> file must begin with a <code>[Unit]</code> section:
 
 <pre>
 [Unit]
-Description=A brief human readable string describing the service (not the service file!)
+Description=A brief human readable string describing the service (not the <code>.service</code> file!)
 After=syslog.target
 </pre>
 
-The Description= line must not exceed 80 characters, and must describe the service, and not the service file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
+The <code>Description=</code> line must not exceed 80 characters, and must describe the service, and not the <code>.service</code> file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
 
 <code>After=</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)
 
 ==== [Service] ====
-Next, the .service file must have a <code>[Service]</code> section:
+Next, the <code>.service</code> file must have a <code>[Service]</code> section:
 
 <pre>
 [Service]
@@ -46,30 +66,38 @@ ExecStart=...
 ExecReload=...
 </pre>
 
-The <code>Type=</code> setting is very important. For D-Bus services this should be "dbus", for traditional services "forking" is usually a good idea, for services not offering any interfaces to other services "simple" is best. For "one-shot" scripts "oneshot" is ideal, often combined with <code>RemainAfterExit=</code>. See http://0pointer.de/public/systemd-man/systemd.service.html for further discussion on the topic. Since "simple" is the default type, <code>.service</code> files which would normally set Type=simple may simply omit the Type line altogether.
+The <code>Type=</code> setting is very important. For D-Bus services this
+should be "dbus", for traditional services "forking" is usually a good idea,
+for services not offering any interfaces to other services "simple" is best.
+For "one-shot" scripts "oneshot" is ideal, often combined with
+<code>RemainAfterExit=</code>. See
+http://0pointer.de/public/systemd-man/systemd.service.html for further
+discussion on the topic. Since "simple" is the default type,
+<code>.service</code> files which would normally set <code>Type=simple</code> may simply
+omit the <code>Type</code> line altogether.
 
-<code>BusName=</code> should be set for all services connecting to D-Bus. (i.e. it is a must for those where Type=dbus, but might make sense otherwise, too) Omit this option if your service does not take a name on the bus.
+<code>BusName=</code> should be set for all services connecting to D-Bus. (i.e. it is a must for those where <code>Type=dbus</code>, but might make sense otherwise, too) Omit this option if your service does not take a name on the bus.
 
-<code>ExecStart=</code> is necessary for all services. This line defines the string that you would run to start the service daemon, along with any necessary options.
+<code>ExecStart=</code> is necessary for all services. This line defines the string that you would run to start the daemon, along with any necessary options.
 
 <code>ExecReload=</code> should be specified for all services supporting reload. It is highly recommended to add code here that synchronously reloads the configuration file here (i.e. <code>/bin/kill -HUP $MAINPID</code> is usually a poor choice, due to its asynchronous nature). Omit this option if your service does not support reloading.
 
 ==== [Install] ====
-Finally, the .service file should have an [Install] section:
+Finally, the <code>.service</code> file should have an <code>[Install]</code> section:
 
 <pre>
 [Install]
 WantedBy=...
 </pre>
 
-The recommended parameters for <code>WantedBy=</code> are either <code>multi-user.target</code> (for most system services) or <code>graphical.target</code> (for services related to the UI).  When the user (or our scriptlets) invoke <code>systemctl enable</code> the service will be set to start in these targets.
+The recommended parameters for <code>WantedBy=</code> are either <code>graphical.target</code> (services related to the graphical user interface) or <code>multi-user.target</code> (for everything else).  When the user (or our scriptlets) invoke <code>systemctl enable</code> the service will be set to start in these targets.
 
 For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
 
-{{admon/note||Strictly speaking <code>ExecStart</code> (in the [Service] section) is the only option really necessary for a .service file. However, in Fedora you must add the other options mentioned here (as applicable).}}
+{{admon/note||Strictly speaking <code>ExecStart</code> (in the <code>[Service]</code> section) is the only option really necessary for a <code>.service</code> file. However, in Fedora you must add the other options mentioned here (as applicable).}}
 
 === Support for /etc/sysconfig files ===
-If your service supports /etc/sysconfig files, then you must use EnvironmentFile=/etc/sysconfig/foobar in your .service file, in the [Service] section.
+If your service supports /etc/sysconfig files, then you must use <code>EnvironmentFile=/etc/sysconfig/foobar</code> in your <code>.service</code> file, in the <code>[Service]</code> section.
 
 Example:
 <pre>
@@ -80,16 +108,38 @@ ExecStart=/usr/sbin/httpd $OPTIONS
 ExecReload=/usr/sbin/httpd $OPTIONS -k restart
 </pre>
 
-You may then refer to variables set in sysconfig files with ${FOOBAR} and $FOOBAR, in the ExecStart= lines (and related lines). (${FOOBAR} expands the variable into one word, $FOOBAR splits up the variable value at whitespace into multiple words)
+You may then refer to variables set in sysconfig files with
+<code>${FOOBAR}</code> and <code>$FOOBAR</code>, in the <code>ExecStart=</code>
+lines (and related lines). (<code>${FOOBAR}</code> expands the variable into
+one word, <code>$FOOBAR</code> splits up the variable value at whitespace into
+multiple words)
 
-The "-" on the EnvironmentFile= line ensures that no error messages is generated if the sysconfig file does not exist. Since traditionally sysconfig files have been optional you should always include the "-" when using this directive.
+The "-" on the <code>EnvironmentFile=</code> line ensures that no error
+messages is generated if the sysconfig file does not exist. Since traditionally
+sysconfig files have been optional you should always include the "-" when using
+this directive.
 
-Ideally unit files are shipped along upstream packages. In order to make adoption of upstream unit files easy please do not introduce new /etc/sysconfig files or options, as /etc/sysconfig files are Fedora-specific. Please support sysconfig files only to maintain compatibility with previous Fedora release. The recommended way for administrators to reconfigure systemd service files is to copy them from /lib/systemd/system to /etc/systemd/system and modify them there. Unit files in /etc/systemd/system override those in /lib/systemd/system if they otherwise carry the same name.
+Ideally unit files are shipped along upstream packages. In order to make
+adoption of upstream unit files easy please do not introduce new /etc/sysconfig
+files or options, as /etc/sysconfig files are Fedora-specific. Please support
+sysconfig files only to maintain compatibility with previous Fedora release.
+The recommended way for administrators to reconfigure systemd
+<code>.service</code> files is to copy them from /lib/systemd/system to
+/etc/systemd/system and modify them there. Unit files in /etc/systemd/system
+override those in /lib/systemd/system if they otherwise carry the same name.
 
 === Fields to avoid ===
-For most services, we do not want to use requirement dependencies in the [Unit] section, such as Requires= or Wants=. Instead exclusively use ordering dependencies: Before= and After=. This is used to implement loose coupling: if someone asks two services to start at the same time, systemd will properly order their startup but not make it strictly necessary to run one if the other is started.
+For most services, we do not want to use requirement dependencies in the
+<code>[Unit]</code> section, such as <code>Requires=</code> or
+<code>Wants=</code>. Instead exclusively use ordering dependencies: <code>Before=</code> and
+<code>After=</code>. This is used to implement loose coupling: if someone asks two services
+to start at the same time, systemd will properly order their startup but not
+make it strictly necessary to run one if the other is started.
 
-If you use a requirement dependency, use Wants= rather than Requires=, to make things a little bit more robust. If you use a requirement dependency in almost all cases you should also add an ordering dependency, as ordering and requirement dependencies are orthogonal in systemd.
+If you use a requirement dependency, use <code>Wants=</code> rather than
+<code>Requires=</code>, to make things a little bit more robust. If you use a
+requirement dependency in almost all cases you should also add an ordering
+dependency, as ordering and requirement dependencies are orthogonal in systemd.
 
 Here's an example of this common case:
 # A web application needs postgresql to store its data.
@@ -97,14 +147,31 @@ Here's an example of this common case:
 # Once running, the system administrator needs to restart postgresql due to a config tweak.
 # Since only <code>After</code> was used, the web application may be temporarily unable to serve some requests but it does not need to restart in order to serve pages after the database comes back up.
 
-Avoid referring to runlevelX.target units in all lines taking unit names (such as WantedBy), these are legacy names existing for compatibility with SysV only.
+Avoid referring to <code>runlevelX.target</code> units in all lines taking unit names (such as <code>WantedBy</code>), these are legacy names existing for compatibility with SysV only.
 
-Avoid Names= (in the [Unit] section). Usually it is a better idea to symlink an additional name in the file system. Note that a name listed in Names= is only useful when a service file is already loaded. However, systemd loads only the service files actually referred to in another loaded service, and uses the filenames during the search. Hence a name in Names= is not useful as a search key, but a symlink in the file system is. Also do not put a (redundant) Names=foobar.service line into a file called foobar.service. We want to keep our service files short.
+Avoid <code>Names=</code> (in the <code>[Unit]</code> section). Usually it is a
+better idea to symlink an additional name in the file system. Note that a name
+listed in <code>Names=</code> is only useful when a service file is already loaded. However,
+systemd loads only the service files actually referred to in another loaded
+service, and uses the filenames during the search. Hence a name in <code>Names=</code> is
+not useful as a search key, but a symlink in the file system is. Also do not
+put a (redundant) <code>Names=foobar.service</code> line into a file called <code>foobar.service</code>.
+We want to keep our service files short.
 
-Avoid using StandardOutput=kmsg. Use StandardOutput=syslog instead. (same for StandardError=). syslog is a better target, because it is where service logging should primarily go. While messages written to kmsg eventually end up in syslog too they are normally attributed to the kernel, and lose much of its meta data. StandardOutput=syslog is recommended for all services which generate output on stdout or stderr which shall be piped to syslog. Note that if StandardOutput=syslog is set StandardError=syslog is implied unless StandardError= is explicitly configured too. That basically means that you never need to use StandardError= in normal cases. Just use StandardOutput=syslog. A full description of these options can be found here: http://0pointer.de/public/systemd-man/systemd.exec.html
+Avoid using <code>StandardOutput=kmsg</code>. Use <code>StandardOutput=syslog</code> instead. (same for
+<code>StandardError=</code>). syslog is a better target, because it is where service logging
+should primarily go. While messages written to kmsg eventually end up in syslog
+too they are normally attributed to the kernel, and lose much of its meta data.
+<code>StandardOutput=syslog</code> is recommended for all services which generate output on
+stdout or stderr which shall be piped to syslog. Note that if
+<code>StandardOutput=syslog</code> is set <code>StandardError=syslog</code> is implied unless
+<code>StandardError=</code> is explicitly configured too. That basically means that you
+never need to use <code>StandardError=</code> in normal cases. Just use
+<code>StandardOutput=syslog</code>. A full description of these options can be found here:
+http://0pointer.de/public/systemd-man/systemd.exec.html
 
 === Example Unit file ===
-This is an example systemd unit .service file for ABRT:
+This is an example systemd unit <code>.service</code> file for ABRT:
 
 <pre>
 [Unit]
@@ -121,13 +188,23 @@ WantedBy=multi-user.target
 </pre>
 
 == Activation ==
-Systemd allows for three forms of "activated services".  These are services that are not (or not necessarily) started explicitly by the user but start when certain other events happen or certain state becomes true.  The three forms of activation are [[#Hardware activation]], [[#Socket activation]], and [[#DBus activation]].
+Systemd allows for three forms of activated services: [[#Hardware activation]], [[#Socket activation]], and [[#DBus activation]].
 
 === Hardware activation ===
 Hardware activation occurs when a service is installed but only turns on if a certain type of hardware is installed.  Enabling of the service is normally done with a udev rule.  At this time we do not have further guidance on how to write those udev rules.  The service itself installs its <code>.service</code> files in the normal places and are installed by the normal [[Packaging:ScriptletSnippets#Systemd | systemd scriptlets]].  These services should never be enabled by the package as they will be enabled by udev.
 
 === Socket activation ===
-Socket activation occurs when a service allows systemd to listen for connections to a specific socket and, when systemd receives a connection on that socket, it starts the service.  To do this, the upstream source needs to have some minor coding work to let systemd listen for connections on the socket and there needs to be a <code>.socket</code> file in <code>%{_lib}/systemd/system/</code> that tells systemd to listen to that socket and what to start when a connection is received.  This is similar in function to inetd and some, but not all, services coded to work with inetd will work with socket activation.  Similar to inetd, using socket activation for on-demand loading will impose a startup time penalty so we currently do not use this feature in Fedora.
+Socket activation occurs when a service allows systemd to listen for
+connections to a specific socket and, when systemd receives a connection on
+that socket, it starts the service.  To do this, the upstream source needs to
+have some minor coding work to let systemd listen for connections on the socket
+and there needs to be a <code>.socket</code> file in
+<code>%{_lib}/systemd/system/</code> that tells systemd to listen to that
+socket and what to start when a connection is received.  This is similar in
+function to inetd and some, but not all, services coded to work with inetd will
+work with socket activation.  Simila to inetd, using socket activation for
+on-demand loading will impose a startup time penalty so we currently do not use
+this feature in Fedora.
 
 
 {{admon/note||
@@ -140,7 +217,10 @@ In practical terms this means if the upstream tarball ships with a socket file y
 === DBus activation ===
 In order to allow parallel startup of a D-Bus service and its consumers it is essential that D-Bus services can be bus activated and the D-Bus activation request is forwarded from the D-Bus system bus to systemd so that you end up with only a single instance of the service, even if a service is triggered by both boot-up and activation.  If historically your D-Bus service was not bus-activated but started via a SysV init script, it should be updated to use bus activation.  This may be implemented by dropping a D-Bus <code>.service</code> file in <code>/usr/share/dbus/system-services/</code> and use the <code>SystemdService=</code> directive therein to redirect the activation to systemd. 
 
-{{admon/note|.service|systemd and D-Bus both use the .service file suffix but they are different things. In a systemd driven init process, the D-Bus .service file will often refer to the systemd .service file for the same program with the <code>SystemdService</code> directive.}}
+{{admon/note|.service|systemd and D-Bus both use the <code>.service</code> file
+suffix but they are different things. In a systemd driven init process, the
+D-Bus <code>.service</code> file will often refer to the systemd <code>.service</code> file for the same
+program with the <code>SystemdService</code> directive.}}
 
 Here's an example for a D-Bus bus-activable service. The ConsoleKit bus activation file /usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service:
 
@@ -165,11 +245,28 @@ BusName=org.freedesktop.ConsoleKit
 ExecStart=/usr/sbin/console-kit-daemon --no-daemon
 </pre>
 
-As you can see SystemdService= is used in the D-Bus activation file to bind the systemd service to the D-Bus service.
+As you can see <code>SystemdService=</code> is used in the D-Bus activation file to bind the systemd service to the D-Bus service.
 
-Traditionally, bus activated D-Bus services could not be disabled without uninstalling them entirely.  systemd allows you to disable services by making D-Bus invoke an alias systemd service name (that can be created or removed to enable/disable activation) as an intermediary for the real service.
+Traditionally, bus activated D-Bus services could not be disabled without
+uninstalling them entirely.  systemd allows you to disable services by making
+D-Bus invoke an alias systemd service name (that can be created or removed to
+enable/disable activation) as an intermediary for the real service.
 
-You can easily implement disabling by directing the D-Bus service to an alias name of the real service file (in the filesystem this shows up as a symlink placed in /etc/systemd/system to the real service file). This alias is then controlled via "systemctl enable" and "systemctl disable". It is a good idea (though technically not necessary) to name this alias name after the D-Bus bus name of the service, prefixed with "dbus-". Example for Avahi, a service that the admin might need to disable: set SystemdService=dbus-org.freedesktop.Avahi.service instead of SystemdService=avahi-daemon.service in the D-Bus activation file, and then make dbus-org.freedesktop.Avahi.service an optional alias of avahi-daemon.service that can be controlled via the Alias= directive in the [Install] section of the systemd service file. This directive is then read by "systemctl enable" and "systemctl disable" to create resp. remove a symlink to make the service available resp. unavailable under this additional name. A full example for the Avahi case:
+You can easily implement disabling by directing the D-Bus service to an alias
+name of the real service file (in the filesystem this shows up as a symlink
+placed in /etc/systemd/system to the real service file). This alias is then
+controlled via "systemctl enable" and "systemctl disable". It is a good idea
+(though technically not necessary) to name this alias name after the D-Bus bus
+name of the service, prefixed with "dbus-". Example for Avahi, a service that
+the admin might need to disable: set
+<code>SystemdService=dbus-org.freedesktop.Avahi.service</code> instead of
+<code>SystemdService=avahi-daemon.service</code> in the D-Bus activation file, and then make
+<code>dbus-org.freedesktop.Avahi.service</code> an optional alias of avahi-daemon.service
+that can be controlled via the <code>Alias=</code> directive in the <code>[Install]</code> section of the
+systemd service file. This directive is then read by "systemctl enable" and
+"systemctl disable" to create resp. remove a symlink to make the service
+available resp. unavailable under this additional name. A full example for the
+Avahi case:
 
 Here is the D-Bus .service file for Avahi (/usr/share/dbus-1/system-services/org.freedesktop.Avahi.service):
 <pre>
@@ -182,7 +279,7 @@ SystemdService=dbus-org.freedesktop.Avahi.service
 Exec=/bin/false
 </pre>
 
-Here is the Avahi systemd unit .service file (/lib/systemd/system/avahi-daemon.service):
+Here is the Avahi systemd unit <code>.service</code> file (/lib/systemd/system/avahi-daemon.service):
 
 <pre>
 [Unit]
@@ -203,7 +300,7 @@ Also=avahi-daemon.socket
 Alias=dbus-org.freedesktop.Avahi.service
 </pre>
 
-The Alias= line ensures that the existance of the /etc/systemd/system/dbus-org.freedesktop.Avahi.service symlink can be controlled by "systemctl enable" and "systemctl disable".
+The <code>Alias=</code> line ensures that the existance of the /etc/systemd/system/dbus-org.freedesktop.Avahi.service symlink can be controlled by "systemctl enable" and "systemctl disable".
 
 Note that the creation/removal of the alias symlinks should be done with "systemctl enable" and "systemctl disable" only. You should not create these symlinks manually.
 
@@ -214,15 +311,15 @@ See the D-Bus documentation for more information about bus activation: http://db
 = Packaging =
 
 == Filesystem locations ==
-Packages with systemd unit files '''must''' put them into %{_unitdir}. %{_unitdir} evaluates to /lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not %{_lib}) and needed early in the boot process.
+Packages with systemd unit files '''must''' put them into <code>%{_unitdir}</code>. <code>%{_unitdir}</code> evaluates to /lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not <code>%{_lib}</code>) and needed early in the boot process.
 
-Please note that in order for the %{_unitdir} macro to exist, your package must have:
+Please note that in order for the <code>%{_unitdir}</code> macro to exist, your package must have:
 <pre>
 BuildRequires: systemd-units
 </pre>
 
 == %files section ==
-Systemd unit .service files must not be marked as %config files. If the user wants to reconfigure a .service file he should copy the .service file from /lib/systemd/system to /etc/systemd/system and edit it there. Unit files in /etc/systemd/system override those in /lib/systemd/system if they carry the same name.
+Systemd unit <code>.service</code> files must not be marked as <code>%config</code> files. If the user wants to reconfigure a <code>.service</code> file he should copy the <code>.service</code> file from /lib/systemd/system to /etc/systemd/system and edit it there. Unit files in /etc/systemd/system override those in /lib/systemd/system if they carry the same name.
 
 == Unit files in spec file scriptlets ==
 Information on proper handling of unit files in spec file scriptlets can be found here: [[:Packaging:ScriptletSnippets#Systemd]]
