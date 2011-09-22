@@ -480,9 +480,47 @@ Also, if a package includes something as <code>%doc</code>, it must not affect t
 {{Anchor|CompilerFlags}}
 
 == Compiler flags ==
-Compilers used to build packages should honor the applicable compiler flags set in the system rpm configuration.  As of Aug 2006, this means in practice $RPM_OPT_FLAGS/%{optflags} for C, C++, and Fortran compilers.  Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.  Adding to and overriding or filtering parts of these flags is permitted if there's a good reason to do so; the rationale for doing so should be reviewed and documented in the specfile especially in the override and filter cases.
+Compilers used to build packages must honor the applicable compiler flags set in the system rpm configuration.  Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.
+
+For C, C++, and Fortran code, the [[Packaging:RPMMacros#Build_flags_macros_and_variables| %{optflags} macro]] contains these flags.  
+Overriding these flags for performance optimizations (for instance, -O3 instead of -O2) is generally discouraged.  If you can present benchmarks that show a
+significant speedup for this particular code, this could be revisited on a case-by-case basis.  Adding to and overriding or filtering parts of
+these flags is permitted if there's a good reason to do so; the rationale for doing so must be documented in the specfile.
+
+There are certain, security related flags that are commonly allowed.  These flags may degrade performance slightly but the increased security can be worthwhile for some programs.
+
+=== PIE ===
+
+PIE adds security to executables by composing them entirely of position-independent code. Position-independent code (PIC) is machine instruction code that executes properly regardless of where in memory it resides. PIE allows Exec Shield to use address space layout randomization to prevent attackers from knowing where existing executable code is during a security attack using exploits that rely on knowing the offset of the executable code in the binary, such as return-to-libc attacks.
+
+To use this in your spec, add: 
+
+<pre>
+%define _hardened_build 1
+</pre>
+
+This adds <code>-fPIC</code> (if <code>-fPIE</code> is not already present) to the compiler flags, and adds <code>-z now</code> to the linker flags.
+
+FESCo maintains a [[Hardened_Packages|list of packages]] that <b>MUST</b> have PIE turned on.  Other packages may enable the flags at the maintainer's discretion.
+
+If your package meets the following critera you <b>should consider</b> enabling the PIE compiler flags: 
+
+* Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle. 
+
+* Your package has suid binaries, or binaries with capabilities. 
+
+* Your package runs as root. 
+
+* Your package accepts/processes untrusted input. 
+
+There are some notable disadvantages to enabling PIE that should be considered in making the decision:
+
+* Some code does not compile with PIE (or does not function properly).
+
+* You can not use prelink on PIE enabled binaries, resulting in a slower startup time.
 
 {{Anchor|Debuginfo}}
+
 == Debuginfo packages ==
 Packages should produce useful <code>-debuginfo</code> packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway.  Whenever a <code>-debuginfo</code> package is explicitly disabled, an explanation why it was done is required in the specfile.  Debuginfo packages are discussed in more detail in a separate document, [[Packaging:Debuginfo]] .
 
