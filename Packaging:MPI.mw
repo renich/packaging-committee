@@ -91,7 +91,10 @@ As these directories may be used by software using the MPI stack, the MPI runtim
 
 <b>MUST:</b> By default, <b>NO</b> files are placed in <code>/etc/ld.so.conf.d</code>. If the packager wishes to provide alternatives support, it <b>MUST</b> be placed in a subpackage along with the ld.so.conf.d file so that alternatives support does not need to be installed if not wished for.
 
-The MPI compiler package <b>MUST</b> provide an RPM macro that makes loading and unloading the support easy in spec files, e.g. by placing the following in <code>/etc/rpm/macros.openmpi</code>
+<b>MUST:</b> If the maintainer wants to provide autoloading support for the MPI environment, it <b>MUST</b> be placed in a separately installable subpackage.
+
+<b>MUST:</b> The MPI compiler package <b>MUST</b> provide an RPM macro that makes loading and unloading the support easy in spec files, e.g. by placing the following in <code>/etc/rpm/macros.openmpi</code>
+
 <pre>
 %_openmpi_load \
  . /etc/profile.d/modules.sh; \
