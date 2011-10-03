@@ -689,8 +689,13 @@ As a rule of thumb, use <code>%config(noreplace)</code> instead of plain <code>%
 
 Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contain configuration files in Fedora.
 
+=== Configuration of Package Managers ===
+
+Configuration for package managers in Fedora <b>MUST ONLY</b> reference the official Fedora repositories in their default enabled and disabled state (see the yum repo configuration in the <code>fedora-release</code> package for the canonical list). Unofficial and third-party repositories that contain only packages that it is legal for us to direct people to in Fedora (see the [[Forbidden items]] and [[Licensing:Main]] pages for an explanation of what is legal) may be shipped in <code>%{_docdir}</code>. The idea is that the system administrator would need to explicitly copy the configuration file from doc into the proper location on the filesystem if they want to enable the repository.
+
 {{Anchor|Init}}
 {{Anchor|Initscripts}}
+
 == Systemd ==
 
 As of Fedora 15, Systemd unit files are supported in Fedora. There are detailed guidelines for Systemd unit files here:
