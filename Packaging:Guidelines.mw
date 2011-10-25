@@ -1144,7 +1144,7 @@ The "alternatives" tool provides a means for parallel installation of packages w
 
 === Environment Modules ===
 
-When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see [[Packaging:Environment Modules]].
+When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see [[Packaging:EnvironmentModules]].
 
 == No External Kernel Modules ==
 {{:Packaging:KernelModules}}
