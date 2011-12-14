@@ -1,9 +1,9 @@
 = Licensing Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  <BR>
-'''Revision:''' 0.07<BR>
+'''Revision:''' 0.08<BR>
 '''Initial Draft:''' Thursday August 2, 2007<BR>
-'''Last Revised:''' Wednesday July 7, 2010<BR>
+'''Last Revised:''' Wednesday December 14, 2011<BR>
 
 
 
@@ -134,4 +134,8 @@ License: Python and (BSD with advertising and QPL)
 </pre>
 
 {{:Licensing/SoftwareTypes}}
+
+== Public Domain ==
+Works which are clearly marked as being in the Public Domain, and for which no evidence is known to contradict this statement, are treated in Fedora as being in the Public Domain, on the grounds that the intentions of the original creator are reflected by such a use, even if due to regional issues, it may not have been possible for the original creator to fully abandon all of their their copyrights on the work and place it fully into the Public Domain. If you believe that a work in Fedora which is marked as being in the Public Domain is actually available under a copyright license, please inform us of this fact with details, and we will immediately investigate the claim.
+
 [[Category:Packaging guidelines]]
