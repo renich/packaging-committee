@@ -28,7 +28,7 @@ Keep in mind that some of these macros may evaluate differently on older Fedora 
 }}
 
 === Other macros and variables for paths ===
-These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The <code>%{_buildroot}</code> macro or the <code>$RPM_BUILD_ROOT</code> variable is the directory that should be assumed to be the root file system when installing files. Is is used as the value for the <code>DESTDIR</code> variable.
+These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The <code>%{buildroot}</code> macro or the <code>$RPM_BUILD_ROOT</code> variable is the directory that should be assumed to be the root file system when installing files. Is is used as the value for the <code>DESTDIR</code> variable.
 <pre>
 %{_var}               /var
 %{_tmppath}           %{_var}/tmp
