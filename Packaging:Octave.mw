@@ -151,7 +151,7 @@ URL:            http://octave.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
-BuildRequires:  octave
+BuildRequires:  octave-devel
 
 Requires:       octave
 Requires(post): octave
