@@ -1232,6 +1232,8 @@ It is important to note that a Fedora package, once installed and configured by 
 == Bundling of multiple projects ==
 Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
 
+However, when this is unavoidable, packagers must apply for a Bundling Exception with the Fedora Packaging Committee. For more information on Bundling and applying for a Bundling Exception, please read [[Packaging:No_Bundled_Libraries]].
+
 {{Anchor|AvoidFontBundling}}
 === Avoid bundling of fonts in other packages ===
 Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging:FontsPolicy|1]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
