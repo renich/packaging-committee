@@ -11,140 +11,78 @@ The guidelines in the following sections make extensive use of the macros define
 
 There are two distinct cases where consideration of these guidelines is required:
 
-# This case refers to the situation where a package's principal purpose is to provide extra functionality for (X)Emacs, and the package serves no purpose without the presence of (X)Emacs. An example of this case is the VM mail reader, as packaged in emacs-vm.
-# This case refers to the situation where a package's principal functionality does not require (X)Emacs, but the package also includes some auxiliary Elisp files to provide support for the package in (X)Emacs.
+# This case refers to the situation where a package's principal purpose is to provide extra functionality for (X)Emacs, and the package serves no purpose without the presence of (X)Emacs. An example of this case is the VM mail reader, as packaged in emacs-vm. Below we refer to this as '''Case I'''.
+# This case refers to the situation where a package's principal functionality does not require (X)Emacs, but the package also includes some auxiliary Elisp files to provide support for the package in (X)Emacs. Below we refer to this as '''Case II'''.
 
-Each of these cases is handled differently, and below you will find a section outlining the Guidelines for each case.
+== Package naming and sub-package organization ==
+=== Case I ===
+# Where an add-on package foo is for both GNU Emacs and XEmacs, the main package should be called emacs-common-foo. This main package should contain files common to both GNU Emacs and XEmacs such as documentation etc. Files specific to each of GNU Emacs and XEmacs should be placed in sub-packages called emacs-foo and xemacs-foo.
+# Where a package is primarily an add-on for one flavour of (X)Emacs, the main package should be called emacs-foo or xemacs-foo.
 
-== Case I: Package only provides functionality for (X)Emacs ==
+=== Case II ===
+Where a package's principal functionality does not require (X)Emacs, but the package also includes some auxiliary Elisp files to provide support for the package in (X)Emacs, these should be included in the main package which will need to Require the emacs-filesystem and/or xemacs-filesystem packages. More detail below.
 
-=== Package naming and sub-package organization ===
-1. Where an add-on package foo is for both GNU Emacs and XEmacs, the main package should be called emacs-common-foo. This main package should contain files common to both GNU Emacs and XEmacs such as documentation etc. Files specific to each of GNU Emacs and XEmacs should be placed in sub-packages as detailed in points 3 and 4 below.
+== Package contents  ==
+{{admon/tip|Why package the source elisp?|The source elisp files are useful for getting help on variables for the (X)Emacs mode, and also for providing debugging information in the event of an error}}
 
-2. Where a package is specific only to one flavour of (X)Emacs, the main package should be called emacs-foo or xemacs-foo. In both cases, elisp source should be packaged in separate sub-packages as detailed below.
+=== Case I ===
+# Files specific to GNU Emacs should be placed in a sub-package called emacs-foo. This should contain the elisp source, compiled elisp and any other files needed to use the package or sub-package with GNU Emacs. 
+# Files specific to XEmacs should be placed in a sub-package called xemacs-foo. This should contain the elisp source, compiled elisp and any other files needed to use the add-on package or sub-package with XEmacs.
 
-3. Files specific to GNU Emacs should be placed in two sub-packages:
-* emacs-foo: this sub-package should contain compiled elisp and other files needed to use the add-on package with GNU Emacs only. It should not contain any source elisp files which are not required to run the package.
-* emacs-foo-el: this sub-package contains the source elisp files used to build the add-on package for GNU Emacs. Files in this package should not be required to use the add-on package.
+{{admon/warning|Updating older packages to comply with this Case I guideline|Before Fedora 16 the guidelines stated that the (X)Emacs elisp source files were to be split out into separate sub-packages (emacs-foo-el and xemacs-foo-el). If you're updating a package to bring those elisp source files files back into the (x)emacs-foo package, you will need to add appropriate Obsoletes: and Provides: directives to the (x)emacs-foo. For example, if up until version 12.6-1 of package emacs-foo, there was a subpackage called emacs-foo-el, you will now need to add <code>Obsoletes: emacs-foo-el <nowiki><=</nowiki> 12.6-1</code> and <code>Provides: emacs-foo-el <nowiki><=</nowiki> 12.6-1</code> to package emacs-foo for packages 12.6-2 and later.}}
 
-4. Files specific to XEmacs should be placed in two sub-packages:
-* xemacs-foo: this sub-package should contain compiled elisp and other files needed to use the add-on package with XEmacs only. It should not contain any source elisp files which are not required to run the package.
-* xemacs-foo-el: this sub-package contains the source elisp files used to build the add-on package for XEmacs. Files in this package should not be required to use the add-on package.
+=== Case II ===
+The compiled elisp source and the elisp source files should be packaged as part of the main package, and not split out into separate packages.
 
-=== File locations ===
-1. File locations for GNU Emacs add-on packages:
-* All elisp and related files for the package should be installed in the directory %{_emacs_sitelispdir}/foo.
-* If the package requires a startup file this should be called foo-init.el and be placed in %{_emacs_sitestartdir}.
+{{admon/warning|Updating older packages to comply with this Case II guideline|Before Fedora 16 the guidelines stated that the (X)Emacs files were to be split out into separate sub-packages. If you're updating a package and bringing those (X)Emacs files back into the main package, you will need to add appropriate Obsoletes: and Provides: directives to the main package. For example, if up until version 12.6-1 of package foo, there was a subpackage called emacs-foo, you will now need to add <code>Obsoletes: emacs-foo <nowiki><=</nowiki> 12.6-1</code> and <code>Provides: emacs-foo <nowiki><=</nowiki> 12.6-1</code> to package foo for packages 12.6-2 and later.}}
 
-2. File locations for XEmacs add-on packages:
-* All elisp files for package should be installed in the directory %{_xemacs_sitelispdir}/foo (%{_xemacs_sitelispdir} translates to /usr/share/xemacs/site-packages/lisp/)
-* All other files for the add-on package should be installed under the relevant sub-directories  in %{_xemacs_sitepkgdir} eg. %{_xemacs_sitepkgdir}/etc/foo (%{_xemacs_sitepkgdir} translates to /usr/share/xemacs/site-packages).
-* If the package requires a startup file this should be called foo-init.el and be placed in %{_xemacs_sitestartdir}.
+== File locations ==
+# File locations for GNU Emacs add-on (sub-)packages:
+#* All elisp and related files for the package should be installed in the directory <code>%{_emacs_sitelispdir}/foo</code>.
+#* If the package requires a startup file this should be called foo-init.el and be placed in <code>%{_emacs_sitestartdir}</code>.
+# File locations for XEmacs add-on (sub-)packages:
+#* All elisp files for package should be installed in the directory <code>%{_xemacs_sitelispdir}/foo</code> (<code>%{_xemacs_sitelispdir}</code> translates to <code>/usr/share/xemacs/site-packages/lisp/</code>)
+#* All other files for the add-on package should be installed under the relevant sub-directories  in <code>%{_xemacs_sitepkgdir}</code> eg. <code>%{_xemacs_sitepkgdir}/etc/foo</code> (<code>%{_xemacs_sitepkgdir}</code> translates to <code>/usr/share/xemacs/site-packages</code>).
+#* If the package requires a startup file this should be called <code>foo-init.el</code> and be placed in <code>%{_xemacs_sitestartdir}</code>.
 
-=== Directory ownership ===
-1. Directory ownerships for GNU Emacs add-on packages:
-* %{_emacs_sitelispdir}/foo should be owned by the package emacs-foo.
+== Package Requires ==
+=== Case I ===
+# Package Requires for GNU Emacs add-on (sub-)packages
+#* Where relevant emacs-foo must have <code>Requires: emacs-common-foo = %{version}-%{release}</code>
+#* emacs-foo must have <code>Requires: emacs(bin) >= %{_emacs_version}</code>
+# Package Requires for XEmacs add-on (sub-)packages
+#* Where relevant xemacs-foo must have <code>Requires: emacs-common-foo = %{version}-%{release}</code>
+#* xemacs-foo must have <code>Requires: xemacs(bin) >= %{_xemacs_version}</code>
 
-2. Directory ownerships for XEmacs add-on packages: 
-* %{_xemacs_sitelispdir}/foo should be owned by xemacs-foo.
-* Any %{_xemacs_sitepkgdir}/*/foo directories should be owned by xemacs-foo.
+=== Case II ===
+# If the package has auxillary files for use with GNU Emacs, the package must have <code>Requires: emacs-filesystem >= %{_emacs_version}</code>
+# If the package has auxillary files for use with XEmacs, the package must have <code>Requires: xemacs-filesystem >= %{_xemacs_version}</code>
 
-=== Package Requires ===
-1. Package Requires for GNU Emacs add-on packages
-* emacs-foo-el must have Requires: emacs-foo = %{version}-%{release}.
-* Where relevant emacs-foo must have Requires: emacs-common-foo = %{version}-%{release}
-* emacs-foo must have Requires: emacs(bin) >= %{_emacs_version}
+== Package BuildRequires ==
+# Package BuildRequires for GNU Emacs add-on packages:
+#* In general it should suffice to have <code>BuildRequires: emacs</code>
+# Package BuildRequires for XEmacs add-on packages:
+#* In general it should suffice to have <code>BuildRequires: xemacs</code>
+#* It may be necessary to also add <code>BuildRequires: xemacs-devel</code> in rare circumstances
 
-2. Package Requires for XEmacs add-on packages
-* xemacs-foo-el must have Requires: xemacs-foo = %{version}-%{release}.
-* Where relevant xemacs-foo must have Requires: emacs-common-foo = %{version}-%{release}
-* xemacs-foo must have Requires: xemacs(bin) >= %{_xemacs_version}
-
-=== Package BuildRequires ===
-1. Package BuildRequires for GNU Emacs add-on packages:
-* In general it should suffice to have BuildRequires: emacs
-
-2. Package BuildRequires for XEmacs add-on packages:
-* In general it should suffice to have BuildRequires: xemacs
-* It may be necessary to also add BuildRequires: xemacs-devel in rare circumstances
-
-=== Manual byte compilation ===
+== Manual byte compilation ==
 Usually package Elisp compilation is handled via a make file shipped with the package, but on some occasions it may be necessary to add commands to the %build section of the spec file to byte compile files. The following macros are provided to help with this:
 
-* For GNU Emacs byte compilation, use %{_emacs_bytecompile} file.el
-* For XEmacs byte compilation, use %{_xemacs_bytecompile} file.el
+* For GNU Emacs byte compilation, use <code>%{_emacs_bytecompile} file.el</code>
+* For XEmacs byte compilation, use <code>%{_xemacs_bytecompile} file.el</code>
 
 It is a requirement that all Elisp files are byte compiled and packaged, unless there is a good reason not to, in which case this should be documented with a comment in the spec file.  If you are packaging for both GNU Emacs and XEmacs, be sure to byte compile for both.
 
-=== Use of BuildArch: noarch ===
-If an add-on package requires only byte compilation of elisp then BuildArch: noarch should be used.
+== Use of BuildArch: noarch ==
+If an add-on package requires only byte compilation of elisp then <code>BuildArch: noarch</code> should be used. This is highly unlikely to ever apply to Case II.
 
-== Case II: Package also provides auxiliary (X)Emacs files ==
+== Example spec file templates ==
+=== Template for a package for both GNU Emacs and XEmacs (Case I) ===
+This spec-file template for the add-on package "foo" creates 3 packages:
 
-=== Package naming and sub-package organization ===
-For Case II the compiled Elisp and Elisp source reside in the main package i.e. it is not necessary to create sub-packages for the Elisp files. The package should contain both the byte compiled Elisp and the Elisp source files.
-
-=== File locations ===
-1. Location of files relating to GNU Emacs:
-* All elisp and related files for the package should be installed in the directory %{_emacs_sitelispdir}/foo.
-* If the package requires a startup file this should be called foo-init.el and be placed in %{_emacs_sitestartdir}.
-
-2. Location of files relating to XEmacs:
-* All elisp files for package should be installed in the directory %{_xemacs_sitelispdir}/foo (%{_xemacs_sitelispdir} translates to /usr/share/xemacs/site-packages/lisp/)
-* All other files for the add-on package should be installed under the relevant sub-directories  in %{_xemacs_sitepkgdir} eg. %{_xemacs_sitepkgdir}/etc/foo (%{_xemacs_sitepkgdir} translates to /usr/share/xemacs/site-packages).
-* If the package requires a startup file this should be called foo-init.el and be placed in %{_xemacs_sitestartdir}.
-
-=== Directory ownership ===
-1. If the package installs files in %{_emacs_sitelispdir}/foo, then it should own that directory
-
-2. If the package installs files in %{_xemacs_sitelispdir}/foo, then it should own that directory
-
-=== Package Requires ===
-1. If the package provides files for use with GNU Emacs, it must:
-* have Requires: emacs-filesystem >= %{_emacs_version}
-* NOT have Requires: emacs(bin) >= %{_emacs_version}
-
-2. If the package provides files for use with XEmacs, it must:
-* have Requires: xemacs-filesystem >= %{_xemacs_version}
-* NOT have Requires: xemacs(bin) >= %{_xemacs_version}
-
-=== Package BuildRequires ===
-1. Package BuildRequires for GNU Emacs add-on packages:
-* In general it should suffice to have BuildRequires: emacs
-
-2. Package BuildRequires for XEmacs add-on packages:
-* In general it should suffice to have BuildRequires: xemacs
-* It may be necessary to also add BuildRequires: xemacs-devel in rare circumstances
-
-=== Manual byte compilation ===
-Elisp files (other than the startup file) must be byte compiled during the %build section of the spec file.
-
-Often, package Elisp compilation is handled via a make file shipped with the package, but on some occasions it may be necessary to add commands to the %build section of the spec file to byte compile files. The following macros are provided to help with this:
-
-# For GNU Emacs byte compilation, use %{_emacs_bytecompile} file.el
-# For XEmacs byte compilation, use %{_xemacs_bytecompile} file.el
-
-It is a requirement that all packaged Elisp files are byte compiled, unless there is a good reason not to, in which case this should be documented with a comment in the spec file.  If you are packaging for both GNU Emacs and XEmacs, be sure to byte compile for both.
-
-=== Use of BuildArch: noarch ===
-If an add-on package requires only byte compilation of elisp then BuildArch: noarch should be used.
-
-== Spec file templates for (X)Emacs Case I add-on packages ==
-
-=== Template for a package for both GNU Emacs and XEmacs ===
-This spec-file template for the add-on package "foo" creates 5 packages:
-
-1. emacs-common-foo is the main package. This should contain files which are common to both the emacs-foo and xemacs-foo subpackages below. Examples of what this file would contain are the package documentation, the COPYING file, the CHANGELOG file etc.
-
-2. emacs-foo. This sub-package Requires emacs-common-foo and contains the files needed to run foo with Emacs only. This package owns the director /usr/share/emacs/site-lisp/foo.
-
-3. emacs-foo-el. This sub-package contains the elisp source files corresponding to the compiled elisp files in package emacs-foo. This sub-package Requires: emacs-foo, as the directory in which the elisp source files are installed to is owned by emacs-foo.
-
-4. xemacs-foo. This sub-package Requires emacs-common-foo and contains the files needed to run foo with Emacs only. This package owns the director /usr/share/emacs/site-packages/lisp/foo.
-
-5. xemacs-foo-el. This sub-package contains the elisp source files corresponding to the compiled elisp files in package xemacs-foo. This sub-package Requires: xemacs-foo, as the directory in which the elisp source files are installed to is owned by xemacs-foo.
-
-For the Requires mentioned in 1-5 above, the exact %{version}-%{release} should be matched.
+# emacs-common-foo is the main package. This should contain files which are common to both the emacs-foo and xemacs-foo subpackages below. Examples of what this file would contain are the package documentation, the COPYING file, the CHANGELOG file etc.
+# emacs-foo. This sub-package Requires emacs-common-foo and contains the files needed to run foo with Emacs only. This package contains both the compiled and source elisp files.
+# xemacs-foo. This sub-package Requires emacs-common-foo and contains the files needed to run foo with Emacs only. This package contains both the compiled and source elisp files.
 
 For convenience, there are two macros at the top of the file which you should customise to your package. You do not have to use the macros placed at the top of the file, but they help readability and make writing a spec file for a new package much quicker.
 
@@ -184,17 +122,6 @@ This package contains the byte compiled elisp packages to run %{pkgname} with GN
 Emacs.
 
 
-%package -n emacs-%{pkg}-el
-Summary:	Elisp source files for %{pkgname} under GNU Emacs
-Group:
-Requires:	emacs-%{pkg} = %{version}-%{release}
-
-%description -n emacs-%{pkg}-el
-This package contains the elisp source files for %{pkgname} under GNU Emacs. You
-do not need to install this package to run %{pkgname}. Install the emacs-%{pkg}
-package to use %{pkgname} with GNU Emacs.
-
-
 %package -n xemacs-%{pkg}
 Summary:	Compiled elisp files to run %{pkgname} under XEmacs
 Group:
@@ -204,17 +131,6 @@ Requires:       emacs-common-%{pkg} = %{version}-%{release}
 %description -n xemacs-%{pkg}
 This package contains the byte compiled elisp packages to use %{pkgname} with
 XEmacs.
-
-
-%package -n xemacs-%{pkg}-el
-Summary:	Elisp source files for %{pkgname} under XEmacs
-Group:
-Requires:	xemacs-%{pkg} = %{version}-%{release}
-
-%description -n xemacs-%{pkg}-el
-This package contains the elisp source files for %{pkgname} under XEmacs. You do
-not need to install this package to run %{pkgname}. Install the xemacs-%{pkg}
-package to use %{pkgname} with XEmacs.
 
 
 %prep
@@ -237,30 +153,21 @@ package to use %{pkgname} with XEmacs.
 
 
 %files -n emacs-%{pkg}
-%{_emacs_sitelispdir}/%{pkg}/*.elc
+%{_emacs_sitelispdir}/%{pkg}
 %{_emacs_sitestartdir/*.el
-%dir %{_emacs_sitelispdir}/%{pkg}
-
-
-%files -n emacs-%{pkg}-el
-%{_emacs_sitelispdir}/%{pkg}/*.el
 
 
 %files -n xemacs-%{pkg}
-%{_xemacs_sitelispdir}/%{pkg}/*.elc
+%{_xemacs_sitelispdir}/%{pkg}
 %{_xemacs_sitestartdir}/*.el
-%dir %{_xemacs_sitelispdir}/%{pkg}
 
-
-%files -n xemacs-%{pkg}-el
-%{_xemacs_sitelispdir}/%{pkg}/*.el
 
 
 %changelog
 </pre>
 
-=== Template for a add-on package for GNU Emacs only ===
-This is a template for a package for GNU Emacs only. The main package is called emacs-foo and contains all files needed to run package foo with GNU Emacs. There is a subpackage called emacs-foo-el which installs the elisp source files. emacs-foo owns the directory into which it is installed (/usr/share/emacs/site-lisp/foo), and so emacs-foo-el Requires emacs-foo with the matching version and release tag.
+=== Template for a add-on package for GNU Emacs only (Case I) ===
+This is a template for a package for GNU Emacs only. The main package is called emacs-foo and contains all files needed to run package foo with GNU Emacs. This includes both compiled and source elisp files.
 
 <pre>
 %global pkg foo
@@ -283,15 +190,6 @@ Requires:       emacs(bin) >= %{_emacs_version}
 %description
 %{pkgname} is an add-on package for GNU Emacs. It does wonderful things...
 
-%package -n %{name}-el
-Summary:        Elisp source files for %{pkgname} under GNU Emacs
-Group:
-Requires:       %{name} = %{version}-%{release}
-
-%description -n %{name}-el
-This package contains the elisp source files for %{pkgname} under GNU Emacs. You
-do not need to install this package to run %{pkgname}. Install the %{name}
-package to use %{pkgname} with GNU Emacs.
 
 %prep
 %setup -q -n %{pkg}-%{version}
@@ -310,12 +208,59 @@ package to use %{pkgname} with GNU Emacs.
 
 %files
 %doc
-%{_emacs_sitelispdir}/%{pkg}/*.elc
+%{_emacs_sitelispdir}/%{pkg}
 %{_emacs_sitestartdir}/*.el
-%dir %{_emacs_sitelispdir}/%{pkg}
 
-%files -n %{name}-el
-%{_emacs_sitelispdir}/%{pkg}/*.el
+
+%changelog
+</pre>
+
+=== Template for a package which contains auxilliary GNU Emacs and XEmacs files (Case II) ===
+This is a skeleton of a package which also includes support files for both GNU Emacs and XEmacs
+<pre>
+Name:           foo
+Version:
+Release:        1%{?dist}
+Summary:
+
+Group:
+License:
+URL:
+Source0:
+
+BuildRequires:  emacs
+Requires:       emacs-filesystem >= %{_emacs_version}
+
+BuildRequires:  xemacs
+Requires:       xemacs-filesystem >= %{_xemacs_version}
+
+
+%description
+Foo is a package wghich contains auxilliary Emacs and XEmacs support files
+
+
+%prep
+%setup -q 
+
+%build
+
+
+%install
+
+
+%post
+
+
+%preun
+
+
+%files
+%doc
+%{_emacs_sitelispdir}/foo
+%{_emacs_sitestartdir}/*.el
+
+%{_xemacs_sitelispdir}/foo
+%{_xemacs_sitestartdir}/*.el
 
 %changelog
 </pre>
@@ -351,13 +296,7 @@ Other files for the add-on which are not elisp files should be placed in package
 Usually an add-on package will require a startup file, and this should be called foo-init.el and be placed in %{_xemacs_sitestartdir} which evaluates to /usr/share/xemacs/site-packages/lisp/site-start.d/.
 
 === Packaging of source elisp files ===
-Typically, an Emacs add-on package will be compiled from source elisp files. The resulting compiled elisp files will then be included in the relevant emacs-foo and xemacs-foo packages. However, these packages SHOULD NOT contain uncompiled elisp source files which are not required for the program to run. Rather, following the precedent set by GNU Emacs packaging, the elisp source files should be placed in their own sub-packages, named emacs-foo-el and xemacs-foo-el.
-
-The (x)emacs-foo-el packages are similar in many ways to the -devel subpackages for system libraries. It is often the case that byte compiling the elisp source for one add-on will require the presence of the elisp source for another add-on package at build time for example.
-
-Note however, that having the Elisp source files available may be very useful to the user. For example when debugging a problem with an (X)Emacs package, the Elisp debugger can look up the relevant code or symbol definition in the source lisp file if present.
-
-Presently, for Case II, we do not consider it necessary to split off the Elisp source files into their own sub-package. While this is inconsistent with Case I, the disk space cost is minimal. In the future we may no longer require splitting out the source Elisp files in Case I.
+Typically, an Emacs add-on package will be compiled from source elisp files. The resulting compiled elisp files will then be included in the relevant emacs-foo and xemacs-foo packages. It is important to also include the source elisp files for several reasons. For example when debugging a problem with an (X)Emacs package, the Elisp debugger can look up the relevant code or symbol definition in the source lisp file if present. Also, it's sometimes helpful to jump to a variable description string from the Emacs help system.
 
 === BuildArch for (X)Emacs add-on packages ===
 You should set BuildArch: noarch for add-on packages which only compile elisp files during building.
