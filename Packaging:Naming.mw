@@ -175,52 +175,100 @@ Release Tag for Pre-Release Packages:
 Where <code>%{X}</code> is the release number increment, and <code>%{alphatag}</code> is the string that came from the version.
 In this case, the period '.' should be used as the delimiter between the release number increment, and the non-numeric version string. No other extra characters should appear in the Release field. This is to prevent Release values such as "3jpp_2fc.42-spotwashere".
 
-Example (pre-release):
-<pre>
-mozilla-1.4a.tar.gz (this is a pre-release, version 1.4a of mozilla)
-mozilla-1.4.tar.gz (this is what the 1.4 release will actually look like)
-mozilla-1.4-0.1.a  (so, this is the acceptable Fedora %{name}-%{version}-%{release})
-mozilla-1.4-1 (and this is what the 1.4 release Fedora %{name}-%{version}-%{release} should be)
-</pre>
 
-Example (pre-release):
-<pre>
-alsa-lib-0.9.2beta1.tar.gz (this is a beta release of alsa-lib, version 0.9.2beta1)
-alsa-lib-0.9.2-0.1.beta1 (this is the correct Fedora %{name}-%{version}-%{release})
-alsa-lib-0.9.2-0.2.beta1 (this is an incremented Fedora %{name}-%{version}-%{release}. Note that the first 0 is not incremented.)
-</pre>
+{{Anchor|PreReleaseExampleMozilla}}
+{|
+|+ '''Example (mozilla pre-release)'''
+|-
+! Source Archive !! Description
+|-
+|style=white-space:nowrap| <code>mozilla-1.4a.tar.gz</code> || (this is a pre-release, version 1.4a of mozilla)
+|-
+| <code>mozilla-1.4.tar.gz</code> || (this is what the 1.4 release will actually look like)
+|-
+! Release Tag !! Explanation
+|-
+| <code>mozilla-1.4-0.1.a</code> || (so, this is the acceptable Fedora <code>%{name}-%{version}-%{release}</code>)
+|-
+| <code>mozilla-1.4-1</code> || (and this is what the 1.4 release Fedora <code>%{name}-%{version}-%{release}</code> should be)
+|}
 
-Example (pre-release svn checkout):
-<pre>
-kismet-0-0.1.20040110svn (this is a pre-release, svn checkout of kismet)
-kismet-0-0.2.20040110svn (this is a bugfix to the previous package)
-kismet-0-0.3.20040204svn (this is a new svn checkout, note the increment of %{X})
-kismet-1.0-1 (this is the formal release of kismet 1.0)
-</pre>
 
-Upgrade Path Example (mozilla):
-<pre>
-mozilla-1.4-0.1.a (add a new patch on top of 1.4a)
-mozilla-1.4-0.2.a (add another new patch on top of 1.4a)
-mozilla-1.4-0.3.a (upgrade to 1.4b)
-mozilla-1.4-0.4.b (add a new patch on top of 1.4b)
-mozilla-1.4-0.5.b (move to 1.4 "final" version, and to a normal version)
-mozilla-1.4-1 (add a new patch on top of 1.4 "final")
-mozilla-1.4-2
-</pre>
+{{Anchor|PreReleaseExampleAlsaLib}}
+{|
+|+ '''Example (alsa-lib pre-release)'''
+|-
+! Source Archive !! Description
+|-
+|style=white-space:nowrap| <code>alsa-lib-0.9.2beta1.tar.gz</code> || (this is a beta release of alsa-lib, version 0.9.2beta1)
+|-
+! Release Tag !! Explanation
+|-
+| <code>alsa-lib-0.9.2-0.1.beta1</code> || (this is the correct Fedora <code>%{name}-%{version}-%{release}</code>)
+|-
+| <code>alsa-lib-0.9.2-0.2.beta1</code> || (this is an incremented Fedora <code>%{name}-%{version}-%{release}</code>. Note that the first 0 is not incremented.)
+|}
 
-Upgrade Path Example (alsa-lib):
-<pre>
-alsa-lib-0.9.2-0.1.beta1 (add a new patch on top of 0.9.2beta1)
-alsa-lib-0.9.2-0.2.beta1 (upgrade to 0.9.2beta2)
-alsa-lib-0.9.2-0.3.beta2 (upgrade to 0.9.2beta3)
-alsa-lib-0.9.2-0.4.beta3 (add a new patch on top of 0.9.2beta3)
-alsa-lib-0.9.2-0.5.beta3 (upgrade to 0.9.2rc1)
-alsa-lib-0.9.2-0.6.rc1 (upgrade to 0.9.2rc2)
-alsa-lib-0.9.2-0.7.rc2 (upgrade to 0.9.2 "final", version becomes normal)
-alsa-lib-0.9.2-1 (add a new patch on top of 0.9.2 "final")
-alsa-lib-0.9.2-2
-</pre>
+
+{|
+|+ '''Example (kismet pre-release svn checkout)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>kismet-0-0.1.20040110svn</code> || (this is a pre-release, svn checkout of kismet)
+|-
+| <code>kismet-0-0.2.20040110svn</code> || (this is a bugfix to the previous package)
+|-
+| <code>kismet-0-0.3.20040204svn</code> || (this is a new svn checkout, note the increment of <code>%{X}</code>)
+|-
+| <code>kismet-1.0-1</code> || (this is the formal release of kismet 1.0)
+|}
+
+
+{|
+|+ '''Upgrade Path Example (mozilla)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>mozilla-1.4-0.1.a</code> || (this is the Fedora package for 1.4a, as [[#PreReleaseExampleMozilla|above]])
+|-
+| <code>mozilla-1.4-0.2.a</code> || (this is the first patch on top of 1.4a)
+|-
+| <code>mozilla-1.4-0.3.a</code> || (this is another new patch on top of 1.4a)
+|-
+| <code>mozilla-1.4-0.4.b</code> || (this is the first build after upgrade to 1.4b)
+|-
+| <code>mozilla-1.4-0.5.b</code> || (this is a new patch on top of 1.4b)
+|-
+| <code>mozilla-1.4-1</code> || (this is after moving to 1.4 "final", and to a normal version)
+|-
+| <code>mozilla-1.4-2</code> || (this is a new patch on top of 1.4 "final")
+|}
+
+
+{|
+|+ '''Upgrade Path Example (alsa-lib)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>alsa-lib-0.9.2-0.1.beta1</code> || (this is the Fedora package for 0.9.2beta1, as [[#PreReleaseExampleAlsaLib|above]])
+|-
+| <code>alsa-lib-0.9.2-0.2.beta1</code> || (this is a new patch on top of 0.9.2beta1)
+|-
+| <code>alsa-lib-0.9.2-0.3.beta2</code> || (this is after upgrading to 0.9.2beta2)
+|-
+| <code>alsa-lib-0.9.2-0.4.beta3</code> || (this is after upgrading to 0.9.2beta3)
+|-
+| <code>alsa-lib-0.9.2-0.5.beta3</code> || (this is a new patch on top of 0.9.2beta3)
+|-
+| <code>alsa-lib-0.9.2-0.6.rc1</code> || (this is after upgrading to 0.9.2rc1)
+|-
+| <code>alsa-lib-0.9.2-0.7.rc2</code> || (this is after upgrading to 0.9.2rc2)
+|-
+| <code>alsa-lib-0.9.2-1</code> || (this is after upgrading to 0.9.2 "final", version becomes normal)
+|-
+| <code>alsa-lib-0.9.2-2</code> || (this is a new patch on top of 0.9.2 "final")
+|}
 
 {{Anchor|PostReleasePackages}}
 
