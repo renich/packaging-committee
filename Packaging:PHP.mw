@@ -111,6 +111,36 @@ Provides:     php-pecl(foo) = %{version}
 PHP addons which are neither PEAR nor PECL should require what makes sense (either a base PHP version or a php-api, php(zend-abi) as necessary).
 
 == Macros and scriptlets ==
+=== PHP ZTS extension ===
+
+When the Apache HTTPD is run in worker mode (instead of prefork mode), the ZTS (Zend Thread Safe) version of PHP is used.
+
+If an extension maintainer wants to provide a ZTS version of this extension, the maintainer must ensure that:
+* the extension is thread safe
+* the libraries used by the extension are thread safe
+
+The php-devel package in fedora >= 17 (5.4.0) provides the necessary files to build ZTS modules and provides several new helper macros:
+
+For standard (NTS) extensions
+<pre>
+%{__php}          %{_bindir}/php
+%{php_extdir}     %{_libdir}/php/modules
+%{php_inidir}     %{_sysconfdir}/php.d
+%{php_incldir     %{_includedir}/php
+</pre>
+
+For ZTS extensions
+<pre>
+%{__ztsphp}       %{_bindir}/zts-php
+%{php_ztsextdir}  %{_libdir}/php-zts/modules
+%{php_ztsinidir}  %{_sysconfdir}/php-zts.d
+%{php_ztsincldir  %{_includedir}/php-zts/php
+</pre>
+
+php-devel provides the executables needed during the build of a ZTS extension, which are:
+* zts-phpize
+* zts-php-config
+* zts-php (which is only useful to run the test suite during build)
 
 === Packages for CHANNEL (repository) configuration  ===
 
