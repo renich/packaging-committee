@@ -60,11 +60,11 @@ The scriptlets in %pre and %post are respectively run before and after a package
 # %triggerpostun of other packages (if they're setu off by uninstalling the old package)
 # %posttrans of new package
 
-== Writing scriptlets ==
+= Writing scriptlets =
 
 Some tips for writing good scriptlets
 
-=== Saving state between scriptlets ===
+== Saving state between scriptlets ==
 
 Sometimes a scriptlet needs to save some state from an earlier running scriptlet in order to use it at a later running scriptlet.  This is especially common when trying to optimize the scriptlets.  Examples:
 
@@ -75,7 +75,7 @@ To address these issues scriptlets that run earlier need to write out informatio
 
 {{admon/note||We're asking that the <code>%{_localstatedir}/lib/rpm-state/</code> directory be owned by either the rpm or filesystem packages in Fedora.  Until that happens, a package that is providing this functionality needs to own <code>%{_localstatedir}/lib/rpm-state/</code> as well as their subdirectory of it.}}
 
-=== Macros ===
+== Macros ==
 Complex scriptlets may be placed in rpm macros.  This has two benefits:
 
 # The standard package authors only have to remember the macros, not the complex stuff that it does
