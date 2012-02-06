@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging:ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 1.01<BR>
+'''Revision:''' 1.02<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Friday Feb 4, 2011<BR>
+'''Last Revised:''' Monday Feb 6, 2012<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -1332,6 +1332,9 @@ Examples of packages that should explicitly provide only arch-specific Provides:
 If there is no standard naming for a package or other long term naming compatibility requirements involved with the rename, the Provides should be assumed to be deprecated and short lived and removed in the distro release after the next one (ie. if introduced in FC-X, keep in all subsequent package revisions for distros FC-X and FC-(X+1), drop in FC-(X+2)), and the distro version where it is planned to be dropped documented in a comment in the specfile.  Maintainers of affected packages should be notified and encouraged to switch to use the new name.  Forward compatibility Provides: in older distro branches can be considered in order to make it possible for package maintainers to keep same simple specfiles between branches but still switch to the newer name.
 
 For packages that are not usually pulled in by using the package name as the dependency such as library only packages (which are pulled in through library soname depenencies), there's usually no need to add the Provides.  Note however that the -devel subpackages of lib packages are pulled in as build dependencies using the package name, so adding the Provides is often appropriate there.
+
+== Networking Support ==
+If an application contains native and stable support for both IPv4 and IPv6, and support for IPv6 does not negatively affect IPv4 then both must be enabled in the Fedora package.
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
