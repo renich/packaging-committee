@@ -5,9 +5,9 @@
 
 
 == Glossary ==
-* '''Plugin<sub>1</sub>''': A functional unit of Eclipse functionality.  Post-Eclipse 3.0, the term "plugin" can almost always be interchanged with the term "bundle" which itself is shorthand for "OSGi bundle".
-* '''Plugin<sub>2</sub>''': The colloquial name given to a set of functional Eclipse plugins ex. "CDT".  More common usage among non-Eclipse developers than the above definition.
-* '''Feature''': A collection of plugin<sub>1</sub>s.
+* '''Bundle''': An [http://en.wikipedia.org/wiki/OSGi#Bundles "OSGi bundle"].
+* '''Plugin''': A functional unit of Eclipse functionality.  Post-Eclipse 3.0, the term "plugin" can almost always be interchanged with the term "bundle". Colloquially, among non-Eclipse developers, the term is used to refer to a set of functional Eclipse plugins ex. "CDT".
+* '''Feature''': A collection of plugins.
 * '''Fragment''': A bundle with native elements ex. <code>org.eclipse.core.filesystem.linux.${arch}</code>
 
 == Introduction ==
@@ -36,7 +36,7 @@ Remember that Eclipse plugin packages, like all Fedora software packages, must b
 Eclipse plugins '''SHOULD''' be built with the Eclipse Plugin Development Environment (PDE; PDE Build specifically) because these builds are generally easier to maintain.  <code>ant</code> builds are acceptable, but are generally more difficult to maintain.  Following what upstream does is the best practice.
 
 === pdebuild ===
-As of Fedora 9, there is a script that makes invoking PDE Build easy:  <code>/usr/lib{,64}/eclipse/buildscripts/pdebuild</code> (in Fedora 9 the script is located at <code>/usr/share/eclipse/buildscripts/pdebuild</code>):
+There is a script that makes invoking PDE Build easy:  <code>/usr/lib{,64}/eclipse/buildscripts/pdebuild</code>:
 
 <pre>
 usage: /usr/lib{,64}/eclipse/buildscripts/pdebuild [<options>] 
@@ -55,57 +55,89 @@ Optional arguments:
 -o      Orbit dependencies
 </pre>
 
-{{Template:Warning}} Note:  PDE Build must be called explicitly in Fedora 8 and earlier (including EPEL 5).  The following snippet may be used to replace the <code>pdebuild</code> call in the template:
-
-<pre>
-/bin/sh -x %{eclipse_base}/buildscripts/copy-platform SDK %{eclipse_base} <other dependencies ex. cdt>
-mkdir home
-SDK=$(cd SDK > /dev/null && pwd)
-
-homedir=$(cd home > /dev/null && pwd)
-
-java -cp $SDK/startup.jar                              \
--Dosgi.sharedConfiguration.area=%{_libdir}/eclipse/configuration  \
-org.eclipse.core.launcher.Main                    \
--application org.eclipse.ant.core.antRunner       \
--Dtype=feature                                    \
--Did=org.eclipse.plugin_feature                   \
--DbaseLocation=$SDK                               \
--DsourceDirectory=$(pwd)                          \
--DbuildDirectory=$(pwd)/build                     \
--Dbuilder=%{eclipse_base}/plugins/org.eclipse.pde.build/templates/package-build \
-<additional build arguments ex. -DjavacSource=1.5>
--f %{eclipse_base}/plugins/org.eclipse.pde.build/scripts/build.xml \
--vmargs -Duser.home=$homedir                      \
-<additional VM arguments ex. -DJ2SE-1.5=%{_jvmdir}/java/jre/lib/rt.jar>
-</pre>
-
-==== EPEL 5 ====
-The <code>copy-platform</code> script is in a different location on RHEL 5 than it is in Fedora.  If calling <code>copy-platform</code> explicitly, the following snippet may be useful to facilitate building Eclipse plugins for EPEL 5:
-<pre>
-%if 0%{?rhel} == 5
-/bin/sh -x %{_libdir}/eclipse/buildscripts/copy-platform SDK %{eclipse_base}
-%else
-/bin/sh -x %{eclipse_base}/buildscripts/copy-platform SDK %{eclipse_base}
-%endif
-</pre>
-
 == File Locations ==
 All platform-independent plugins/features should go into <code>%{_datadir}/eclipse/dropins/<one word name of this feature or plugin></code>.  JARs should therefore go into <code>%{_datadir}/eclipse/dropins/<name>/plugins</code> and features should go into <code>%{_datadir}/eclipse/dropins/<name>/features</code>.  Architecture-specific plugins/features should go into <code>%{_libdir}/eclipse/dropins/<one word name of this feature or plugin></code>.  JARs should therefore go into <code>%{_libdir}/eclipse/dropins/<name>/plugins</code> and features should go into <code>%{_datadir}/eclipse/dropins/<name>/features</code>.  Example:
 
 <pre>
 %install
-rm -rf %{buildroot}
 installDir=%{buildroot}%{_datadir}/eclipse/dropins/quickrex
 install -d -m 755 $installDir
 unzip -q -d $installDir \
  build/rpmBuild/de.babe.eclipse.plugins.QuickREx.zip
 </pre>
 
-For Fedora 9, all plugin jars should go into <code>%{_datadir}/eclipse/plugins</code> and features should go into <code>%{_datadir}/eclipse/features</code>.  The only exception is for fragments which should go into <code>%{_libdir}/eclipse/plugins</code> (and <code>features</code> if applicable).  Note that this is not reflected in the template below.
-
 == Arch vs. noarch ==
-While many Eclipse plugins will be architecture-independent, please follow the ["Packaging/GCJGuidelines"]  with regards to <code>gcj</code> ahead-of-time compilation.  As those guidelines specify, <code>gcj</code>-compiled packages are arch-dependent and are thus not <code>noarch</code>.
+While many Eclipse plugins will be architecture-independent, there will be some that contain native parts. Plugins without native fragments should be noarch and go into %{_datadir}/eclipse/dropins and plugins with native fragments should be arch-dependent and go into %{_libdir}/eclipse/dropins.
+
+== Running the Reconciler ==
+Starting with Fedora 17 all Eclipse plugin and feature RPMS must run the reconciler after installation.
+
+To add support for this in your packages you have to create <code>%post, %postun</code> and <code>%posttrans</code> sections.
+and add the eclipse macros as follows:
+<pre>
+BuildRequires:    eclipse-platform
+
+%package [subpackage name]
+...
+Requires(post): eclipse-platform >= 1:3.7.1-15 
+Requires(postun): eclipse-platform >= 1:3.7.1-15
+
+%post [subpackage name]
+%_eclipse_pkg_post
+
+%postun [subpackage name]
+%_eclipse_pkg_postun
+
+%posttrans [subpackage name]
+%_eclipse_pkg_posttrans
+</pre>
+
+As you will have noticed in the example above you also need to add post and postun requirements on eclipse-platform to your packages' package section in the specfile. In addition you must make sure that you have a direct or indirect build requirement on eclipse-platform >= 1:3.7.1-15.
+
+At this point you will be done, but if you want the details please keep reading. RPM places all the plugin artifacts in the proper directories. However that does not update the eclipse metadata. This means that until the next time eclipse starts it is unaware of the newly installed plugins. Because the user would normally run eclipse not as root Eclipse does not have permission to write to the meta data files located in the installation directory. It therefore creates a parallel version in the user's home directory <code>~/.eclipse</code>. This creates a fragile installation and leads to a whole host of problems. To avoid this we run the Eclipse reconciler during rpm installation. The eclipse reconciler is an Eclipse application which goes through checks the installation directories and updates the eclipse metadata with any newly installed plugins.
+
+Here is an example from the eclipse-emf spec file for the eclipse-rse-sdk rpm:
+<pre>
+BuildRequires:    eclipse-platform >= 1:3.7.1-15
+
+%package sdk
+[...]
+Requires(post): eclipse-platform >= 1:3.7.1-15 
+Requires(postun): eclipse-platform >= 1:3.7.1-15
+
+%post sdk
+%_eclipse_pkg_post
+
+%postun sdk
+%_eclipse_pkg_postun
+
+%posttrans sdk
+%_eclipse_pkg_posttrans
+</pre>
+
+The above macros expand to the following:
+<pre>
+%package sdk
+[...]
+
+Requires(post): eclipse-platform >= 1:3.7.1-15 
+Requires(postun): eclipse-platform >= 1:3.7.1-15
+
+%post sdk 
+touch /var/run/eclipse/run-reconciler 
+
+%postun sdk
+touch /var/run/eclipse/run-reconciler 
+
+if [ $1 == 0 ]; then 
+  eclipse-reconciler.sh 
+fi 
+
+%posttrans sdk 
+eclipse-reconciler.sh
+</pre>
+
+Because the reconciler is all-or-nothing we try to run it only once per transaction. So in the post and postun sections we create a the file <code>/var/run/eclipse/run-reconciler</code> which will indicate that the reconciler needs to be run. In the posttrans section the eclipse-reconciler script checks for the presence of the file runs the reconciler once and remove the file. The reconciler will then install all new features and plugins and uninstall all missing features and plugins.
 
 == Things to avoid ==
 === Pre-built binaries ===
@@ -134,7 +166,6 @@ See below for a tip on how to deal with the expanded JAR case.
 
 == Specfile Template ==
 <pre>
-%global eclipse_base        %{_libdir}/eclipse
 
 Name:           eclipse-plugin
 Version:        1.0
@@ -145,12 +176,15 @@ Group:          Development/Tools
 License:        EPL
 URL:            http://www.eclipse.org/plugin
 Source0:        org.eclipse.plugin-TAG-fetched-src.tar.bz2
-BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Arch:           noarch
 
 BuildRequires:  java-devel >= 1.5.0
 BuildRequires:  eclipse-pde
 Requires:       eclipse-platform
+BuildRequires:  eclipse-platform
+
+Requires(post): eclipse-platform >= 1:3.7.1-15 
+Requires(postun): eclipse-platform >= 1:3.7.1-15
 
 %description
 Plugin provides such and such functionality for the Eclipse IDE.
@@ -160,28 +194,44 @@ Specific functionality b is provided in %{name}-b.
 Summary: b functionality for plugin
 Requires: %{name} = %{version}-%{release}
 Group: Development/Tools
+Requires(post): eclipse-platform >= 1:3.7.1-15 
+Requires(postun): eclipse-platform >= 1:3.7.1-15
 
 %description b
 %{name}-b enhances plugin with b-specific functionality.
+
+%post b
+%_eclipse_pkg_post
+
+%postun b
+%_eclipse_pkg_postun
+
+%posttrans b
+%_eclipse_pkg_posttrans
 
 %prep
 %setup -q org.eclipse.plugin
 
 %build
-%{eclipse_base}/buildscripts/pdebuild -f org.eclipse.plugin_feature
+%{_eclipse_base}/buildscripts/pdebuild -f org.eclipse.plugin_feature
 
-%{eclipse_base}/buildscripts/pdebuild -f org.eclipse.plugin.b_feature
+%{_eclipse_base}/buildscripts/pdebuild -f org.eclipse.plugin.b_feature
 
 %install
-rm -rf $RPM_BUILD_ROOT
 install -d -m 755 $RPM_BUILD_ROOT%{_datadir}/eclipse/dropins/plugin-a
 unzip -q -d $RPM_BUILD_ROOT%{_datadir}/eclipse/dropins/plugin-a \
 build/rpmBuild/org.eclipse.plugin_feature.zip
 unzip -q -d $RPM_BUILD_ROOT%{_datadir}/eclipse/dropins/plugin-b \
 build/rpmBuild/org.eclipse.plugin.b_feature.zip
 
-%clean
-rm -rf $RPM_BUILD_ROOT
+%post
+%_eclipse_pkg_post
+
+%postun
+%eclipse_pkg_postun
+
+%posttrans
+%eclipse_pkg_posttrans
 
 %files
 %{_datadir}/eclipse/dropins/plugin-a
@@ -200,7 +250,6 @@ rm -rf $RPM_BUILD_ROOT
 == Tips and Notes ==
 
 === Common Defines ===
-<code>%global eclipse_base %{_libdir}/eclipse</code>.
 
 === Requires ===
 Until <code>rpmstubby</code> (see below) is released and/or more widespread, <code>Requires</code> on bits provided by the Eclipse SDK (RCP, SWT, Platform, JDT, PDE, CVS, etc.) should only be on the binary package providing the required functionality (ex. <code>eclipse-cvs-client</code> or <code>eclipse-rcp</code>).  For IDE features, the most common requirement will be <code>eclipse-platform</code>.
@@ -239,10 +288,7 @@ $ <do symlinking here>
 
 However, we end up with the plugin classes themselves being expanded in the <code>org</code> directory.  [https://bugzilla.redhat.com/273881 Bug #273881]  causes build failures when building debuginfo packages in this case.  The acceptable workaround is to modify the build.properties file in the plugin to JAR the plugin code separately (ex. <code>mylyn-webcore.jar</code>) and include it within this expanded plugin directory.  An example of this work-around can be seen in [http://cvs.fedoraproject.org/viewcvs/devel/eclipse-mylyn/ eclipse-mylyn]  (specifically the patches related to <code>org.eclipse.mylyn.webcore</code>).
 
-=== OSGi ===
-OSGi bundles contain metadata just like RPMs do.  This metadata can be used to automatically generate <code>Provides</code> and <code>Requires</code> similar to how it is done for mono packages.  This functionality exists in Fedora's current <code>rpm</code> package but requires some investigation as at the time of this writing it does not appear to be functioning properly.
-
 === rpmstubby ===
-<code>rpmstubby</code> is a small project that is part of the [http://eclipse.org/linuxtools linuxdistros project]  at eclipse.org.  Its aim is to make packaging Eclipse plugins as RPMs extremely simple.  It is still in its infancy, but specfiles for packages like <code>eclipse-mylyn</code> were originally stubbed out using it.  It is hoped that it can soon be provided as a tool to Fedora packagers.  Help is always welcome on the project and it can be checked out of svn here:  <code>svn://anonymous@dev.eclipse.org/svnroot/technology/org.eclipse.linuxtools/rpmstubby/trunk</code>.
+<code>rpmstubby</code> is a small project that is part of the [http://eclipse.org/linuxtools linuxdistros project]  at eclipse.org.  Its aim is to make packaging Eclipse plugins as RPMs extremely simple.  Specfiles for packages like <code>eclipse-mylyn</code> were originally stubbed out using it.  Available as eclipse-rpmstubby package.
 
 [[Category:Packaging guidelines]]
