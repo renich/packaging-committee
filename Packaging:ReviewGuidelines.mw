@@ -4,9 +4,9 @@
 This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://www.redhat.com/mailman/listinfo/fedora-packaging fedora-packaging list] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.30<BR>
+'''Revision:''' 0.31<BR>
 '''Initial Draft:''' Monday Jun 27, 2005<BR>
-'''Last Revised:''' Thursday, Jul 8, 2010<BR>
+'''Last Revised:''' Monday, Feb 6, 2012<BR>
 
 == Package Review Process ==
 Contributors and reviewers should follow the [[Package Review Process]].
@@ -43,9 +43,8 @@ There are many many things to check for a review. This list is provided to assis
 * '''MUST''': The package must contain code, or permissable content. <ref>[[Packaging/Guidelines#CodeVsContent|Packaging Guidelines: Code Vs. Content]]</ref><BR>
 * '''MUST''': Large documentation files must go in a -doc subpackage. (The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity). <ref name="docs">[[Packaging/Guidelines#PackageDocumentation|Packaging Guidelines: Package Documentation]]</ref><BR>
 * '''MUST''': If a package includes something as %doc, it must not affect the runtime of the application. To summarize: If it is in %doc, the program must run properly if it is not present. <ref name="docs">[[Packaging/Guidelines#PackageDocumentation|Packaging Guidelines: Package Documentation]]</ref><BR>
-* '''MUST''': Header files must be in a -devel package. <ref name="devel">[[Packaging/Guidelines#DevelPackages|Packaging Guidelines: Devel Packages]]</ref><BR>
 * '''MUST''': Static libraries must be in a -static package. <ref name="static">[[Packaging/Guidelines#StaticLibraries|Packaging Guidelines: Packaging Static Libraries]]</ref><BR>
-* '''MUST''': If a package contains library files with a suffix (e.g. libfoo.so.1.1), then library files that end in .so (without suffix) must go in a -devel package. <ref name="devel">[[Packaging/Guidelines#DevelPackages|Packaging Guidelines: Devel Packages]]</ref><BR>
+* '''MUST''': Development files must be in a -devel package. <ref name="devel">[[Packaging/Guidelines#DevelPackages|Packaging Guidelines: Devel Packages]]</ref><BR>
 * '''MUST''': In the vast majority of cases, devel packages must require the base package using a fully versioned dependency: <code>Requires: %{name}%{?_isa} = %{version}-%{release} </code> <ref name="requirebase">[[Packaging/Guidelines#RequiringBasePackage|Packaging Guidelines: Requiring Base Package]]</ref><BR>
 * '''MUST''': Packages must NOT contain any .la libtool archives, these must be removed in the spec if they are built.<ref name="static">[[Packaging/Guidelines#StaticLibraries|Packaging Guidelines: Packaging Static Libraries]]</ref><BR>
 * '''MUST''': Packages containing GUI applications must include a %{name}.desktop file, and that file must be properly installed with desktop-file-install in the %install section. If you feel that your packaged GUI application does not need a .desktop file, you must put a comment in the spec file with your explanation. <ref>[[Packaging/Guidelines#desktop|Packaging Guidelines: Desktop files]]</ref><BR>
