@@ -136,6 +136,10 @@ For now, applications can use <code>/run</code> or <code>/var/run</code> almost 
 
 {{Anchor|rpmlint}}
 
+=== Binaries in /bin and /sbin ===
+
+Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
+
 == Use rpmlint ==
 Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, <code>yum install foo-1.0-1.f20.x86_64.rpm; rpmlint foo</code> will perform a set of tests on the foo package that <code>rpmlint foo-1.0-1.f20.x86_64.rpm</code> cannot.  The rpmlint package is available in the Fedora repositories.
 
