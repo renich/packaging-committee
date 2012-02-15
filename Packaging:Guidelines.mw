@@ -137,6 +137,7 @@ For now, applications can use <code>/run</code> or <code>/var/run</code> almost 
 {{Anchor|rpmlint}}
 
 === Binaries in /bin and /sbin ===
+{{admon/note||This section is only relevant on versions of Fedora older than 17 and EPEL.}}
 
 Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
 
