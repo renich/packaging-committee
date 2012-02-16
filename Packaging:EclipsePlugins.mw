@@ -69,76 +69,6 @@ unzip -q -d $installDir \
 == Arch vs. noarch ==
 While many Eclipse plugins will be architecture-independent, there will be some that contain native parts. Plugins without native fragments should be noarch and go into %{_datadir}/eclipse/dropins and plugins with native fragments should be arch-dependent and go into %{_libdir}/eclipse/dropins.
 
-== Running the Reconciler ==
-Starting with Fedora 17 all Eclipse plugin and feature RPMS must run the reconciler after installation.
-
-To add support for this in your packages you have to create <code>%post, %postun</code> and <code>%posttrans</code> sections.
-and add the eclipse macros as follows:
-<pre>
-BuildRequires:    eclipse-platform
-
-%package [subpackage name]
-...
-Requires(post): eclipse-platform >= 1:3.7.1-15 
-Requires(postun): eclipse-platform >= 1:3.7.1-15
-
-%post [subpackage name]
-%_eclipse_pkg_post
-
-%postun [subpackage name]
-%_eclipse_pkg_postun
-
-%posttrans [subpackage name]
-%_eclipse_pkg_posttrans
-</pre>
-
-As you will have noticed in the example above you also need to add post and postun requirements on eclipse-platform to your packages' package section in the specfile. In addition you must make sure that you have a direct or indirect build requirement on eclipse-platform >= 1:3.7.1-15.
-
-At this point you will be done, but if you want the details please keep reading. RPM places all the plugin artifacts in the proper directories. However that does not update the eclipse metadata. This means that until the next time eclipse starts it is unaware of the newly installed plugins. Because the user would normally run eclipse not as root Eclipse does not have permission to write to the meta data files located in the installation directory. It therefore creates a parallel version in the user's home directory <code>~/.eclipse</code>. This creates a fragile installation and leads to a whole host of problems. To avoid this we run the Eclipse reconciler during rpm installation. The eclipse reconciler is an Eclipse application which goes through checks the installation directories and updates the eclipse metadata with any newly installed plugins.
-
-Here is an example from the eclipse-emf spec file for the eclipse-rse-sdk rpm:
-<pre>
-BuildRequires:    eclipse-platform >= 1:3.7.1-15
-
-%package sdk
-[...]
-Requires(post): eclipse-platform >= 1:3.7.1-15 
-Requires(postun): eclipse-platform >= 1:3.7.1-15
-
-%post sdk
-%_eclipse_pkg_post
-
-%postun sdk
-%_eclipse_pkg_postun
-
-%posttrans sdk
-%_eclipse_pkg_posttrans
-</pre>
-
-The above macros expand to the following:
-<pre>
-%package sdk
-[...]
-
-Requires(post): eclipse-platform >= 1:3.7.1-15 
-Requires(postun): eclipse-platform >= 1:3.7.1-15
-
-%post sdk 
-touch /var/run/eclipse/run-reconciler 
-
-%postun sdk
-touch /var/run/eclipse/run-reconciler 
-
-if [ $1 == 0 ]; then 
-  eclipse-reconciler.sh 
-fi 
-
-%posttrans sdk 
-eclipse-reconciler.sh
-</pre>
-
-Because the reconciler is all-or-nothing we try to run it only once per transaction. So in the post and postun sections we create a the file <code>/var/run/eclipse/run-reconciler</code> which will indicate that the reconciler needs to be run. In the posttrans section the eclipse-reconciler script checks for the presence of the file runs the reconciler once and remove the file. The reconciler will then install all new features and plugins and uninstall all missing features and plugins.
-
 == Things to avoid ==
 === Pre-built binaries ===
 If Eclipse plugins depend upon third party libraries (and licensing permits it), developers often include these libraries directly in their source control system.  In this case, the libraries must exist as other packages in Fedora and their contents (such as their JARs) be symlinked from within the source and build trees of the Eclipse plugin being packaged.  While it may make source archives smaller in size if they are cleansed of these pre-built files, it is not necessary to do so unless the libraries themselves are not redistributable.  Binary RPMs '''MUST NOT''' include pre-built files.
@@ -183,9 +113,6 @@ BuildRequires:  eclipse-pde
 Requires:       eclipse-platform
 BuildRequires:  eclipse-platform
 
-Requires(post): eclipse-platform >= 1:3.7.1-15 
-Requires(postun): eclipse-platform >= 1:3.7.1-15
-
 %description
 Plugin provides such and such functionality for the Eclipse IDE.
 Specific functionality b is provided in %{name}-b.
@@ -194,20 +121,9 @@ Specific functionality b is provided in %{name}-b.
 Summary: b functionality for plugin
 Requires: %{name} = %{version}-%{release}
 Group: Development/Tools
-Requires(post): eclipse-platform >= 1:3.7.1-15 
-Requires(postun): eclipse-platform >= 1:3.7.1-15
 
 %description b
 %{name}-b enhances plugin with b-specific functionality.
-
-%post b
-%_eclipse_pkg_post
-
-%postun b
-%_eclipse_pkg_postun
-
-%posttrans b
-%_eclipse_pkg_posttrans
 
 %prep
 %setup -q org.eclipse.plugin
@@ -223,15 +139,6 @@ unzip -q -d $RPM_BUILD_ROOT%{_datadir}/eclipse/dropins/plugin-a \
 build/rpmBuild/org.eclipse.plugin_feature.zip
 unzip -q -d $RPM_BUILD_ROOT%{_datadir}/eclipse/dropins/plugin-b \
 build/rpmBuild/org.eclipse.plugin.b_feature.zip
-
-%post
-%_eclipse_pkg_post
-
-%postun
-%eclipse_pkg_postun
-
-%posttrans
-%eclipse_pkg_posttrans
 
 %files
 %{_datadir}/eclipse/dropins/plugin-a
