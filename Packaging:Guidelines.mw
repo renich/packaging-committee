@@ -256,7 +256,7 @@ Fedora (as of F-10) does not require the presence of the BuildRoot tag in the sp
 {{Anchor|Clean}}
 
 == %clean ==
-The %clean section is not required for F-13 and above.  Each package for F-12 and below (or EPEL) MUST have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
+The %clean section is not required for F-13 and above.  Each package for F-12 and below (or EPEL 5) MUST have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
 
 {{Anchor|Requires}}
 
