@@ -7,9 +7,9 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging:ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 1.02<BR>
+'''Revision:''' 1.03<BR>
 '''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Monday Feb 6, 2012<BR>
+'''Last Revised:''' Thursday Apr 12, 2012<BR>
 
 {{Anchor|Naming}}
 == Naming ==
@@ -72,6 +72,9 @@ Some software is not functional or useful without the presence of external code 
 This also means that packages which are not functional or useful without code or packages from third-party sources are not acceptable for inclusion in Fedora. 
 
 {{Anchor|SourceRequirement}}
+
+== No External Kernel Modules ==
+{{:Packaging:KernelModules}}
 
 == No inclusion of pre-built binaries or libraries ==
 
@@ -1252,9 +1255,6 @@ The "alternatives" tool provides a means for parallel installation of packages w
 === Environment Modules ===
 
 When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see [[Packaging:EnvironmentModules]].
-
-== No External Kernel Modules ==
-{{:Packaging:KernelModules}}
 
 {{Anchor|Bundling}}
 
