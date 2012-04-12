@@ -852,7 +852,7 @@ However, Fedora maintainers may choose to include Software Collections macros in
 
 Packagers who choose to include Software Collections macros must also include the following comment at the beginning of the package spec file:
 
-<code>
+<pre>
 # This package contains macros that provide functionality relating to
 # Software Collections. These macros are not used in default
 # Fedora builds, and should not be blindly copied or enabled.
@@ -860,7 +860,7 @@ Packagers who choose to include Software Collections macros must also include th
 # builds. For more information, see:
 # http://docs.fedoraproject.org/en-US/Fedora_Draft_Documentation/0.1/html/Packagers_Guide
 # /Creating_and_Building_Dynamic_Software_Collections.html
-</code> 
+</pre>
 
 == %global preferred over %define ==
 
