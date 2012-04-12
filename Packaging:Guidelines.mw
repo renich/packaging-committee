@@ -141,6 +141,26 @@ For now, applications can use <code>/run</code> or <code>/var/run</code> almost 
 
 Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
 
+{{Anchor|NoFilesOrDirectoriesUnderSrv}}
+=== No Files or Directories under /srv, /opt, or /usr/local ===
+
+The [http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM FHS says] :
+
+<pre>
+"...no program should rely on a specific subdirectory structure of /srv existing
+or data necessarily being stored in /srv. However /srv should always exist on FHS
+compliant systems and should be used as the default location for such data.
+
+Distributions must take care not to remove locally placed files in these
+directories without administrator permission."
+</pre>
+
+The FHS is explicitly handing control of the directory structure under <code>/srv</code> to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under <code>/srv</code> or come preconfigured to use specific files or directories under <code>/srv</code>.
+
+In addition, no Fedora package can have any files or directories under <code>/opt</code> or <code>/usr/local</code>, as these directories are not permitted to be used by Distributions in the FHS.
+
+It is important to note that a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
+
 == Use rpmlint ==
 Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, <code>yum install foo-1.0-1.f20.x86_64.rpm; rpmlint foo</code> will perform a set of tests on the foo package that <code>rpmlint foo-1.0-1.f20.x86_64.rpm</code> cannot.  The rpmlint package is available in the Fedora repositories.
 
@@ -1236,26 +1256,6 @@ When there are multiple variants that each serve the needs of some user and thus
 
 == No External Kernel Modules ==
 {{:Packaging:KernelModules}}
-
-{{Anchor|NoFilesOrDirectoriesUnderSrv}}
-== No Files or Directories under /srv, /opt, or /usr/local ==
-
-The [http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM FHS says] :
-
-<pre>
-"...no program should rely on a specific subdirectory structure of /srv existing
-or data necessarily being stored in /srv. However /srv should always exist on FHS
-compliant systems and should be used as the default location for such data.
-
-Distributions must take care not to remove locally placed files in these
-directories without administrator permission."
-</pre>
-
-The FHS is explicitly handing control of the directory structure under <code>/srv</code> to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under <code>/srv</code> or come preconfigured to use specific files or directories under <code>/srv</code>.
-
-In addition, no Fedora package can have any files or directories under <code>/opt</code> or <code>/usr/local</code>, as these directories are not permitted to be used by Distributions in the FHS.
-
-It is important to note that a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
 
 {{Anchor|Bundling}}
 
