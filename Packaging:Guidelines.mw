@@ -504,9 +504,7 @@ To use this in your spec, add:
 
 This adds <code>-fPIC</code> (if <code>-fPIE</code> is not already present) to the compiler flags, and adds <code>-z now</code> to the linker flags.
 
-FESCo maintains a [[Hardened_Packages|list of packages]] that <b>MUST</b> have PIE turned on.  Other packages may enable the flags at the maintainer's discretion.
-
-If your package meets the following critera you <b>should consider</b> enabling the PIE compiler flags: 
+If your package meets the following criteria you <b>MUST</b> enable the PIE compiler flags:
 
 * Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle. 
 
@@ -514,7 +512,11 @@ If your package meets the following critera you <b>should consider</b> enabling 
 
 * Your package runs as root. 
 
+If your package meets the following criteria you <b>should consider</b> enabling the PIE compiler flags:
+
 * Your package accepts/processes untrusted input. 
+
+FESCo maintains a [[Hardened_Packages|list of packages]] that <b>MUST</b> have PIE turned on.  Other packages may enable the flags at the maintainer's discretion.
 
 There are some notable disadvantages to enabling PIE that should be considered in making the decision:
 
