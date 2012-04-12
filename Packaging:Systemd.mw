@@ -22,12 +22,9 @@ systemd files you prepare in the upstream sources. Information for developers
 on how to integrate systemd support best with their build system you may find
 on http://0pointer.de/public/systemd-man/daemon.html
 
-{{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file,
-but are not required to do so. This format is considered legacy, but Fedora
-still contains init mechanisms such as upstart which do not support the systemd
-unit file format. If present, the SysV initscript(s) must go into an optional
-subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts
-can be found here: [[Packaging:SysVInitScript]]}}
+{{admon/note|SysV Initscripts|Packages may also provide a SysV initscript file, but are not required to do so. This format is considered legacy, but Fedora still contains init mechanisms such as upstart which do not support the systemd unit file format. If present, the SysV initscript(s) must go into an optional subpackage, so as not to confuse sysadmins. The guidelines for SysV initscripts can be found here: [[Packaging:SysVInitScript]]}}
+
+{{admon/note|Migrating from SysV Initscripts with non-standard service commands|Packages which have SysV initscripts that contain 'non-standard service commands' (commands besides start, stop, reload, restart, or try-restart) must convert those commands into standalone helper scripts. Systemd does not support non-standard unit commands.}} 
 
 === Naming ===
 
