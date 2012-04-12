@@ -31,6 +31,39 @@ There are various legal concerns to consider when packaging for Fedora.
 You should review [[Licensing:Main]]  and the [[Packaging:LicensingGuidelines]]  to ensure that your package is licensed appropriately.
 
 
+{{Anchor|CodeVsContent}}
+=== Code Vs Content ===
+It is important to make distinction between computer executable code and content.
+While code is permitted (assuming, of course, that it has an open source compatible license, is not legally questionable, etc.), only some kinds of content are permissable.
+
+The rule is this:
+
+If the content enhances the OS user experience, then the content is OK to be packaged in Fedora. This means, for example, that things like: fonts, themes, clipart, and wallpaper are OK.
+
+Content still has to be reviewed for inclusion. It must have an open source compatible license, must not be legally questionable. In addition, there are several additional restrictions for content:
+* Content must not be pornographic, or contain nudity, whether animated, simulated, or photographed. There are better places on the Internet to get porn.
+* Content should not be offensive, discriminatory, or derogatory. If you're not sure if a piece of content is one of these things, it probably is.
+* All content is subject to review by FESCo, who has the final say on whether or not it can be included.
+
+Some examples of content which is permissable:
+
+* Package documentation or help files
+* Clipart for use in office suites
+* Background images (non-offensive, discriminatory, with permission to freely redistribute)
+* Fonts (under an open source license, with no ownership/legal concerns)
+* Game levels are not considered content, since games without levels would be non functional.
+* Sound or graphics included with the source tarball that the program or theme uses (or the documentation uses) are acceptable.
+* Game music or audio content is permissible, as long as the content is freely distributable without restriction, and the format is not patent encumbered.
+* Example files included with the source tarball are not considered content.
+
+Some examples of content which are not permissable:
+
+* Comic book art files
+* Religious texts
+* mp3 files (patent encumbered)
+
+If you are unsure if something is considered approved content, ask on fedora-devel-list.
+
 {{Anchor|External Bits}}
 === Packages which are not useful without external bits ===
 
@@ -1092,40 +1125,6 @@ The same applies to reviewers/testers. Rebuild src.rpms in a separate account wh
 {{Anchor|RelocatablePackages}}
 == Relocatable packages ==
 The use of RPM's facility for generating relocatable packages is strongly discouraged.  It is difficult to make work properly, impossible to use from the installer or from yum, and not generally necessary if other packaging guidelines are followed. However, in the unlikely event that you have a good reason to make a package relocatable, you MUST state this intent and reasoning in the request for package review.
-
-
-{{Anchor|CodeVsContent}}
-== Code Vs Content ==
-It is important to make distinction between computer executable code and content.
-While code is permitted (assuming, of course, that it has an open source compatible license, is not legally questionable, etc.), only some kinds of content are permissable.
-
-The rule is this:
-
-If the content enhances the OS user experience, then the content is OK to be packaged in Fedora. This means, for example, that things like: fonts, themes, clipart, and wallpaper are OK.
-
-Content still has to be reviewed for inclusion. It must have an open source compatible license, must not be legally questionable. In addition, there are several additional restrictions for content:
-* Content must not be pornographic, or contain nudity, whether animated, simulated, or photographed. There are better places on the Internet to get porn.
-* Content should not be offensive, discriminatory, or derogatory. If you're not sure if a piece of content is one of these things, it probably is.
-* All content is subject to review by FESCo, who has the final say on whether or not it can be included.
-
-Some examples of content which is permissable:
-
-* Package documentation or help files
-* Clipart for use in office suites
-* Background images (non-offensive, discriminatory, with permission to freely redistribute)
-* Fonts (under an open source license, with no ownership/legal concerns)
-* Game levels are not considered content, since games without levels would be non functional.
-* Sound or graphics included with the source tarball that the program or theme uses (or the documentation uses) are acceptable.
-* Game music or audio content is permissible, as long as the content is freely distributable without restriction, and the format is not patent encumbered.
-* Example files included with the source tarball are not considered content.
-
-Some examples of content which are not permissable:
-
-* Comic book art files
-* Religious texts
-* mp3 files (patent encumbered)
-
-If you are unsure if something is considered approved content, ask on fedora-devel-list.
 
 {{Anchor|FileAndDirectoryOwnership}}
 == File and Directory Ownership ==
