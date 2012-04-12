@@ -93,8 +93,9 @@ For more information regarding these options see http://0pointer.de/public/syste
 
 {{admon/note||Strictly speaking <code>ExecStart</code> (in the <code>[Service]</code> section) is the only option really necessary for a <code>.service</code> file. However, in Fedora you must add the other options mentioned here (as applicable).}}
 
-=== Support for /etc/sysconfig files ===
-If your service supports /etc/sysconfig files, then you must use <code>EnvironmentFile=/etc/sysconfig/foobar</code> in your <code>.service</code> file, in the <code>[Service]</code> section.
+=== EnvironmentFiles and support for /etc/sysconfig files ===
+
+The <code>EnvironmentFiles=</code> line in the <code>[Service]</code> section of <code>.service</code> files is used to support loading environment variables that can be used in unit files.  For instance, if your sysv-initscript used a file in /etc/sysconfig to set command line options, you can use <code>EnvironmentFiles=</code> like so:
 
 Example:
 <pre>
@@ -105,25 +106,17 @@ ExecStart=/usr/sbin/httpd $OPTIONS
 ExecReload=/usr/sbin/httpd $OPTIONS -k restart
 </pre>
 
-You may then refer to variables set in sysconfig files with
+You may then refer to variables set in the <code>/etc/sysconfig/httpd</code> file with
 <code>${FOOBAR}</code> and <code>$FOOBAR</code>, in the <code>ExecStart=</code>
 lines (and related lines). (<code>${FOOBAR}</code> expands the variable into
 one word, <code>$FOOBAR</code> splits up the variable value at whitespace into
 multiple words)
 
-The "-" on the <code>EnvironmentFile=</code> line ensures that no error
-messages is generated if the sysconfig file does not exist. Since traditionally
-sysconfig files have been optional you should always include the "-" when using
-this directive.
+The "-" on the <code>EnvironmentFile=</code> line ensures that no error messages is generated if the environment file does not exist. Since many of these files were optional in sysvinit, you should include the "-" when using this directive.
 
-Ideally unit files are shipped along upstream packages. In order to make
-adoption of upstream unit files easy please do not introduce new /etc/sysconfig
-files or options, as /etc/sysconfig files are Fedora-specific. Please support
-sysconfig files only to maintain compatibility with previous Fedora release.
-The recommended way for administrators to reconfigure systemd
-<code>.service</code> files is to copy them from /lib/systemd/system to
-/etc/systemd/system and modify them there. Unit files in /etc/systemd/system
-override those in /lib/systemd/system if they otherwise carry the same name.
+Although environment files are easy to use, upstream systemd recommends a different approach.  Their recommendation for administrators who need to reconfigure systemd <code>.service</code> files is to copy them from <code>/lib/systemd/system</code> to <code>/etc/systemd/system</code> and modify them there. Unit files in <code>/etc/systemd/system</code> override those in <code>/lib/systemd/system</code> if they otherwise carry the same name.
+
+Either approach is valid in Fedora.
 
 === Fields to avoid ===
 For most services, we do not want to use requirement dependencies in the
