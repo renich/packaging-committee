@@ -575,7 +575,7 @@ To use this in your spec, add:
 
 This adds <code>-fPIC</code> (if <code>-fPIE</code> is not already present) to the compiler flags, and adds <code>-z now</code> to the linker flags.
 
-If your package meets the following criteria you <b>MUST</b> enable the PIE compiler flags:
+If your package meets any of the following criteria you <b>MUST</b> enable the PIE compiler flags:
 
 * Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle. 
 
