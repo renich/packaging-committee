@@ -1,5 +1,7 @@
 {{admon/warning|Guidelines for older releases|These guidelines are for RHEL 4, 5, and 6 and Fedora 16 and earlier.  Fedora 17 introduced new ruby packages and [[Packaging:Ruby| new ruby guidelines]] that improve upon these in several ways.  Please use those for Fedora 17 and beyond.}}
 
+{{admon/note|rubygems-devel|All current versions of Fedora now contain <code>rubygems-devel</code>, so it is possible to carefully use the macros in these guidelines and the newer macros in the [[Packaging:Ruby| new ruby guidelines]] along with conditionalization to have a consistent spec file for all current versions of Fedora. }}
+
 Each Ruby package '''must''' indicate the Ruby ABI version it depends on with a line like
 <pre>
 Requires: ruby(abi) = 1.8
