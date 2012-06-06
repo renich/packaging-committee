@@ -901,7 +901,6 @@ Fedora's RPM includes a <code>%makeinstall</code> macro but it must '''NOT''' be
 * It can trigger unnecessary and wrong rebuilds when executing "make install", since the Make variables have different values compared with the %build section.
 * If a package contains libtool archives, it can cause broken *.la files to be installed.
 
-Instead, Fedora packages should use: <code>make DESTDIR=%{buildroot} install</code> or <code>make DESTDIR=$RPM_BUILD_ROOT install</code>
 Instead, Fedora packages should use: <code>%make_install</code> (Note the "_"!), <code>make DESTDIR=%{buildroot} install</code> or <code>make DESTDIR=$RPM_BUILD_ROOT install</code>.  Those all do the same thing.
 
 === Source RPM Buildtime Macros ===
