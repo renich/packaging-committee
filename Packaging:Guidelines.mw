@@ -551,8 +551,10 @@ Files marked as documentation must not cause the package to pull in more depende
 
 Also, if a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
 
-{{Anchor|CompilerFlags}}
+== Compiler ==
+Fedora uses gcc as the compiler (for all languages that gcc supports). Packages may only build with an alternative compiler to gcc if upstream does not support gcc.
 
+{{Anchor|CompilerFlags}}
 == Compiler flags ==
 Compilers used to build packages must honor the applicable compiler flags set in the system rpm configuration.  Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.
 
