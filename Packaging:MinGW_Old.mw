@@ -1,6 +1,6 @@
 = Packaging Guidelines for MinGW Windows cross-compiler =
 
-{{admon/important|Old|These guidelines apply only to pre-Fedora-17 releases (including RHEL-6 and older). New guidelines for MinGW are now in use for Fedora 17 and newer releases: [[Packaging:MinGW]] }}
+{{admon/important|Old Guidelines|These guidelines apply only to pre-Fedora-17 releases (including RHEL-6 and older). New guidelines for MinGW are now in use for Fedora 17 and newer releases: [[Packaging:MinGW]] }}
 
 = Introduction =
 
