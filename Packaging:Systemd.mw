@@ -148,17 +148,7 @@ not useful as a search key, but a symlink in the file system is. Also do not
 put a (redundant) <code>Names=foobar.service</code> line into a file called <code>foobar.service</code>.
 We want to keep our service files short.
 
-Avoid using <code>StandardOutput=kmsg</code>. Use <code>StandardOutput=syslog</code> instead. (same for
-<code>StandardError=</code>). syslog is a better target, because it is where service logging
-should primarily go. While messages written to kmsg eventually end up in syslog
-too they are normally attributed to the kernel, and lose much of its meta data.
-<code>StandardOutput=syslog</code> is recommended for all services which generate output on
-stdout or stderr which shall be piped to syslog. Note that if
-<code>StandardOutput=syslog</code> is set <code>StandardError=syslog</code> is implied unless
-<code>StandardError=</code> is explicitly configured too. That basically means that you
-never need to use <code>StandardError=</code> in normal cases. Just use
-<code>StandardOutput=syslog</code>. A full description of these options can be found here:
-http://0pointer.de/public/systemd-man/systemd.exec.html
+Unit files should avoid using <code>StandardOutput=</code> or <code>StandardError=</code>. The default is the right choice for almost all cases, and using the default allows users to change global defaults in /etc/systemd/system.conf.
 
 === Example Unit file ===
 This is an example systemd unit <code>.service</code> file for ABRT:
