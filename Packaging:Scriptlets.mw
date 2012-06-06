@@ -5,6 +5,8 @@ Rpm spec files have several sections which allow packages to run code on install
 
 '''Contents:'''
 
+= Default Shell =
+In Fedora, you can assume that the default shell (/bin/sh) is bash. Thus, all scriptlets can safely assume that if they are running in shell code, they are running within bash.
 
 = Syntax =
 The basic syntax is similar to the %build, %install, and other sections of the rpm spec file.  The scripts support a special flag, -p which allows the scriptlet to invoke a single program directly rather than having to spawn a shell to invoke the programs.  (ie: %post -p /sbin/ldconfig)
