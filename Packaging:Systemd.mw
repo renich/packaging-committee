@@ -156,7 +156,6 @@ This is an example systemd unit <code>.service</code> file for ABRT:
 <pre>
 [Unit]
 Description=ABRT Automated Bug Reporting Tool
-After=syslog.target
 
 [Service]
 Type=dbus
