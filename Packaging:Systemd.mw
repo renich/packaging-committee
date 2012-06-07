@@ -46,7 +46,6 @@ Every <code>.service</code> file must begin with a <code>[Unit]</code> section:
 <pre>
 [Unit]
 Description=A brief human readable string describing the service (not the <code>.service</code> file!)
-After=syslog.target
 </pre>
 
 The <code>Description=</code> line must not exceed 80 characters, and must describe the service, and not the <code>.service</code> file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
