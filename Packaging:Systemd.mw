@@ -213,7 +213,6 @@ And the matching systemd unit file /lib/systemd/system/console-kit-daemon.servic
 <pre>
 [Unit]
 Description=Console Manager
-After=syslog.target
 
 [Service]
 Type=dbus
