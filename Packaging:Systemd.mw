@@ -50,8 +50,6 @@ Description=A brief human readable string describing the service (not the <code>
 
 The <code>Description=</code> line must not exceed 80 characters, and must describe the service, and not the <code>.service</code> file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
 
-<code>After=</code> specifies that this service may only start after the listed services have started.  In this example, the service starts after syslog since syslog can be used for logging.  (Most daemon programs can use syslog for logging so when in doubt, it's good to include this.)
-
 ==== [Service] ====
 Next, the <code>.service</code> file must have a <code>[Service]</code> section:
 
