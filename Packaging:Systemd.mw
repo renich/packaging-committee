@@ -260,7 +260,6 @@ Here is the Avahi systemd unit <code>.service</code> file (/lib/systemd/system/a
 [Unit]
 Description=Avahi mDNS/DNS-SD Stack
 Requires=avahi-daemon.socket
-After=syslog.target
 
 [Service]
 Type=dbus
