@@ -4,7 +4,7 @@
 
 This page contains information about debuginfo packages and common pitfalls about them for packagers.  For usage information and an explanation why debuginfo packages are important, see [[StackTraces]].
 
-The discussion on this page assumes that the redhat-rpm-config package is installed.
+{{admon/note|Install redhat-rpm-config|The redhat-rpm-config package implements the debuginfo extraction.  Discussion on this page assumes that it is installed.}}
 
 == Checking your debuginfo package for usefulness ==
 
