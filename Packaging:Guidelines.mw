@@ -935,8 +935,8 @@ Packagers who choose to include Software Collections macros must also include th
 # Fedora builds, and should not be blindly copied or enabled.
 # Specifically, the "scl" macro must not be defined in official Fedora
 # builds. For more information, see:
-# http://docs.fedoraproject.org/en-US/Fedora_Draft_Documentation/0.1/html/Packagers_Guide
-# /Creating_and_Building_Dynamic_Software_Collections.html
+# http://docs.fedoraproject.org/en-US/Fedora_Contributor_Documentation
+# /1/html/Software_Collections_Guide/index.html
 </pre>
 
 == Scripting inside of spec files ==
