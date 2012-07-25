@@ -117,7 +117,7 @@ gem spec %{SOURCE0} -l --ruby > %{gem_name}.gemspec
 %patch0 -p1
 
 %build
-mkdir -p .%{gem_dir}
+mkdir -p ./%{gem_dir}
 
 # Create the gem as gem install only works on a gem file
 gem build %{gem_name}.gemspec
@@ -383,8 +383,8 @@ tar -xzf %{SOURCE1}
 # ...
 
 %check
-cp -pr spec/ .%{gem_instdir}
-pushd .%{gem_instdir}
+cp -pr spec/ ./%{gem_instdir}
+pushd ./%{gem_instdir}
 # Run tests
 rm -rf spec
 popd
@@ -392,6 +392,6 @@ popd
 # ...
 
 </pre>
-* Make sure to include the version of the tests in the source name, so that when updating to new version, rpmbuild will fail because it won't find the proper <code>%SOURCE1</code> (and this will remind you to update the tests, too).
+* Make sure to include the version of the tests in the source name, so that when updating to new version, rpmbuild will fail because it won't find the proper <code>%{SOURCE1}</code> (and this will remind you to update the tests, too).
 * Add the commands you used to get the tests into the specfile as comments. This will make it a lot easier the next time you will need to get them.
 * Run the tests as you normally would.
