@@ -16,7 +16,17 @@ If code is multiple licensed, and at least one of the licenses is approved for F
 
 {{Anchor|License Text}}
 == License Text ==
-If (and only if) the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package must be included in <code>%doc</code>. If the source package does not include the text of the license(s), the packager should contact upstream and encourage them to correct this mistake.
+If the source package includes the text of the license(s) in its own file, then that file, containing the text of the license(s) for the package must be included in <code>%doc</code>. If the source package does not include the text of the license(s), the packager should contact upstream and encourage them to correct this mistake.
+
+In cases where the upstream has chosen a license that requires that a copy of the license text be distributed along with the binaries and/or source code, but does not provide a copy of the license text (in the source tree, or in some rare cases, anywhere), the packager should do their best to point out this confusion to upstream. This sometimes occurs when an upstream project's only reference to a license is in a README (where they simply say "licensed under the FOO license"), on their website, or when they simply do not check a copy of the license into their Source tree. Common licenses that require including their texts with all derivative works include ASL 2.0, EPL, BSD and MIT. Packagers should point out to upstream that by not including a proper full license text, they are making it difficult or impossible for anyone to comply with their desired license terms.
+
+However, in situations where upstream is unresponsive, unable, or unwilling to provide proper full license text as part of the source code, and the indicated license requires that the full license text be included, Fedora Packagers must either:
+
+* Include a copy of what they believe the license text is intended to be, as part of the Fedora package in <code>%doc</code>, in order to remain in compliance. It is worth noting that this may place some additional risk on the packager, however, Fedora believes that this risk is minimized by the fact that if the upstream disagrees with what we have distributed as the full license text, they can easily remedy this by making full license text available in the source code. Packagers who choose to do this should ensure that they have exhausted all attempts to work with upstream to include the license text as part of the source code, or at least, to confirm the full license text explicitly with the upstream, as this minimizes the risk on the packager. Packagers should also take copies of license texts from reliable and canonical sources (such as the Fedora Software Licenses page, the FSF licenses page, or the OSI license list), whenever possible.
+
+* Choose not to package that software for Fedora.
+
+It is important to reiterate that in situations where the indicated license does not imply a requirement that the license be distributed along with the source/binaries, Fedora packagers are NOT required to manually include the full license text when it is absent from the source code. but are still encouraged to point out this issue to upstream and encourage them to remedy it.
 
 {{Anchor|Subpackage Licensing}}
 === Subpackage Licensing ===
@@ -31,6 +41,7 @@ However, if a subpackage is independent of any base package (it does not require
 In cases where the licensing is unclear, it may be necessary to contact the copyright holders to confirm the licensing of code or content. In those situations, it is _always_ preferred to ask upstream to resolve the licensing confusion by documenting the licensing and releasing an updated tarball. However, this is not always possible to achieve. In such cases, it is acceptable to receive confirmation of licensing via email. A copy of the email, containing full headers, must be included as a source file (marked as %doc) in the package. This file is considered part of the license text.
 
 {{Anchor|LicenseField}}
+
 == License: field ==
 Every Fedora package must contain a <code>License:</code> entry. Maintainers should be aware that the contents of the <code>License:</code> field are understood to not be legally binding (only the source code itself is), but maintainers must make every possible effort to be accurate when filling the <code>License:</code> field.
 
