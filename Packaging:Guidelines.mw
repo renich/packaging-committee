@@ -1452,6 +1452,10 @@ Some applications have specific guidelines written for them, located on their ow
 === Ada ===
 Guidelines for Ada packages: [[Packaging:Ada]]
 
+{{Anchor|DGuidelines}}
+=== D ===
+Guidelines for D packages: [[Packaging:D]]
+
 {{Anchor|EclipseGuidelines}}
 === Eclipse ===
 Guidelines for Eclipse plugin packages: [[Packaging:EclipsePlugins]] 
