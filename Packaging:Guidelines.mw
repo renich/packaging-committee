@@ -321,6 +321,12 @@ Fedora (as of F-10) does not require the presence of the BuildRoot tag in the sp
 
 {{admon/note|EPEL difference|rpm in EPEL5 and below require the BuildRoot tag and it must be manually cleaned in %install; follow the [[EPEL/GuidelinesAndPolicies#Distribution_specific_guidelines|EPEL Guidelines]].}}
 
+
+== Group tag ==
+
+All current versions of Fedora (and their respective RPM versions) treat the Group tag as optional. Packages may include a Group: field for compatibility with EPEL, but are not required to do so.
+
+
 {{Anchor|Clean}}
 
 == %clean ==
