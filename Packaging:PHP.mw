@@ -110,6 +110,20 @@ Provides:     php-pecl(foo) = %{version}
 
 PHP addons which are neither PEAR nor PECL should require what makes sense (either a base PHP version or a php-api, php(zend-abi) as necessary).
 
+=== Apache requirement ===
+
+A PHP library must not have an explicit Requires on php or httpd, since these libraries could be used with any webserver or any SAPI (php-cli, php-cgi, php-fpm, ...).
+
+Only a PHP web application, which provides a specific Apache httpd configuration, should have a Requires on httpd and mod_php.
+
+=== Extensions Requires ===
+
+PHP extensions must have a Requires on all of the dependent extensions (php-date, php-gd, php-mbstring, ...). These extensions are virtual Provides of the php sub-packages.
+
+=== Requiring a Minimum PHP version ===
+
+If you need to specify a minimum PHP version, the recommended method is to add a Requires: php(language) >= $VERSION (where $VERSION is the minimum PHP version). This works for all released versions of Fedora, but does NOT work for RHEL/EPEL. For RHEL/EPEL packages, you will need to use Requires: php-common >= $VERSION.
+
 == Macros and scriptlets ==
 === PHP ZTS extension ===
 
