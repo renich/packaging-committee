@@ -45,10 +45,15 @@ Every <code>.service</code> file must begin with a <code>[Unit]</code> section:
 
 <pre>
 [Unit]
-Description=A brief human readable string describing the service (not the <code>.service</code> file!)
+Description=A brief human readable string describing the service (not the .service file!)
+Documentation=man:foo.service(8) man:foo.conf(5) http://www.foo.org/docs/
 </pre>
 
 The <code>Description=</code> line must not exceed 80 characters, and must describe the service, and not the <code>.service</code> file. For example, "Apache Web Server" is a good description, but "Starts and Stops the Apache Web Server" is a bad one.
+
+===== Documentation field =====
+
+Systemd in Fedora 17+ has support for defining documentation in unit files via the Documentation= field (it is ignored in older releases, so it is safe to keep one systemd unit file across all branches). System administrators will be looking at the contents of the Documentation= field to determine what the service is, how to configure it, and where to locate additional documentation relating to the service. Accordingly, packagers are strongly encouraged to include any available sources in the Documentation= field which provide this information. If a man page or info page is present in the package, refer to it using "man:manpage" or "info:infofile" respectively. If the documentation is in plaintext, use "​file://path/to/file". Lastly, if no local documentation exists in the package, but it exists at a url, use the URL (with ​http://) in this field. Multiple URIs can be added to the Documentation= field, as a space separated list. For details on URI definitions and formatting, please refer to the uri(7) manpage (man uri). 
 
 ==== [Service] ====
 Next, the <code>.service</code> file must have a <code>[Service]</code> section:
