@@ -940,6 +940,9 @@ Packagers who choose to include Software Collections macros must also include th
 # /1/html/Software_Collections_Guide/index.html
 </pre>
 
+=== Packaging of Additional RPM Macros ===
+Additional RPM macros must be stored under /etc/rpm directory, and named using the syntax 'macros.$PACKAGE' (e.g. macros.perl). Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files.
+
 == Scripting inside of spec files ==
 
 Sometimes it is necessary to write a short script (perhaps a one-liner) that is executed in the %setup, %build, or %install sections of a spec file to get some information about the build environment. In Fedora, spec files should only use the following languages for this purpose:
