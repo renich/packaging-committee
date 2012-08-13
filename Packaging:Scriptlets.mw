@@ -368,19 +368,19 @@ Requires(postun): systemd-units
 
 [...]
 %post
-%{systemd_post} apache-httpd.service
+%systemd_post apache-httpd.service
 
 %preun
-%{systemd_preun} apache-httpd.service
+%systemd_preun apache-httpd.service
 
 %postun
-%{systemd_postun_with_restart} apache-httpd.service 
+%systemd_postun_with_restart apache-httpd.service 
 </pre>
 
 Some services do not support being restarted (e.g. D-Bus and various storage daemons). If your service should not be restarted upon upgrade, then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
 %postun
-%{systemd_postun}
+%systemd_postun
 </pre>
 
 If your package includes one or more systemd units that need to be enabled by default on package installation, they need to be covered by the default Fedora preset policy. [http://pkgs.fedoraproject.org/cgit/systemd.git/plain/99-default.preset The default fedora preset policy is shipped as part of systemd.rpm]. If your unit files are missing from this list, please file a bug against the systemd package. Only services covered by the [https://fedoraproject.org/wiki/Starting_services_by_default policy on which services that may be enabled by default on package installation] are eligible for this, and you will need to receive special permission from FESCo to have a package start a service by default if it is not covered by the existing policy.
