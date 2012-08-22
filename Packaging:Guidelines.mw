@@ -579,7 +579,7 @@ PIE adds security to executables by composing them entirely of position-independ
 To use this in your spec, add: 
 
 <pre>
-%define _hardened_build 1
+%global _hardened_build 1
 </pre>
 
 This adds <code>-fPIC</code> (if <code>-fPIE</code> is not already present) to the compiler flags, and adds <code>-z now</code> to the linker flags.
