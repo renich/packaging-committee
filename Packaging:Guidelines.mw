@@ -18,9 +18,10 @@ You should go through the [[Packaging:NamingGuidelines]]  to ensure that your pa
 
 == Version and Release ==
 
-Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging:NamingGuidelines#Package_Version]]
+Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging:NamingGuidelines#Package_Versioning]]
 
 {{Anchor|Legal}}
+
 == Legal ==
 
 There are various legal concerns to consider when packaging for Fedora.
