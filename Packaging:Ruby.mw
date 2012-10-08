@@ -100,6 +100,7 @@ Both RPM's and Gems use similar terminology --- there are specfiles, package nam
 * Spec files '''must''' contain a definition of <code>%{gem_name}</code> which is the name from the Gem's specification.
 * The <code>Source</code> of the package '''must''' be the full URL to the released Gem archive; the version of the package '''must''' be the Gem's version.
 * The package '''must''' <code>BuildRequires: rubygems-devel</code> to pull in the macros needed to build.
+* The package '''must''' <code>Requires: rubygems</code>, since it owns the RubyGems directory structure. 
 
 ==== Building gems ====
 Since gems aren't a standard archive format that rpm knows about and they encapsulate both an archive format and information to build the ruby library building an rpm from a gem looks a little different from other rpms.
