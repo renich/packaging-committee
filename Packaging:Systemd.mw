@@ -297,6 +297,11 @@ Please note that in order for the <code>%{_unitdir}</code> macro to exist, your 
 BuildRequires: systemd-units
 </pre>
 
+On Fedora 18 and newer, the systemd-units subpackage has been merged into the base systemd package, so your package for those targets can instead include:
+<pre>
+BuildRequires: systemd
+</pre>
+
 == %files section ==
 Systemd unit <code>.service</code> files must not be marked as <code>%config</code> files. If the user wants to reconfigure a <code>.service</code> file he should copy the <code>.service</code> file from /lib/systemd/system to /etc/systemd/system and edit it there. Unit files in /etc/systemd/system override those in /lib/systemd/system if they carry the same name.
 
