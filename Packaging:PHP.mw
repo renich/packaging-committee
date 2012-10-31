@@ -194,7 +194,7 @@ Requires(postun): %{_bindir}/pear
 </pre>
 
 Be sure you delete any PEAR metadata files at the end of %install: 
-<pre> 
+<pre>
 rm -rf %{buildroot}/%{pear_metadir}/.??* 
 </pre>
 
