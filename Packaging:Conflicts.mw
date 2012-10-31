@@ -3,9 +3,9 @@
 = Conflicts Guidelines =
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.06<BR>
+'''Revision:''' 0.07<BR>
 '''Initial Draft:''' Tuesday Dec 5, 2006<BR>
-'''Last Revised:''' Friday June 12, 2009<BR>
+'''Last Revised:''' Wednesday Oct 31, 2012<BR>
 
 
 
@@ -51,6 +51,12 @@ Packagers should keep usage of Conflicts: to a bare minimum. Only upgrading from
 {{Anchor|CompatPackageConflicts}}
 === Compat Package Conflicts ===
 It is acceptable to use <code>Conflicts:</code> in some cases involving compat packages. These are the cases where it is not feasible to patch applications to look in alternate locations for the -compat files, so the foo-devel and foo-compat-devel packages need to <code>Conflict:</code>. Whenever possible, this should be avoided.
+
+{{Anchor|IncompatibleBinaryFiles}}
+=== Incompatible Binary Files with Conflicting Naming (and stubborn upstreams) ===
+In the specific case where multiple software components generate identically named (but incompatible) binaries, Fedora Packagers should make every effort to convince the upstreams to rename the binaries to resolve the conflict (see: [[Packaging:Conflicts#Binary_Name_Conflicts]]). However, if neither upstream is willing to rename the binaries to resolve the conflict, '''AND''' the binaries are not viable candidates for alternatives or environment modules (incompatible runtimes), as long as there are no clear cases for both packages to be installed simultaneously, explicit Conflicts are permitted at the packager's discretion. Both packages must carry Conflicts in this case. 
+
+Be aware, adding explicit Conflicts means that if any other packages depend on your package, you may be creating a chain-of-conflicts that could cause user pain. Please consider this as a last resort.
 
 {{Anchor|ConflictingFiles}}
 == Common Conflicting Files Cases and Solutions ==
