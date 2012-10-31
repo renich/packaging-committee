@@ -176,7 +176,7 @@ fi
 
 === PEAR Modules ===
 
-The php-pear package in Fedora Core 5 and above (version 1:1.4.9-1.2) provides several useful macros:
+The php-pear package provides several useful macros:
 * %{pear_phpdir}
 * %{pear_docdir} (This evaluates to %{_docdir}/pear.)
 * %{pear_testdir}
