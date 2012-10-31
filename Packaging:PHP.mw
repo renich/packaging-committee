@@ -182,6 +182,7 @@ The php-pear package in Fedora Core 5 and above (version 1:1.4.9-1.2) provides s
 * %{pear_testdir}
 * %{pear_datadir}
 * %{pear_xmldir}
+* %{pear_metadir} (This evaluates to %{pear_phpdir}, except in Fedora 19+, where it evaluates to /var/lib/pear.)
 
 These definitions for the .spec should be of interest:
 <pre>
@@ -191,6 +192,13 @@ Requires:         php-common >= 4.3, php-pear(PEAR)
 Requires(post):   %{_bindir}/pear
 Requires(postun): %{_bindir}/pear
 </pre>
+
+Be sure you delete any PEAR metadata files at the end of %install: 
+<pre> 
+rm -rf %{buildroot}/%{pear_metadir}/.??* 
+</pre>
+
+{{admon/important|Packaging note|The %{pear_metadir} macro is not present on EPEL, please see: [[EPEL:Packaging#PHP_PEAR_Macros]]}}
 
 Here are some recommended scriptlets for properly registering the module:
 <pre>
