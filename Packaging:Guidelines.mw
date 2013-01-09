@@ -175,6 +175,9 @@ Fedora's rpm includes a macro for libexecdir, <code>%{_libexecdir}</code>. Packa
 
 If upstream's build scripts support the use of <code>%{_libexecdir}</code> then that is the most appropriate place to configure it (eg. passing <code>--libexecdir=%{libexecdir}/%{name}</code> to autotools configure).  If upstream's build scripts do not support that, <code>%{_libdir}/%{name}</code> is a valid second choice.  If you have to patch support for using one of these directories in, then you should patch in LIBEXECDIR, preferably configurable at build time (so distributions that do not have <code>/usr/libexec</code> can set LIBEXECDIR to another directory more appropriate for their distro.
 
+=== Multilib Exempt Locations ===
+If a package is exempt from multilib, it may use <code>%{_prefix}/lib</code> instead of <code>%{_libdir}</code>. Packages that contain architecture specific files that would ordinarily be installed into <code>%{_libexecdir}</code> are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption. 
+
 === /run ===
 
 System services may need to store run-time variable data somewhere before <code>/var/run</code> is mounted. Currently, many programs are abusing <code>/dev</code> for that purpose. A few distributions have figured out elaborate hacks to use <code>/var/run</code> even before <code>/var</code> itself is mounted to do this. These are seen as less than ideal, however. Several major distributions have committed to support using <code>/run</code> for this purpose instead.
