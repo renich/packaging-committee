@@ -83,12 +83,23 @@ Please note that the correct url is <code>downloads.sourceforge.net</code>, and 
 
 Using %{version} in the SourceX: makes it easier for you to bump the version of a package, because most of the time you do not need to edit SourceX: when editing the specfile for the new package.
 
-== Troublesome URLs ==
-When upstream has URLs for the download that do not end with the tarball name, rpm will be unable to parse the tarball out of the source URL.  In these cases, you have to put just the tarball's filename into the Source: field.  To make clear where you got the tarball, you should leave notes in comments above the Source: line to explain the situation to reviewers and future packagers.  Example:
+=== Troublesome URLs ===
 
-  # Mysql has a mirror redirector for its downloads
-  # You can get this tarball by following a link from:
-  # http://dev.mysql.com/downloads/mysql/5.1.html
-  Source0: mysql-5.1.31.tar.gz
+When upstream has URLs for the download that do not end with the tarball name rpm will be unable to parse the tarball out of the source URL.  One workaround for many cases is to construct a URL where the tarball is listed in a "URL fragment":
+
+<pre>
+Source0: http://example.com/foo/1.0/download.cgi#/%{name}-%{version}.tar.gz
+</pre>
+
+rpm will then use %{name}-%{version}.tar.gz as the tarball name.  If you use <code>spectool -g foo.spec</code> to download the tarball, it will rename the tarball for you.
+
+Sometimes this does not work because the upstream cgi tries to parse the fragment or because you need to login or fill in a form to access the tarball.  In these cases, you have to put just the tarball's filename into the Source: field. To make clear where you got the tarball, you should leave notes in comments above the Source: line to explain the situation to reviewers and future packagers.  For example:
+
+<pre>
+ # Mysql has a mirror redirector for its downloads
+ # You can get this tarball by following a link from:
+ # http://dev.mysql.com/downloads/mysql/5.1.html
+ Source0: mysql-5.1.31.tar.gz
+</pre>
 ----
 [[Category:Packaging guidelines]]
