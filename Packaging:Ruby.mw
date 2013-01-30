@@ -370,7 +370,7 @@ To run tests with different Ruby implementation such as JRuby, you need to <code
 testrb _jruby_ -Ilib test
 </pre>
 
-If your package is running unittests for ruby-mri and it is intended to run under alternate interpreters then it needs to run the unittests under all alternate interpreters as well.  This is the only method we have to check compatibility of the code under each interpreter.  The same rules apply that you can omit this if libraries you need are unavailable for the jruby interpreter but you must have a comment to explain.
+If your package is running unittests for ruby-mri and it is intended to run under alternate interpreters then it needs to run the unittests under all alternate interpreters as well.  This is the only method we have to check compatibility of the code under each interpreter.  The same rules apply that you can omit this if libraries you need are unavailable for a specific alternate interpreter but you must have a comment to explain.
 
 === Testing frameworks usage ===
 
