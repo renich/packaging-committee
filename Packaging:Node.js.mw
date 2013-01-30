@@ -1,0 +1,161 @@
+== Naming Guidelines ==
+* The name of a Node.js extension/library package must start with ''nodejs-'' then the upstream name or name used in the npm registry. For example: ''nodejs-foomodule''.  While it is uncommon for a package's name to contain ''node'', if it does, you should still add the nodejs prefix.  For instance, the npm registry contains a ''uuid'' and a ''node-uuid'' module, which would need to be named ''nodejs-uuid'' and ''nodejs-node-uuid'', repsectively.
+
+* Application packages that mainly provide tools (as opposed to libraries) that happen to be written for Node.js must follow the [[Packaging:NamingGuidelines|general naming guidelines]] instead.
+
+== BuildRequires ==
+To build a package containing pure JavaScript node modules, you need to have:
+<pre>
+BuildRequires: nodejs-devel
+</pre>
+
+Additional BuildRequires may be necessary for native modules.  See [[#Building native modules with node-gyp]] for more information.
+
+== Macros ==
+In Fedora 18 and later, as well as EPEL 6, the following macros are defined for you:
+
+{|
+!Macro!!Normal Definition!!Notes
+|-
+|__nodejs||%{_bindir}/node||The Node.js interpreter
+|-
+|nodejs_version||e.g. 0.9.5||The currently installed version of Node.js.
+|-
+|nodejs_sitelib||%{_prefix}/lib/node_modules||Where Node.js modules written purely in JavaScript are installed
+|-
+|nodejs_sitearch||%{_prefix}/lib/node_modules||Where native C++ Node.js modules are installed 
+|-
+|nodejs_symlink_deps||%{_prefix}/lib/rpm/nodejs-symlink-deps||See [[#Symlinking Dependencies]] below.
+|}
+
+{{admon/note|Node does not support multilib.|Since npm and the node interpreter have no knowledge of multilib, <code>%nodejs_sitelib</code> and <code>%nodejs_sitearch</code> currently point to the same directory.  The split is reserved in the event that the interpreter gains multiarch support or pure JavaScript modules move to ''/usr/share''.}}
+
+These macros are provided by the ''nodejs'' package.
+
+During <code>%install</code> or when listing <code>%files</code> you can use the <code>%nodejs_sitelib</code> or <code>%nodejs_sitearch</code> macro to specify where the installed modules are to be found.  For instance:
+
+<pre>
+%files
+# A pure JavaScript node module
+%{nodejs_sitelib}/foomodule/
+# A native node module
+%{nodejs_sitearch}/barmodule/
+</pre>
+
+Using this macro instead of hardcoding the directory in the specfile ensures your spec remains compatible with the installed Node.js version even if the directory structure changes radically (for instance, if <code>%nodejs_sitelib</code> moves into <code>%{_datadir}</code>).
+
+== Using tarballs from the npm registry ==
+
+The canonical method for shipping most node modules is tarballs from the npm registry.  The <code>Source0</code> for such modules should be of the form <code>http://registry.npmjs.org/<modulename>/-/<modulename>-<version>.tgz</code>.  For instance:
+
+<pre>
+Source0:  http://registry.npmjs.org/npm/-/npm-1.1.70.tgz
+</pre>
+
+This method should be preferred to using checkouts from git or automatically generated tarballs from GitHub.
+
+These tarballs store the contents of the module inside a <code>package</code> directory, so every package using these tarballs should use the following in <code>%prep</code>:
+
+<pre>
+%prep
+%setup -q -n package
+</pre>
+
+{{admon/tip|Verifying hashes|The SHA1SUM of tarballs delivered by the npm registry is available as the dist['shasum'] JSON property of the npm metadata for the module, which can be obtained by visiting ''http://registry.npmjs.org/<modulename>/<version>''}}
+
+== Installing Modules ==
+
+Most node modules do not contain their own install mechanism.  Instead they rely on <code>npm</code> to do it for them.  <code>npm</code> '''must not''' be used to install modules in Fedora packages, since it usually requires network access, always tries to bundle libraries, and installs files in a manner inconsistent with the Filesystem Hierarchy Standard (FHS).
+
+Instead, install files in their proper place manually using <code>install</code> or <code>cp</code>. Most files should be installed in <code>%{nodejs_sitelib}/<npm module name><code> but documentation should be installed via <code>%doc</code>.  In the event that the module ships arch independent content other than JavaScript code, that content should be installed in <code>%{_datadir}</code> and the module should be patched to cope with that.
+
+=== Client-side JavaScript ===
+Many node modules contain JavaScript that can be used both client-side and server-side and it is sometimes hard to identify code intended only for use in the browser.  Since there are no current packaging guidelines for client-side JavaScript and bundling of such code is currently permitted in Fedora, it is currently permissible for client-side JavaScript to be bundled with nodejs modules in <code>%{nodejs_sitelib}</code>.
+
+{{admon/note|These exceptions will probably go away.|With the introduction of Node.js into Fedora it is likely that standards for client-side JavaScript will be established and the bundling exception for client-side JavaScript will be removed.  Many client-side JavaScript technologies use node in some way or use node modules as the canonical method of distribution (sometimes alongside code intended to be used with node) so such guidelines must certainly take Node.js into account.  At this time, node module packages will be expected to conform to these guidelines, possibly shipping the client-side and server-side portions separately.}}
+
+== Automatic Requires and Provides ==
+The ''nodejs'' package includes an automatic Requires and Provides generator that automatically adds versioned dependencies based on the information provided in a module's ''package.json'' file.
+
+=== Provides ===
+
+It also adds virtual provides in the form <code>npm(<module name>)</code> to identify modules listed in the npm registry (the module is listed at npmjs.org) .  If a module is not listed in the npm registry, it must not provide this.  Modules that aren't listed in the npm registry should set <code>private</code> to <code>true</code> in their <code>package.json</code> file.  If not, you must patch <code>package.json</code> to include that.
+
+=== Correcting Dependencies ===
+Occasionally the dependencies listed in package.json are inaccurate.  For instance, the module may work with a newer version of a dependency than the one explictly listed in the ''package.json'' file.  You can use a patch to fix this and then send the patch to upstream.
+
+{{admon/warning|Always fix ''package.json''|RPM macros like <code>%nodejs_symlink_deps</code> rely on accurate information in ''package.json'' to work properly, as does the Node.js interpreter and npm at runtime.}}
+
+== Symlinking Dependencies ==
+
+Node.js and npm require that dependencies explicitly be included or linked into a ''node_modules'' directory inside the module directory.  To make this easier, a <code>%nodejs_symlink_deps</code> macro is provided and will automatically create a ''node_modules'' tree with symlinks for each dependency listed in ''package.json''.  This macro should be called in the <code>%install</code> section of every Node.js module package.  
+
+{{admon/note|Include even in modules without dependencies|While it isn't strictly necessary in modules that don't have dependencies, include it anyway so you don't have to worry about adding it if the package adds dependencies in the future.}}
+
+== Removing bundled modules ==
+Some node modules contain copies of other libraries in their source tree.  You must remove these in <code>%prep</code>.  Simply running <code>rm -rf node_modules</code> is sufficient for most modules.
+
+<code>%nodejs_symlink_deps</code> outputs a warning when a ''node_modules'' directory already exists in the <code>%buildroot</code>, and will fail if it cannot create a symlink because a directory for it already exists.
+
+== Building native modules with node-gyp ==
+
+Most native modules use the <code>node-gyp</code> tool to build themselves, which configures and uses the <code>gyp</code> build framework to build addon modules that can interact with Node.js and the V8 JavaScript interpreter used by it.
+
+The WAF build framework has been abandoned by upstream and is not supported in Fedora.
+
+=== BuildRequires ===
+
+To build a native module designed to be built with node-gyp, add <code>BuildRequires: node-gyp</code>, along with <code>BuildRequires: nodejs-devel</code> and ''-devel'' packages for any shared libraries needed by the module.
+
+=== %build ===
+
+Some native modules have Makefiles or other build processes that handle any special needs that module has, such as linking to system versions of dependencies.  If present, these should be used.  Check the module's ''package.json'' file for information about what command npm will run to build these modules.
+
+Most modules use vanilla node-gyp, and may not have build instructions in ''package.json''.  To build these, simply use the following:
+
+<pre>
+%build
+export CXXFLAGS="%{optflags}"
+node-gyp rebuild
+</pre>
+
+Note that some modules may specify something like <code>node-gyp configure && node-gyp build</code>.  This is equivalent to <code>node-gyp rebuild</code>.
+
+=== %install ===
+
+<code>node-gyp</code> creates a shared object file conventionally named <code><module name>.node</code> as part of its build process, which should be located in <code>build/Release</code>.  This file may be used as the main entry point for the library, or is utilized by JavaScript wrapper code included with the module.
+
+{{admon/tip|Identifying whether a module contains JavaScript wrapper code|The easiest way to identify whether a module contains JavaScript wrapper code is simply to check for the existence of JavaScript (<code>.js</code>) files in the tarball that are used in a library context (i.e. make sure they aren't just used for tests or other ancillary purposes).  You can also check if the main entrypoint is defined in ''package.json'' in the <code>main</code> property.}}
+
+If the shared object is used as the main entry point, it should be installed at <code>%{nodejs_sitelib}/<module name>/<module_name>.node</code>.  The `require()` function will automatically load this if there is no corresponding `<module name>.js` or entry point defined in ''package.json'' to override it.  For example:
+
+<pre>
+%install
+mkdir -p %{buildroot}%{nodejs_sitelib}/foomodule
+cp -p build/Release/foomodule.node package.json %{buildroot}%{nodejs_sitelib}/foomodule/
+</pre>
+
+If the shared object is called by JavaScript wrapper code, the situation is slightly more complicated.
+
+If the module uses the npm [https://npmjs.org/package/bindings ''bindings''] module, the shared object file should be installed in <code>%{nodejs_sitelib}/<module name>/build/<module name>.node</code>, which is at the top of ''bindings''' search path and where <code>node-gyp</code> usually creates a symlink to wherever the real shared object file exists.  For example:
+
+<pre>
+%install
+mkdir -p %{buildroot}%{nodejs_sitelib}/foomodule/build
+cp -p package.json wrapper.js %{buildroot}%{nodejs_sitelib}/foomodule/
+cp -p build/Release/foomodule.node %{buildroot}%{nodejs_sitelib}/foomodule/build/
+</pre>
+
+If the module hardcodes <code>build/Release/<module name>.node</code>, the module should be patched to use <code>build/<module name>.node</code> instead, and upstream should be advised that they should use the ''bindings'' module, because their module could break when users use debug builds of node.
+
+If the module uses it's own Makefiles to locate the shared object file(s) to a specific location, then those files should installed in that location.
+
+{{admon/note|Don't install unnecessary development files|<code>npm</code> will leave C++ source files, object (<code>.o</code>) files, etc. in the module directory after installing it.  These files '''must not''' be installed in Fedora packages.}}
+
+=== Dealing with Bundled Libraries ===
+
+Many native modules contain bundled copies of libraries already present in Fedora.  You must build against the system version of these libraries.  For more information, see [[Packaging:No Bundled Libraries]].
+
+The Fedora version of <code>node-gyp</code> will handle the fact that shared versions of libuv, v8, and http_parser without modification to the module, since <code>node-gyp</code> always unconditionally configures these libraries.  However, some modules may rely on other libraries bundled with node, such as openssl or c-ares.  These may need to be patched to use the system headers for these libraries.
+
+[[Category:Packaging guidelines]]
