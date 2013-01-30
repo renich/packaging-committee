@@ -1507,7 +1507,12 @@ Guidelines for Mono packages: [[Packaging:Mono]]
 === MPI ===
 Guidelines for MPI packages: [[Packaging:MPI]]
 
+=== Node.js ===
+Guidelines for Node.js packages: [[Packaging:Node.js]]
+
+
 {{Anchor|OCamlGuidelines}}
+
 === OCaml ===
 Guidelines for OCaml packages: [[Packaging:OCaml]] 
 
