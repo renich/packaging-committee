@@ -1,17 +1,48 @@
-= Ruby Packaging Guidelines =
+{{admon/warning|Different guidelines for older packages in RHEL| In RHEL 5 and 6, a ruby version that does not have all the features needed to support these guidelines exists.  If you're packaging for those distributions you should follow the [[Packaging:Old_Ruby | old ruby guidelines]] instead.}}
 
-{{admon/warning|Different guidelines for older Fedora and RHEL| In RHEL 4, 5, and 6 and Fedora before Fedora 16, a ruby version that does not have all the features needed to support these guidelines exists.  If you're packaging for those distributions you should follow the [[Packaging:Old_Ruby | old ruby guidelines]] instead.}}
+{{admon/note|JRuby Gems| Although Fedora 19 has fully functioning JRuby integrated with system RubyGems, we have decided to not include the JRuby specific packaging guidelines here, as they need some more work. They will appear here as soon as we feel that we've got everything covered properly. You can contact us on [https://lists.fedoraproject.org/mailman/listinfo/ruby-sig Ruby-SIG mailing list] in case of any questions about the prepared JRuby packaging guidelines.}}
 
 There are three basic categories of ruby packages: [[#RubyGems | ruby gems]], [[#Non-Gem Packages | non-gem ruby packages]], and [[#ruby_applications| applications written in ruby]]. These guidelines contain sections common to all of these as well as sections which apply to each one individually. Be sure to read all the guidelines relevant to the type of ruby package you are building.
 
-== Ruby ABI ==
+== Ruby Compatibility ==
 
-Each Ruby package '''must''' indicate the Ruby ABI version it depends on with a line like
+Each Ruby package '''must''' indicate it depends on a Ruby interpreter. Use ruby(release) virtual requirement to achieve that:
 <pre>
-Requires: ruby(abi) = 1.9.1
+Requires: ruby(release)
+</pre>
+If the package requires Ruby of certain version(s), make the requirement versioned like this:
+<pre>
+Requires: ruby(release) >= 1.9.1
+</pre>
+{{admon/note|Alternate interpreters| Alternate Ruby interpreters (currently JRuby) also <code>Provide: ruby(release)</code>. This implies, that pure RubyGems packages (these are shared among interpreters) '''should not''' have <code>Requires: ruby</code> or <code>Requires: jruby</code> to have their dependencies satisfied by any of these interpreters.}}
+
+{{admon/warning|Over specified ruby(release) versioning| Please note, that if the  <code>ruby(release)</code> version requirement is too specific, it may cause an unexpected interpreter to be drawn in. E.g. <code>ruby(release) &#61; 1.8</code> will require JRuby package, since it is the only package that provides it.}}
+
+{{Anchor|interpreters_compatibility}}
+
+=== Different Interpreters Compatibility ===
+Most of the pure Ruby packages will work on all Ruby interpreters. There are however cases, when the packages use interpreter-specific functions (like <code>fork()</code>) and won't run on other interpreters (JRuby). In this case, the package '''should''' require that interpreter. For example, a package that uses <code>fork</code> should explicitly specify <code>Requires: ruby</code>.
+In case of such package, packager '''should''' file a bug to ask upstream to provide support for other interpreter(s). This '''should''' be documented in specfile.
+
+=== Shebang lines ===
+
+On Fedora, <code>/usr/bin/ruby</code> is implemented via [https://github.com/bkabrda/rubypick Rubypick].  Rubypick is a tool similar to RVM or rbenv. It allows choosing interpreter to execute Ruby script. Rubypick routes anything executed via <code>/usr/bin/ruby</code> to <code>/usr/bin/ruby-mri</code> or <code>/usr/bin/jruby</code>. By default, it runs MRI (Matz's Ruby Implementation), but user can explicitly specify the interpreter by using <code>_mri_</code> or <code>_jruby_</code> as a first parameter. For example:
+
+<pre>
+ruby _jruby_ jruby_script.rb
+gem _mri_ install foo
+rails _jruby_ s
 </pre>
 
-{{admon/note|Alternate interpreters| In the future, alternate ruby interpreters (for instance, jruby) may also <code>Provide: ruby(abi)</code>.  For the time being, <code>ruby(abi)</code> refers to the standard ruby interpreter.  A site that wishes to run their ruby code on jruby but uses rpm packaged gems will end up with the standard ruby interpreter installed on the system even though their code runs on jruby.}}
+Using the <code>RUBYPICK</code> environment variable can achieve the same results.  The environment variable can be used to set one interpreter as the global default:
+
+<pre>
+export RUBYPICK=_jruby_
+ruby jruby_script.rb  # Will use jruby
+gem install foo        # Will also use jruby
+</pre>
+
+Ruby executables that are known to only run on one Ruby implementation '''should''' use that specific implementation in their shebang - <code>#!/usr/bin/ruby-mri</code> or <code>#!/usr/bin/jruby</code> to ensure that they run using that implementation.  All other code '''should''' use <code>#!/usr/bin/ruby</code>.
 
 {{Anchor|ruby_naming}}
 
@@ -25,14 +56,14 @@ Requires: ruby(abi) = 1.9.1
 
 == Macros ==
 
-Non-gem ruby packages and ruby gem packages install to certain standard locations.  The <code>ruby-devel</code> and <code>rubygems-devel</code> packages contain macros useful for the respective package types.
+Non-gem ruby packages and ruby gem packages install to certain standard locations.  The <code>ruby-devel</code> and <code>rubygems-devel</code> packages contain macros useful for the respective package types. Alternate ruby interpreters will have equivalent locations (To be added to this table later)
 
 {| border="1" cellpadding="20" cellspacing="0"
 !Macro
 !Expanded path
 !Usage
 |-
-! colspan="3"|From ruby-devel; intended for non-gem packages. Alternate ruby interpreters will have equivalent locations (To be added to this table later)
+! colspan="3"|From ruby-devel; intended for non-gem packages.
 |-
 |<code>%{ruby_vendorarchdir}</code>
 |/usr/lib{64}/ruby/vendor_ruby
@@ -53,7 +84,7 @@ Non-gem ruby packages and ruby gem packages install to certain standard location
 ! colspan="3" | From rubygems-devel; intended for gem packages
 |-
 |<code>%{gem_dir}</code>
-|/usr/share/rubygems
+|/usr/share/gems
 |Top directory for the Gem structure.
 |-
 |<code>%{gem_instdir}</code>
@@ -76,14 +107,14 @@ Non-gem ruby packages and ruby gem packages install to certain standard location
 |%{gem_dir}/doc/%{gem_name}-%{version}
 |The rdoc documentation of the Gem.
 |-
-|<code>%{gem_extdir}</code>
-|%{_libdir}/gems/exts/%{gem_name}-%{version}
-|The directory for binary Gem extensions.
+|<code>%{gem_extdir_mri}</code>
+|%{_libdir}/gems/ruby/%{gem_name}-%{version}
+|The directory for MRI Ruby Gem extensions.
 |}
 
 === Interpreter independence and directory macros ===
 
-You may have noticed that the table above has different directories for non-gem libraries on different ruby interpreters but only a single set of directories for rubygem libraries.  This is because code written for one ruby interpreter will often run on all ruby interpreters that Fedora ships (ruby, jruby, etc).  However, some code uses methods that are not available on all interpreters (for instance, <code>fork</code>).  Rubygems have a facility to ship different versions of the code in the same gem so that the gem can run on all versions of the interpreter so we only need to have one common directory for rubygems that all the interpreters can use.
+You may have noticed that the table above has different directories for non-gem libraries on different ruby interpreters but only a single set of directories for rubygem libraries.  This is because code written for one ruby interpreter will often run on all ruby interpreters that Fedora ships (ruby, jruby, etc).  However, some code uses methods that are not available on all interpreters (see [[#interpreter_compatibility|Different Interpreters Compatibility]]).  Rubygems have a facility to ship different versions of the code in the same gem so that the gem can run on all versions of the interpreter so we only need to have one common directory for rubygems that all the interpreters can use.
 
 The standard ruby <code>%{vendorlib}</code> directories lack this facility.  For this reason, non-gem libraries need to be placed in per-interpreter directories and must have a separate subpackage (or package depending on upstream) for each interpreter that they support.
 
@@ -146,8 +177,8 @@ cp -a ./%{_bindir}/* %{buildroot}%{_bindir}
 
 # If there are C extensions, mv them to the extdir.
 # You must replace REQUIRE_PATHS according to your gem specifics.
-mkdir -p %{buildroot}%{gem_extdir}/REQUIRE_PATHS
-mv %{buildroot}%{gem_instdir}/REQUIRE_PATHS/shared_object.so %{buildroot}%{gem_extdir}/REQUIRE_PATHS/
+mkdir -p %{buildroot}%{gem_extdir_mri}/REQUIRE_PATHS
+mv %{buildroot}%{gem_instdir}/REQUIRE_PATHS/shared_object.so %{buildroot}%{gem_extdir_mri}/REQUIRE_PATHS/
 </pre>
 
 You should replace REQUIRE_PATHS with the first value of the require_paths field in the gemspec file.  It will typically be either "lib" or "ext".  For instance if you find following line in your gemspec file:
@@ -157,8 +188,8 @@ You should replace REQUIRE_PATHS with the first value of the require_paths field
 
 then the example above would look like:
 <pre>
-mkdir -p %{buildroot}%{gem_extdir}/lib
-mv %{buildroot}%{gem_instdir}/lib/shared_object.so %{buildroot}%{gem_extdir}/lib/
+mkdir -p %{buildroot}%{gem_extdir_mri}/lib
+mv %{buildroot}%{gem_instdir}/lib/shared_object.so %{buildroot}%{gem_extdir_mri}/lib/
 </pre>
 
 ===== %prep =====
@@ -170,7 +201,7 @@ We then run <code>gem spec</code> to output the metadata from the gem into a fil
 Next we build the gem.  The first step is to create directories in which to temporarily install the built sources.  We do this because the <code>gem install</code> command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in <code>%install</code>.  Because <code>gem install</code> only operates on gem archives, we next recreate the gem with <code>gem build</code>.  The gem file that is created is then used by <code>gem install</code> to build and install the code into the temporary directory we created earlier.
 
 ===== %install =====
-Here we actually install into the <code>%{buildroot}</code>.  We create the directories that we need and then copy what was installed into the temporary directories into the <code>%{buildroot}</code> hierarchy.  Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific <code>%{gem_extdir}</code> path.
+Here we actually install into the <code>%{buildroot}</code>.  We create the directories that we need and then copy what was installed into the temporary directories into the <code>%{buildroot}</code> hierarchy.  Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific <code>%{gem_extdir_mri}</code> path.
 
 ==== Patching required gem versions ====
 One common patching need is to change overly strict version requirements in the upstream gemspec.  This may be because upstream's gemspec only mentions versions that they've explicitly tested against but we know that a different version will also work or because we know that the packages we ship have applied fixes for problematic behaviour without bumping the version number (for instance, backported fixes).  To fix these issues, find the <code>add_runtime_dependency</code> call in the gemspec and patch it with the corrected version similar to this:
@@ -332,6 +363,15 @@ The tests '''should not''' be run using Rake - Rake almost always draws in some 
 
 {{admon/note|Do not ship tests|Normally tests are only run at package buildtime.  They should not be included in the binary rpms that users install on their systems.  You may make an exception for this if the package makes public use of the test suite at runtime (for instance, an application package that has a <code>--selftest</code> command line switch that runs its testsuite.)}}
 
+=== Testing With Different Ruby Implementations ===
+To run tests with different Ruby implementation such as JRuby, you need to <code>BuildRequires: jruby</code>. Then use Rubypick's interpreter switching:
+
+<pre>
+testrb _jruby_ -Ilib test
+</pre>
+
+If your package is running unittests for ruby-mri and it is intended to run under alternate interpreters then it needs to run the unittests under all alternate interpreters as well.  This is the only method we have to check compatibility of the code under each interpreter.  The same rules apply that you can omit this if libraries you need are unavailable for the jruby interpreter but you must have a comment to explain.
+
 === Testing frameworks usage ===
 
 The Ruby community supports many testing frameworks. The following sections demonstrate how several to execute several of the more common test suites.
@@ -364,6 +404,7 @@ To run tests using RSpec >= 2 you must <code>BuildRequires: rubygem-rspec</code>
 %check
 rspec -Ilib spec
 </pre>
+
 
 === Test suites not included in the package ===
 
