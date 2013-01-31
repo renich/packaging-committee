@@ -30,7 +30,7 @@ In Fedora 18 and later, as well as EPEL 6, the following macros are defined for 
 
 {{admon/note|Node does not support multilib.|Since npm and the node interpreter have no knowledge of multilib, <code>%nodejs_sitelib</code> and <code>%nodejs_sitearch</code> currently point to the same directory.  The split is reserved in the event that the interpreter gains multiarch support or pure JavaScript modules move to ''/usr/share''.}}
 
-These macros are provided by the ''nodejs'' package.
+These macros are provided by the ''nodejs-devel'' package.
 
 During <code>%install</code> or when listing <code>%files</code> you can use the <code>%nodejs_sitelib</code> or <code>%nodejs_sitearch</code> macro to specify where the installed modules are to be found.  For instance:
 
