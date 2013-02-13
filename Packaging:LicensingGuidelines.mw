@@ -51,9 +51,10 @@ If a source package generates multiple binary packages, the License: field may d
 
 {{Anchor|ValidLicenseShortNames}}
 === Valid License Short Names ===
-The <code>License:</code> field must be filled with the appropriate license Short License identifier(s) from the "Good License" tables on the [[Licensing|  Fedora Licensing]]  page. If your license does not appear in the tables, it needs to be sent to fedora-legal-list@redhat.com (note that this list is moderated, only members may directly post). If the license is approved, it will be added to the appropriate table.
+The <code>License:</code> field must be filled with the appropriate license Short License identifier(s) from the "Good License" tables on the [[Licensing|  Fedora Licensing]]  page. If your license does not appear in the tables, it needs to be sent to legal@lists.fedoraproject.org (note that this list is moderated, only members may directly post). If the license is approved, it will be added to the appropriate table.
 
 {{Anchor|Distributable}}
+
 === "Distributable" ===
 In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the <code>License:</code> field. In virtually all of these cases, this was not correct. Fedora no longer permits packages to use "Distributable" as a valid License. If your package contains content which is freely redistributable without restrictions, but does not contain any license other than explicit permission from the content owner/creator, then that package can use "Freely redistributable without restriction" as its <code>License:</code> identifier.
 
