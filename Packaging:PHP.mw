@@ -276,7 +276,7 @@ in your %prep section to avoid writing files to the build root.
 To create your initial specfile, you can use the default template provided by the rpmdevtools package:
 
 <pre>
-fedora-newrpmspec -t php-pear php-pear-Foo
+rpmdev-newspec -t php-pear php-pear-Foo
 </pre>
 
 Or you can generate one; make sure you have the php-pear-PEAR-Command-Packaging package installed:
