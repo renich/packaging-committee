@@ -951,7 +951,7 @@ Packagers who choose to include Software Collections macros must also include th
 </pre>
 
 === Packaging of Additional RPM Macros ===
-Additional RPM macros must be stored under /etc/rpm (/usr/lib/rpm/macros.d is also permitted on Fedora 19+) directory, and named using the syntax 'macros.$PACKAGE' (e.g. macros.perl). Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files.
+Additional RPM macros must be stored under <code>/etc/rpm</code> (<code>/usr/lib/rpm/macros.d</code> is also permitted on Fedora 19+) directory, and named using the syntax "<code>macros.$PACKAGE</code>" (e.g. <code>macros.perl</code>). Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files.  RPM Macro files '''MUST NOT''' be marked as <code>%config</code>.
 
 == Scripting inside of spec files ==
 
