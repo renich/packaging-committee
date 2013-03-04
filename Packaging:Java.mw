@@ -35,7 +35,7 @@ If a project offers the choice of packaging it as a single monolithic jar or sev
 ==== Filenames ====
 
 * If the package provides a '''single''' JAR and the filename provided by the build is <code>%{name}.jar</code> or <code>%{name}-%{version}.jar</code> then filename <code>%{name}.jar</code> '''MUST''' be used.
-* If the package provides a '''single''' JAR and the filename provided by the build is neither <code>%{name}-%{version}.jar</code> nor <code>%{name}.jar</code> then this file '''MUST''' be installed as <code>%{name}.jar</code> and a symbolic link with the usual name must be provided.
+* If the package provides a '''single''' JAR and the filename provided by the build is neither <code>%{name}-%{version}.jar</code> nor <code>%{name}.jar</code> then this file '''MUST''' be installed as <code>%{name}.jar</code> and a symbolic link with the usual name must be provided. Alternatively, the file can be installed to the subdirectory <code>%{_javadir}/%{name}/</code> under its usual name.
 * If the package provides more than '''one''' JAR file, the filenames assigned by the build '''MUST''' be used (without versions).
 * If the project usually provides alternative JAR file names by installing symbolic links then such symlinks '''MAY''' be installed in the same directory as the JAR files.
 
@@ -52,39 +52,8 @@ In certain cases it might be necessary to create compatibility packages that pro
 
 * Compatibility packages are named in the same way as original except addition of version to package name
 * Jar and pom files '''MUST''' be versioned
-* Base name of jar and pom files '''MUST''' be the same as original package jar and pom filenames and they '''MUST''' be placed alongside original files
-* Package '''SHOULD NOT''' provide maven fragments (%add_maven_depmap calls)
 
 {{admon/note|Ant and Maven compatibility|build-classpath and related tools will resolve versioned jar files if versioned jar is asked for. Maven will use dependency information from main package and will return versioned jar if it matches the version asked for in the pom file.}}
-
-==== Compatibility package example ====
-
-* Original package: plexus-container-2.0.0
-<pre>
-Name:    plexus-container
-Version: 2.0.0
-...
-
-%files
-...
-%{_javadir}/plexus/container.jar
-%{_mavenpomdir}/JPP.plexus-container.pom
-%{_mavendepmapfragdir}/%{name}
-...
-</pre>
-
-* Compat package: plexus-container1-1.5.0
-<pre>
-Name:    plexus-container15
-Version: 1.5.0
-...
-
-%files
-...
-%{_javadir}/plexus/container-1.5.0.jar
-%{_mavenpomdir}/JPP.plexus-container-1.5.0.pom
-...
-</pre>
 
 === Javadoc installation ===
 
@@ -132,41 +101,17 @@ commons-net.jar -> /usr/share/java/commons-net.jar
 ant
 </pre>
 
-=== maven3 ===
-In Fedora 15 and newer, maven 3 is used and the package is called <code>maven</code>.  Packages built using <code>maven</code> ship with <code>pom.xml</code> files.  They '''SHOULD''' contain common sections such as the following:
+=== Maven pom.xml files and depmaps ===
+If upstream project is shipping Maven <code>pom.xml</code> files, these '''MUST''' be installed. Additionally they '''MUST''' install corresponding depmaps.
 
-<pre>
-...
-%build
-mvn-rpmbuild package javadoc:aggregate 
-...
+If upstream project does not ship pom.xml file [[http://repo1.maven.org/maven2/ official maven repo]] should be checked and if there are pom.xml files they '''SHOULD''' be installed.
 
-%install
-install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
-install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
-install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
-install -pm 644 target/%{name}-%{version}.jar $RPM_BUILD_ROOT/%{_javadir}/%{name}.jar
-
-# second argument is optional (parent poms have no jars)
-%add_maven_depmap JPP-%{name}.pom %{name}.jar
-...
-
-%check
-mvn-rpmbuild verify
-
-%files
-%{_mavendepmapfragdir}/%{name}
-%{_mavenpomdir}/JPP-%{name}.pom
-</pre>
-
-Useful mvn-rpmbuild customisations: 
-* -Dmaven.local.depmap.file=FILE.xml - xml file that defines alternative dependency maps 
-* -Dmaven.local.debug=true makes custom resolver output more debugging information 
-
-{{admon/important|Important|For detailed instructions on use of add_maven_depmap macro see [[#depmap_macro|macro documentation]]}}
+{{admon/tip|Tip|[http://mvnrepository.com/ Mvnrepository site] can be used to ease}}
 
 === add_maven_depmap macro ===
 {{Anchor|depmap_macro}}
+
+This macro '''SHOULD''' only be used by packages which don't use Maven to build. 
 
 Maven identifies jar files by a set of strings: groupId, artifactId and version (mostly). To let mvn-rpmbuild know what groupId:artifactId corresponds to which pom or jar file, we use the <code>%add_maven_depmap</code> macro. <code>%add_maven_depmap</code> reads the groupId and artifactId from the pom file and creates a file in <code>%{_mavendepmapfragdir}</code> that maps groupId:artifactId pairs to jar files under <code>%{_javadir}</code>. All fragments in this directory are read by mvn-rpmbuild during startup, allowing the locally installed jar files and poms to be used as a maven repository.
 
@@ -197,13 +142,113 @@ This form stores dependency mapping inside <code>%{_mavendepmapfragdir}/%{name}-
 <pre>%add_maven_depmap JPP.%{name}-sub.pom %{name}/sub.jar</pre>
 This form should be used when a package consists of multiple jar files that are installed into a subdirectory of <code>%{_javadir}</code>. Note that in this case, the pom file name includes the optional subdirectory field.
 
-=== Maven pom.xml files and depmaps ===
-If upstream project is shipping Maven pom.xml files, these '''MUST''' be installed with the corresponding %add_maven_depmap calls.
+=== Apache Maven ===
+For Fedora 19 and newer, packages '''SHOULD''' contain common sections such as the following:
 
-If upstream project does not ship pom.xml file [[http://repo1.maven.org/maven2/ official maven repo]] should be checked and if there are pom.xml files they '''SHOULD''' be installed.
+<pre>
+BuildRequires:  maven-local
+...
+%build
+%mvn_build 
+...
 
-{{admon/tip|Tip|[http://mvnrepository.com/ Mvnrepository site] can be used to ease}}
+%install
+%mvn_install
+...
 
+
+%files -f .mfiles
+%dir %{_javadir}/%{name}
+
+%files javadoc -f .mfiles-javadoc
+</pre>
+
+For older versions than Fedora 19, packages '''SHOULD''' contain common sections as described in [[#Older_packaging_techniques|Older Packaging Techniques]].
+ 
+The macros <code>%mvn_build</code> and <code>%mvn_install</code> automatically handle building of the JAR files and their subsequent installation to the correct directory. The corresponding POM and depmap files are also installed.
+
+==== Additional mappings ====
+{{Anchor|pom_jar_mapping}}
+
+The macro <code>%mvn_alias</code> can be used to add additional mappings for given POM/JAR file. For example, if the POM file indicates that it contains groupId commons-lang, artifactId commons-lang, this macro ensures that we also add a mapping between groupId org.apache.commons and the installed JAR/POM files. This is necessary in cases where the groupId or artifactId may have changed, and other packages might require different IDs than those reflected in the installed POM.
+
+<pre>%mvn_alias "commons-lang:commons-lang" "org.apache.commons:commons-lang"</pre>
+
+==== Alternative JAR file names ====
+In some cases, it may be important to be able to provide symlinks to actual JAR files. This can be achieved with <code>%mvn_file</code> macro. This macro allows packager to specify names of the JAR files, their location in <code>%{_javadir}</code> directory and also can create symlinks to the JAR files. These symlinks can be possibly located outside of the <code>%{_javadir}</code> directory.
+
+Example of usage of <code>%mvn_file</code> macro:
+
+<pre>
+%prep
+...
+%mvn_file :guice google/guice guice
+</pre>
+
+This means that JAR file for artifact with ID "guice" (and any groupId) will be installed in <code>%{_javadir}/google/guice.jar</code> and there also will be a symlink to this JAR file located in <code>%{_javadir}/guice.jar</code>. Note the macro will add ".jar" extensions automatically.
+
+==== Single artifact per package ====
+If the project consists of multiple artifacts, it is recommended to install each artifact to the separate subpackage. The macro <code>%mvn_build -s</code> will generate separate <code>.mfiles</code> file for every artifact in the project. This file contains list of files related to specific artifact (typically JAR file, POM file and depmap). It can be later used in <code>%files</code> section of the spec file.
+
+Example:
+<pre>
+...
+%description
+The Maven Plugin Tools contains...
+
+%package -n maven-plugin-annotations
+Summary:        Maven Plugin Java 5 Annotations
+
+%description -n maven-plugin-annotations
+This package contains Java 5 annotations to use in Mojos.
+
+%package -n maven-plugin-plugin
+Summary:        Maven Plugin Plugin
+
+%description -n maven-plugin-plugin
+The Plugin Plugin is used to...
+...
+
+%build
+%mvn_build -s
+
+%install
+%mvn_install
+
+%files -f .mfiles-maven-plugin-tools
+%doc LICENSE NOTICE
+%files -n maven-plugin-annotations -f .mfiles-maven-plugin-annotations
+%files -n maven-plugin-plugin      -f .mfiles-maven-plugin-plugin
+%files -f .mfiles-javadoc
+...
+</pre>
+
+==== Assignment of the Maven artifacts to the subpackages ====
+The macro <code>%mvn_package</code> allows maintainer to specify in which exact package the selected artifact will end up. It is something between singleton packaging, when each artifact has its own subpackage and default packaging, when all artifacts end up in the same package. 
+
+Example:
+<pre>
+...
+%prep
+%mvn_package ":plexus-compiler-jikes"   plexus-compiler-extras
+%mvn_package ":plexus-compiler-eclipse" plexus-compiler-extras
+%mvn_package ":plexus-compiler-csharp"  plexus-compiler-extras
+
+%build
+%mvn_build
+
+%install
+%mvn_install
+
+%files -f .mfiles
+%files -f .mfiles-plexus-compiler-extras
+%files -f .mfiles-javadoc
+</pre>
+
+In above example, the artifacts <code>plexus-compiler-jikes</code>, <code>plexus-compiler-eclipse</code>, <code>plexus-compiler-csharp</code> will end up in package named <code>plexus-compiler-extras</code>. If there are some other artifacts beside these three mentioned (e.g. some parent POMs), then these will all end up in package named <code>%{name}</code>.
+
+{{admon/tip|Tip|<code>%mvn_package</code> macro supports wildcards and brace expansions, so whole <code>%prep</code> section from previous example can be replaced with single line:
+<code>%mvn_package ":plexus-compiler-{jikes,eclipse,csharp}" plexus-compiler-extras</code> }}
 
 === Patching Maven <code>pom.xml</code> files ===
 
@@ -354,85 +399,51 @@ cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
 
 
 
-=== maven 3 ===
+=== Apache Maven ===
 <pre>
 Name:           # see normal package guidelines
 Version:        # see normal package guidelines
 Release:        1%{?dist}
 Summary:        # see normal package guidelines
 
-Group:          # see normal package guidelines
 License:        # see normal package guidelines
 URL:            # see normal package guidelines
 Source0:        # see normal package guidelines
-
 BuildArch:      noarch
 
-BuildRequires:  jpackage-utils
-
-BuildRequires:  java-devel
-
+# BR java-devel only if you need specific version
+# otherwise, java-devel will be pulled in automatically by maven-local
+[BuildRequires: java-devel >= java version]
 BuildRequires:  maven-local
 
-BuildRequires:    maven-compiler-plugin
-BuildRequires:    maven-install-plugin
-BuildRequires:    maven-jar-plugin
-BuildRequires:    maven-javadoc-plugin
-BuildRequires:    maven-release-plugin
-BuildRequires:    maven-resources-plugin
-BuildRequires:    maven-surefire-plugin
-
-Requires:       jpackage-utils
-Requires:       java
-
 %description
-some smart and long description.
+Some smart and long description.
 
 %package javadoc
-Summary:        Javadocs for %{name}
-Group:          Documentation
-Requires:       jpackage-utils
+Summary:        API documentation for %{name}
 
 %description javadoc
-This package contains the API documentation for %{name}.
+This package contains %{summary}.
 
 %prep
 %setup -q
 
 %build
-mvn-rpmbuild package javadoc:aggregate
+%mvn_build
 
 %install
+%mvn_install
 
-mkdir -p $RPM_BUILD_ROOT%{_javadir}
-cp -p [build path to jar] $RPM_BUILD_ROOT%{_javadir}/%{name}.jar
-
-mkdir -p $RPM_BUILD_ROOT%{_javadocdir}/%{name}
-cp -rp [javadoc directory] $RPM_BUILD_ROOT%{_javadocdir}/%{name}
-
-install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
-install -pm 644 [path to pom]  \
-        $RPM_BUILD_ROOT%{_mavenpomdir}/JPP-%{name}.pom
-
-%add_maven_depmap JPP-%{name}.pom %{name}.jar
-
-%check
-mvn-rpmbuild verify
-
-%files
-%{_mavenpomdir}/JPP-%{name}.pom
-%{_mavendepmapfragdir}/%{name}
-%{_javadir}/%{name}.jar
+%files -f .mfiles
+%dir %{_javadir}/%{name}
 %doc
 
-%files javadoc
-%{_javadocdir}/%{name}
+%files javadoc -f .mfiles-javadoc
+%doc
 
 %changelog
 
 </pre>
-
-{{admon/important|Important|For detailed instructions on use of add_maven_depmap macro see [[#add_maven_depmap_macro|macro documentation]]}}
 
 == Packaging and using EE APIs ==
 There are a number of various project providing implementations for Java EE APIs. To simplify packaging and use of these APIs certain standardization is necessary. 
@@ -586,6 +597,38 @@ Use <code>sed</code> to remove <code>class-path</code> elements in <code>MANIFES
 sed -i '/class-path/I d' META-INF/MANIFEST.MF
 </pre>
 
+=== Older packaging techniques ===
+If possible, packagers '''MUST''' use new techniques described previously in this document. However, there are situations where those cannot be applied. For example, if older, but still supported Fedora release doesn't support the recommended macros, it is still possible to use older techniques of building and installing of JAR/POM files. 
 
-[[Category:Packaging guidelines]]
-[[Category:Java]]
+==== Maven 3 ====
+From Fedora 15 to Fedora 18, maven 3 is used and the package is called <code>maven-local</code>. Packages built using <code>maven-local</code> ship with <code>pom.xml</code> files. They '''SHOULD''' contain common sections such as the following:
+
+<pre>
+...
+%build
+mvn-rpmbuild package javadoc:aggregate 
+...
+
+%install
+install -d -m 755 $RPM_BUILD_ROOT%{_javadir}
+install -d -m 755 $RPM_BUILD_ROOT%{_mavenpomdir}
+install -pm 644 pom.xml $RPM_BUILD_ROOT/%{_mavenpomdir}/JPP-%{name}.pom
+install -pm 644 target/%{name}-%{version}.jar $RPM_BUILD_ROOT/%{_javadir}/%{name}.jar
+
+# second argument is optional (parent poms have no jars)
+%add_maven_depmap JPP-%{name}.pom %{name}.jar
+...
+
+%check
+mvn-rpmbuild verify
+
+%files
+%{_mavendepmapfragdir}/%{name}
+%{_mavenpomdir}/JPP-%{name}.pom
+</pre>
+
+Useful mvn-rpmbuild customisations: 
+* -Dmaven.local.depmap.file=FILE.xml - xml file that defines alternative dependency maps 
+* -Dmaven.local.debug=true makes custom resolver output more debugging information 
+
+{{admon/important|Important|For detailed instructions on use of add_maven_depmap macro see [[#depmap_macro|macro documentation]]}}
