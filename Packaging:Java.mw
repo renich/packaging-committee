@@ -632,3 +632,5 @@ Useful mvn-rpmbuild customisations:
 * -Dmaven.local.debug=true makes custom resolver output more debugging information 
 
 {{admon/important|Important|For detailed instructions on use of add_maven_depmap macro see [[#depmap_macro|macro documentation]]}}
+
+[[Category:Packaging guidelines]]
