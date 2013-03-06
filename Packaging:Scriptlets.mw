@@ -429,7 +429,9 @@ fi
 
 === Packages migrating to a systemd unit file from a SysV initscript ===
 
-{{admon/warning|Packages are strictly forbidden from migrating to systemd within updates to a Fedora release. The migration is only allowed between Fedora releases.}}
+{{admon/warning|Only migrate between releases|Packages are strictly forbidden from migrating to systemd within updates to a Fedora release. The migration is only allowed between Fedora releases.
+
+Packages only need to keep this migration trigger and associated dependency for two releases, to cover the range of supported upgrades. So packages converting to systemd in F18 can drop the trigger in F21.}}
 
 When updating from a package containing a SysV initscript to a package containing a systemd unit file, we "start-over fresh" with default start and stop policy from the new package, and do not migrate what the user had previously configured. systemd provides a tool (<code>systemd-sysv-convert --apply</code>) to help do this conversion if the user wants after the package is updated. 
 
