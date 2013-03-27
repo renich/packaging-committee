@@ -1,6 +1,6 @@
 == Fedora Cron Job Files ==
 
-This document describes the guidelines for packaging cron job file in Fedora.
+This document describes the guidelines for packaging cron job files in Fedora.
 
 For the purposes of these guidelines, a cron job file is defined as a script (e.g., a shell script or a Perl script). These cron job files are scheduled to run on regular intervals by a cron daemon.
 
