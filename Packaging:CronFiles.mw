@@ -53,7 +53,7 @@ If a package supplies multiple cron job files files in the same directory, the f
 
 == Cron Job Files Packaging ==
 
-Cron job file(s) in packages must be marked as %config(noreplace), and their filename(s) should match the name of the package. Additionally, packages with cron job files must have an explicit Requires: crontab.
+Cron job file(s) in packages must be marked as %config(noreplace), and their filename(s) should match the name of the package. Additionally, packages with cron job files must have an explicit Requires: crontabs.
 
 
 === Example of cron job packaging ===
