@@ -1,10 +1,10 @@
 == Fedora Cron Job Files ==
 
-This document describes the guidelines for packaging cron job file(s), in Fedora.
+This document describes the guidelines for packaging cron job file in Fedora.
 
-For the purposes of these guidelines, a cron job file is defined as an script (e.g., shell scripts or Perl scripts).
+For the purposes of these guidelines, a cron job file is defined as a script (e.g., a shell script or a Perl script).
 
-If your package requires regularly scheduled tasks to operate properly and does not ship systemd unit file, you can use those files to set that up.
+If your package requires regularly scheduled tasks to operate properly and does not ship a systemd unit file, you can use a cron job to run those tasks.
 
 == Cron Job Files on the filesystem ==
 
