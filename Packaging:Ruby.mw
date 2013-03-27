@@ -1,3 +1,7 @@
+{{Draft}}
+
+{{admon/tip|Suggestions by Ruby SIG|Comments marked as this one are notes to FPC changes from Ruby SIG.}}
+
 {{admon/warning|Different guidelines for packages in RHEL and Fedora 16| In RHEL 5 and 6, a ruby version that does not have all the features needed to support these guidelines exists.  If you're packaging for those distributions you should follow the [[Packaging:Old_Ruby | old ruby guidelines]] instead.}}
 
 {{admon/warning|Different Guidelines for Fedora 17 and 18| In Fedora 17 and 18 the ruby guidelines were slightly different.  Some of the macros and practices listed here did not work.  Please see this [[https://fedoraproject.org/w/index.php?title=Packaging:Ruby&oldid=306009 earlier version of the guidelines]] if you want your package to work on those versions of Fedora}}
@@ -151,22 +155,12 @@ gem spec %{SOURCE0} -l --ruby > %{gem_name}.gemspec
 %patch0 -p1
 
 %build
-mkdir -p ./%{gem_dir}
-
 # Create the gem as gem install only works on a gem file
 gem build %{gem_name}.gemspec
 
-export CONFIGURE_ARGS="--with-cflags='%{optflags}'"
-# gem install compiles any C extensions and installs into a directory
-# We set that to be a local directory so that we can move it into the
-# buildroot in %%install
-gem install -V \
-        --local \
-        --install-dir ./%{gem_dir} \
-        --bindir ./%{_bindir} \
-        --force \
-        --rdoc \
-        %{gem_name}-%{version}.gem
+# %%gem_install compiles any C extensions and installs the gem into ./%gem_dir
+# by default, so that we can move it into the buildroot in %%install
+%gem_install
 
 %install
 mkdir -p %{buildroot}%{gem_dir}
@@ -200,7 +194,16 @@ Since gems aren't an archive format that rpm recognizes, the first thing we have
 We then run <code>gem spec</code> to output the metadata from the gem into a file.  This <code>.gemspec</code> file will be used to rebuild the gem later.  If we need to modify the <code>.gemspec</code> (for instance, if the version of dependencies is wrong for Fedora or the <code>.gemspec</code> is using old, no longer supported fields) we would do it here.  Patches to the code itself can also be done here.
 
 ===== %build =====
-Next we build the gem.  The first step is to create directories in which to temporarily install the built sources.  We do this because the <code>gem install</code> command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in <code>%install</code>.  Because <code>gem install</code> only operates on gem archives, we next recreate the gem with <code>gem build</code>.  The gem file that is created is then used by <code>gem install</code> to build and install the code into the temporary directory we created earlier.
+Next we build the gem. Because <code>%gem_install</code> only operates on gem archives, we next recreate the gem with <code>gem build</code>. The gem file that is created is then used by <code>%gem_install</code> to build and install the code into the temporary directory, which is <code>./%{gem_dir}</code> by default. We do this because the <code>%gem_install</code> command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in <code>%install</code> section.
+
+<code>%gem_install</code> macro accepts two additional options:
+;<code>-n <gem_file></code>
+:Allows to override gem used for installation. This might get useful for converting legacy spec, so you might specify %{SOURCE0} as a gem for installation.
+;<code>-d <install_dir></code>
+:Might override the gem installation destination. However we do not suggest to use this option.
+
+{{admon/note||The %gem_install macro '''must not''' be used to install into the <code>%{buildroot}</code>}}
+
 
 ===== %install =====
 Here we actually install into the <code>%{buildroot}</code>.  We create the directories that we need and then copy what was installed into the temporary directories into the <code>%{buildroot}</code> hierarchy.  Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific <code>%{gem_extdir_mri}</code> path.
