@@ -69,8 +69,8 @@ Requires: crontabs
 %install 
 .....
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/cron.daily
-%{__install} -p -D -m 0750 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/cron.daily/%{name}
+%{__install} -p -D -m 0750 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/cron.monthly/%{name}
 
 %files
-%config(noreplace) %{_sysconfdir}/cron.daily/%{name}
+%config(noreplace) %{_sysconfdir}/cron.monthly/%{name}
 </pre>
