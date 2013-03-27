@@ -1,6 +1,6 @@
 == Summary ==
 
-{{admon/note|EPEL Differences|As of rpm-4.9 (Fedora 15), rpm has a standard method to enable filtering.  This page documents that.  EPEL5 and 6 do not have a recent enough version of rpm to follow these guidelines.  See LINK_TO_OLD_GUIDELINES_IN_EPEL_NAMESPACE if your package is to be built there as well.  (Toshio: Also merge or link the EPEL5 guidelines: [[EPEL:Packaging#Perl_Provides_and_Requires_Filtering]] on the EPEL6 page.)}}
+{{admon/note|EPEL Differences|As of rpm-4.9 (Fedora 15), rpm has a standard method to enable filtering.  This page documents that.  EPEL5 and 6 do not have a recent enough version of rpm to follow these guidelines.  See [EPEL:Packaging_Autoprovides_and_Requires_Filtering] if your package is to be built there as well.}}
 
 The auto requires and provides system contained in RPM is quite useful; however, it sometimes picks up "private" package capabilities that shouldn't be advertised as global, things that are "just wrong", or things prohibited by policy (e.g. deps from inside <code>%{_docdir}</code>).
 
