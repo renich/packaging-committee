@@ -53,8 +53,9 @@ If a package supplies multiple cron job files files in the same directory, the f
 
 == Cron Job Files Packaging ==
 
-Cron job file(s) in packages must be marked as %config(noreplace), and their filename(s) should match the name of the package. Additionally, packages with cron job files must have an explicit Requires: crontabs.
+Cron job file(s) in packages must be marked as %config(noreplace), and their filename(s) should match the name of the package.
 
+Packages with cron job files must have an explicit <code>Requires: crontabs</code>.  Since <code>crontabs</code> requires <code>/etc/cron.d</code> and all cron daemon packages create (and own) that directory, <code>crontabs</code> serves as a virtual requires for cron daemon functionality.
 
 === Example of cron job packaging ===
 
