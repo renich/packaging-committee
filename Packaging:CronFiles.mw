@@ -2,9 +2,7 @@
 
 This document describes the guidelines for packaging cron job file in Fedora.
 
-For the purposes of these guidelines, a cron job file is defined as a script (e.g., a shell script or a Perl script).
-
-If your package requires regularly scheduled tasks to operate properly and does not ship a systemd unit file, you can use a cron job to run those tasks.
+For the purposes of these guidelines, a cron job file is defined as a script (e.g., a shell script or a Perl script). These cron job files are scheduled to run on regular intervals by a cron daemon.
 
 == Cron Job Files on the filesystem ==
 
