@@ -62,7 +62,7 @@ Cron job file(s) in packages must be marked as %config(noreplace), and their fil
 Name:
 .....
 Source1: %{name}.cron
-Requires: crontab
+Requires: crontabs
 
 .....
 
