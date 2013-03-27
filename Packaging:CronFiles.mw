@@ -27,7 +27,7 @@ echo "This is my simple cron job script"
 exit 0
 </pre>
 
-Example of cron job definition run at ever other hour specified in /etc/crontab
+Example of cron job definition run at ever other hour specified in /etc/cron.d/example
 
 <pre>
 # .---------------- minute (0 - 59)
@@ -38,7 +38,7 @@ Example of cron job definition run at ever other hour specified in /etc/crontab
 # |  |  |  |  |
 # *  *  *  *  * user-name  command to be executed
 
-0 */2 * * * root /etc/cron.d/example
+0 */2 * * * root /usr/sbin/example
 
 </pre>
 
