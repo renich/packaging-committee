@@ -1452,6 +1452,9 @@ For packages that are not usually pulled in by using the package name as the dep
 == Networking Support ==
 If an application contains native and stable support for both IPv4 and IPv6, and support for IPv6 does not negatively affect IPv4 then both must be enabled in the Fedora package.
 
+== Cron Files ==
+For details on how to package cron files, refer to: [[Packaging:CronFiles]]
+
 {{Anchor|ApplicationSpecificGuidelines}}
 
 == Application Specific Guidelines ==
