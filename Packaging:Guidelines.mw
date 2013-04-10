@@ -1455,6 +1455,9 @@ If an application contains native and stable support for both IPv4 and IPv6, and
 == Cron Files ==
 For details on how to package cron files, refer to: [[Packaging:CronFiles]]
 
+== Security Updates To Resolve Known CVE Issues ==
+If an update to your package resolves a known security concern (at the time of the update) with a Common Vulnerabilities and Exposures (CVE) number assigned to it, you should mention the CVE number in the RPM changelog entry.
+
 {{Anchor|ApplicationSpecificGuidelines}}
 
 == Application Specific Guidelines ==
