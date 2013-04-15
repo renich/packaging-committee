@@ -5,9 +5,9 @@ tmpfiles.d is a service in Fedora 15 and later for managing temporary files and 
 
 == tmpfiles.d configuration ==
 
-Asking the tmpfiles.d mechanism to create directories for you just involves dropping a file into <code>%{_prefix}/lib/tmpfiles.d/</code>.
+Asking the tmpfiles.d mechanism to create directories for you just involves dropping a file into <code>%{_tmpfilesdir}</code>.
 
-For example, if the package needs a few directories to be created in <code>/run</code> in order for it to run, the packager needs to create a file named <code>%{name}.conf</code> that is installed as <code>%{_prefix}/lib/tmpfiles.d/%{name}.conf</code>.  The file has one or more lines of the following format:
+For example, if the package needs a few directories to be created in <code>/run</code> in order for it to run, the packager needs to create a file named <code>%{name}.conf</code> that is installed as <code>%{_tmpfilesdir}/%{name}.conf</code>.  The file has one or more lines of the following format:
 
 <pre>
 d /run/NAME PERM USER GROUP -
