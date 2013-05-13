@@ -92,7 +92,6 @@ BuildRequires:  octave-devel
 Requires:       octave(api) = %{octave_api}
 Requires(post): octave
 Requires(postun): octave
-Obsoletes:      octave-forge <= 20090607
 
 %description
 The Octave-forge Image package provides functions for processing images. The
