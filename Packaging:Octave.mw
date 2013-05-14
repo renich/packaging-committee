@@ -109,7 +109,6 @@ filtering, and much more.
 
 
 %install
-rm -rf %{buildroot}
 %octave_pkg_install
 
 
@@ -155,7 +154,6 @@ BuildRequires:  octave-devel
 Requires:       octave
 Requires(post): octave
 Requires(postun): octave
-Obsoletes:      octave-forge <= 20090607
 
 %description
 Actuarial functions for Casualty and Property lines.
@@ -170,7 +168,6 @@ Actuarial functions for Casualty and Property lines.
 
 
 %install
-rm -rf %{buildroot}
 %octave_pkg_install
 
 
