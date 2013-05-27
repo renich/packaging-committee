@@ -461,8 +461,6 @@ python-simpletal (python module named simpletal)
 python-tpg (python module named tpg)
 </pre>
 
-There is an exception to this rule. If the upstream source has "py" (or "Py") in its name, you can use that name for the package. So, for example, pygtk is acceptable.
-
 When a module has a dot in its name, the [[#Separators| usual rule]] about changing "." to "-" applies.
 {{Anchor|Python3}}
 
