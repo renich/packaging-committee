@@ -46,7 +46,7 @@ Example of crontab definition run at ever other hour specified in /etc/cron.d/ex
 
 The file name of a cron job file should match the name of the package from which it comes.
 
-If a package supplies multiple cron job files files in the same directory, the file names should all start with the name of the package by a hyphen (-) and a suitable suffix.
+If a package supplies multiple cron job files files in the same directory, the file names should all start with the name of the package followed by a hyphen (-) and a suitable suffix.
 
 {{admon/tip|A cron job file name cannot include any period or plus characters as this will cause cron to ignore the file. Underscores should be used instead.}}
 
@@ -74,3 +74,5 @@ mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/cron.monthly
 %files
 %config(noreplace) %{_sysconfdir}/cron.monthly/%{name}
 </pre>
+
+[[Category:Packaging guidelines]]
