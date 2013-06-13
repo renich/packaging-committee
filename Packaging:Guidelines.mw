@@ -521,6 +521,24 @@ which
 xz
 </pre>
 
+=== BuildRequires and %{_isa} ===
+
+You '''MUST NOT''' use arched BuildRequires.  The arch ends up in the built SRPM but SRPMs need to be architecture independent.  For instance, if you did this:
+<pre>
+# Example of what *not* to do
+BuildRequires:	python%{?_isa} >= 2.7
+</pre>
+
+Then the SRPM that is built in Fedora would have one of these Requirements depending on what builder the SRPM was created on:
+
+<pre>
+python(x86-32) >= 2.7
+# or
+python(x86-64) >= 2.7
+</pre>
+
+This would prevent yum-builddep or similar tools that use the SRPM's requirements from operating correctly.
+
 {{Anchor|ConditionalDependencies}}
 
 == Conditional dependencies ==
