@@ -122,7 +122,7 @@ PHP extensions must have a Requires on all of the dependent extensions (php-date
 
 === Requiring a Minimum PHP version ===
 
-If you need to specify a minimum PHP version, the recommended method is to add a Requires: php(language) >= $VERSION (where $VERSION is the minimum PHP version). This works for all released versions of Fedora, but does NOT work for RHEL/EPEL. For RHEL/EPEL packages, you will need to use Requires: php-common >= $VERSION.
+If you need to specify a minimum PHP version, the recommended method is to add a Requires: php(language) >= $VERSION (where $VERSION is the minimum PHP version). This works for all released versions of Fedora and RHEL/EPEL-6, but does NOT work for RHEL/EPEL-5. For RHEL/EPEL-5 packages, you will need to use Requires: php-common >= $VERSION.
 
 == Macros and scriptlets ==
 === PHP ZTS extension ===
