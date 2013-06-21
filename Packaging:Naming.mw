@@ -153,7 +153,7 @@ string could be any of the following:
 If the snapshot package is considered a "pre-release package", you should
 follow the guidelines listed in Pre-Release Packages for snapshot packages,
 using the %{checkout} that you decide on above.  (For instance, in
-kismet-0.0.3.20040204svn, 20040204svn is the %{checkout})
+kismet-0-0.3.20040204svn, 20040204svn is the %{checkout})
 
 If the snapshot is a "post-release package", you should follow the
 guidelines in the Post-Release Packages section.  Where the %{posttag} in
@@ -169,6 +169,7 @@ kismet-1.0-5.20050517cvs (new cvs checkout, note the increment of %{X})
 </pre>
 
 {{Anchor|PreReleasePackages}}
+
 ===== Pre-Release packages =====
 Non-numeric versioned "pre-release" packages can be problematic so they must be treated with care.
 These are cases where the upstream "pre-release" version has letters rather than simple numbers in their version.  Often they have tags like alpha, beta, rc, or letters like a and b denoting that it is a version before the "final" number.  Unfortunately, we cannot simply put these letters into the version tag, so we'll use the Release field for this.
