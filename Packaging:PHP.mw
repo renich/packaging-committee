@@ -288,5 +288,8 @@ Or you can generate one; make sure you have the php-pear-PEAR-Command-Packaging 
 pear make-rpm-spec Foo.tgz
 </pre>
 
+== References to the Fedora PHP Packaging Guidelines ==
+<references/> 
+
 [[Category:PHP]]
 [[Category:Packaging guidelines]]
