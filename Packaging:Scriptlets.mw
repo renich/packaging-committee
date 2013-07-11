@@ -429,48 +429,8 @@ fi
 
 === Packages migrating to a systemd unit file from a SysV initscript ===
 
-{{admon/warning|Only migrate between releases|Packages are strictly forbidden from migrating to systemd within updates to a Fedora release. The migration is only allowed between Fedora releases.
+When updating from a package containing a SysV initscript to a package containing a systemd unit file, we "start-over fresh" with default start and stop policy from the new package and do not migrate what the user had previously configured.  For this reason, you can simply use the above scriptlets and not worry about converting the sysv information to something relevant to systemd.
 
-Packages only need to keep this migration trigger and associated dependency for two releases, to cover the range of supported upgrades. So packages converting to systemd in F18 can drop the trigger in F21.}}
-
-When updating from a package containing a SysV initscript to a package containing a systemd unit file, we "start-over fresh" with default start and stop policy from the new package, and do not migrate what the user had previously configured. systemd provides a tool (<code>systemd-sysv-convert --apply</code>) to help do this conversion if the user wants after the package is updated. 
-
-Packages in this scenario need to include all of the above scriptlets from "New Packages" and also add the additional scriptlets below:
-
-<pre>
-# This is actually needed for the %triggerun script but Requires(triggerun)
-# is not valid.  We can use %post because this particular %triggerun script
-# should fire just after this package is installed.
-Requires(post): systemd-sysv
-
-...
-
-### A sysv => systemd migration contains all of the same scriptlets as a
-### systemd package.  These are additional scriptlets
-
-# Note: the NEVR in trigger scripts should all be the version in
-# which the package switched to systemd unit files and the comparision
-# should be less than.  Using <= the last version with the sysV script won't
-# work for several reasons:
-# 1) disttag is different between Fedora releases
-# 2) An update in an old Fedora release may create a newer NEVR
-#    Note that this means an update in an older Fedora release must be NEVR
-#    lower than this.  Freezing the version and release of the old package and
-#    using a number after the disttag is one way to do this.  Example:
-#        httpd-1.0-1%{?dist} => httpd-1.0-1%{?dist}.1
-
-%triggerun -- httpd < 1.0-2
-# Save the current service runlevel info
-# User must manually run systemd-sysv-convert --apply httpd
-# to migrate them to systemd targets
-/usr/bin/systemd-sysv-convert --save httpd >/dev/null 2>&1 ||:
-
-# If the package is allowed to autostart:
-/bin/systemctl --no-reload enable apache-httpd.service >/dev/null 2>&1 ||:
-
-# Run these because the SysV package being removed won't do them
-/sbin/chkconfig --del httpd >/dev/null 2>&1 || :
-/bin/systemctl try-restart apache-httpd.service >/dev/null 2>&1 || :
-</pre>
+{{admon/warning|Only migrate between releases|Packages are strictly forbidden from migrating to systemd within updates to a Fedora release because migration will reset the user's choices about whether to start or stop the service. Migration is only allowed between Fedora releases.}}
 
 [[Category:Packaging guidelines]]
