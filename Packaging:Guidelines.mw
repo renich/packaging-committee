@@ -882,7 +882,7 @@ desktop-file-install                                    \
 --add-category="AudioVideo"                             \
 --delete-original                                       \
 --dir=%{buildroot}%{_datadir}/applications              \
-%{buildroot}/%{_datadir}/foo.desktop
+%{buildroot}/%{_datadir}/applications/foo.desktop
 </pre>
 
 <pre>
