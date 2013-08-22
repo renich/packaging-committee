@@ -94,7 +94,7 @@ Packages which require non-open source components to build are also not permitte
 
 When you encounter prebuilt binaries in a package you '''MUST''':
 
-* Remove all pre-built program binaries and program libraries in %prep prior to the building of the package. Examples include, but are not limited to, *.class, *.dll, *.DS_Store, *.exe, *.jar, *.o, *.pyc, *.pyo, *.egg, *.so files.
+* Remove all pre-built program binaries and program libraries in %prep prior to the building of the package. Examples include, but are not limited to, *.class, *.dll, *.DS_Store, *.exe, *.jar, *.o, *.pyc, *.pyo, *.egg, *.so, *.swf files.
 * Ask upstream to remove the binaries in their next release.
 
 {{Anchor|SourceRequirementExceptions}}
