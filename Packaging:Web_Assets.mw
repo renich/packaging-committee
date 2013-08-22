@@ -2,11 +2,11 @@
 
 '''Web Assets''' are any static content that are shipped intact to web browsers, usually by web applications.  These might be  user interface frameworks, Flash video players, CSS frameworks, icon libraries, or lots of other possibilities.
 
-If your package is primarily or solely shipped to a browser and not used locally, and is not JavaScript, it probably falls under these guidelines.  JavaScript packages must follow the [[User:Patches/PackagingDrafts/JavaScript|JavaScript guidelines]] in addition to these guidelines.
+If your package is primarily or solely shipped to a browser and not used locally, and is not JavaScript, it probably falls under these guidelines.  JavaScript packages must follow the [[Packaging:JavaScript|JavaScript guidelines]] in addition to these guidelines.
 
 == Rationale ==
 
-There are lots of little bits shipped to browsers that aren't just JavaScript that typically have been bundled along with web applications up to this point.  [[User:Patches/PackagingDrafts/JavaScript#Rationale|There are a lot of good reasons why we shouldn't bundle JavaScript this way]], so it only follows that we should fix it for the rest of that kind of stuff too.
+There are lots of little bits shipped to browsers that aren't just JavaScript that typically have been bundled along with web applications up to this point.  [[Packaging:JavaScript#Rationale|There are a lot of good reasons why we shouldn't bundle JavaScript this way]], so it only follows that we should fix it for the rest of that kind of stuff too.
 
 == BuildRequires ==
 
