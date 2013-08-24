@@ -103,8 +103,4 @@ Some Node.js modules include parts that can be used in the browser or by other s
 
 * One <code>nodejs-foo</code> package that contains the Node.js module portion, following the [[Packaging:Node.js|Node.js guidelines]].  This may symlink to the necessary files or directories of the <code>js-foo</code> package.
 
-== Other Issues ==
-
-{{admon/note|What about the "customize your own library" thing Toshio mentions in his draft?|Pretty much every library that does this also ships a mega-version that we can use, or otherwise offers some sort of modular system we can take advantage of.  I don't think it will turn out to be a major problem in practice.}}
-
 [[Category:Packaging guidelines]]
