@@ -1521,7 +1521,11 @@ Guidelines for Haskell packages: [[Packaging:Haskell]]
 === Java ===
 Guidelines for java packages: [[Packaging:Java]] 
 
+=== JavaScript ===
+Guidelines for browser javascript packages: [[Packaging:JavaScript]] 
+
 {{Anchor|LispGuidelines}}
+
 === Lisp ===
 Guidelines for lisp packages: [[Packaging:Lisp]]
 
