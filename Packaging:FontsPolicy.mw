@@ -184,8 +184,27 @@ Likewise, installation of stack-specific configuration files is allowed, if they
 == Grouping ==
 
 {{:Comps_fonts_rules}}
+== Licensing Information in Metadata ==
+
+The "copyright notice" field (tag #0) of the "name" table of TTF and OTF files '''MUST''' be populated and contain accurate information.  Additionally, if information is provided in the "license description" (#13) or "license info URL" (#14) fields are populated, the information contained therein must also be accurate.  You can use [[User:Patches/ttname|<code>ttname</code>]] to review the metadata included with the font to check it for accuracy.
+
+If the metadata is incorrect, packagers should work with upstream to ensure the metadata is properly populated there, so all users of the font can benefit from the corrections.  If upstream is non-responsive or you are waiting on a new release for the corrections, you can also use <code>ttname</code> in <code>%prep</code> to correct the metadata for the Fedora package.
+
+=== Checking the metadata with ttname ===
+
+To view the contents of the entire name table of a font, just run:
+
+<pre>ttname -a font.ttf</pre>
+
+=== Correcting the metadata with ttname ===
+
+You can also use ttname to set the fields if upstream is nonresponsive to your requests to correct it.
+
+For example, you could run this in <code>%prep</code> to populate all the relevant fields with information contained in the package:
+<pre>ttname -a --copyright="$(head -n1 LICENSE)" --license="$(cat LICENSE)" --license-url="http://scripts.sil.org/OFL" font.ttf</pre>
 
 {{Anchor|no-new-core-fonts}}
+
 == Core fonts ==
 
 Once upon a time every Linux GUI application used the so-called ''Core fonts'' server-side X11 backend<ref>Fonts accessed through the original ''core'' X protocol, using tools like ''mkfontdir'', ''xfs'', ''/etc/X11/fontpath.d/'', ''XLFD'' strings, etc. See also this [http://keithp.com/~keithp/talks/xtc2001/paper/ paper] written shortly before projects massively migrated to client-side fonts.</ref>. It was riddled with problems. The FLOSS developers finally gave up on it, declared it legacy and broken by design, and moved to client-side font handling (''fontconfig''). Nowadays almost no modern Linux GUI application uses the ''Core fonts'' backend. Few (if any) people are willing to fix its remaining bugs.
