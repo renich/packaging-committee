@@ -45,7 +45,7 @@ In Fedora 13 and greater, the following macros are defined for you:
 {|
 !Macro!!Normal Definition!!Notes
 |-
-|__python||/usr/bin/python||Python 2 interpreter.  Also the default python interpreter
+|__python2||/usr/bin/python2||Python 2 interpreter.  Also the default python interpreter
 |-
 |__python3||/usr/bin/python3||Python 3 interpreter
 |-
@@ -61,6 +61,8 @@ In Fedora 13 and greater, the following macros are defined for you:
 |-
 |py_byte_compile|| (script) ||Defined in python3-devel.  See the [#Bytecompiling_with_the_correct_python_version bytecompiling] section for usage
 |}
+
+{{admon/note|%{__python} deprecated|The unversioned macro, <code>%{__python}</code> is deprecated.  You should use <code>%{__python2}</code> to explicitly reference the python2 interpreter instead.  This is future proofing for the time when things will be switched over to python3 by default instead of python2.}}
 
 During <code>%install</code> or when listing <code>%files</code> you can use the <code>python_sitearch</code> and <code>python_sitelib</code> macros to specify where the installed modules are to be found.  For instance:
 
