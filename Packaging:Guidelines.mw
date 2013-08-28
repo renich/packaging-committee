@@ -1448,7 +1448,7 @@ Obsoletes: oldpackagename < $obsEVR
 
 $provEVR refers to an (Epoch-)Version-Release tuple the original unchanged package would have had if it had been version or release bumped.  You usually use macros here because the provides EVR should continue to go up as the renamed package advances in version and release.  $obsEVR is an (Epoch-)Version-Release tuple arranged so that there is a clean upgrade path but without gratuitously polluting the version space upwards.  You usually do not use macros for this as you're simply trying to advance beyond the last known release under the old name.
 
-{{admon/warning|Take <code>%{?dist}</code> into account| When deciding what $obsEVR should be, remember that it needs to be higher than the previous <code>Release:</code> with <code>%{?dist}</code> expanded.  Example: if the package previously had <code>Release: 4%{?dist}</code> the <code>Release:</code> in $obsEVR should be at least 5.}}
+{{admon/warning|Take <code>%{?dist}</code> into account| When deciding what $obsEVR should be, remember that it needs to be higher than the previous <code>Release:</code> with <code>%{?dist}</code> expanded.  Example: if the package previously had <code>Release: 4%{?dist}</code> the release in $obsEVR should be at least 5.}}
 
 If a package supersedes/replaces an existing package without being a compatible enough replacement as defined in above, use only the Obsoletes from above.
 
