@@ -50,7 +50,25 @@ For example, if foo-game needs libbar to run, but will not work with libbar that
 
 Packagers should keep usage of Conflicts: to a bare minimum. Only upgrading from two previous release of Fedora is supported, so Conflicts against older packages than that, while technically correct, are unnecessary, and should not be included.
 
+{{Anchor|SplittingPackages}}
+=== Splitting Packages ===
+If contents from one package are split into a separate package the new package usually contains files that also appear in the original package which might lead to a implicit conflict between the files in the new package and the original package.  Where the new package depends on the original package, this can be resolved with a versioned Requires:
+<pre>
+# In the new package's spec file:
+Requires: original-package > EVR_BEFORE_SPLIT
+</pre>
+
+If the new package should be installable independently of whether the original package is installed, a versioned conflict is allowed:
+<pre>
+# In the new package's spec file:
+Conflicts: original-package <= EVR_BEFORE_SPLIT
+</pre>
+
+In both of these cases, the new version of the original package should be updated to not contain the conflicting files and to depend on the new package (at least in all stable Fedora releases). This allows to install the latest releases of both packages without any problem.  The Conflicts are only there to resolve the case where the new package is installed and the older version of the original package was already installed.
+
+
 {{Anchor|CompatPackageConflicts}}
+
 === Compat Package Conflicts ===
 It is acceptable to use <code>Conflicts:</code> in some cases involving compat packages. These are the cases where it is not feasible to patch applications to look in alternate locations for the -compat files, so the foo-devel and foo-compat-devel packages need to <code>Conflict:</code>. Whenever possible, this should be avoided.
 
