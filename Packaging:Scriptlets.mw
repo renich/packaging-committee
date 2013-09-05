@@ -365,6 +365,7 @@ The systemd package in Fedora 18+ provides a set of helper macros to handle syst
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
+BuildRequires: systemd
 
 [...]
 %post
