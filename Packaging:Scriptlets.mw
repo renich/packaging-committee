@@ -395,6 +395,7 @@ http://www.freedesktop.org/software/systemd/man/daemon.html
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units
+BuildRequires: systemd
 
 [...]
 %post
