@@ -164,8 +164,6 @@ Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard (
 
 There are notable exceptions to this guideline for libexecdir (as specified in the [http://www.gnu.org/prep/standards/standards.html#index-libexecdir-139 GNU Coding Standards]), <code>/run</code> (which has been widely adopted by Linux distributions even though a new version of the FHS has not been released that includes it) and /usr/target for cross-compilers.
 
-In addition, Fedora packages MUST NOT place files or directories in the /bin, /sbin, /lib or /lib64 directories. Instead, the /usr/bin, /usr/sbin, /usr/lib, and /usr/lib64 directories must be used. Packages must assume that /bin, /sbin, /lib, and /lib64 are symbolic links to the /usr/bin, /usr/sbin, /usr/lib, and /usr/lib64 directories, respectively.
-
 {{Anchor|libexecdir}}
 === Libexecdir ===
 
@@ -212,6 +210,59 @@ The FHS is explicitly handing control of the directory structure under <code>/sr
 In addition, no Fedora package can have any files or directories under <code>/opt</code> or <code>/usr/local</code>, as these directories are not permitted to be used by Distributions in the FHS.
 
 It is important to note that a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
+
+=== Effect of the UsrMove Fedora Feature ===
+
+Fedora has merged several directories in <code>/</code> with their counterparts in <code>/usr/</code>.
+
+<table>
+<tr><td>
+/bin
+</td><td>/usr/bin aka %{_bindir}
+</td></tr>
+<tr><td>
+/sbin
+</td><td>
+/usr/sbin aka %{_sbindir}
+</td></tr>
+<tr><td>
+/lib64 or /lib
+</td><td>
+/usr/lib64 or /usr/lib aka %{_libdir}
+</td></tr>
+<tr><td>
+/lib
+</td><td>
+/usr/lib aka %{_prefix}/lib
+</td></tr>
+</table>
+
+For example, end users will find that <code>/bin/sh</code> is the same file as <code>/usr/bin/sh</code>.
+
+However, rpm file dependencies don't work according to what's on the filesystem, they work according to the path specified in the rpm <code>%files</code> section.  So an rpm which specified:
+
+<pre>
+%files
+/bin/sh
+</pre>
+
+would be able to satisfy a file dependency for <code>/bin/sh</code> but not for <code>/usr/bin/sh</code>.  As a packager you may need to pay attention to where other packages expect to find your files.  Things that history has placed into <code>/bin</code>, <code>/sbin</code>, <code>/lib</code>, or <code>/lib64</code> should be listed in the <code>%files</code> section as being in those directories.  Things that history placed in <code>/usr/bin</code>, <code>/usr/sbin</code>, etc, should be listed in the <code>%files</code> section as being in <code>%{_bindir}</code>, <code>%{_sbindir}</code>, etc.  If you feel that there is some historical confusion as to which directory a program is placed in, you can use a Virtual Provides to list the alternate path.  For instance:
+
+<pre>
+Provides: %{_sbindir}/ifconfig
+[...]
+%files
+/sbin/ifconfig
+</pre>
+
+If you are a packager who uses file dependencies to Require the proper dependencies then you may need to make sure that the file dependencies are pointing to the location that the packager of that file specified to rpm.  Here's an example of doing this:
+
+<pre>
+$ rpm -ql $(rpm -qf /usr/sbin/ifconfig)|grep sbin/ifconfig
+/sbin/ifconfig
+</pre>
+
+So you'd want to use <code>Requires: /sbin/ifconfig</code> in your spec file.
 
 == Use rpmlint ==
 Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, <code>yum install foo-1.0-1.f20.x86_64.rpm; rpmlint foo</code> will perform a set of tests on the foo package that <code>rpmlint foo-1.0-1.f20.x86_64.rpm</code> cannot.  The rpmlint package is available in the Fedora repositories.
