@@ -89,9 +89,10 @@ There are many types of files which can conflict between multiple packages. Fedo
 
 {{Anchor|LibraryNameConflicts}}
 === Library Name Conflicts ===
-* Put the library in a subdirectory of /usr/lib or /lib and include a ld.so.conf file in /etc/ld.so.conf.d/.
+If the library is 100% ABI-compatible, you can use [[Packaging:EnvironmentModules| Environment Modules]] to let the user switch between them. If the library is not 100% ABI-compatible get one of the upstreams to rename. See [[Packaging:Conflicts#Approaching_Upstream| Approaching Upstream]] for ideas on persuasion. If neither upstream will budge open a ticket for FPC to evaluate what sort of hoops both packages would need to implement to not conflict at runtime.
 
 {{Anchor|HeaderNameConflicts}}
+
 === Header Name Conflicts ===
 * Put the headers in a subdirectory of /usr/include.
 
