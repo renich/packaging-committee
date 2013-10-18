@@ -114,7 +114,8 @@ Provides:     php-pecl(foo)%{?_isa}  = %{version}
 
 A PECL package from a non standard channel MUST have (instead of previous provides) 
 
-<pre> Provides: php-pecl(channelname/foo) = %{version} </pre>
+<pre>Provides: php-pecl(channelname/foo) = %{version}
+Provides: php-pecl(channelname/foo)%{?_isa} = %{version}</pre>
 
 === Other Packages ===
 
