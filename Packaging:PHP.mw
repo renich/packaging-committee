@@ -107,6 +107,7 @@ Requires(post): %{__pecl}
 Requires(postun): %{__pecl}
 
 Provides:     php-pecl(foo) = %{version}
+Provides:     php-pecl(foo)%{?_isa}  = %{version}
 </pre>
 
 === PECL Packages from a non standard channel/repository ===
