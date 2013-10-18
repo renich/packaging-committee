@@ -109,6 +109,12 @@ Requires(postun): %{__pecl}
 Provides:     php-pecl(foo) = %{version}
 </pre>
 
+=== PECL Packages from a non standard channel/repository ===
+
+A PECL package from a non standard channel MUST have (instead of previous provides) 
+
+<pre> Provides: php-pecl(channelname/foo) = %{version} </pre>
+
 === Other Packages ===
 
 PHP addons which are neither PEAR nor PECL should require what makes sense (either a base PHP version or a php-api, php(zend-abi) as necessary).
