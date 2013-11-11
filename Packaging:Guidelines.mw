@@ -154,6 +154,29 @@ If a Fedora package does not successfully compile, build or work on an architect
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-ppc64 FE-ExcludeArch-ppc64]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-s390x F-ExcludeArch-s390x]
 
+
+=== Conditionalizing Builds for Architecture ===
+Packages '''MUST NOT''' have <code>SourceN:</code> or <code>PatchN:</code> tags which are conditionalized on architecture. For instance:
+
+<pre>
+# Incorrect
+%ifarch ppc64
+Patch0: build-fix-for-ppc64.patch
+%endif
+</pre>
+
+Conditionalizing Source and Patch tags by architecture makes it so the built SRPM may not contain everything needed to rebuild itself on a different architecture (If the example above was built into an SRPM on x86 then the SRPM would not contain Patch0. This would mean the SRPM would not contain all the files needed to be built on a ppc64 computer.)
+
+The best strategy for things like this is to write code that can be built on any architecture (using conditionals in the code to handle incompatibilities between architectures if necessary). The second best strategy is to use spec file conditionals only when utilizing the value of a Source or Patch tag like this:
+
+<pre>
+%prep
+[...]
+%ifarch ppc64
+%patch0 -p1
+%endif
+</pre>
+
 {{Anchor|layout}}
 
 == Filesystem Layout ==
