@@ -6,15 +6,28 @@ This document describes the current policies for packaging Ada programs and libr
 
 == Compilation ==
 
-* Ada code in Fedora '''MUST''' be compiled using GNAT, the default Ada compiler in Fedora. All packages that contain Ada code '''MUST''' have "<code>BuildRequires: gcc-gnat</code>" to ensure that the compiler is available.
+<ul>
+<li> Ada code in Fedora '''MUST''' be compiled using GNAT, the default Ada compiler in Fedora. All packages that contain Ada code '''MUST''' have "<code>BuildRequires: gcc-gnat</code>" to ensure that the compiler is available.</li>
 
-* The RPM macros Gnatmake_optflags and GPRbuild_optflags expand to Fedora's standard compiler and linker flags adapted for Gnatmake and GPRbuild respectively. The appropriate macro '''MUST''' be used in packages that are built with Gnatmake or GPRbuild. In case the package's build system invokes the underlying GNAT tools without using Gnatmake or GPRbuild, then the appropriate macro for each tool '''MUST''' be used. If for example Gnatlink is invoked directly, then the expansion of Gnatlink_flags shall be passed to it.
+<li> There are a number of RPM macros that contain Fedora's standard compiler and linker flags adapted for GNAT. The appropriate macro '''MUST''' be used in the build stage. The right macro to use depends on what build tools the package uses.</li>
+<li><ul><li> For packages that are built with <code>Gnatmake</code> or <code>GPRbuild</code> but without <code>Comfignat</code> there are the macros <code>%Gnatmake_optflags</code> and <code>%GPRbuild_optflags</code>, which contain builder, compiler and linker flags.</li>
+<li>In case a package's build system invokes the underlying GNAT tools without using <code>Gnatmake</code> or <code>GPRbuild</code>, then the appropriate macro for each tool '''MUST''' be used. If for example Gnatlink is invoked directly, then the expansion of Gnatlink_flags shall be passed to it.</li>
+<li> For packages whose build systems use <code>Comfignat</code> there is the macro <code>%Comfignat_make</code>. It expands to a Make command with appropriate values for <code>Comfignat</code>'s configuration variables, including builder, compiler and linker flags, directory variables and the directories project. Use it alone to build the default target:
+<pre>
+%build
+%{Comfignat_make}
+# If needed, a different target and/or additional variables may be appended:
+%{Comfignat_make} demo_programs atomic_doodads=true
+</pre>
+For the installation stage of Comfignat-using packages, the macro <code>%make_install</code> ('''not''' <code>%makeinstall</code>) is recommended.</li>
+</ul>
 
-* The macro GNAT_arches expands to a list of architectures where GNAT packages are available in Fedora. Starting with Fedora 18, when there is a need to prevent attempts to build an Ada package on secondary architectures where GNAT has not been bootstrapped, this '''MUST''' be done with "<code>ExclusiveArch: %{GNAT_arches}</code>".
+<li> The macro GNAT_arches expands to a list of architectures where GNAT packages are available in Fedora. Starting with Fedora 18, when there is a need to prevent attempts to build an Ada package on secondary architectures where GNAT has not been bootstrapped, this '''MUST''' be done with "<code>ExclusiveArch: %{GNAT_arches}</code>".</li>
 
-* All packages that contain Ada code '''MUST''' have "<code>BuildRequires: fedora-gnat-project-common</code>" to ensure that the necessary RPM macros are defined.
+<li> All packages that contain Ada code '''MUST''' have "<code>BuildRequires: fedora-gnat-project-common</code>" to ensure that the necessary RPM macros are defined.</li>
 
-* If the upstream source package comes with a build system, for example a GNAT project file or makefiles and a configuration script, then it's probably best to use that if possible. If not, it is recommended that the packager write a GNAT project file to control the compilation.
+<li> If the upstream source package comes with a build system, for example a GNAT project file or makefiles and a configuration script, then it's probably best to use that if possible. If not, it is recommended that the packager write a GNAT project file to control the compilation.</li>
+</ul>
 
 == Devel packages ==
 
