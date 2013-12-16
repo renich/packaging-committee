@@ -472,7 +472,7 @@ When a module has a dot in its name, the [[#Separators| usual rule]] about chang
 An rpm with a <code>python</code> prefix or suffix means a python2 rpm so we need a different prefix to denote python3 packages.  For this, we use <code>python3</code>.  We have two constraints that the python2 packages don't operate under:
 
 <ol>
-<li> We need to be clear about these modules being for python3 so we don't have an exception for packages that already have "py" in their names like python2 modules.</li>
+<li> We need to be clear about these modules being for python3.  Some python2 packages are named using an old, removed exception that allowed them to omit the "python-" prefix if they already had "py" in their names.  No such exception has ever existed for python3 modules.</li>
 <li> Consumers of the packages need to be able to find them even if they don't know whether they're using the python2 or python3 version.</li>
 </ol>
 
@@ -482,13 +482,15 @@ So all python3 modules '''MUST''' have python3 in their name.  Other than that, 
 |-
 | python-lxml             || lxml          || python3-lxml
 |-
-| pygtk2                  || pygtk         || python3-pygtk
-|-
 | gstreamer-python        || gst-python    || gstreamer-python3
 |-
 | gnome-python2           || gnome-python  || gnome-python3
 |-
 | rpm-python              || (part of rpm) || rpm-python3
+|-
+| python-pygments         || pygments      || python3-pygments
+|-
+| pygtk2<br/> (grandfathered in.  Named using<br/> a now removed exception)                 || pygtk         || python3-pygtk
 |}
 
 
