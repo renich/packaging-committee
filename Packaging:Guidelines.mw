@@ -819,7 +819,7 @@ Packages which explicitly need to link against the static version must <code>Bui
 * If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the ''*-devel'' subpackage. The devel subpackage must have a virtual Provide for the ''*-static'' package, and packages dependent on it must <code>BuildRequire</code> the ''*-static'' package.
 
 {{Anchor|HeaderOnlyLibraries}}
-== Packaging Header Only Libraries ==
+=== Packaging Header Only Libraries ===
 
 Certain libraries, especially some C++ template libraries, are header only libraries.  Since the code is generated during compile time, they act just like static libraries and need to be treated as such.
 
@@ -829,7 +829,7 @@ Provides: foo-static = %{version}-%{release}</pre>
 
 Packages which use the header library must <code>BuildRequire: foo-static</code>, so that the usage can be tracked.
 
-=== Do not use noarch ===
+==== Do not use noarch ====
 
 It may be tempting to make the header library package noarch, since the header files themselves are simply text.  However, a library should have tests which should be run on all architectures.  Also, the install process may modify the installed headers depending on the build architecture.  For these reasons, header-only packages must not be marked noarch.
 
