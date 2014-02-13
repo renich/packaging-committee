@@ -50,9 +50,9 @@ In Fedora 13 and greater, the following macros are defined for you:
 |-
 |__python3||/usr/bin/python3||Python 3 interpreter
 |-
-|python_sitelib||/usr/lib/python2.X/site-packages||Where pure python2 modules are installed
+|python2_sitelib||/usr/lib/python2.X/site-packages||Where pure python2 modules are installed
 |-
-|python_sitearch||/usr/lib64/python2.X/site-packages on x86_64<BR>/usr/lib/python2.X/site-packages on x86||Where python2 extension modules that are compiled C are installed
+|python2_sitearch||/usr/lib64/python2.X/site-packages on x86_64<BR>/usr/lib/python2.X/site-packages on x86||Where python2 extension modules that are compiled C are installed
 |-
 |python3_sitelib||/usr/lib/python3.X/site-packages||Where pure python3 modules are installed
 |-
@@ -72,9 +72,9 @@ During <code>%install</code> or when listing <code>%files</code> you can use the
 <pre>
 %files
 # A pure python2 module
-%{python_sitelib}/foomodule/
+%{python2_sitelib}/foomodule/
 # A compiled python2 extension module
-%{python_sitearch}/barmodule/
+%{python2_sitearch}/barmodule/
 # A compiled python3 extension module
 %{python3_sitearch}/bazmodule/
 </pre>
