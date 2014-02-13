@@ -63,9 +63,9 @@ In Fedora 13 and greater, the following macros are defined for you:
 |py_byte_compile|| (script) ||Defined in python3-devel.  See the [#Bytecompiling_with_the_correct_python_version bytecompiling] section for usage
 |}
 
-{{admon/note|%{__python} deprecated|The unversioned macro, <code>%{__python}</code> is deprecated.  You should use <code>%{__python2}</code> to explicitly reference the python2 interpreter instead.  This is future proofing for the time when things will be switched over to python3 by default instead of python2.}}
+{{admon/note|%{__python} deprecated|The unversioned macros, <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are deprecated.  You should use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter instead.  This is future proofing for the time when things will be switched over to python3 by default instead of python2.}}
 
-During <code>%install</code> or when listing <code>%files</code> you can use the <code>python_sitearch</code> and <code>python_sitelib</code> macros to specify where the installed modules are to be found.  For instance:
+During <code>%install</code> or when listing <code>%files</code> you can use the <code>python2_sitearch</code> and <code>python2_sitelib</code> macros to specify where the installed modules are to be found.  For instance:
 
 
 
@@ -82,7 +82,7 @@ During <code>%install</code> or when listing <code>%files</code> you can use the
 Using the macros has several benefits.
 <ol>
 <li>It ensures that the packages are installed correctly on multilib architectures.</li>
-<li>Using these macros instead of hardcoding the directory in the specfile ensures your spec remains compatible with the installed python version even if the directory structure changes radically (for instance, if <code>python_sitelib</code> moves into <code>%{_datadir}</code>)</li>
+<li>Using these macros instead of hardcoding the directory in the specfile ensures your spec remains compatible with the installed python version even if the directory structure changes radically (for instance, if <code>python2_sitelib</code> moves into <code>%{_datadir}</code>)</li>
 </ol>
 
 == Files to include ==
@@ -107,27 +107,27 @@ Python will automatically try to byte compile files when it runs in order to spe
 
 <pre>
 %install
-install -d $RPM_BUILD_ROOT%{python_sitelib}/foo
-install -pm 0644 foo.py $RPM_BUILD_ROOT%{python_sitelib}/foo/
+install -d $RPM_BUILD_ROOT%{python2_sitelib}/foo
+install -pm 0644 foo.py $RPM_BUILD_ROOT%{python2_sitelib}/foo/
 
 Either:
 
 %files
-%{python_sitelib}/foo/
+%{python2_sitelib}/foo/
 
 Or:
 
 %files
-%dir %{python_sitelib}/foo
-%{python_sitelib}/foo/*
+%dir %{python2_sitelib}/foo
+%{python2_sitelib}/foo/*
 
 Or even:
 
 %files
-%dir %{python_sitelib}/foo
-%{python_sitelib}/foo/foo.py
-%{python_sitelib}/foo/foo.pyc
-%{python_sitelib}/foo/foo.pyo
+%dir %{python2_sitelib}/foo
+%{python2_sitelib}/foo/foo.py
+%{python2_sitelib}/foo/foo.pyc
+%{python2_sitelib}/foo/foo.pyo
 </pre>
 
 {{admon/warning|Avoid INSTALLED_FILES|python's distutils has an <code>INSTALLED_FILES</code> feature that lists which files are installed when you run <code>python setup.py install</code>.  Do not use it for packaging as that will not list the directories which need to be specified in the <code>%files</code> section as well. Using globs in the <code>%files</code> section is simpler and safer.}}
@@ -136,7 +136,7 @@ Or even:
 
 === Bytecompiling with the correct python version ===
 
-When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python_sitelib}</code> and <code>%{python_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.1 runtime needs to be below <code>%{_usr}/lib/python3.1/site-packages</code>
+When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python?_sitelib}</code> and <code>%{python?_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.1 runtime needs to be below <code>%{_usr}/lib/python3.1/site-packages</code>
 
 The <code>brp-python-bytecompile</code> script tries to figure this out for you.  The script determines which interpreter to use when byte compiling the module by following these steps:
 
@@ -153,7 +153,7 @@ Doing this is useful when you have a python3 application that's installing a pri
 </li>
 </ol>
 
-These settings are enough to properly byte compile any package that builds python modules in <code>%{python_sitelib}</code> or <code>%{python_sitearch}</code> or builds for only a single python interpreter.  However, if the application you're packaging needs to build with both python2 and python3 and install into a private module directory (perhaps because it provides one utility written in python2 and a second utility written in python3) then you need to do this manually. Here's a sample spec file snippet that shows what to do:
+These settings are enough to properly byte compile any package that builds python modules in <code>%{python?_sitelib}</code> or <code>%{python?_sitearch}</code> or builds for only a single python interpreter.  However, if the application you're packaging needs to build with both python2 and python3 and install into a private module directory (perhaps because it provides one utility written in python2 and a second utility written in python3) then you need to do this manually. Here's a sample spec file snippet that shows what to do:
 
 <pre>
 # Turn off the brp-python-bytecompile script
@@ -231,13 +231,14 @@ One way that's currently very common is for the build scripts to create either a
 %if 0%{?fedora} > 12
 %global with_python3 1
 %else
-%{!?python_sitelib: %global python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print (get_python_lib())")}
+%{!?__python2: %global __python2 /usr/bin/python2}
+%{!?python2_sitelib: %global python2_sitelib %(%{__python2} -c "from distutils.sysconfig import get_python_lib; print (get_python_lib())")}
 %endif
 
 %global srcname distribute
 </pre>
 
-At the top of our spec file we have the standard define for <code>python_sitelib</code> on older Fedora releases.  We also define <code>with_python3</code> which we'll use to conditionalize the build whenever we have a section that is only useful when building a python3 module.  Using <code>with_python3</code> allows us to do two things:
+At the top of our spec file we have the standard define for <code>python2_sitelib</code> on older RHEL releases.  We also define <code>with_python3</code> which we'll use to conditionalize the build whenever we have a section that is only useful when building a python3 module.  Using <code>with_python3</code> allows us to do two things:
 
 <ol>
 <li>It makes it easy to turn off the python3 build when tracking down problems.</li>
@@ -350,10 +351,10 @@ popd
 
 %{__python} setup.py install --skip-build --root $RPM_BUILD_ROOT
 
-rm -rf ${buildroot}%{python_sitelib}/setuptools/tests
+rm -rf ${buildroot}%{python2_sitelib}/setuptools/tests
 
-find %{buildroot}%{python_sitelib} -name '*.exe' | xargs rm -f
-chmod +x %{buildroot}%{python_sitelib}/setuptools/command/easy_install.py
+find %{buildroot}%{python2_sitelib} -name '*.exe' | xargs rm -f
+chmod +x %{buildroot}%{python2_sitelib}/setuptools/command/easy_install.py
 
 %check
 %{__python} setup.py test
@@ -368,8 +369,8 @@ popd
 You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%check</code> sections follow a common pattern.  They do the normal steps for building the python2 module but then they switch to <code>%{py3dir}</code> and run the same steps for python3.  Creating the new sections is generally pretty easy.  First copy the existing code.  Then wrap it with a <code>pushd/popd</code> to <code>%{py3dir}</code>.  The usage of <code>pushd/popd</code> commands will ensure that the directories are logged.  Finally, convert all macro references:
 
 * <code>%{__python}</code> becomes <code>%{__python3}</code>
-* <code>%{python_sitelib}</code> becomes <code>%{python3_sitelib}</code>
-* <code>%{python_sitearch}</code> becomes <code>%{python3_sitearch}</code>
+* <code>%{python2_sitelib}</code> becomes <code>%{python3_sitelib}</code>
+* <code>%{python2_sitearch}</code> becomes <code>%{python3_sitearch}</code>
 
 {{admon/warning|Order can be important|As you can see in the <code>%install</code> section, the order in which you do the python2 versus python3 install can sometimes matter.  You need to be aware of when the install is writing to the same file in both packages (in this example, a script in <code>%{_bindir}</code> and make sure that you're getting the version you expect.}}
 
@@ -380,7 +381,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %doc psfl.txt zpl.txt docs
-%{python_sitelib}/*
+%{python2_sitelib}/*
 %{_bindir}/easy_install
 %{_bindir}/easy_install-2.6
 
@@ -394,7 +395,7 @@ rm -rf $RPM_BUILD_ROOT
 %changelog
 </pre>
 
-In this final section, you can see that we once again switch macros from <code>%{python_sitelib}</code> to <code>%{python3_sitelib}</code>.  Since we chose to install the python2 version of <code>%{_bindir}/easy_install</code> earlier we need to include that file in the python2 package rather than the python3 subpackage.
+In this final section, you can see that we once again switch macros from <code>%{python2_sitelib}</code> to <code>%{python3_sitelib}</code>.  Since we chose to install the python2 version of <code>%{_bindir}/easy_install</code> earlier we need to include that file in the python2 package rather than the python3 subpackage.
 
 ==== Running 2to3 from the spec file ====
 Sometimes, upstream hasn't integrated running 2to3 on the code into their build scripts but they support making a python3 module from it if you manually run 2to3 on the source.  This is the case when it's documented on the upstream's website, in a file in the tarball, or even when email with the module's author has instructions for building a python3 module from the python2 source and the authors are willing to support the result.  In these cases it's usually just a matter of the upstream not having written the build script that can turn the python2 source into python3.  When this happens you can run <code>2to3</code> from the spec file.  Once you have it working, you can also help upstream integrate it into their build scripts which will benefit everyone in the long term.
@@ -470,7 +471,7 @@ Eggs can mean several different things because they can be placed on disk in sev
 * As a directory with a .egg extension that contains the module and egg metadata.  Created when we use easy_install -m to allow installing multiple versions of a module.
 * As a single zip file with a .egg extension that contains the module and the egg metadata.
 
-In Fedora packages, these will be installed to %{python_sitelib} or %{python_sitearch} directories.  We do not install the single zip file version of eggs in Fedora but the three other formats are used.
+In Fedora packages, these will be installed to %{python2_sitelib} or %{python2_sitearch} directories.  We do not install the single zip file version of eggs in Fedora but the three other formats are used.
 
 === How to package ===
 
