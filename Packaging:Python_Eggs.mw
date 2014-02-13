@@ -96,7 +96,7 @@ CFLAGS="$RPM_OPT_FLAGS" %{__python} setup.py bdist_egg
 rm -rf $RPM_BUILD_ROOT
 # Install the egg so that only code that wants this particular version can get it.
 mkdir -p $RPM_BUILD_ROOT%{python_sitelib}
-easy_install -m --prefix $RPM_BUILD_ROOT%{_usr} dist/*.egg
+easy_install -m --prefix $RPM_BUILD_ROOT%{_usr} -Z dist/*.egg
 </pre>
 
 This creates the python egg under the %{python_sitelib}/*.egg directory.  This module is not directly usable via the import statement.  Instead, the consuming package must setup the PYTHONPATH to reference the compat version before it imports the module.  This can be done in a variety of ways.
