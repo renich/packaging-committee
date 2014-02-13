@@ -33,9 +33,9 @@ BuildRequires: python-setuptools
 [...]
 
 # --root $RPM_BUILD_ROOT makes the package install with a single, expanded
-# directory in %{python_sitelib} and a separate egginfo directory.
+# directory in %{python2_sitelib} and a separate egginfo directory.
 %install
-%{__python} setup.py install --skip-build --root $RPM_BUILD_ROOT 
+%{__python2} setup.py install --skip-build --root $RPM_BUILD_ROOT 
 
 [...]
 
@@ -43,9 +43,9 @@ BuildRequires: python-setuptools
 [...]
 # This captures both the module directory and the egg-info directory
 # Something like:
-# /usr/lib/python2.5/site-packages/sqlalchemy
-# /usr/lib/python2.5/site-packages/SQLAlchemy-0.3.10-py2.5.egg-info
-%{python_sitelib}/*
+# /usr/lib/python2.7/site-packages/sqlalchemy
+# /usr/lib/python2.7/site-packages/SQLAlchemy-0.3.10-py2.7.egg-info
+%{python2_sitelib}/*
 </pre>
 
 {{admon/note||Older versions of setuptools used the --single-version-externally-managed commandline argument to create egg info and an expanded directory directly in site-packages. This is no longer necessary as --root creates things the way we want for packaging.
@@ -55,7 +55,7 @@ BuildRequires: python-setuptools
 
 == Providing Eggs for non-setuptools packages ==
 
-{{admon/note||These instructions are only for distutils in RHEL4 & 5.  Fedora 9 and above will automatically generate egg-info files.}}
+{{admon/note||These instructions are only for distutils in RHEL5.  Fedora 9 and above will automatically generate egg-info files.}}
 
 When we need to provide eggs in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
 
@@ -65,15 +65,15 @@ BuildRequires: python-setuptools
 [...] 
 
 %build
-CFLAGS="$RPM_OPT_FLAGS" %{__python} -c 'import setuptools; execfile("setup.py")' build
+CFLAGS="$RPM_OPT_FLAGS" %{__python2} -c 'import setuptools; execfile("setup.py")' build
 
 %install
 rm -rf $RPM_BUILD_ROOT
-%{__python} -c 'import setuptools; execfile("setup.py")' install --skip-build --root $RPM_BUILD_ROOT
+%{__python2} -c 'import setuptools; execfile("setup.py")' install --skip-build --root $RPM_BUILD_ROOT
 
 %files
-%{python_sitelib}/*egg-info
-%{python_sitelib}/[MODULENAME] 
+%{python2_sitelib}/*egg-info
+%{python2_sitelib}/[MODULENAME] 
 </pre>
 
 By importing setuptools before executing setup.py we override the distutils functions that process the file with their setuptools equivalents.  Those functions create the egg-info files.
@@ -90,20 +90,20 @@ Requires: python-setuptools
 
 %build
 # Build an egg file that we can then install from
-CFLAGS="$RPM_OPT_FLAGS" %{__python} setup.py bdist_egg
+CFLAGS="$RPM_OPT_FLAGS" %{__python2} setup.py bdist_egg
 
 %install
 rm -rf $RPM_BUILD_ROOT
 # Install the egg so that only code that wants this particular version can get it.
-mkdir -p $RPM_BUILD_ROOT%{python_sitelib}
+mkdir -p $RPM_BUILD_ROOT%{python2_sitelib}
 easy_install -m --prefix $RPM_BUILD_ROOT%{_usr} -Z dist/*.egg
 </pre>
 
-This creates the python egg under the %{python_sitelib}/*.egg directory.  This module is not directly usable via the import statement.  Instead, the consuming package must setup the PYTHONPATH to reference the compat version before it imports the module.  This can be done in a variety of ways.
+This creates the python egg under the %{python2_sitelib}/*.egg directory.  This module is not directly usable via the import statement.  Instead, the consuming package must setup the PYTHONPATH to reference the compat version before it imports the module.  This can be done in a variety of ways.
 * Manually modifying sys.path is quick if the user just wants to try out some code with the old version:
 <pre>
 >>> import sys
->>> sys.path.insert(0, '/usr/lib/python2.5/site-packages/CherryPy-2.2.1-py2.5.egg/')
+>>> sys.path.insert(0, '/usr/lib/python2.7/site-packages/CherryPy-2.2.1-py2.7.egg/')
 >>> import cherrypy
 </pre>
 * Using setuptools and easy_install to create "script wrappers" to invoke the programs.  Setuptools has you define an entrypoint in the program's module (basically, a main() function) and then writes a script to access that via an option in setup.py.
