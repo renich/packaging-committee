@@ -436,3 +436,30 @@ When updating from a package containing a SysV initscript to a package containin
 {{admon/warning|Only migrate between releases|Packages are strictly forbidden from migrating to systemd within updates to a Fedora release because migration will reset the user's choices about whether to start or stop the service. Migration is only allowed between Fedora releases.}}
 
 [[Category:Packaging guidelines]]
+
+== Shells ==
+
+<code>/etc/shells</code> is a text file which controls whether an application can be used as a system login shell of users. It contains the set of valid shells which can be used in the system.  If you are packaging a new shell, you need to add entries to this file that reference the added shells.  See: <code>man 5 SHELLS</code> for more information.
+
+As this file can be edited by sysadmins, we need to first determine if relevant lines are already in the file.
+If they don't already exist then we just need to echo the shell's binary path to the file. Since the UsrMove Feature in Fedora 17 made <code>/bin</code> a symlink to <code>/usr/bin</code> we need to place both paths into the <code>/etc/shells</code> file.  Here is an example of the scriptlet to package with shell named "foo":
+
+<pre>
+%post
+if [ "$1" = 1 ]; then
+  if [ ! -f %{_sysconfdir}/shells ] ; then
+    echo "%{_bindir}/foo" > %{_sysconfdir}/shells
+    echo "/bin/foo" >> %{_sysconfdir}/shells
+  else
+    grep -q "^%{_bindir}/foo$" %{_sysconfdir}/shells || echo "%{_bindir}/foo" >> %{_sysconfdir}/shells
+    grep -q "^/bin/foo$" %{_sysconfdir}/shells || echo "/bin/foo" >> %{_sysconfdir}/shells
+fi
+
+%postun
+if [ "$1" = 0 ] && [ -f %{_sysconfdir}/shells ] ; then
+  sed -i '\!^%{_bindir}/foo$!d' %{_sysconfdir}/shells
+  sed -i '\!^/bin/foo$!d' %{_sysconfdir}/shells
+fi
+</pre>
+
+[[Category:Packaging guidelines]]
