@@ -1606,7 +1606,11 @@ Guidelines for Ada packages: [[Packaging:Ada]]
 === D ===
 Guidelines for D packages: [[Packaging:D]]
 
+=== Drupal 7 ===
+Guidelines for Drupal7 packages [[Packaging:Drupal7]]
+
 {{Anchor|EclipseGuidelines}}
+
 === Eclipse ===
 Guidelines for Eclipse plugin packages: [[Packaging:EclipsePlugins]] 
 
