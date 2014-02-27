@@ -1247,15 +1247,6 @@ to your <code>~/.rpmmacros</code> file -- even on UP machines -- as this will ex
 == Scriptlets ==
 Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging:ScriptletSnippets]].
 
-{{Anchor|reqprepost}}
-=== Scriptlets requirements ===
-Do not use the <code>Requires(pre,post)</code> style notation for scriptlet dependencies, because of two bugs in RPM. Instead, they should be split like this:
-<pre>
-Requires(pre): ...
-Requires(post): ...
-</pre>
-For more information, see [http://www.redhat.com/archives/fedora-devel-list/2004-April/msg00674.html www.redhat.com] .
-
 {{Anchor|ScriptletConditionals}}
 === Running scriptlets only in certain situations ===
 When the rpm command executes the scriptlets in a package it indicates if the action preformed is an install, erase, upgrade or reinstall by passing an integer argument to the script in question according to the following:
@@ -1302,6 +1293,7 @@ Note that the %pretrans scriptlet will, in the particular case of system install
 
 
 {{Anchor|SeparateUserAccounts}}
+
 == Build packages with separate user accounts ==
 When building software, which you have not conducted a full security-audit on, protect sensitive data, such as your GPG private key, in a separate user account.
 
