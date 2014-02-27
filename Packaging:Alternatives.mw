@@ -122,3 +122,5 @@ fi
 
 %attr(0755,root,root) %{_initrddir}/sendmail
 </pre>
+
+[[Category:Packaging guidelines]]
