@@ -6,10 +6,10 @@
 == BuildRequires ==
 To build a package containing pure JavaScript node modules, you need to have:
 <pre>
-BuildRequires: nodejs-devel
+BuildRequires: nodejs-packaging
 </pre>
 
-Additional BuildRequires may be necessary for native modules.  See [[#Building native modules with node-gyp]] for more information.
+Additional BuildRequires are necessary for native modules.  See [[#Building native modules with node-gyp]] for more information.
 
 == Macros ==
 In Fedora 18 and later, as well as EPEL 6, the following macros are defined for you:
@@ -26,11 +26,17 @@ In Fedora 18 and later, as well as EPEL 6, the following macros are defined for 
 |nodejs_sitearch||%{_prefix}/lib/node_modules||Where native C++ Node.js modules are installed 
 |-
 |nodejs_symlink_deps||%{_prefix}/lib/rpm/nodejs-symlink-deps||See [[#Symlinking Dependencies]] below.
+|-
+|nodejs_fixdep||%{_prefix}/lib/rpm/nodejs-fixdep||See [[#Correcting Dependencies]]
+|-
+|nodejs_arches||%{ix86} x86_64 %{arm}||See [[#ExclusiveArch]].  This macro is provided by <code>redhat-rpm-config</code> in F19+ so it works with Koji properly.
+|-
+|nodejs_default_filter||%global __provides_exclude_from ^%{nodejs_sitearch}/.*\\.node$||Filters unwanted provides from native modules.  See [[#Filtering Unwanted Provides]] below.
 |}
 
 {{admon/note|Node does not support multilib.|Since npm and the node interpreter have no knowledge of multilib, <code>%nodejs_sitelib</code> and <code>%nodejs_sitearch</code> currently point to the same directory.  The split is reserved in the event that the interpreter gains multiarch support or pure JavaScript modules move to ''/usr/share''.}}
 
-These macros are provided by the ''nodejs-devel'' package.
+These macros are provided by the ''nodejs-packaging'' package.
 
 During <code>%install</code> or when listing <code>%files</code> you can use the <code>%nodejs_sitelib</code> or <code>%nodejs_sitearch</code> macro to specify where the installed modules are to be found.  For instance:
 
@@ -63,6 +69,23 @@ These tarballs store the contents of the module inside a <code>package</code> di
 
 {{admon/tip|Verifying hashes|The SHA1SUM of tarballs delivered by the npm registry is available as the dist['shasum'] JSON property of the npm metadata for the module, which can be obtained by visiting ''http://registry.npmjs.org/<modulename>/<version>''}}
 
+== ExclusiveArch ==
+
+The V8 JavaScript runtime used by Node.js uses a Just-in-Time (JIT) compiler that is specially tuned to individual architectures, and must be manually ported to any new architectures that wish to support it.  Node.js packages must include an ExclusiveArch line that restricts them to only these architectures.
+
+In Fedora 19 and later, the <code>%{nodejs_arches}</code> macro is provided by the <code>redhat-rpm-config</code> package to make this easy, so pure JavaScript modules must use:
+
+<pre>
+ExclusiveArch: %{nodejs_arches} noarch
+</pre>
+
+In Fedora 18 and EPEL, the architectures must be manually specified, so pure JavaScript modules must use:
+<pre>
+ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+</pre>
+
+Native (binary) modules must omit <code>noarch</code> and list only <code>%{nodejs_arches}</code> or the list of architectures as appropriate.
+
 == Installing Modules ==
 
 Most node modules do not contain their own install mechanism.  Instead they rely on <code>npm</code> to do it for them.  <code>npm</code> '''must not''' be used to install modules in Fedora packages, since it usually requires network access, always tries to bundle libraries, and installs files in a manner inconsistent with the Filesystem Hierarchy Standard (FHS).
@@ -75,22 +98,56 @@ Many node modules contain JavaScript that can be used both client-side and serve
 {{admon/note|These exceptions will probably go away.|With the introduction of Node.js into Fedora it is likely that standards for client-side JavaScript will be established and the bundling exception for client-side JavaScript will be removed.  Many client-side JavaScript technologies use node in some way or use node modules as the canonical method of distribution (sometimes alongside code intended to be used with node) so such guidelines must certainly take Node.js into account.  At this time, node module packages will be expected to conform to these guidelines, possibly shipping the client-side and server-side portions separately.}}
 
 == Automatic Requires and Provides ==
-The ''nodejs'' package includes an automatic Requires and Provides generator that automatically adds versioned dependencies based on the information provided in a module's ''package.json'' file.
+The ''nodejs'' package includes an automatic Requires and Provides generator that automatically adds versioned dependencies based on the information provided in a module's ''package.json'' file.  Additional Requires are added to native (binary) modules to protect against ABI breaks in Node or the V8 JavaScript runtime.
+
+{{admon/warning|Additonal action required for EPEL|The version of RPM included with RHEL does not support automatically invoking dependency generators as in Fedora.  To invoke the dependency generator in EPEL packages, add <code>%{?nodejs_find_provides_and_requires}</code> to the top of the package's spec file.}}
 
 === Provides ===
 
 It also adds virtual provides in the form <code>npm(<module name>)</code> to identify modules listed in the npm registry (the module is listed at npmjs.org) .  If a module is not listed in the npm registry, it must not provide this.  Modules that aren't listed in the npm registry should set <code>private</code> to <code>true</code> in their <code>package.json</code> file.  If not, you must patch <code>package.json</code> to include that.
 
 === Correcting Dependencies ===
-Occasionally the dependencies listed in package.json are inaccurate.  For instance, the module may work with a newer version of a dependency than the one explictly listed in the ''package.json'' file.  You can use a patch to fix this and then send the patch to upstream.
+Occasionally the dependencies listed in package.json are inaccurate.  For instance, the module may work with a newer version of a dependency than the one explictly listed in the ''package.json'' file.  To correct this, use the <code>%nodejs_fixdep</code> RPM macro.  This macro should be used in <code>%prep</code> and will patch ''package.json'' to contain the correct dependency information.
 
 {{admon/warning|Always fix ''package.json''|RPM macros like <code>%nodejs_symlink_deps</code> rely on accurate information in ''package.json'' to work properly, as does the Node.js interpreter and npm at runtime.}}
+
+To convert any dependency to not list a specific version, just call <code>%nodejs_fixdep</code> with the npm module name of the dependency.  This changes the version in ''package.json'' to <code>*</code>. (Or adds one if it wasn't already listed.) For example:
+
+<pre>
+%prep
+%setup -q -n package
+%nodejs_fixdep foomodule
+</pre>
+
+You can also specify a version:
+
+<pre>
+%prep
+%setup -q -n package
+%nodejs_fixdep foomodule '>2.0'
+</pre>
+
+The second argument to <code>%nodejs_fixdep</code> must be a valid ''package.json'' version specifier as explained in [https://npmjs.org/doc/json.html <code>`man npm json`</code>].
+
+You can also remove a dependency:
+
+<pre>
+%prep
+%setup -q -n package
+%nodejs_fixdep -r foomodule
+</pre>
+
+{{admon/important|Notify upstream|You should always send patches or bugs upstream when correcting dependencies for packages.}}
 
 == Symlinking Dependencies ==
 
 Node.js and npm require that dependencies explicitly be included or linked into a ''node_modules'' directory inside the module directory.  To make this easier, a <code>%nodejs_symlink_deps</code> macro is provided and will automatically create a ''node_modules'' tree with symlinks for each dependency listed in ''package.json''.  This macro should be called in the <code>%install</code> section of every Node.js module package.  
 
 {{admon/note|Include even in modules without dependencies|While it isn't strictly necessary in modules that don't have dependencies, include it anyway so you don't have to worry about adding it if the package adds dependencies in the future.}}
+
+=== %check ===
+
+For convienence, %nodejs_symlink_deps also accepts a <code>--check</code> argument, which will make it operate in the current working directory instead of the buildroot.  You can use this in the <code>%check</code> section of RPM spec files to make dependencies available for running tests.  When this argument is used, development dependencies as listed in the "devDependencies" key in ''package.json'' are also linked.
 
 == Removing bundled modules ==
 Some node modules contain copies of other libraries in their source tree.  You must remove these in <code>%prep</code>.  Simply running <code>rm -rf node_modules</code> is sufficient for most modules.
@@ -123,16 +180,16 @@ Note that some modules may specify something like <code>node-gyp configure && no
 
 === %install ===
 
-<code>node-gyp</code> creates a shared object file conventionally named <code><module name>.node</code> as part of its build process, which should be located in <code>build/Release</code>.  This file may be used as the main entry point for the library, or is utilized by JavaScript wrapper code included with the module.
+<code>node-gyp</code> creates a shared object file with the extension <code>.node</code> as part of its build process, which should be located in <code>build/Release</code>.  This file may be used as the main entry point for the library, or is utilized by JavaScript wrapper code included with the module.
 
 {{admon/tip|Identifying whether a module contains JavaScript wrapper code|The easiest way to identify whether a module contains JavaScript wrapper code is simply to check for the existence of JavaScript (<code>.js</code>) files in the tarball that are used in a library context (i.e. make sure they aren't just used for tests or other ancillary purposes).  You can also check if the main entrypoint is defined in ''package.json'' in the <code>main</code> property.}}
 
-If the shared object is used as the main entry point, it should be installed at <code>%{nodejs_sitelib}/<module name>/<module_name>.node</code>.  The `require()` function will automatically load this if there is no corresponding `<module name>.js` or entry point defined in ''package.json'' to override it.  For example:
+If the shared object is used as the main entry point, it should be installed at <code>%{nodejs_sitelib}/<module name>/index.node</code>.  The `require()` function will automatically load this if there is no corresponding `index.js` or entry point defined in ''package.json'' to override it.  For example:
 
 <pre>
 %install
 mkdir -p %{buildroot}%{nodejs_sitelib}/foomodule
-cp -p build/Release/foomodule.node package.json %{buildroot}%{nodejs_sitelib}/foomodule/
+cp -p build/Release/index.node package.json %{buildroot}%{nodejs_sitelib}/foomodule/
 </pre>
 
 If the shared object is called by JavaScript wrapper code, the situation is slightly more complicated.
@@ -157,5 +214,25 @@ If the module uses it's own Makefiles to locate the shared object file(s) to a s
 Many native modules contain bundled copies of libraries already present in Fedora.  You must build against the system version of these libraries.  For more information, see [[Packaging:No Bundled Libraries]].
 
 The Fedora version of <code>node-gyp</code> will handle the fact that shared versions of libuv, v8, and http_parser without modification to the module, since <code>node-gyp</code> always unconditionally configures these libraries.  However, some modules may rely on other libraries bundled with node, such as openssl or c-ares.  These may need to be patched to use the system headers for these libraries.
+
+=== Filtering Unwanted Provides ===
+
+RPM automatically adds some unwanted virtual provides to the shared object files included with native modules.  To remove them, add <code>%{?nodejs_default_filter}</code> to the top of the package's spec file.  For more information, see [[Packaging:AutoProvidesAndRequiresFiltering]].
+
+== Handling Multiple Version Scenarios ==
+
+Occasionally, there may be an update to a Node.js module that involves backwards-incompatible changes.  In such situations, it may be necessary to ship a compatibility package with the older version to allow time for dependencies to migrate to the new version.  The Requires generator and <code>%nodejs_symlink_deps</code> contain logic that handles such situations transparently for packages that depend on these modules.  No special action is required for other modules that depend on multiply-versioned modules that already exist.
+
+{{admon/warning|This only works with the major version|The [http://semver.org/ semantic versioning specification] used by npm requires that the major version be incremented when backwards-incompatible changes are introduced.  Therefore, Fedora currently only supports multiply-versioned packages where the major version is different.  If upstream introduces breaking changes in a minor release, please notify them that they are violating npm's conventions and ask that they bump the major version.}}
+
+However, the actual multiply-versioned packages require special attention in order for this to work.  To implement this, first contact the [https://admin.fedoraproject.org/mailman/listinfo/nodejs Node.js SIG mailing list], explain the situation, and include the npm module name of the affected package.  The <code>nodejs-packaging</code> maintainers will then add it to the <code>/usr/share/node/multiver_modules</code> file so the package is treated specially by <code>%nodejs_symlink_deps</code>.
+
+Then, in both the original package and the compatibility package, change the <code>%install</code> section to install the module into a versioned directory in <code>%{nodejs_sitelib}</code> of the form <code><npm_name>@<major_version></code>.  For instance, the 2.x <code>uglify-js</code> module should install into <code>uglify-js@2</code>.
+
+{{admon/note|What's with the <code>@</code>?|npm uses the <code>@</code>-sign to differentiate versions in its commands.  For instance, <code>npm install uglify-js@1</code>.  Replicating this in the directory structure ensures commands like <code>npm link uglify-js@1</code> will work similarly to the way <code>npm install</code> does.}}
+
+One of the packages must additionally provide a symlink from the usual location to the versioned location described above.  For instance, <code>%{nodejs_sitelib}/uglify-js</code> would point to <code>%{nodejs_sitelib}/uglify-js@2</code> in the previous example.  Typically the newest package should provide this symlink, but it might be prudent for the older version to provide it instead when introducing such a package into an existing Fedora release, so as not to break dependent packages.  The symlink can then be migrated to the newest version in the next Fedora release.
+
+Finally, any packages that depend on a version that '''does not''' provide the aforementioned symlink from the base name to the versioned directory must be rebuilt in order to work properly.  To obtain a list of potentially affected packages, run <code>reqoquery --whatrequires 'npm(module_name)'</code> or <code>npm view module_name dependencies</code>.  Please coordinate with the Node.js SIG if any rebuilds are necessary.
 
 [[Category:Packaging guidelines]]
