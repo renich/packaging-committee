@@ -1592,6 +1592,9 @@ For details on how to package cron files, refer to: [[Packaging:CronFiles]]
 == Security Updates To Resolve Known CVE Issues ==
 If an update to your package resolves a known security concern (at the time of the update) with a Common Vulnerabilities and Exposures (CVE) number assigned to it, you should mention the CVE number in the RPM changelog entry.
 
+== Build time network access ==
+Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (ie, for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository. 
+
 {{Anchor|ApplicationSpecificGuidelines}}
 
 == Application Specific Guidelines ==
