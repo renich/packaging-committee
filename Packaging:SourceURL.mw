@@ -101,7 +101,7 @@ Once the commit hash is known, you can define it in your spec file as follows:
 
 For the	source tarball,	you should use this syntax:
 <pre>
-Source0:        https://github.com/$OWNER/$PROJECT/archive/%{commit}/%{name}-%{version}-%{shortcommit}.tar.gz
+Source0:        https://github.com/$OWNER/$PROJECT/archive/%{commit}/$PROJECT-%{commit}.tar.gz
 
 ...
 
