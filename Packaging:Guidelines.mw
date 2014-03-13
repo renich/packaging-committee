@@ -1542,6 +1542,11 @@ Pros:
 Cons:
 * Absolute symlinks may break when used with chroots.
 
+== Replacing a symlink to a directory or a directory to any type file ==
+In some cases replacing a symlink to a directory requires special handling.  Replacing a directory with any type of file always requires special handling.
+
+See [[Packaging:Directory_Replacement]] for information about doing this.
+
 == Man pages ==
 Man pages are the traditional method of getting help on a unix system.  Packages should contain man pages for all binaries/scripts.  If it doesn't, work with upstream to add them.  Sometimes, other distributions (notably Debian), have man pages for programs.  You can use those as a starting point.
 
