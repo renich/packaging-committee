@@ -132,7 +132,7 @@ Or even:
 
 {{admon/warning|Avoid INSTALLED_FILES|python's distutils has an <code>INSTALLED_FILES</code> feature that lists which files are installed when you run <code>python setup.py install</code>.  Do not use it for packaging as that will not list the directories which need to be specified in the <code>%files</code> section as well. Using globs in the <code>%files</code> section is simpler and safer.}}
 
-{{admon/warning|Including egg info|When you run <code>%{__python} setup.py install</code> in any current Fedora, distutils generates a <code>.egg-info</code> file with metadata about the python module that is installed.  These files need to be included as well. (See [https://fedoraproject.org/wiki/Packaging:Python#Packaging_eggs_and_setuptools_concerns Packaging eggs and setuptools concerns] )}}
+{{admon/warning|Including egg info|When you run <code>%{__python2} setup.py install</code> in any current Fedora, distutils generates a <code>.egg-info</code> file with metadata about the python module that is installed.  These files need to be included as well. (See [https://fedoraproject.org/wiki/Packaging:Python#Packaging_eggs_and_setuptools_concerns Packaging eggs and setuptools concerns] )}}
 
 === Bytecompiling with the correct python version ===
 
@@ -169,13 +169,13 @@ make install DESTDIR=%{buildroot}
 
 # Manually invoke the python byte compile macro for each path that needs byte
 # compilation.
-%py_byte_compile %{__python} %{buildroot}%{_datadir}/mypackage/foo
+%py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
 </pre>
 
 The <code>%py_byte_compile</code> macro takes two arguments.  The first is the python interpreter to use for byte compiling.  The second is a file or directory to byte compile.  If the second argument is a directory, the macro will recursively byte compile any *.py file in the directory.
 
-{{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python}</code>}}
+{{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python2}</code>}}
 
 
 
@@ -310,7 +310,7 @@ cp -a . %{py3dir}
 find %{py3dir} -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python3}|'
 %endif # with_python3
 
-find -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python}|'
+find -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python2}|'
 </pre>
 
 
@@ -324,7 +324,7 @@ Our method in building from the same code to make the two separate modules is to
 
 <pre>
 %build
-CFLAGS="$RPM_OPT_FLAGS" %{__python} setup.py build
+CFLAGS="$RPM_OPT_FLAGS" %{__python2} setup.py build
 
 %if 0%{?with_python3}
 pushd %{py3dir}
@@ -349,7 +349,7 @@ chmod +x %{buildroot}%{python3_sitelib}/setuptools/command/easy_install.py
 popd
 %endif # with_python3
 
-%{__python} setup.py install --skip-build --root $RPM_BUILD_ROOT
+%{__python2} setup.py install --skip-build --root $RPM_BUILD_ROOT
 
 rm -rf ${buildroot}%{python2_sitelib}/setuptools/tests
 
@@ -357,7 +357,7 @@ find %{buildroot}%{python2_sitelib} -name '*.exe' | xargs rm -f
 chmod +x %{buildroot}%{python2_sitelib}/setuptools/command/easy_install.py
 
 %check
-%{__python} setup.py test
+%{__python2} setup.py test
 
 %if 0%{?with_python3}
 pushd %{py3dir}
@@ -368,7 +368,7 @@ popd
 
 You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%check</code> sections follow a common pattern.  They do the normal steps for building the python2 module but then they switch to <code>%{py3dir}</code> and run the same steps for python3.  Creating the new sections is generally pretty easy.  First copy the existing code.  Then wrap it with a <code>pushd/popd</code> to <code>%{py3dir}</code>.  The usage of <code>pushd/popd</code> commands will ensure that the directories are logged.  Finally, convert all macro references:
 
-* <code>%{__python}</code> becomes <code>%{__python3}</code>
+* <code>%{__python2}</code> becomes <code>%{__python3}</code>
 * <code>%{python2_sitelib}</code> becomes <code>%{python3_sitelib}</code>
 * <code>%{python2_sitearch}</code> becomes <code>%{python3_sitearch}</code>
 
@@ -487,8 +487,9 @@ The following are a summary of the guidelines for reviewers to go over when a py
 RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out.  See [[Packaging:AutoProvidesAndRequiresFiltering]] for details.
 
 == PyGTK2 and Numpy ==
-{{admon/note||This is a temporary workaround which may be resolved in the future. It will no longer be necessary when [[http://bugzilla.gnome.org/show_bug.cgi?id=591745 gnome bug #591745]] is fixed.}}
+{{admon/note||This workaround is necessary until [[http://bugzilla.gnome.org/show_bug.cgi?id=591745 Gnome bug #591745]] is fixed.}}
 
 If your package uses pygtk2, and calls the gtk.gdk.get_pixels_array() function, that package needs to explicitly Require: numpy. In the past, pygtk2 had a Requires on numpy, but since it is only used for that one function (and that function is not commonly used), the Requires has been removed to minimize the install footprint of pygtk2.
 
-[[Category:Packaging guidelines]] [[Category:Python]]
+[[Category:Packaging guidelines]]
+[[Category:Python]]
