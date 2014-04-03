@@ -1093,7 +1093,25 @@ Packagers who choose to include Software Collections macros must also include th
 </pre>
 
 === Packaging of Additional RPM Macros ===
-Additional RPM macros must be stored under <code>/etc/rpm</code> (<code>/usr/lib/rpm/macros.d</code> is also permitted on Fedora 19+) directory, and named using the syntax "<code>macros.$PACKAGE</code>" (e.g. <code>macros.perl</code>). Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files.  RPM Macro files '''MUST NOT''' be marked as <code>%config</code>.
+
+Additional RPM macros '''must''' be stored under the <code>%{_rpmconfigdir}/macros.d</code> directory.  spec files that are intended to also work on EPEL < 7 can conditionally use <code>%{_sysconfdir}/rpm</code> instead as rpm in RHEL6 and below does not search <code>%{_rpmconfigdir}/macros.d</code> for macros).
+
+They '''must''' be named using the syntax "<code>macros.$PACKAGE</code>" (e.g. <code>macros.perl</code>). Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files.  RPM Macro files '''MUST NOT''' be marked as <code>%config</code>.
+
+Here's some example spec snippets that place the macro file into the correct directory with both RHEL5 & 6's rpm and with modern rpm.
+
+<pre>
+# define macrosdir to the old location for EPEL 5 and 6.  Use the new location everywhere else
+%global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
+[..]
+SOURCE1: macros.perl
+[..]
+%install
+cp %{SOURCE1} %{buildroot}%{macrosdir}
+[..]
+%files -n devel
+%{macrosdir}/macros.perl
+</pre>
 
 == Scripting inside of spec files ==
 
