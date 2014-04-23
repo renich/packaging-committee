@@ -138,6 +138,14 @@ PHP extensions must have a Requires on all of the dependent extensions (php-date
 
 If you need to specify a minimum PHP version, the recommended method is to add a Requires: php(language) >= $VERSION (where $VERSION is the minimum PHP version). This works for all released versions of Fedora and RHEL/EPEL-6, but does NOT work for RHEL/EPEL-5. For RHEL/EPEL-5 packages, you will need to use Requires: php-common >= $VERSION.
 
+== C extensions and PECL packages configuration file ==
+
+Each extension should drop a configuration file in %{php_inidir} and/or %{php_ztsinidir} to enable the extension. This file must contains the name of the loaded extension. Starting with Fedora 21, the file must use a numeric prefix to ensure correct load order:
+
+* range 00-19 is reserved for zend_extensions (ex: 10-opcache.ini, 15-xdebug.ini...)
+* range 20-39 is reserved for extensions from php sources (ex: 20-pdo.ini, 30-pdo_pgsql.ini...)
+* range 40-99 is available for other extensions (ex: 40-zip.ini...) 
+
 == Macros and scriptlets ==
 === PHP ZTS extension ===
 
