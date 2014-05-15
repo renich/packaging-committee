@@ -45,6 +45,8 @@ compliant library would put its PHP files in /usr/share/php/<Vendor Name>
 
 PEAR documentation provided by upstream are installed in %{pear_docdir}, should stay there, and must be marked as %doc.
 
+PECL documentation provided by upstream are installed in %{pecl_docdir}, should stay there, and must be marked as %doc.
+
 == Requires and Provides ==
 
 === PEAR Packages from the standard channel/repository ===
