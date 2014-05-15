@@ -60,5 +60,6 @@ Switching between the environment-modules and Lmod implementations is done via a
 
 == Lmod ==
 
-[https://www.tacc.utexas.edu/tacc-projects/lmod Lmod] is an environment modules implementation written in Lua, and can make use of module files written in Lua as well as Tcl.  Such files have a ".lua" extensions.  However, such files '''must not''' be installed /usr/share/modulefiles so as to not cause issues when the environment-modules package is in use.  Instead install into /usr/share/lmod/lmod/modulefiles/Core.
-[[Category:Packaging guidelines drafts]]
+[https://www.tacc.utexas.edu/tacc-projects/lmod Lmod] is an environment modules implementation written in Lua, and can make use of module files written in Lua as well as Tcl.  Such files have a ".lua" extensions.  However, such files '''must not''' be installed /usr/share/modulefiles so as to not cause issues when the environment-modules package is in use.  Instead install into %{_datadir}/lmod/lmod/modulefiles/Core.
+
+[[Category:Packaging guidelines]]
