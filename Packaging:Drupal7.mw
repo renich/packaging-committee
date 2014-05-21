@@ -173,7 +173,7 @@ cp -p %{SOURCE1} .
 
 
 %install
-mkdir -pm 0755 %{buildroot}%{module}/%{module}
+mkdir -pm 0755 %{buildroot}%{drupal7_modules}/%{module}
 cp -pr * %{buildroot}%{drupal7_modules}/%{module}/
 
 
