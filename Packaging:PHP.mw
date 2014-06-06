@@ -7,6 +7,7 @@ There are basically 4 different kinds of php modules, which are packaged for Fed
 
 * [http://pecl.php.net PECL]  (PHP Extention Community Library), which are PHP modules usually written in C, which are dynamically loaded by the PHP interpreter on startup.
 * [http://pear.php.net PEAR]  (PHP Extension and Application Repository), which are reusable components written in PHP, usually classes, which can be used in your own PHP applications and scripts by using e.g. the include() directive.
+* Composer registered libraries,  which are reusable components written in PHP, usually PSR-O compliant classes, registered on  a package registry, most often on [https://packagist.org/ Packagist].
 * CHANNEL : a package which register a channel. A channel is a repository which provides php extensions 
 * Other package providing php extension not handled by pear/pecl mechanisms 
 
@@ -27,14 +28,18 @@ Other channels must be configured at RPM build time and at at RPM installation t
 * PEAR packages from standard pear channel should be named php-pear-PEARPackageName-%{version}-%{release}.noarch.rpm. 
 * CHANNEL packages should be named php-channel-ChannelAlias-%{version}-%{release}.noarch.rpm
 * Packages from another channel  should be named php-ChannelAlias-PackageName-%{version}-%{release}.noarch.rpm.
+* Composer enabled packages (referenced in packagist.org or another registry)  should be named ''php-vendor-library-%{version}-%{release}.noarch.rpm'' (where "vendor/library" is the known packagist name, "name" attribute in composer.json). When vendor = library, one can be droped (ex symfony/symfony can be named php-symfony).
 * Other packages should be named ''php-PackageName-%{version}-%{release}.%{arch}.rpm''; %{arch} can be "noarch" where appropriate.
+{{admon/note|above rules for package available in both pear and composer/packagist usually give the same result. Ex Text_Wiki (from pear), as pear/Text_Wiki (packagist), should be named php-pear-text-wiki.}}
 
-Please make sure that the PEAR package is correctly being built for noarch.
+Please make sure that a pure PHP package (PEAR, packagist...) is correctly being built for noarch.
+
+As for other packages, name should only use lowercase, underscore and slash replaced by dash.
 
 The PECLPackageName and the PEARPackageName should be consistent with the upstream naming scheme.
 The Crack PHP Extension would thus be named ''php-pecl-crack'' with the resulting packages being ''php-pecl-crack-0.4-1.i386.rpm'' and ''php-pecl-crack-0.4-1.src.rpm''.
 
-Note that web applications that happen to be written in PHP do not belong under the php-* namespace.
+Note that applications that happen to be written in PHP do not belong under the php-* namespace.
 
 == File Placement ==
 
@@ -46,6 +51,8 @@ compliant library would put its PHP files in /usr/share/php/<Vendor Name>
 PEAR documentation provided by upstream are installed in %{pear_docdir}, should stay there, and must be marked as %doc.
 
 PECL documentation provided by upstream are installed in %{pecl_docdir}, should stay there, and must be marked as %doc.
+
+The composer.json file is not used, and should be installed as %doc as it provides usefull information about the package and its dependencies.
 
 == Requires and Provides ==
 
@@ -60,6 +67,12 @@ Requires(post): %{__pear}
 Requires(postun): %{__pear}
 Provides:     php-pear(foo) = %{version}
 </pre>
+
+The virtual provide should match exactly upstream name, including case and underscore, ex: php-pear(Text_Wiki)
+
+A PEAR package must have all its dependencies available as PEAR packages, so should only requires those using the php-pear(foo) virtual provides. Known exception for unbundled libraries (which are often bundled because not available in any pear channel).
+
+{{admon/note|This rule allow to keep track of pear dependencies which should slowly disapear.}}
 
 === Packages for CHANNEL (repository) configuration  ===
 
@@ -84,6 +97,37 @@ Requires(postun): %{__pear}
 Requires: php-channel(channelname)
 Provides:     php-pear(channelname/foo) = %{version}
 </pre>
+
+=== Composer registered Packages ===
+
+Each package registered on [https://packagist.org/ Packagist] (which is the most widely used registry, so defined as the implicit one) '''MUST''' have
+<pre>
+Provides:     php-composer(vendor/library) = %{version}
+</pre>
+
+Package registered on another registry '''MUST''' have
+<pre>
+Provides:     php-composer(registry_url/vendor/library) = %{version}
+</pre>
+
+
+The virtual provide should match exactly upstream name, including underscore, ex: php-composer(pear/console_table) 
+
+Packages moved from PEAR to Composer/Packagist should also provides php-pear(foo) when needed (used by other pear packages).
+
+Packages must not require any php-pear(foo), but should use php-composer(pear/foo).
+
+Composer.json useful attributes (see [https://getcomposer.org/doc/04-schema.md Composer schema documentation])
+* name
+* description : 1 line, could be used as RPM summary attribute
+* homepage : could be used as RPM URL attribute
+* license
+* require : describes mandatory dependencies: php version, php extensions or other composer libraries, those must be required by the RPM package as php-composer(foo)
+* require-dev : describes development dependencies, usually useful a build time (ex: to run unit test), so could appears as BuidRequires
+* suggest : describes optional dependencies, so could appears as Requires (packager choice)
+* conflict : as RPM Conflicts
+* replace : as RPM Obsoletes
+* provide : for additional virtual provides, must also be in RPM Provides as php-composer(foo)
 
 === C extensions (PECL and others) ===
 
@@ -311,6 +355,7 @@ pear make-rpm-spec Foo.tgz
 
 == References to the Fedora PHP Packaging Guidelines ==
 <references/> 
+
 
 [[Category:PHP]]
 [[Category:Packaging guidelines]]
