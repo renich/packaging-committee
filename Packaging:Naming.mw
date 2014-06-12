@@ -69,15 +69,27 @@ Conflicting package names, even if they differ by case alone, are not allowed.  
 For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name should reflect this fact. One package should use the base name with no versions and all other addons should note their version in the name.
 
 '''Example:'''
-<BR>openssl occasionally has multiple versions in Fedora for backwards compatibility.<BR>
-The most current version of openssl has <code>Name: openssl</code> <BR>
-The previous version of openssl has <code>Name: openssl096b</code> <BR>
-Note that we do not use delimiters in the name in this situation.  We attach the version number to the name, optionally removing the dot from the version.
+<BR>The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility.<BR>
+The most current version of python-sqlalchemy has <code>Name: python-sqlalchemy</code> <BR>
+The previous version of python-sqlalchemy has <code>Name: python-sqlalchemy0.5</code> <BR>
+Removing the dot in the version number may be optionally done and is seen frequently in older packages.  Keeping the dot is preferred in new packages as it is less ambiguous what version foo1.1.6 refers to than foo116.<BR>
+Note that we do not use delimiters in the name in this situation.  We attach the version number to the name.  
+
+=== Underscores ===
+There is one time when a delimiter between a compat package's base name and the version are necessary.  When the compat package's base name ends in a digit the version '''MUST''' be separated from the rest of the package with an underscore.
+
+'''Example'''
+<BR>We want to have a backwards compatible version of the v8 package in Fedora.<BR>
+The most current version of v8 has <code>Name: v8</code> <BR>
+The previous version of v8 has <code>Name: v8_3.13</code> <BR>
+Note that "v8" and "3.13" are separated by an underscore.  This makes the package name much more readable than <code>v83.13</code>.
+
 
 === Documentation Packages with Embedded OS versioning ===
 Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
 
 {{Anchor|SpecName}}
+
 == Spec file name ==
 The spec file should be named using the %{name}.spec scheme. This is to make it easier for people to find the appropriate spec when they install a src.rpm.
 
