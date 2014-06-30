@@ -69,11 +69,11 @@ Conflicts: firewalld-config-standard
 </pre>
 
 == Reasoning ==
-The reason for the virtual versioning of the config packages (2.0 for the global default and 1.0 for the per-Product default) is to help ensure that the yum dependency solver will prefer to choose the global default foo-config rather than cascading the installation of one of the fedora-release-$PRODUCT packages.
-
-Similarly, we are using foo-config for the global default rather than foo-config-global so that the dnf dependency solver will select the shorter name instead of picking the lexicographically first config option (which would usually be foo-config-cloud if it exists).
 
 The configuration sub-packages Requires: the main package in order to guarantee that they always update together (since the reverse dependency is not versioned).
+
+The version comparison algorithm used by yum will attempt to resolve the dependencies through whichever one best matches the Requires/Conflicts or whichever one will install the fewest dependencies. This should result in the appropriate Product configuration being installed or the standard configuration as the fallback.
+
 
 == References ==
 * http://yum.baseurl.org/wiki/CompareProviders
