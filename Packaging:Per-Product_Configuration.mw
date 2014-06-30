@@ -21,14 +21,14 @@ This is an interim solution for Fedora 21 only. Work is in progress for Fedora 2
 * The global default configuration <b>must</b> be specified by a sub-package named "foo-config-standard", where foo is the base package name.
 * The global default configuration sub-package <b>must</b> "Requires: foo = %{version}-%{release}" (or appropriate variant including epoch)
 * The global default configuration sub-package <b>must</b> include a virtual "Provides: foo-config"
-* The global default configuration sub-package <b>must</b> explicitly "Conflicts: fedora-release-$PRODUCT" for all Products for which there exists a separate configuration.
+* The global default configuration sub-package <b>must</b> explicitly "Conflicts: system-release-$PRODUCT" for all Products for which there exists a separate configuration.
 * The global default configuration sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all Products for which there exists a separate configuration.
 
 === Per-Product Default Configuration ===
 * For each Product requiring a unique default configuration, the packager <b>must</b> provide a sub-package named "foo-config-$PRODUCT", where foo is the base package name and $PRODUCT is the Fedora Product in question. If the global default is sufficient, the packager <b>must not</b> create a Product-specific sub-package.
 * Each Product sub-package <b>must</b> include a virtual "Provides: foo-config".
 * Each Product sub-package <b>must</b> "Requires: foo = %{version}-%{release}" (or appropriate variant including epoch)
-* Each Product sub-package <b>must</b> "Requires: fedora-release-$PRODUCT", for the matching Product.
+* Each Product sub-package <b>must</b> "Requires: system-release-$PRODUCT", for the matching Product.
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-standard"
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all other Products for which there exists a separate configuration.
 
@@ -47,22 +47,22 @@ Requires: firewalld-config
 %package config-standard
 Requires: firewalld = %{version}-%{release}
 Provides: firewalld-config
-Conflicts: fedora-release-server
+Conflicts: system-release-server
 Conflicts: firewalld-config-server
-Conflicts: fedora-release-workstation
+Conflicts: system-release-workstation
 Conflicts: firewalld-config-workstation
 
 %package config-server
 Provides: firewalld-config
 Requires: firewalld = %{version}-%{release}
-Requires: fedora-release-server
+Requires: system-release-server
 Conflicts: firewalld-config-workstation
 Conflicts: firewalld-config-standard
 
 %package config-workstation
 Provides: firewalld-config = 1.0
 Requires: firewalld = %{version}-%{release}
-Requires: fedora-release-workstation
+Requires: system-release-workstation
 Conflicts: firewalld-config-server
 Conflicts: firewalld-config-standard
 
