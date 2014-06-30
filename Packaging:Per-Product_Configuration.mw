@@ -18,18 +18,17 @@ This is an interim solution for Fedora 21 only. Work is in progress for Fedora 2
 * Any package that requires a per-product default configuration must provide a sub-package containing that configuration.
 
 === Global Default Configuration ===
-* The global default configuration <b>must</b> be specified by a sub-package named "foo-config", where foo is the base package name.
-* The global default configuration sub-package <b>must</b> be versioned "2.0"
+* The global default configuration <b>must</b> be specified by a sub-package named "foo-config-standard", where foo is the base package name.
 * The global default configuration sub-package <b>must</b> "Requires: foo = %{version}-%{release}" (or appropriate variant including epoch)
 * The global default configuration sub-package <b>must</b> explicitly "Conflicts: fedora-release-$PRODUCT" for all Products for which there exists a separate configuration.
 * The global default configuration sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all Products for which there exists a separate configuration.
 
 === Per-Product Default Configuration ===
 * For each Product requiring a unique default configuration, the packager <b>must</b> provide a sub-package named "foo-config-$PRODUCT", where foo is the base package name and $PRODUCT is the Fedora Product in question. If the global default is sufficient, the packager <b>must not</b> create a Product-specific sub-package.
-* Each Product sub-package <b>must</b> include a virtual "Provides: foo-config = 1.0".
+* Each Product sub-package <b>must</b> include a virtual "Provides: foo-config".
 * Each Product sub-package <b>must</b> "Requires: foo = %{version}-%{release}" (or appropriate variant including epoch)
 * Each Product sub-package <b>must</b> "Requires: fedora-release-$PRODUCT", for the matching Product.
-* Each Product sub-package <b>must</b> "Conflicts: foo-config >= 2.0"
+* Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-standard"
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all other Products for which there exists a separate configuration.
 
 
@@ -44,8 +43,7 @@ Version: 0.3.10
 Release: 1{?dist}
 Requires: firewalld-config
 
-%package config
-Version: 2.0
+%package config-standard
 Requires: firewalld = %{version}-%{release}
 Conflicts: fedora-release-server
 Conflicts: firewalld-config-server
@@ -53,18 +51,18 @@ Conflicts: fedora-release-workstation
 Conflicts: firewalld-config-workstation
 
 %package config-server
-Provides: firewalld-config = 1.0
+Provides: firewalld-config
 Requires: firewalld = %{version}-%{release}
 Requires: fedora-release-server
-Conflicts: firewalld-config >= 2.0
 Conflicts: firewalld-config-workstation
+Conflicts: firewalld-config-standard
 
 %package config-workstation
 Provides: firewalld-config = 1.0
 Requires: firewalld = %{version}-%{release}
 Requires: fedora-release-workstation
-Conflicts: firewalld-config >= 2.0
 Conflicts: firewalld-config-server
+Conflicts: firewalld-config-standard
 
 </pre>
 
@@ -74,3 +72,6 @@ The reason for the virtual versioning of the config packages (2.0 for the global
 Similarly, we are using foo-config for the global default rather than foo-config-global so that the dnf dependency solver will select the shorter name instead of picking the lexicographically first config option (which would usually be foo-config-cloud if it exists).
 
 The configuration sub-packages Requires: the main package in order to guarantee that they always update together (since the reverse dependency is not versioned).
+
+== References ==
+* http://yum.baseurl.org/wiki/CompareProviders
