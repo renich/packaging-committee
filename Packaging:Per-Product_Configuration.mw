@@ -20,6 +20,7 @@ This is an interim solution for Fedora 21 only. Work is in progress for Fedora 2
 === Global Default Configuration ===
 * The global default configuration <b>must</b> be specified by a sub-package named "foo-config-standard", where foo is the base package name.
 * The global default configuration sub-package <b>must</b> "Requires: foo = %{version}-%{release}" (or appropriate variant including epoch)
+* The global default configuration sub-package <b>must</b> include a virtual "Provides: foo-config"
 * The global default configuration sub-package <b>must</b> explicitly "Conflicts: fedora-release-$PRODUCT" for all Products for which there exists a separate configuration.
 * The global default configuration sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all Products for which there exists a separate configuration.
 
@@ -45,6 +46,7 @@ Requires: firewalld-config
 
 %package config-standard
 Requires: firewalld = %{version}-%{release}
+Provides: firewalld-config
 Conflicts: fedora-release-server
 Conflicts: firewalld-config-server
 Conflicts: fedora-release-workstation
