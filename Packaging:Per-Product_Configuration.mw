@@ -36,7 +36,7 @@ We want to ensure that all packages have sensible defaults for whichever Product
 * Each Product sub-package <b>must</b> "Requires: system-release-$PRODUCT", for the matching Product.
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-standard"
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all other Products for which there exists a separate configuration.
-
+{{admon/warning|RPM does not currently have the ability to provide [http://rpm.org/ticket/874 | separate installroots for different subpackages]. You will need to create separate config files for each product in the installroot and symlink them in the %post section for that Product}}
 
 
 === Example (firewalld) ===
@@ -70,6 +70,22 @@ Requires: firewalld = %{version}-%{release}
 Requires: system-release-workstation
 Conflicts: firewalld-config-server
 Conflicts: firewalld-config-standard
+
+%files -n config-server
+%ghost %{_sysconfdir}/firewalld.conf
+%{_sysconfdir}/firewalld-server.conf
+
+%files -n config-workstation
+%ghost %{_sysconfdir}/firewalld.conf
+%{_sysconfdir}/firewalld-workstation.conf
+
+%post -n config-server
+rm -f %{_sysconfdir}/firewalld.conf
+ln -sf %{_sysconfdir}/firewalld-server.conf %{_sysconfdir}/firewalld.conf
+
+%post -n config-workstation
+rm -f %{_sysconfdir}/firewalld.conf
+ln -sf %{_sysconfdir}/firewalld-workstation.conf %{_sysconfdir}/firewalld.conf
 
 </pre>
 
