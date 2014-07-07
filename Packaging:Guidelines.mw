@@ -1076,21 +1076,11 @@ Check the <code>rpm</code> output for unexpanded macros (<code>%{foo}</code>) or
 Packages which use files itemized as Source# files, must refer to those files by their <code>Source#</code> macro name, and must not use <code>$RPM_SOURCE_DIR</code> or <code>%{sourcedir}</code> to refer to those files.  See [[Packaging:RPM_Source_Dir]] for full details.
 
 === Software Collection Macros ===
-Software Collections (as defined [https://fedoraproject.org/wiki/SoftwareCollections here]) are not permitted to be built or enabled in official Fedora packages.
 
-However, Fedora maintainers may choose to include Software Collections macros in official Fedora spec files, '''if and only if''' those macros are not used or enabled in official Fedora package builds.
+=== Software Collection Macros ===
+[[User:Toshio/SCL_Guidelines_(draft)| Software Collections]] are to be kept to separate packages from mainstream packages similar to how [[Packaging:MinGW| MingW packages]] are managed.
 
-Packagers who choose to include Software Collections macros must also include the following comment at the beginning of the package spec file:
-
-<pre>
-# This package contains macros that provide functionality relating to
-# Software Collections. These macros are not used in default
-# Fedora builds, and should not be blindly copied or enabled.
-# Specifically, the "scl" macro must not be defined in official Fedora
-# builds. For more information, see:
-# http://docs.fedoraproject.org/en-US/Fedora_Contributor_Documentation
-# /1/html/Software_Collections_Guide/index.html
-</pre>
+In the past, SCL macros were allowed to be present inside of mainstream packages if they were not used.  Since we're now building SCLs, we are now enforcing a strict separation.  Packages '''MUST''' be updated to restrict SCL macros to only those packages particularly approved as part of an SCL.
 
 === Packaging of Additional RPM Macros ===
 
