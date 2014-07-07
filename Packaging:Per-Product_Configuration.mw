@@ -50,14 +50,16 @@ Release: 1{?dist}
 Requires: firewalld-config
 
 %package config-standard
-Requires: firewalld = %{version}-%{release}
+Summary: Firewalld standard configuration settings
 Provides: firewalld-config
+Requires: firewalld = %{version}-%{release}
 Conflicts: system-release-server
 Conflicts: firewalld-config-server
 Conflicts: system-release-workstation
 Conflicts: firewalld-config-workstation
 
 %package config-server
+Summary: Firewalld server configuration settings
 Provides: firewalld-config
 Requires: firewalld = %{version}-%{release}
 Requires: system-release-server
@@ -65,28 +67,42 @@ Conflicts: firewalld-config-workstation
 Conflicts: firewalld-config-standard
 
 %package config-workstation
-Provides: firewalld-config = 1.0
+Summary: Firewalld workstation configuration settings
+Provides: firewalld-config
 Requires: firewalld = %{version}-%{release}
 Requires: system-release-workstation
 Conflicts: firewalld-config-server
 Conflicts: firewalld-config-standard
 
-%files -n config-server
-%ghost %{_sysconfdir}/firewalld.conf
-%{_sysconfdir}/firewalld-server.conf
+%files config-sstandard
+%ghost %config(noreplace) %{_sysconfdir}/firewalld.conf
+%config(noreplace) %{_sysconfdir}/firewalld-standard.conf
 
-%files -n config-workstation
-%ghost %{_sysconfdir}/firewalld.conf
-%{_sysconfdir}/firewalld-workstation.conf
+%files config-server
+%ghost %config(noreplace) %{_sysconfdir}/firewalld.conf
+%config(noreplace) %{_sysconfdir}/firewalld-server.conf
 
-%post -n config-server
-rm -f %{_sysconfdir}/firewalld.conf
-ln -sf %{_sysconfdir}/firewalld-server.conf %{_sysconfdir}/firewalld.conf
+%files config-workstation
+%ghost %config(noreplace) %{_sysconfdir}/firewalld.conf
+%config(noreplace) %{_sysconfdir}/firewalld-workstation.conf
 
-%post -n config-workstation
-rm -f %{_sysconfdir}/firewalld.conf
-ln -sf %{_sysconfdir}/firewalld-workstation.conf %{_sysconfdir}/firewalld.conf
+%post config-standard
+if [ $1 -eq 1 ]; then
+    rm -f %{_sysconfdir}/firewalld/firewalld.conf
+    ln -sf %{_sysconfdir}/firewalld/firewalld-server.conf %{_sysconfdir}/firewalld/firewalld.conf
+fi
 
+%post config-server
+if [ $1 -eq 1 ]; then
+    rm -f %{_sysconfdir}/firewalld/firewalld.conf
+    ln -sf %{_sysconfdir}/firewalld/firewalld-server.conf %{_sysconfdir}/firewalld/firewalld.conf
+fi
+
+%post config-workstation
+if [ $1 -eq 1 ]; then
+    rm -f %{_sysconfdir}/firewalld/firewalld.conf
+    ln -sf %{_sysconfdir}/firewalld/firewalld-workstation.conf %{_sysconfdir}/firewalld/firewalld.conf
+fi
 </pre>
 
 == Reasoning ==
