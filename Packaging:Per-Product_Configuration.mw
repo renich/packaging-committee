@@ -74,7 +74,7 @@ Requires: system-release-workstation
 Conflicts: firewalld-config-server
 Conflicts: firewalld-config-standard
 
-%files config-sstandard
+%files config-standard
 %ghost %config(noreplace) %{_sysconfdir}/firewalld.conf
 %config(noreplace) %{_sysconfdir}/firewalld-standard.conf
 
