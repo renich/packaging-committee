@@ -89,7 +89,7 @@ Conflicts: firewalld-config-standard
 %post config-standard
 if [ $1 -eq 1 ]; then
     rm -f %{_sysconfdir}/firewalld/firewalld.conf
-    ln -sf %{_sysconfdir}/firewalld/firewalld-server.conf %{_sysconfdir}/firewalld/firewalld.conf
+    ln -sf %{_sysconfdir}/firewalld/firewalld-standard.conf %{_sysconfdir}/firewalld/firewalld.conf
 fi
 
 %post config-server
