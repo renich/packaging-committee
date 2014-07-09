@@ -19,8 +19,9 @@ We want to ensure that all packages have sensible defaults for whichever Product
 {{admon/warning|Only packages whose defaults differ between Fedora Products are required to follow these instructions}}
 
 === Requirements ===
-* All packages must have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
-* Any package that requires a per-product default configuration must provide a sub-package containing that configuration.
+* All packages <b>must</b> have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
+* Any package that requires a per-product default configuration <b>must</b> provide a sub-package containing that configuration.
+* Any package that requires a configuration that differs between Products <b>must</b> obtain permission from that Product's Working Group before packaging it.
 
 === Global Default Configuration ===
 * The global default configuration <b>must</b> be specified by a sub-package named "foo-config-standard", where foo is the base package name.
