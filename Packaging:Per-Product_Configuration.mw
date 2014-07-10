@@ -21,6 +21,7 @@ We want to ensure that all packages have sensible defaults for whichever Product
 === Requirements ===
 * All packages <b>must</b> have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
 * Any package that requires a per-product default configuration <b>must</b> provide a sub-package containing that configuration.
+** Such packages <b>must</b> "Requires: foo-config" which will be provided by the configuration sub-package.
 * Any package that requires a configuration that differs between Products <b>must</b> obtain permission from that Product's Working Group before packaging it.
 
 === Global Default Configuration ===
