@@ -117,4 +117,4 @@ The version comparison algorithm used by yum will attempt to resolve the depende
 == References ==
 * http://yum.baseurl.org/wiki/CompareProviders
 
-[[Category:Packaging guideline]]
+[[Category:Packaging guidelines]]
