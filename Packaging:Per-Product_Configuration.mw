@@ -1,5 +1,4 @@
 = Fedora.next Per-Product Configuration Packaging =
-{{admon/warning|This document is a DRAFT. It has not been approved for use yet.}}
 
 This is an interim solution for Fedora 21 only. Work is in progress for Fedora 22 to simplify this using the new advanced dependencies available in RPM 4.11 and later
 
@@ -116,3 +115,5 @@ The version comparison algorithm used by yum will attempt to resolve the depende
 
 == References ==
 * http://yum.baseurl.org/wiki/CompareProviders
+
+[[Category:Packaging guideline]]
