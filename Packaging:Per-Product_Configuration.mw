@@ -15,7 +15,7 @@ We want to ensure that all packages have sensible defaults for whichever Product
 <b>yum/dnf</b>: Package managers for Fedora used for installing and updating software.<br>
 
 == Sub-package definition ==
-{{admon/warning|Only packages whose defaults differ between Fedora Products are required to follow these instructions}}
+{{admon/warning|These guidelines are not needed for all packages|Only packages whose defaults differ between Fedora Products are required to follow these instructions.  Packages whose configuration is the same for all products can simply install the config files as they normally would.}}
 
 === Requirements ===
 * All packages <b>must</b> have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
@@ -37,7 +37,8 @@ We want to ensure that all packages have sensible defaults for whichever Product
 * Each Product sub-package <b>must</b> "Requires: system-release-$PRODUCT", for the matching Product.
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-standard"
 * Each Product sub-package <b>must</b> explicitly "Conflicts: foo-config-$PRODUCT" for all other Products for which there exists a separate configuration.
-{{admon/warning|RPM does not currently have the ability to provide [http://rpm.org/ticket/874 | separate installroots for different subpackages]. You will need to create separate config files for each product in the installroot and symlink them in the %post section for that Product}}
+
+{{admon/warning|RPM Limitation|RPM does not currently have the ability to provide [http://rpm.org/ticket/874 | separate installroots for different subpackages]. You will need to create separate config files for each product in the installroot and symlink them in the %post section for that Product}}
 
 
 === Example (firewalld) ===
