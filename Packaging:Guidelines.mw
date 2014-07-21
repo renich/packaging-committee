@@ -943,6 +943,10 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 
 Configuration for package managers in Fedora <b>MUST ONLY</b> reference the official Fedora repositories in their default enabled and disabled state (see the yum repo configuration in the <code>fedora-release</code> package for the canonical list). Unofficial and third-party repositories that contain only packages that it is legal for us to direct people to in Fedora (see the [[Forbidden items]] and [[Licensing:Main]] pages for an explanation of what is legal) may be shipped in <code>%{_docdir}</code>. The idea is that the system administrator would need to explicitly copy the configuration file from doc into the proper location on the filesystem if they want to enable the repository.
 
+== Per-product Configuration ==
+
+In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the [[Packaging:Per-Product_Configuration| Per-Product Configuration Guidelines]] for instructions on how to create packages that have different configuration for each product.
+
 {{Anchor|Init}}
 {{Anchor|Initscripts}}
 
