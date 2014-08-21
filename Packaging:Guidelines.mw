@@ -245,7 +245,7 @@ For now, applications can use <code>/run</code> or <code>/var/run</code> almost 
 Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
 
 {{Anchor|NoFilesOrDirectoriesUnderSrv}}
-=== No Files or Directories under /srv, /opt, or /usr/local ===
+=== No Files or Directories under /srv, /usr/local, or /home/$USER ===
 
 The [http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM FHS says] :
 
@@ -258,11 +258,19 @@ Distributions must take care not to remove locally placed files in these
 directories without administrator permission."
 </pre>
 
-The FHS is explicitly handing control of the directory structure under <code>/srv</code> to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under <code>/srv</code> or come preconfigured to use specific files or directories under <code>/srv</code>.
+The FHS is explicitly handing control of the directory structure under <code>/srv</code> to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under <code>/srv</code>, come preconfigured to use specific files or directories under <code>/srv</code>, to remove files there, or to modify the files there in any way.
 
-In addition, no Fedora package can have any files or directories under <code>/opt</code> or <code>/usr/local</code>, as these directories are not permitted to be used by Distributions in the FHS.
+In addition, no Fedora package can contain files or directories or modify files under:
+* <code>/usr/local</code> as these directories are not permitted to be used by Distributions in the FHS
+* <code>/home/$USER</code> as users can arbitrarily modify the files in their home directories and rpm packages that modify those files run the risk of destroying user data.  Additionally, sites may be nfs mounting <code>/home</code> on many different types of systems or even network automounting them on demand.  Modifying files in home directories that are thus configured will have negative effects in both of these situations.
 
-It is important to note that a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
+It is important to note that the software in a Fedora package, once installed and configured by a user, can use <code>/srv</code> as a location for data. The package simply must not do this out of the box
+
+=== Limited usage of /opt, /etc/opt, and /var/opt ===
+
+<code>/opt</code> and its related directories (<code>/etc/opt</code> and <code>/var/opt</code>) is reserved for the use of vendors in the FHS.  We have reserved the <code>fedora</code> name with [http://www.lanana.org/lsbreg/providers/providers.txt LANANA] for our use. If a package installs files into <code>/opt</code> it may only use directories in the <code>/opt/fedora</code>  hierarchy.  Fedora attempts to organize this directory by allocating a subdirectory of our <code>/opt/fedora</code> directory for specific subsystems.  If you think you need to use <code>/opt/fedora</code> please file an FPC ticket to decide whether it's a valid use of <code>/opt</code> and what subdirectory should be allocated for your use.
+
+Currently, we have allocated <code>/opt/fedora/scls</code>, <code>/etc/opt/fedora/scls</code>, and <code>/var/opt/fedora/scls</code> for use by [[User:Toshio/SCL_Guidelines_(draft)| Software Collections]].
 
 === Effect of the UsrMove Fedora Feature ===
 
