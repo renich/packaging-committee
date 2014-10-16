@@ -287,6 +287,23 @@ In general, it is also recommended to supply native systemd units for all servic
 
 See the D-Bus documentation for more information about bus activation: http://dbus.freedesktop.org/doc/dbus-specification.html#message-bus-starting-services
 
+== Automatic restarting ==
+If you package a long-running service, please consider enabling systemd's automatic restart feature for it, to improve reliability by making sure the system automatically attempts recovering a failing daemon. Please use
+<pre>
+[Service]
+...
+Restart=on-failure
+</pre>
+or
+<pre>
+[Service]
+...
+Restart=on-abnormal
+</pre>
+in your unit's <code>.service</code> file for this.
+
+The former will tell systemd to restart the daemon as soon as it fails regardless of the precise reason. It's a good choice for most long-running services. Some daemons require a way to escape constant restarting by exiting with any non-zero exit code. For those services use <code>Restart=on-abnormal</code>, which will still restart the daemon when it fails "abnormally", on unclean signal, core dump, timeout or watchdog exits, but not on unclean exit codes. It is recommended to to enable automatic restarts for all long-running services, but which setting is the right one, and whether it is useful at all depends on the specific service. Please consult the <code>systemd.service(5)</code> man page for more information on the various settings.
+
 = Packaging =
 
 == Filesystem locations ==
