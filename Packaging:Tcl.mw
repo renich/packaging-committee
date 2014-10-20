@@ -45,13 +45,13 @@ The same rules apply for Tk applications.  The non-versioned <code>wish</code> i
 
 == Extensions ==
 
-Tcl in Fedora 7 and earlier searches for extensions in all subdirectories of the following three directories:  <code>%{_libdir} </code>, <code>%{_datadir} </code>, and <code>%{_datadir}/tcl8.x</code>. In Fedora 8 this package path is extended to include <code>%{_libdir}/tcl8.x</code>.  While Tcl is able to load extensions extensions that have been installed into <code>%{_libdir} </code> and <code>%{_datadir} </code>, this is strongly discouraged.  In Fedora 9, <code>%{_libdir} </code> and <code>%{_datadir} </code> have been removed from the search path to optimize package loading times.  Instead, Tcl extension packages '''must''' be installed in <code>%{_datadir}/tcl8.x</code> if they are noarch packages containing only Tcl code, or <code>%{_libdir}/tcl8.x</code> if they are arch-specific extensions containing shared libraries.  Note that most Tcl extensions are not configured do install in these directories out of the box, and may need to use additional configure switches, patches, or script code in <code>%install</code> to move the files to the correct location.
+Since Fedora 9, <code>%{_libdir} </code> and <code>%{_datadir} </code> have been removed from the search path to optimize package loading times.  Instead, Tcl extension packages '''must''' be installed in <code>%{_datadir}/tcl8.x</code> if they are noarch packages containing only Tcl code, or <code>%{_libdir}/tcl8.x</code> if they are arch-specific extensions containing shared libraries.  Note that most Tcl extensions are not configured do install in these directories out of the box, and may need to use additional configure switches, patches, or script code in <code>%install</code> to move the files to the correct location.
 
 Both arch-specific and <code>noarch</code> Tcl extensions '''must''' use
 <pre>
-Requires: tcl(abi) = 8.5
+Requires: tcl(abi) = 8.6
 </pre>
-to indicate which Tcl version they were built against.  This is necessary because the guidelines below require extensions to be installed into tcl-versioned directories, which are only used by a single verison of Tcl.  This does impose an inconvenience that all arch-specific and noarch extensions will need to be rebuilt for a new minor version of Tcl, but since new Tcl minor versions only appear once every few years, this should not be such a problematic inconvenience.
+to indicate which Tcl version (8.5 in F19 and F20, 8.6 in F21+) they were built against.  This is necessary because the guidelines below require extensions to be installed into tcl-versioned directories, which are only used by a single verison of Tcl.  This does impose an inconvenience that all arch-specific and noarch extensions will need to be rebuilt for a new minor version of Tcl, but since new Tcl minor versions only appear once every few years, this should not be such a problematic inconvenience.
 
 ==== noarch packages ====
 
