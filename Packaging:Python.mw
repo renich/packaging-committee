@@ -61,6 +61,11 @@ In Fedora 13 and greater, the following macros are defined for you:
 |py3dir||%{_builddir}/python3-%{name}-%{version}-%{release}||Directory to use when building python3 modules from the same source tarball as python2 modules
 |-
 |py_byte_compile|| (script) ||Defined in python3-devel.  See the [#Bytecompiling_with_the_correct_python_version bytecompiling] section for usage
+|-
+|python3_version|| 3.X ||Defined in python3-devel.  Useful when running programs with Python version in filename, such as nosetest-%{python3_version}
+|-
+|python3_version_nodots|| 3X ||Defined in python3-devel since Fedora 21 / Python 3.4.  Useful when listing files explicitly in %files section , such as %{python3_sitelib}/foo/*.cpython-%{python3_version_nodots}.pyo
+|-
 |}
 
 {{admon/note|%{__python} deprecated|The unversioned macros, <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are deprecated.  You should use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter instead.  This is future proofing for the time when things will be switched over to python3 by default instead of python2.}}
