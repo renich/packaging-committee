@@ -36,7 +36,7 @@ ctest
 Nevertheless, RPATH issues might arise when cmake was used improperly. E.g. installing a target with <code>INSTALL(FILES ... RENAME ...)</code> will '''not''' strip rpaths; in this case <code>INSTALL(TARGETS ...)</code> must be used in combination with changing the <code>OUTPUT_NAME</code> property.
 
 '''NOTE''': cmake has good documentation in two places:
-* http://www.cmake.org/HTML/Documentation.html
+* http://www.cmake.org/documentation/
 * http://www.cmake.org/Wiki/CMake
 
 [[Category:Packaging guidelines]]
