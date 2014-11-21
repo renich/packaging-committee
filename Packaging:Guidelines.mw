@@ -1653,7 +1653,7 @@ Provides: bar(some_functionality)
 %endif
 </pre>
 
-Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in ​http://fedoraproject.org/wiki/Packaging:Guidelines#Exceptions
+Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in [[Packaging:Guidelines#Exceptions]]
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
