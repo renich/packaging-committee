@@ -1622,6 +1622,39 @@ If an update to your package resolves a known security concern (at the time of t
 == Build time network access ==
 Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (ie, for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository. 
 
+== Bootstrapping ==
+
+If your package introduces build time circular dependencies, you should use this macro to bootstrap your package:
+
+<pre>
+# Set this to 0 after we've bootstrapped
+%{!?_with_bootstrap: %global bootstrap 1}
+
+[...]
+
+%if 0%{?bootstrap}
+# dependencies for %%check
+BuildRequires: foo
+%endif
+
+[...]
+
+%if 0%{?bootstrap}
+%check
+make check
+%endif
+</pre>
+
+If your package explicitly <code>Provides:</code> some functionality that is missing when bootstrapped, then that <code>Provides:</code> should look like:
+
+<pre>
+%if ! 0%{?bootstrap}
+Provides: bar(some_functionality)
+%endif
+</pre>
+
+Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in ​http://fedoraproject.org/wiki/Packaging:Guidelines#Exceptions
+
 {{Anchor|ApplicationSpecificGuidelines}}
 
 == Application Specific Guidelines ==
