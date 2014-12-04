@@ -1,7 +1,7 @@
 <!-- page was renamed from DistTag
 -->
 = Dist Tag Guidelines =
-Use of the <code>%{?dist}</code> is mandatory in Fedora.  Please follow these guidelines for using the <code>%{?dist}</code> tag in Fedora.
+Use of the <code>%{?dist}</code> tag is mandatory in Fedora.
 
 You should consider this document as an addendum to the [[Packaging/NamingGuidelines]] .
 
@@ -17,14 +17,14 @@ There are several uses for a <code>%{?dist}</code> tag. The original purpose was
 === Do I Have To Use the Dist Tag? ===
 Yes.  It is very useful in maintaining proper ordering between Fedora releases and consistency in release tags is very helpful to the automated tools which are used to perform mass rebuilds.
 
-== Using %{dist} ==
+== Using %{?dist} ==
 
 Here is the important information to know:
 
 === Possible values for %{dist} ===
 When you run fedpkg commands like <code>fedpkg build</code>, the values for <code>%{dist}</code> and its helper variables are assigned according to the git branch that you are working in. You do NOT need to define these variables in your spec file.  fedpkg will magically set <code>%{?dist}</code> for you.
 
-For reference purposes only, these are possible values for <code>%dist</code>:
+For reference purposes only, these are some possible values for <code>%dist</code>.  Note that if <code>%{dist}</code> is undefined, <code>%{?dist}</code> simply becomes empty.  Also note that Fedora releases use "fc" and not "f" in the tag for historical reasons.
 
 {|
 ! OS !! %{?dist} tag
