@@ -320,8 +320,8 @@ It is important to be careful with the post-release scheme, to ensure that packa
 Also, packagers using the post-release scheme should put a comment in their spec file with a brief description of the upstream conventions for naming/versioning that are being worked around.
 
 {{Anchor|DistTag}}
-==== Using the %{?dist} Tag ====
-If you wish to use a single spec file to build for multiple distributions, you can use the <code>%{?dist}</code> tag in the Release field.
+==== The %{?dist} Tag ====
+Use of the <code>%{?dist}</code> tag in the Release field is mandatory.
 Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
 
 {{Anchor|DistBump}}
