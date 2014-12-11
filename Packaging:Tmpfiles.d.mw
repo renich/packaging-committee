@@ -5,7 +5,6 @@ tmpfiles.d is a service in Fedora 15 and later for managing temporary files and 
 
 == tmpfiles.d configuration ==
 
-{{admon/note|%{_tmpfilesdir} not available on F17 and older| The <code>%{_tmpfilesdir}</code> macro was introduced in Fedora 18.  For older Fedora releases, use <code>%{_prefix}/lib/tmpfiles.d/</code>.}}
 Asking the tmpfiles.d mechanism to create directories for you just involves dropping a file into <code>%{_tmpfilesdir}</code>.
 
 For example, if the package needs a few directories to be created in <code>/run</code> in order for it to run, the packager needs to create a file named <code>%{name}.conf</code> that is installed as <code>%{_tmpfilesdir}/%{name}.conf</code>.  The file has one or more lines of the following format:
@@ -32,29 +31,34 @@ Information on other options is available on the [http://0pointer.de/public/syst
 
 == Example spec file ==
 
-In the spec file, the packager needs to install the tmpfiles.d conf file and also make sure the directory is included in the rpm.
+In the spec file, the packager needs to install the tmpfiles.d conf file into the <code>%{_tmpfilesdir}</code> directory and also make sure the directory is included in the rpm.
+
 <pre>
 # tmpfiles.d configuration for the /run directory
 Source1:  %{name}-tmpfiles.conf
 [...]
 
 %install
-mkdir -p %{buildroot}%{_prefix}/lib/tmpfiles.d
-install -m 0644 %{SOURCE1} %{buildroot}%{_prefix}/lib/tmpfiles.d/%{name}.conf
+mkdir -p %{buildroot}%{_tmpfilesdir}
+install -m 0644 %{SOURCE1} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 
 # The next two lines may not be needed if the upstream's install script creates them
 mkdir -p %{buildroot}/run
 install -d -m 0755 %{buildroot}/run/%{name}/
+
+# A bit contrived as most packages will either create a subdirectory or a single file.  Not both
+install -m 0644 %{buildroot}/run/%{name}.pid
 [...]
 
 %files
 %dir /run/%{name}/
-%{_prefix}/lib/tmpfiles.d/%{name}.conf
+%verify(not size mtime md5) /run/%{name}.pid
+%{_tmpfilesdir}/%{name}.conf
 </pre>
 
-Note that <code>%{_prefix}/lib/tmpfiles.d/%{name}.conf</code> is '''not''' marked as a <code>%config</code> file, because it is not supposed to be edited by administrators.  They can override your <code>%{name}.conf</code> by placing an identically named file in <code>/etc/tmpfiles.d/</code>, but this should very rarely needed.
+<code>%{_tmpfilesdir}</code> expands to <code>%{_prefix}/lib/tmpfiles.d</code> which is the location that the package's default tmpfile creation scripts should install into.  <code>%{_tmpfilesdir}/%{name}.conf</code> is '''not''' marked as a <code>%config</code> file because it is not supposed to be edited by administrators.  Administrators can override the package's <code>%{name}.conf</code> by placing an identically named file in <code>/etc/tmpfiles.d/</code>, but this should very rarely be needed.
 
-Files that the program places directly into <code>/run</code> or into its subdirectories may be listed in the %files section as <code>%ghost</code> but you may also omit them entirely as the files will be cleaned up on every reboot.
+Files ('''not directories''') that the program places directly into <code>/run</code> are listed in the <code>%files</code> section as <code>%verify(not size mtime md5)</code> so that rpm knows the file must exist as part of this package but will not complain when the file contents change.  Files placed in the subdirectories may be listed the same way or omitted entirely as the files will be cleaned up on every reboot.
 
 == Why not create the directories with XXXXXX instead? ==
 There are multiple ways to try creating the directories but most suffer some disadvantage that tmpfiles.d addresses:
