@@ -60,7 +60,8 @@ If java-headless requirement is insufficient package '''MUST''' have Requires:
 
 == Javadoc installation ==
 
-* Java API documentation uses a system known as Javadoc.  All javadocs '''MUST''' be created and installed into a directory of <code>%{_javadocdir}/%{name}</code>. 
+* javadoc documentation '''CAN''' be generated
+* If javadoc documentation is generated it '''MUST''' be installed into a directory of <code>%{_javadocdir}/%{name}</code> as part of javadoc subpackage
 * Directory or symlink <code>%{_javadocdir}/%{name}-%{version}</code> '''SHOULD NOT''' exist.
 * The javadoc subpackage '''MUST''' be declared <code>noarch</code> even if main package is architecture specific.
 
