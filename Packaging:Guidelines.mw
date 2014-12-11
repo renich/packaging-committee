@@ -1567,13 +1567,13 @@ If the source code of the package provides a test suite, it should be executed i
 
 == binfmt.d, sysctl.d and tmpfiles.d ==
 
-If you install a sysctl configuration snippet foobar.conf into %{_sysctldir} (/usr/lib/sysctl.d/) please consider invoking %sysctl_apply in your %post section:
+If you install a sysctl configuration snippet foobar.conf into %{_sysctldir} (/usr/lib/sysctl.d/) you must invoke %sysctl_apply in your %post section:
 
 <pre>
 %sysctl_apply fooar.conf
 </pre>
 
-If you install a binfmt configuration snippet waldo.conf into /usr/lib/binfmt.d/ please consider invoking %binfmt_apply in your %post section:
+If you install a binfmt configuration snippet waldo.conf into /usr/lib/binfmt.d/ you must invoke %binfmt_apply in your %post section:
 
 <pre>
 %binfmt_apply waldo.conf
