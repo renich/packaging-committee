@@ -1031,6 +1031,10 @@ If you need to determine the actual string when it contains macros, you can use 
 rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 </pre>
 
+{{Anchor|%autosetup}}
+=== %autosetup ===
+As an alternative to the usual %setup macro, %autosetup exists in current versions of Fedora (RPM 4.11+) and (in addition to the normal %setup tasks) will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, we do not recommend that you specify a VCS with %autosetup. For more details on proper use of %autosetup, see ​http://www.rpm.org/wiki/PackagerDocs/Autosetup. 
+
 {{Anchor|UsingBuildRootOptFlags}}
 === Using %{buildroot} and %{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS ===
 There are two styles of defining the rpm Build Root and Optimization Flags in a spec file:
