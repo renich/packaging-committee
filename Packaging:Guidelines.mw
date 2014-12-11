@@ -1565,7 +1565,22 @@ Man pages are the traditional method of getting help on a unix system.  Packages
 == Test Suites ==
 If the source code of the package provides a test suite, it should be executed in the <code>%check</code> section, whenever it is practical to do so.
 
-== Tmpfiles.d ==
+== binfmt.d, sysctl.d and tmpfiles.d ==
+
+If you install a sysctl configuration snippet foobar.conf into %{_sysctldir} (/usr/lib/sysctl.d/) please consider invoking %sysctl_apply in your %post section:
+
+<pre>
+%sysctl_apply fooar.conf
+</pre>
+
+If you install a binfmt configuration snippet waldo.conf into /usr/lib/binfmt.d/ please consider invoking %binfmt_apply in your %post section:
+
+<pre>
+%binfmt_apply waldo.conf
+</pre>
+
+These have the effect of making the appropriate changes immediately upon package installation instead of requiring a reboot or manual activation.
+
 There are specific guidelines for handling tmpfiles.d configurations and directories (in /var/run and /var/lock): [[Packaging:Tmpfiles.d]]
 
 == Renaming/Replacing Existing Packages ==
