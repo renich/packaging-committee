@@ -11,7 +11,7 @@ Packages with cron job files must place those cron job files into one or more of
 There is an exception to this rule:
 If a certain cron job has to be executed at some frequency or at a specific time interval other than the above, then a custom crontab file should be added to /etc/cron.d (with 0640 permissions). In this case, the cron job file (the script) must be placed in an appropriate system location (e.g. %{_sbindir}, %{_libexecdir}), and NOT in /etc/cron.d.
 
-All cron job files installed in any of these directories must be scripts and must be treated as configuration files so that they can easily be modified by the local system administrator.
+Both cron job files and crontab definition files installed in any of these directories must be treated as configuration files so that they can easily be modified by the local system administrator.
 
 == Cron Job file ==
 
@@ -53,6 +53,8 @@ If a package supplies multiple cron job files files in the same directory, the f
 == Cron Job Files Packaging ==
 
 Cron job file(s) in packages must be marked as %config(noreplace), and their filename(s) should match the name of the package.
+
+Helper files used by cron job files should be placed in appropriate system locations (e.g. %{_bindir} or %{_libexecdir}) and do not need to be marked as %config.
 
 Packages with cron job files must have an explicit <code>Requires: crontabs</code>.  Since <code>crontabs</code> requires <code>/etc/cron.d</code> and all cron daemon packages create (and own) that directory, <code>crontabs</code> serves as a virtual requires for cron daemon functionality.
 
