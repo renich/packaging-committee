@@ -93,8 +93,6 @@ The recommended parameters for <code>WantedBy=</code> are either <code>graphical
 
 For more information regarding these options see http://0pointer.de/public/systemd-man/systemd.unit.html and http://0pointer.de/public/systemd-man/systemd.service.html
 
-{{admon/note||Strictly speaking <code>ExecStart</code> (in the <code>[Service]</code> section) is the only option really necessary for a <code>.service</code> file. However, in Fedora you must add the other options mentioned here (as applicable).}}
-
 === EnvironmentFiles and support for /etc/sysconfig files ===
 
 The <code>EnvironmentFiles=</code> line in the <code>[Service]</code> section of <code>.service</code> files is used to support loading environment variables that can be used in unit files.  For instance, if your sysv-initscript used a file in /etc/sysconfig to set command line options, you can use <code>EnvironmentFiles=</code> like so:
