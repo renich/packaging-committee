@@ -1698,6 +1698,7 @@ Guidelines for browser javascript packages: [[Packaging:JavaScript]]
 Guidelines for LibreOffice extension packages: [[Packaging:LibreOfficeExtensions]] 
 
 {{Anchor|LispGuidelines}}
+
 === Lisp ===
 Guidelines for lisp packages: [[Packaging:Lisp]]
 
