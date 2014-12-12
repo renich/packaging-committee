@@ -684,6 +684,15 @@ Files marked as documentation must not cause the package to pull in more depende
 
 Also, if a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
 
+== Manpages ==
+
+As man pages are the traditional method of getting help on a Unix system, packages should contain them for all executables. If some man pages are absent, packagers should work with upstream to add them. It is also occasionally possible to find pages created by other distributions; those are often useful as a starting point. When installing man pages, note that they should be installed uncompressed as the build system will compress them as needed. The compression method may change, so it is important to reference the pages in the %files section with a pattern that takes this into account:
+
+<pre>
+%files 
+%{_mandir}/man1/foo.1* 
+</pre>
+
 == Compiler ==
 Fedora uses gcc as the compiler (for all languages that gcc supports). Packages may only build with an alternative compiler to gcc if upstream does not support gcc.
 
@@ -1667,16 +1676,6 @@ Provides: bar(some_functionality)
 </pre>
 
 Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in [[Packaging:Guidelines#Exceptions]]
-
-== Manpages ==
-
-As man pages are the traditional method of getting help on a Unix system, packages should contain them for all executables. If some man pages are absent, packagers should work with upstream to add them. It is also occasionally possible to find pages created by other distributions; those are often useful as a starting point. When installing man pages, note that they should be installed uncompressed as the build system will compress them as needed. The compression method may change, so it is important to reference the pages in the %files section with a pattern that takes this into account:
-
-<pre>
-%files 
-%{_mandir}/man1/foo.1* 
-</pre>
-
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
