@@ -1679,6 +1679,10 @@ Please note that usage of pre-built binaries in bootstrap still needs an excepti
 
 {{Anchor|ApplicationSpecificGuidelines}}
 
+== System cryptographic policies ==
+
+Applications which make use the SSL or TLS cryptographic protocols must follow [[Packaging:CryptoPolicies]].
+
 == Application Specific Guidelines ==
 
 Some applications have specific guidelines written for them, located on their own pages in the Packaging: Namespace.
