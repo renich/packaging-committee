@@ -114,10 +114,6 @@ multiple words)
 
 The "-" on the <code>EnvironmentFile=</code> line ensures that no error messages is generated if the environment file does not exist. Since many of these files were optional in sysvinit, you should include the "-" when using this directive.
 
-Although environment files are easy to use, upstream systemd recommends a different approach.  Their recommendation for administrators who need to reconfigure systemd <code>.service</code> files is to copy them from <code>/lib/systemd/system</code> to <code>/etc/systemd/system</code> and modify them there. Unit files in <code>/etc/systemd/system</code> override those in <code>/lib/systemd/system</code> if they otherwise carry the same name.
-
-Either approach is valid in Fedora.
-
 === Fields to avoid ===
 For most services, we do not want to use requirement dependencies in the
 <code>[Unit]</code> section, such as <code>Requires=</code> or
