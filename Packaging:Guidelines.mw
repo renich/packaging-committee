@@ -1017,6 +1017,10 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 
 {{Anchor|macros}}
 
+== AppData files ==
+
+Packages containing graphical applications should include AppData files.  See [[Packaging:AppData]] for the relevant guidelines.
+
 == Macros ==
 Packagers are strongly encouraged to use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach: 
 * The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two. 
