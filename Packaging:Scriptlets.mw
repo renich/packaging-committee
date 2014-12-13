@@ -368,6 +368,7 @@ Packages containing systemd unit files need to use scriptlets to ensure proper h
 
 ==== Macroized scriptlets (Fedora 18+) ====
 The systemd package in Fedora 18+ provides a set of helper macros to handle systemd scriptlet operations. These macros are functionally equivalent to the manual scriptlets used in older versions of Fedora, but they also add support for systemd "presets", as documented here: https://fedoraproject.org/wiki/Features/PackagePresets
+Note that the %systemd_requires macro must not be used.
 
 <pre>
 Requires(post): systemd
