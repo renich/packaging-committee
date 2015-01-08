@@ -48,7 +48,7 @@ Non-PEAR PHP software which provides shared libraries should put its PHP source 
 A PSR-0 <ref>[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md PSR-0]</ref>
 compliant library would put its PHP files in /usr/share/php/<Vendor Name>
 
-A PSR-4 <ref>https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md</ref> compliant library would put its PHP files
+A PSR-4 <ref>[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md PSR-4]</ref> compliant library would put its PHP files
 in /usr/share/php/<Vendor Name> in a PSR-0 compliant tree.
 PEAR documentation provided by upstream are installed in %{pear_docdir}, should stay there, and must be marked as %doc.
 
