@@ -1572,9 +1572,6 @@ In some cases replacing a symlink to a directory requires special handling.  Rep
 
 See [[Packaging:Directory_Replacement]] for information about doing this.
 
-== Man pages ==
-Man pages are the traditional method of getting help on a unix system.  Packages should contain man pages for all binaries/scripts.  If it doesn't, work with upstream to add them.  Sometimes, other distributions (notably Debian), have man pages for programs.  You can use those as a starting point.
-
 == Test Suites ==
 If the source code of the package provides a test suite, it should be executed in the <code>%check</code> section, whenever it is practical to do so.
 
