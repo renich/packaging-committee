@@ -327,85 +327,6 @@ Rpmlint has the ability to make a lot of noise when it is run, even on perfectly
 
 * <code>E: foo-package invalid-lc-messages-dir /usr/share/locale/xx_XX/LC_MESSAGES/foo.mo</code>: This error is a common false positive and usually should be ignored.
 
-{{Anchor|Changelogs}}
-
-== Changelogs ==
-''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packages, and QA people to easily spot the changes that you make.
-
-If a particular change is related to a Bugzilla bug, include the bug ID in the changelog entry for easy reference, e.g.
-
-<pre>
-* Wed Jun 14 2003 Joe Packager <joe at gmail.com> - 1.0-2
-- Added README file (#42).
-</pre>
-
-You must use one of the following formats:
-<pre>
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> - 0.6-4
-- And fix the link syntax.
-</pre>
-
-<pre>
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> 0.6-4
-- And fix the link syntax.
-</pre>
-
-<pre>
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com>
-- 0.6-4
-- And fix the link syntax.
-</pre>
-
-Changelog entries should provide a brief summary of the changes done to the package between releases, including noting updating to a new version, adding a patch, fixing other spec sections, note bugs fixed, and CVE's if any. They must never simply contain an entire copy of the source CHANGELOG entries.  The intent is to give the user a hint as to what changed in a package update without overwhelming them with the technical details. Links to upstream changelogs can be entered for those who want additional information.
-If you wish to "scramble" or "obfuscate" your email address in the changelog, you may do so, provided that it is still understandable by humans.
-
-=== Multiple Changelog Entries per Release ===
-In some situations, it may be useful for packagers to have multiple changelog entries in the spec file, but not increment the release field for each one. There are two supported methods for doing this:
-
-==== Updating and replacing the existing date line ====
-
-In this situation, you have added this changelog entry, but have not built the package yet:
-
-<pre>
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
-- Fix spelling errors in package description
-</pre>
-
-The next day, you make additional changes to the spec, and need to add a new changelog line, then you would update the existing date line for 1.0-1, and append any new notes, making the changelog look like this:
-
-<pre>
-* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description 
-- Add a patch to fix compilation problems on F15 
-</pre>
-
-Please remember that this is only acceptable if 1.0-1 has not yet been built.
-
-You can do this any number of times, until you actually build 1.0-1 in the buildsystem. At that point, you must go back to adding new entries as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
-
-
-==== Repeat the old version release with a new entry ====
-
-In this situation, you have added this changelog entry, but have not built the package yet:
-
-<pre>
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
-- Fix spelling errors in package description
-</pre>
-
-The next day, you make additional changes to the spec, and need to add a new changelog line. Now, you can add an additional changelog item with the new date, but the same Version-Release, so your new changelog looks like this:
-
-<pre>
-* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Add a patch to fix compilation problems on F15
-
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
-- Fix spelling errors in package description
-</pre>
-
-Please remember that this is only acceptable if 1.0-1 has not yet been built.
-
-You can do this any number of times, until you actually build 1.0-1 in the buildsystem. At that point, you must go back to adding new entries as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
 
 {{Anchor|tags}}
 
@@ -684,6 +605,85 @@ Files marked as documentation must not cause the package to pull in more depende
 
 Also, if a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
 
+{{Anchor|Changelogs}}
+
+== Changelogs ==
+''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packages, and QA people to easily spot the changes that you make.
+
+If a particular change is related to a Bugzilla bug, include the bug ID in the changelog entry for easy reference, e.g.
+
+<pre>
+* Wed Jun 14 2003 Joe Packager <joe at gmail.com> - 1.0-2
+- Added README file (#42).
+</pre>
+
+You must use one of the following formats:
+<pre>
+* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> - 0.6-4
+- And fix the link syntax.
+</pre>
+
+<pre>
+* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> 0.6-4
+- And fix the link syntax.
+</pre>
+
+<pre>
+* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com>
+- 0.6-4
+- And fix the link syntax.
+</pre>
+
+Changelog entries should provide a brief summary of the changes done to the package between releases, including noting updating to a new version, adding a patch, fixing other spec sections, note bugs fixed, and CVE's if any. They must never simply contain an entire copy of the source CHANGELOG entries.  The intent is to give the user a hint as to what changed in a package update without overwhelming them with the technical details. Links to upstream changelogs can be entered for those who want additional information.
+If you wish to "scramble" or "obfuscate" your email address in the changelog, you may do so, provided that it is still understandable by humans.
+
+=== Multiple Changelog Entries per Release ===
+In some situations, it may be useful for packagers to have multiple changelog entries in the spec file, but not increment the release field for each one. There are two supported methods for doing this:
+
+==== Updating and replacing the existing date line ====
+
+In this situation, you have added this changelog entry, but have not built the package yet:
+
+<pre>
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+- Fix spelling errors in package description
+</pre>
+
+The next day, you make additional changes to the spec, and need to add a new changelog line, then you would update the existing date line for 1.0-1, and append any new notes, making the changelog look like this:
+
+<pre>
+* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
+- Fix spelling errors in package description 
+- Add a patch to fix compilation problems on F15 
+</pre>
+
+Please remember that this is only acceptable if 1.0-1 has not yet been built.
+
+You can do this any number of times, until you actually build 1.0-1 in the buildsystem. At that point, you must go back to adding new entries as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
+
+
+==== Repeat the old version release with a new entry ====
+
+In this situation, you have added this changelog entry, but have not built the package yet:
+
+<pre>
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+- Fix spelling errors in package description
+</pre>
+
+The next day, you make additional changes to the spec, and need to add a new changelog line. Now, you can add an additional changelog item with the new date, but the same Version-Release, so your new changelog looks like this:
+
+<pre>
+* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
+- Add a patch to fix compilation problems on F15
+
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+- Fix spelling errors in package description
+</pre>
+
+Please remember that this is only acceptable if 1.0-1 has not yet been built.
+
+You can do this any number of times, until you actually build 1.0-1 in the buildsystem. At that point, you must go back to adding new entries as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
 == Manpages ==
 
 As man pages are the traditional method of getting help on a Unix system, packages should contain them for all executables. If some man pages are absent, packagers should work with upstream to add them. It is also occasionally possible to find pages created by other distributions; those are often useful as a starting point. When installing man pages, note that they should be installed uncompressed as the build system will compress them as needed. The compression method may change, so it is important to reference the pages in the %files section with a pattern that takes this into account:
