@@ -602,7 +602,9 @@ Any relevant documentation included in the source distribution should be include
 
 Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this is to remove all executable permissions from <code>%doc</code> files (<code>chmod -x</code>).
 
-Also, if a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
+If a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
+
+Although license files are documentation, they are treated specially (including using a different tag. Please see [[Packaging:LicensingGuidelines]] for how to handle them.
 
 {{Anchor|Changelogs}}
 
