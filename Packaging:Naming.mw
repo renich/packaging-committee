@@ -462,10 +462,11 @@ OCaml modules, libraries and syntax extensions should be named ocaml-foo.  Examp
 This naming does not apply to applications written in OCaml, which can be given their normal name.  Examples include: mldonkey, virt-top, cduce.
 
 {{Anchor|AddonOpenOffice.org}}
-== Addon Packages (OpenOffice.org extensions) ==
-Packages of OpenOffice.org extensions (thus they rely on OpenOffice.org as a parent) have their own naming scheme. They must take into account the upstream name of the OpenOffice.org extension. This makes a package name format of <code>openoffice.org-$NAME</code>.
+== Addon Packages (LibreOffice extensions) ==
+Packages of LibreOffice extensions (thus they rely on LibreOffice as a parent) have their own naming scheme. They must take into account the upstream name of the LibreOffice extension. This makes a package name format of <code>libreoffice-$NAME</code>.
 
 {{Anchor|AddonPerl}}
+
 == Addon Packages (perl modules) ==
 Packages of perl modules (thus they rely on perl as a parent) use a slightly different naming scheme. They should be named perl-CPANDIST where CPANDIST is the name of the packaged CPAN module distribution (which is almost always also the unit of perl module packaging).  In the rare cases when a CPAN module distribution needs to be split into smaller subpackages eg. due to dependencies, the extra subpackages should be named perl-CPANDIST-Something.<BR>
 
