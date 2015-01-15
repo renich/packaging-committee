@@ -65,7 +65,7 @@ This package provides the Haskell %{pkg_name} library development files.
 
 
 %files -f %{name}.files
-%doc LICENSE
+%license LICENSE
 
 
 %files devel -f %{name}-devel.files
@@ -107,7 +107,7 @@ BuildRequires:  ghc-rpm-macros
 
 
 %files
-%doc LICENSE
+%license LICENSE
 %{_bindir}/%{name}
 
 
@@ -176,12 +176,12 @@ This package provides the Haskell %{pkg_name} library development files.
 
 
 %files
-%doc LICENSE
+%license LICENSE
 %{_bindir}/%{name}
 
 
 %files -n ghc-%{name} -f ghc-%{name}.files
-%doc LICENSE
+%license LICENSE
 
 
 %files -n ghc-%{name}-devel -f ghc-%{name}-devel.files
