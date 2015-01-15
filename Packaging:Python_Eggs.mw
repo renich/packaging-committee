@@ -1,30 +1,36 @@
 = Python Eggs =
 
-Python packages provide extra metadata about the package in the form of eggs.  This document explains how to package eggs.
+Python packages provide extra metadata about the package in the form of egg metadata.  This document explains how to package those metadata.
 
 == Why Eggs ==
-Eggs have several uses including:
+Egg metadata have several uses including:
 <ol>
-<li>Allowing end users to install eggs not made from rpms or install eggs into their home directories.  This is an important feature for people working within a shared hosting environment.
+<li>Allowing end users to install egg packages not made from rpms or install egg packages into their home directories.  This is an important feature for people working within a shared hosting environment.
 <li>Giving python packages an easy way to support plugins.
 <li>Giving us a way to support multiple versions of a python module for compat libraries.
 </ol>
 
-The egg metatada can be used at runtime so it cannot be replaced with the rpm database which is only useful at installtime or by tools specifically for Fedora.
+The egg metadata can be used at runtime so they cannot be replaced with the rpm database which is only useful at install time or by tools specifically for Fedora.
 
 {{Anchor|WhenEggs}}
-== When to Provide Eggs ==
-Since eggs establish a base of functionality that upstream authors can expect, we need to be sure to include the egg files if a package builds them.  Starting with Fedora 9 any package that uses setuptools or distutils will build egg-info.  In Fedora 8 or less, only setuptools packages build egg-info.  If you need to provide egg-info for a distutils package on Fedora 8 or less, [[#Providing_Eggs_for_non-setuptools_packages|  Providing Eggs using Setuptools]]  describes a method of substituting setuptools for distutils in the build process so egg-info is created.
+== When to Provide Egg Metadata ==
+Since egg metadata establish a base of functionality that upstream authors can expect, we need to be sure to include the egg metadata files if a package builds them.  Any package that uses setuptools or distutils will build egg-info.
 
-
-{{admon/note|| In the past, when there was a requirement for an egg which was not provided by upstream we would patch the requiring package to not require that package.  This behaviour is deprecated and as packages are updated maintainers should follow the below guidelines to install eggs for the required packages.  Please see [[#Providing_Eggs_for_non-setuptools_packages|  Creating Eggs for Non-setuptools Packages]] 
+{{admon/note|| In the past, when there was a requirement for egg metadata which was not provided by upstream, we would patch the requiring package to not require that package.  This behavior is deprecated and as packages are updated maintainers should follow the below guidelines to install egg metadata for the required packages.  Please see [[#Providing_Eggs_for_non-setuptools_packages|  Creating Egg Metadata for Non-setuptools Packages]] 
 }}
 
-== Upstream Eggs ==
-Do not distribute eggs from upstream.  In Fedora, all packages must be rebuilt from source.  An egg package contains compiled bytecode and may, if it contains a C extension, contain compiled binary extensions as well.  These are opaque structures with no guarantee that they were even built from the source distributed with the egg.  If you must use an egg from upstream because they do not provide tarballs, you need to include it as a source in your spec, unzip it in %setup, and rebuild from the source files contained within it.
+== Upstream Egg Packages ==
+Do not distribute egg packages from upstream.  In Fedora, all packages must be
+rebuilt from source.  An egg package (which is different from egg ''metadata'')
+contains compiled bytecode and may, if it contains a C extension, contain
+compiled binary extensions as well.  These are opaque structures with no
+guarantee that they were even built from the source distributed with the egg.
+If you must use an egg package from upstream because they do not provide tarballs, you
+need to include it as a source in your spec, unzip it in %setup, and rebuild
+from the source files contained within it.
 
-== Providing Eggs using Setuptools ==
-When upstream uses setuptools to provide eggs it is very simple to include them in your package.  Your spec file will look something like this:
+== Providing Egg Metadata Using Setuptools ==
+When upstream uses setuptools to provide egg metadata it is very simple to include them in your package.  Your spec file will look something like this:
 
 <pre>
 # Must have setuptools to build the package
@@ -53,11 +59,11 @@ BuildRequires: python-setuptools
 
 {{Anchor|NonSetuptoolsEggs}}
 
-== Providing Eggs for non-setuptools packages ==
+== Providing Egg Metadata for Non-setuptools Packages ==
 
-{{admon/note||These instructions are only for distutils in RHEL5.  Fedora 9 and above will automatically generate egg-info files.}}
+{{admon/note||These instructions are only for distutils in RHEL5.  Fedora and newer EPEL will automatically generate egg-info files.}}
 
-When we need to provide eggs in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
+When we need to provide egg metadata in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
 
 <pre>
 BuildRequires: python-setuptools
@@ -82,7 +88,7 @@ By importing setuptools before executing setup.py we override the distutils func
 
 Sometimes we want to keep an old version of a module around for compatibility.  When upstream has renamed the module for us, this is a straightforward creation of a new module.  For instance, python-psycopg and python-psycopg2.
 
-When upstream doesn't include the version in the name, we have to find another way to parallel install two versions of the package.  Eggs give us this ability.  The latest version of a package must be installed as the python-MODULENAME and is built using the normal guidelines.  The compatibility versions of the module should be named python-$MODULENAME$DISTINGUISHINGVER and be enabled by making these spec file changes:
+When upstream doesn't include the version in the name, we have to find another way to parallel install two versions of the package.  Egg metadata give us this ability.  The latest version of a package must be installed as the python-MODULENAME and is built using the normal guidelines.  The compatibility versions of the module should be named python-$MODULENAME$DISTINGUISHINGVER and be enabled by making these spec file changes:
 
 <pre>
 # Require setuptools as the consumer will need pkg_resources to use this module
@@ -116,7 +122,7 @@ There are several other methods of invoking scripts so that they might take the 
 * <code>__requires__='MODULE[VERSIONINFO] '</code>: This works but the setuptools author feels that it is only a workaround and will not support it.  It works presently but could stop in a future version of setuptools.  Some upstreams use this method and may need to be fixed if the setuptools author ever changes the interface.
 
 == Egg "Features" to avoid ==
-Eggs provide some features that are to be avoided as part of the packaging process for Fedora.  Some of these may provide benefit to our users but should not be used when creating system packages.
+Egg metadata provide some features that are to be avoided as part of the packaging process for Fedora.  Some of these may provide benefit to our users but should not be used when creating system packages.
 
 * Do not let easy_install download and install packages from the net to add to the build root.  This will fail on the build system as well as being bad packaging.  Packages which are downloaded are probably missing from your BuildRequires.
 
