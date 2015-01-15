@@ -499,7 +499,7 @@ When a module has a dot in its name, the [[#Separators| usual rule]] about chang
 
 == Addon Packages (python3 modules) ==
 
-An rpm with a <code>python</code> prefix or suffix means a python2 rpm so we need a different prefix to denote python3 packages.  For this, we use <code>python3</code>.  We have two constraints that the python2 packages don't operate under:
+An rpm with a <code>python</code> prefix means a python2 rpm so we need a different prefix to denote python3 packages.  For this, we use <code>python3</code>.  We have two constraints that the python2 packages don't operate under:
 
 <ol>
 <li> We need to be clear about these modules being for python3.  Some python2 packages are named using an old, removed exception that allowed them to omit the "python-" prefix if they already had "py" in their names.  No such exception has ever existed for python3 modules.</li>
