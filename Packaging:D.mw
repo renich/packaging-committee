@@ -86,7 +86,8 @@ install -m 0644 include/* %{buildroot}%{_d_includedir}/%{name}/
 rm -rf %{buildroot}
 
 %files devel
-%doc README.txt LICENSE.txt
+%doc README.txt
+%license LICENSE.txt
 %{_d_includedir}/%{name}/
 %{_libdir}/*.a
 
