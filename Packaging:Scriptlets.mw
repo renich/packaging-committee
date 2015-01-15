@@ -366,7 +366,7 @@ Packages containing systemd unit files need to use scriptlets to ensure proper h
 === New Packages ===
 {{admon/note|What is a new package?|In this context, a new package is a package which has never included a SysV initscript.}}
 
-==== Macroized scriptlets (Fedora 18+) ====
+==== Scriptlets ====
 The systemd package in Fedora 18+ provides a set of helper macros to handle systemd scriptlet operations. These macros are functionally equivalent to the manual scriptlets used in older versions of Fedora, but they also add support for systemd "presets", as documented here: https://fedoraproject.org/wiki/Features/PackagePresets
 Note that the %systemd_requires macro must not be used.
 
@@ -398,45 +398,6 @@ If your package includes one or more systemd units that need to be enabled by de
 For details on what these macros evaluate to, refer to the following sources:<BR>
 http://cgit.freedesktop.org/systemd/systemd/tree/src/core/macros.systemd.in<BR>
 http://www.freedesktop.org/software/systemd/man/daemon.html
-
-==== Manual scriptlets (Fedora 17 or older) ====
-<pre>
-Requires(post): systemd-units
-Requires(preun): systemd-units
-Requires(postun): systemd-units
-BuildRequires: systemd
-
-[...]
-%post
-if [ $1 -eq 1 ] ; then 
-    # Initial installation 
-    /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-fi
-
-%preun
-if [ $1 -eq 0 ] ; then
-    # Package removal, not upgrade
-    /bin/systemctl --no-reload disable apache-httpd.service > /dev/null 2>&1 || :
-    /bin/systemctl stop apache-httpd.service > /dev/null 2>&1 || :
-fi
-
-%postun
-/bin/systemctl daemon-reload >/dev/null 2>&1 || :
-if [ $1 -ge 1 ] ; then
-    # Package upgrade, not uninstall
-    /bin/systemctl try-restart apache-httpd.service >/dev/null 2>&1 || :
-fi
-</pre>
-Note that /bin/systemctl daemon-reload will automatically detect new systemd unit .service files placed into %{_unitdir}. There is no equivalent to 'chkconfig --add <service>', because it is unnecessary. However, if the service is not enabled by default, systemctl will not list your service until it is either manually started (<code>systemctl start foo.service</code>) or manually enabled (<code>systemctl enable foo.service</code>).
-
-If your service should be enabled by default, then use the following <code>%post</code> scriptlet instead of the one shown above:
-<pre>
-%post
-if [ $1 -eq 1 ] ; then 
-    # Initial installation
-    /bin/systemctl enable apache-httpd.service >/dev/null 2>&1 || :
-fi
-</pre>
 
 === Packages migrating to a systemd unit file from a SysV initscript ===
 
