@@ -387,7 +387,7 @@ python-twisted (the twisted module for python, relies on python)
 xmms-cdread (direct cd read functionality for xmms, relies on xmms)
 </pre>
 
-When the addon package is a language binding, note that the language itself is always the parent.  Thus, a lua binding for the "randomdb" database would be <code>lua-randomdb</code>, not <code>randomdb-lua</code>.  Note that some packages may have grandfathered names using the opposite ordering.
+When the addon package is a language binding, note that the language itself is always the parent.  Thus, a lua binding for the "randomdb" database would be <code>lua-randomdb</code>, not <code>randomdb-lua</code>.  Also note that some packages may have grandfathered names using the opposite ordering.
 
 There are some exceptions to this general addon package naming policy, and they are noted below.<BR>
 
