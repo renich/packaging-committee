@@ -359,7 +359,7 @@ The tests '''should not''' be run using Rake - Rake almost always draws in some 
 To run tests with different Ruby implementation such as JRuby, you need to <code>BuildRequires: jruby</code>. Then use Rubypick's interpreter switching:
 
 <pre>
-testrb _jruby_ -Ilib test
+ruby _jruby_ -Ilib -e 'Dir.glob "./test/test_*.rb", &method(:require)'
 </pre>
 
 If your package is running unittests for ruby-mri and it is intended to run under alternate interpreters then it needs to run the unittests under all alternate interpreters as well.  This is the only method we have to check compatibility of the code under each interpreter.  The same rules apply that you can omit this if libraries you need are unavailable for a specific alternate interpreter but you must have a comment to explain.
@@ -374,8 +374,12 @@ MiniTest is the default testing framework shipped with Ruby.  It is unbundled in
 
 <pre>
 %check
-testrb -Ilib test
+ruby -Ilib -e 'Dir.glob "./test/test_*.rb", &method(:require)'
 </pre>
+
+The <code>testrb</code> utility is deprecated and is not present in newer Ruby versions. If a gem's tests support Minitest, the <code>testrb</code> utility should not be used during %check. Instead of <code>testrb</code>, users should call <code>ruby</code> directly in the %check section as shown above.
+
+You may need to adjust <code>-Ilib</code> to be <code>-Ilib:test</code>, or you may need to use a slightly different matching pattern for <code>test_*.rb</code>, etc. Packagers are expected to use the right pattern for each gem.
 
 ==== Test::UNIT ====
 
