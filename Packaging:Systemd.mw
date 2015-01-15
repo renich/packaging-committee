@@ -192,10 +192,10 @@ In practical terms this means if the upstream tarball ships with a socket file y
 === Timer activation ===
 
 All packages with timed execution which already depend on systemd (for example
-because they contain systemd units) should use timer units instead of cron jobs,
+because they contain systemd units) must use timer units instead of cron jobs,
 with no dependency or requirements on a crontab.
 
-Packages which do not already depend or require systemd should not use timer units
+Packages which do not already depend or require systemd must not use timer units
 but instead depend and have requirement on crontabs, to avoid introducing
 unnecessary new dependencies on systemd directly.
 
