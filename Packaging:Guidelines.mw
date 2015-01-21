@@ -660,8 +660,7 @@ The next day, you make additional changes to the spec, and need to add a new cha
 
 Please remember that this is only acceptable if 1.0-1 has not yet been built.
 
-You can do this any number of times, until you actually build 1.0-1 in the buildsystem. At that point, you must go back to adding new entries as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
-
+You can do this any number of times, until you actually build 1.0-1 in the buildsystem. Once you've done that, you must change the E-V-R and any new entries should be added as described in [[Packaging:Guidelines#Changelogs|Changelogs]].
 
 ==== Repeat the old version release with a new entry ====
 
