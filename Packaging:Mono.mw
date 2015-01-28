@@ -1,7 +1,3 @@
-'''Revision:''' 0.4<BR>
-'''Last Revised:''' Wednesday July 20, 2011<BR>
-
-
 == Glossary ==
 * '''AOT''': Ahead Of Time.  This usually refers to the ELF .so file that is the result of ahead of time compiling an assembly.  AOTs are dependent on the assemblies they were generated from for certain data (unlike their equivalents in python and java).  AOTs are created explicitly, not automatically.
 * '''Assembly''': An assembly is the EXE or DLL file created by compiling a mono application.  These are not the same as EXE's or DLL's created by compiling a C or C++ program on Windows.  An assembly contains CIL code rather than machine code.
@@ -13,7 +9,7 @@
 
 === File Locations ===
 
-For a while, Fedora considered mono packages to be architecture-specific, and installed assemblies to %{_libdir}. However, after discussions with upstream, we now consider mono packages to be architecture (and platform) independent. This means that mono packages should be correctly installed into the GAC in /usr/lib or installed into /usr/lib/PACKAGENAME.
+For a while, Fedora considered mono packages to be architecture-specific, and installed assemblies to %{_libdir}. However, after discussions with upstream, we now consider mono packages to be architecture (and platform) independent. This means that mono packages should be correctly installed into the GAC in in %{_monogacdir} or installed into /usr/lib/PACKAGENAME.
 
 As a notable exception, any ELF binary libraries generated in a mono package must be correctly installed into %{_libdir}, because these files are architecture-specific.
 
@@ -27,13 +23,12 @@ When packaging *any* mono application which generates libraries which gacutil th
 
 <pre>
 %install
-rm -rf %{buildroot}
-mkdir -p %{buildroot}/usr/lib/mono/gac/
+mkdir -p %{buildroot}/%{_monogacdir}
 gacutil -i bin/mono-1.0/release/MySql.Data.dll -f -package mysql-connector-net -root %{buildroot}/usr/lib
 
 %files
-/usr/lib/mono/gac/MySql.Data
-/usr/lib/mono/mysql-connector-net/MySql.Data.dll
+%{_monogacdir}/MySql.Data
+%{_monodir}/mysql-connector-net/MySql.Data.dll
 </pre>
 
 gacutil format
