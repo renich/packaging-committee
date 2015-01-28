@@ -3,11 +3,6 @@
 = Package Review Guidelines =
 This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://lists.fedoraproject.org/mailman/listinfo/packaging Fedora packaging list] .
 
-'''Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
-'''Revision:''' 0.31<BR>
-'''Initial Draft:''' Monday Jun 27, 2005<BR>
-'''Last Revised:''' Monday, Feb 6, 2012<BR>
-
 == Package Review Process ==
 Contributors and reviewers should follow the [[Package Review Process]].
 
@@ -67,6 +62,9 @@ There are many many things to check for a review. This list is provided to assis
 * '''SHOULD''': The placement of pkgconfig(.pc) files depends on their usecase, and this is usually for development purposes, so should be placed in a -devel pkg.  A reasonable exception is that the main pkg itself is a devel tool not installed in a user runtime, e.g. gcc or gdb. <ref name="pkgconfig">[[Packaging/Guidelines#PkgconfigFiles|Packaging Guidelines: Pkgconfig Files]]</ref><BR>
 * '''SHOULD''': If the package has file dependencies outside of /etc, /bin, /sbin, /usr/bin, or /usr/sbin consider requiring the package which provides the file instead of the file itself. <ref>[[Packaging/Guidelines#FileDeps|Packaging Guidelines: File Dependencies]]</ref><BR>
 * '''SHOULD''': your package should contain man pages for binaries/scripts. If it doesn't, work with upstream to add them where they make sense.<ref name="manpages">[[Packaging/Guidelines#Man_pages|Packaging Guidelines: Man Pages]]</ref><BR>
+
+== A note on dependencies ==
+It is often useful to submit a package for review along with its dependencies in separate tickets.  As long as the submitter sets up the Depends on: and Blocks: fields in bugzilla properly, this is not an issue, and it is perfectly possible to review these packages before the full dependency chain is in the distribution (by maintaining a local repository, building and installing the packages locally, or maintaining a Copr).  However, please keep in mind that you cannot do koji builds (because you cannot provide additional dependencies to koji) and when the time comes to build these packages, they must be built in order and you must wait between builds for the dependencies to make it into the appropriate branch of the distribution.  For the devel branch (Rawhide) this happens frequently and can be automated using chain builds, but for release branches each package must make it all the way to stable before the next package in the chain can be built.
 
 == References to the Fedora Packaging Guidelines ==
 <references/>
