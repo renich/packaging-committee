@@ -1,5 +1,7 @@
 = Packaging Guidelines for MinGW Cross Compilers =
 
+{{admon/important|Updated Guidelines|These guidelines apply to all current Fedora releases. For RHEL-5 and RHEL-6 the old guidelines still apply which can be be found here: [[Packaging:MinGW_Old]] }}
+
 = Introduction =
 
 The Fedora MinGW project's mission is to provide an excellent development environment for Fedora users who wish to cross-compile their programs to run on Windows, minimizing the need to use Windows at all.  In the past developers have had to port and compile all of the libraries and tools they have needed, and this huge effort has happened independently many times over.  We aim to eliminate duplication of work for application developers by providing a range of libraries and development tools which have already been ported to the MinGW cross-compiler environment.  This means that developers will not need to recompile the application stack themselves, but can concentrate just on the changes needed to their own application.
@@ -31,10 +33,10 @@ MinGW packages require special naming to denote the appropriate CPU architecture
 
 = Base packages =
 
-The base packages provide a root filesystem, base libraries, binutils (basic programs like 'strip', 'ld' etc), the compiler (gcc) and the Win32/Win64 API.  Packages may need to depend on one or more of these. In particular, almost all packages should BuildRequire <code>mingw-filesystem</code>, <code>mingw32-gcc</code> and <code>mingw64-gcc</code>. The correct Requires flags will get added automatically when the <code>%{?mingw_package_header}</code> macro is mentioned in the spec file (as will be described later on in these guidelines)
+The base packages provide a root filesystem, base libraries, binutils (basic programs like 'strip', 'ld' etc), the compiler (gcc) and the Win32/Win64 API.  Packages may need to depend on one or more of these. In particular, almost all packages should BuildRequire <code>mingw32-filesystem</code>, <code>mingw64-filesystem</code>, <code>mingw32-gcc</code> and <code>mingw64-gcc</code>. The correct Requires flags will get added automatically when the <code>%{?mingw_package_header}</code> macro is mentioned in the spec file (as will be described later on in these guidelines)
 
 {|
-| <code>mingw-filesystem</code> || Core filesystem directory layout, and RPM macros for spec files.  Equivalent to 'filesystem' RPM
+| <code>mingw32-filesystem</code> / <code>mingw64-filesystem</code> || Core filesystem directory layout, and RPM macros for spec files.  Equivalent to 'filesystem' RPM
 |-
 | <code>mingw32-binutils</code> / <code>mingw64-binutils</code> || Cross-compiled binutils (utilities like 'strip', 'as', 'ld') which understand Windows executables and DLLs.  Equivalent to 'binutils' RPM
 |-
@@ -198,83 +200,101 @@ The following macros are for the %build and %install section of the spec
 
 Generic macros:
 {|
-| mingw_cmake  || Call the cmake binary for all the configured targets
+| <b>Macro</b> || <b>Available in<br>mingw-filesystem</b> || <b>Explanation</b>
 |-
-| mingw_cmake_kde4 || Call the cmake binary for all the configured targets with KDE4 specific parameters set
+| mingw_cmake  || >= 95 || Call the cmake binary for all the configured targets
 |-
-| mingw_configure || Call the configure command for all the configured targets
+| mingw_cmake_kde4 || >= 95 || Call the cmake binary for all the configured targets with KDE4 specific parameters set
 |-
-| mingw_make  || Call the 'make' command for all the configured targets
+| mingw_configure || >= 95 || Call the configure command for all the configured targets
 |-
-| mingw_objcopy || cross compiler 'objcopy' binary (which supports both Win32 and Win64 binaries)
+| mingw_make  || >= 95 || Call the 'make' command for all the configured targets
 |-
-| mingw_objdump || cross compiler 'objdump' binary (which supports both Win32 and Win64 binaries)
+| mingw_objcopy || >= 95 || cross compiler 'objcopy' binary (which supports both Win32 and Win64 binaries)
 |-
-| mingw_strip	|| cross compiler 'strip' binary (which supports both Win32 and Win64 binaries)
+| mingw_objdump || >= 95 || cross compiler 'objdump' binary (which supports both Win32 and Win64 binaries)
+|-
+| mingw_qmake_qt4 || >= 95 || Call the Qt4 qmake binary for all configured targets (requires mingw32-qt-qmake and/or mingw64-qt-qmake to be installed)
+|-
+| mingw_qmake_qt5 || >= 96 || Call the Qt5 qmake binary for all configured targets (requires mingw32-qt5-qmake and/or mingw64-qt5-qmake to be installed)
+|-
+| mingw_strip	|| >= 95 || cross compiler 'strip' binary (which supports both Win32 and Win64 binaries)
 |}
 
 
 Win32 specific macros:
 {|
-| mingw32_ar	|| i686-w64-mingw32-ar || cross compiler 'ar' binary
+| <b>Macro</b> || <b>Available in<br>mingw32-filesystem</b> || <b> Value</b> || <b>Explanation</b>
 |-
-| mingw32_cc	|| i686-w64-mingw32-gcc || cross compiler 'gcc' binary
+| mingw32_ar	|| >= 95 || i686-w64-mingw32-ar || cross compiler 'ar' binary
 |-
-| mingw32_cflags  || -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 || Default compiler flags for C/C++ binaries
+| mingw32_cc	|| >= 95 || i686-w64-mingw32-gcc || cross compiler 'gcc' binary
 |-
-| mingw32_cmake  ||  || Call the cmake binary for the Win32 target
+| mingw32_cflags  || >= 95 || -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 || Default compiler flags for C/C++ binaries
 |-
-| mingw32_configure ||  || standard invocation for autotools 'configure' scripts
+| mingw32_cmake  || >= 95 ||  || Call the cmake binary for the Win32 target
 |-
-| mingw32_cpp	|| i686-w64-mingw32-gcc -E || cross compiler 'cpp' binary
+| mingw32_configure || >= 95 ||  || standard invocation for autotools 'configure' scripts
 |-
-| mingw32_env  ||  || Set the correct environment variables for the Win32 target
+| mingw32_cpp	|| >= 95 || i686-w64-mingw32-gcc -E || cross compiler 'cpp' binary
 |-
-| mingw32_host	|| i686-w64-mingw32  || Host platform for build
+| mingw32_env  || >= 95 ||  || Set the correct environment variables for the Win32 target
 |-
-| mingw32_objcopy ||   i686-w64-mingw32-objcopy || cross compiler 'objcopy' binary
+| mingw32_host	|| >= 95 || i686-w64-mingw32  || Host platform for build
 |-
-| mingw32_objdump ||	i686-w64-mingw32-objdump || cross compiler 'objdump' binary
+| mingw32_objcopy || >= 95 ||   i686-w64-mingw32-objcopy || cross compiler 'objcopy' binary
 |-
-| mingw32_pkg_config  ||  || Call the pkg-config command for the Win32 target
+| mingw32_objdump || >= 95 ||	i686-w64-mingw32-objdump || cross compiler 'objdump' binary
 |-
-| mingw32_ranlib	|| i686-w64-mingw32-ranlib || cross compiler 'ranlib' binary
+| mingw32_pkg_config  || >= 95 || i686-w64-mingw32-pkg-config || Call the pkg-config command for the Win32 target
 |-
-| mingw32_strip	|| i686-w64-mingw32-strip || cross compiler 'strip' binary 
+| mingw32_qmake_qt4 || >= 95 || mingw32-qmake-qt4  || Call the Qt4 qmake command for the Win32 target
 |-
-| mingw32_target	|| i686-w64-mingw32 || Target platform for build
+| mingw32_qmake_qt5 || >= 96 || mingw32-qmake-qt5  || Call the Qt5 qmake command for the Win32 target
+|-
+| mingw32_ranlib || >= 95 || i686-w64-mingw32-ranlib || cross compiler 'ranlib' binary
+|-
+| mingw32_strip	|| >= 95 || i686-w64-mingw32-strip || cross compiler 'strip' binary 
+|-
+| mingw32_target || >= 95 || i686-w64-mingw32 || Target platform for build
 |}
 
 
 Win64 specific macros:
 {|
-| mingw64_ar	|| x86_64-w64-mingw32-ar || cross compiler 'ar' binary
+| <b>Macro</b> || <b>Available in<br>mingw64-filesystem</b> || <b> Value</b> || <b>Explanation</b>
 |-
-| mingw64_cc	|| x86_64-w64-mingw32-gcc || cross compiler 'gcc' binary
+| mingw64_ar	|| >= 95 || x86_64-w64-mingw32-ar || cross compiler 'ar' binary
 |-
-| mingw64_cflags  || -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 || Default compiler flags for C/C++ binaries
+| mingw64_cc	|| >= 95 || x86_64-w64-mingw32-gcc || cross compiler 'gcc' binary
 |-
-| mingw64_cmake  ||  || Call the cmake binary for the Win64 target
+| mingw64_cflags  || >= 95 || -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 || Default compiler flags for C/C++ binaries
 |-
-| mingw64_configure ||  || standard invocation for autotools 'configure' scripts
+| mingw64_cmake  || >= 95 ||  || Call the cmake binary for the Win64 target
 |-
-| mingw64_cpp	|| x86_64-w64-mingw32-gcc -E || cross compiler 'cpp' binary
+| mingw64_configure || >= 95 ||  || standard invocation for autotools 'configure' scripts
 |-
-| mingw64_env  ||  || Set the correct environment variables for the Win64 target
+| mingw64_cpp	|| >= 95 || x86_64-w64-mingw32-gcc -E || cross compiler 'cpp' binary
 |-
-| mingw64_host	|| x86_64-w64-mingw32  || Host platform for build
+| mingw64_env  || >= 95 ||  || Set the correct environment variables for the Win64 target
 |-
-| mingw64_objcopy ||   x86_64-w64-mingw32-objcopy || cross compiler 'objcopy' binary
+| mingw64_host	|| >= 95 || x86_64-w64-mingw32  || Host platform for build
 |-
-| mingw64_objdump ||	x86_64-w64-mingw32-objdump || cross compiler 'objdump' binary
+| mingw64_objcopy || >= 95 ||   x86_64-w64-mingw32-objcopy || cross compiler 'objcopy' binary
 |-
-| mingw64_pkg_config  ||  || Call the pkg-config command for the Win64 target
+| mingw64_objdump || >= 95 ||	x86_64-w64-mingw32-objdump || cross compiler 'objdump' binary
 |-
-| mingw64_ranlib	|| x86_64-w64-mingw32-ranlib || cross compiler 'ranlib' binary
+| mingw64_pkg_config  || >= 95 || x86_64-w64-mingw32-pkg-config || Call the pkg-config command for the Win64 target
 |-
-| mingw64_strip	|| x86_64-w64-mingw32-strip || cross compiler 'strip' binary 
+| mingw64_qmake_qt4 || >= 95 || mingw64-qmake-qt4  || Call the Qt4 qmake command for the Win64 target
 |-
-| mingw64_target	|| x86_64-w64-mingw32 || Target platform for build
+| mingw64_qmake_qt5 || >= 96 || mingw64-qmake-qt5  || Call the Qt5 qmake command for the Win64 target
+|-
+| mingw64_ranlib || >= 95 || x86_64-w64-mingw32-ranlib || cross compiler 'ranlib' binary
+|-
+| mingw64_strip	|| >= 95 || x86_64-w64-mingw32-strip || cross compiler 'strip' binary 
+|-
+| mingw64_target || >= 95 || x86_64-w64-mingw32 || Target platform for build
 |}
 
 == Filesystem location macros ==
@@ -341,7 +361,7 @@ For the Win64 target:
 In order to build binaries for multiple targets we have to call commands like <code>./configure</code> and <code>make</code> multiple times (once for each target).
 If one has to write this all out in a spec file then it will lead to duplicate code.
 To reduce the amount of duplication, several RPM macros have been introduced to help with the compilation.
-These macros are <code>%mingw_configure</code>, <code>%mingw_cmake</code>, <code>%mingw_cmake_kde4</code>, <code>%mingw_make</code> and <code>%mingw_make_install</code>
+These macros are <code>%mingw_configure</code>, <code>%mingw_cmake</code>, <code>%mingw_cmake_kde4</code>, <code>%mingw_qmake_qt4</code>, <code>%mingw_qmake_qt5</code> and <code>%mingw_make</code>
 
 These macros use out of source compilation to build binaries for all the targets.
 Almost all packages support out of source compilation or require slight patching. The only known exceptions to date are zlib and openssl.
@@ -428,11 +448,6 @@ The <code>%files</code> section must list DLLs and import libraries separately. 
 
 The reason for this is that libtool is very fragile and will give up on building a DLL very easily.  Therefore we force the name of the DLL to be listed explicitly in the <code>%files</code> section in order to catch this during RPM builds.
 
-== Manpages and info files ==
-
-If manpages or info files are simply duplicates of equivalent documentation found in Fedora native packages, then they should not be
-packaged in the MinGW package.
-
 == Stripping ==
 
 Libraries and executables should be stripped.  This is done correctly and automatically if the spec file starts with this line:
@@ -454,6 +469,23 @@ Most binaries contain debugging symbols when the package gets built. To split th
 
 The <code>%{?mingw_debug_package}</code> line must be placed after the <code>%description tag</code>. Otherwise spectool and other RPM tools may fail to function
 
+= Executables (EXEs) =
+
+Most libraries also provide executables. These can include executables which can be used to test or showcase the library in question (for example gtk3-demo.exe in mingw-gtk3).
+Other examples are helper executables which are used by the library itself internally (for example gspawn-win32-helper.exe in mingw-glib2).
+
+Executables which are required for proper functionality of the libraries must be packaged in the matching mingw32/mingw64 subpackage. All other executables are discouraged, but may be packaged in optional (dependent) subpackages at a packager's discretion.
+
+= Files which are already part of native packages =
+
+There are various types of files which are simply duplicates of equivalent files found in Fedora native packages. These files should not be packaged in the MinGW package.
+The following files don't need to be packaged in the MinGW package when their native counterpart already contains them:
+* Man pages (<code>%{mingw32_mandir}</code> / <code>%{mingw64_mandir}</code>)
+* Info files (<code>%{mingw32_infodir}</code> / <code>%{mingw64_infodir}</code>)
+* Generic documentation (<code>%{mingw32_docdir}</code> / <code>%{mingw64_docdir}</code>)
+* Autoconf files (<code>%{mingw32_datadir}/aclocal</code> / <code>%{mingw64_datadir}/aclocal</code>)
+* gtk-doc files (<code>%{mingw32_datadir}/gtk-doc</code> / <code>%{mingw64_datadir}/gtk-doc</code>)
+
 = Example Specfile =
 <pre>
 %{?mingw_package_header}
@@ -464,7 +496,6 @@ Release:        1%{?dist}
 Summary:        MinGW compiled example library
 
 License:        LGPLv2+
-Group:          Development/Libraries
 URL:            http://fedoraproject.org
 Source0:        http://fedoraproject.org/example-%{version}.tar.bz2
 
@@ -535,7 +566,7 @@ Static version of the MinGW Win64 compiled example library.
 
 
 %install
-%mingw_make_install DESTDIR=$RPM_BUILD_ROOT
+%mingw_make install DESTDIR=$RPM_BUILD_ROOT
 
 # Libtool files don't need to be bundled
 find $RPM_BUILD_ROOT -name "*.la" -delete
