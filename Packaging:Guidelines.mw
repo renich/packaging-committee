@@ -437,8 +437,6 @@ Before adding Build<code></code>Requires to any package, please be comfortable w
 There are two suggested ways of detecting missing Build<code></code>Requires. '''rpmdev-rmdevelrpms''' and '''mock'''. The first one is designed to remove all developer-related packages from your system. If the build fails or is missing certain features due to missing build dependencies, then the missing dependency needs to be found and added. Check the [[#rmdevelrpms|  rpmdev-rmdevelrpms]]  section to find out more. <BR>
 '''mock''' is another good way to check build dependencies. Rather than remove all developer packages, it tries to build your package in a chroot. It makes no changes to your normal, daily environment and ensures that your package will build fine. However, '''mock''' may need a good internet connection to download all required packages. [[Extras/MockTricks|  MockTricks]]  page contains more information. Another mock-like tool, '''mach''' is also available in the Fedora repository.
 
-{{Anchor|rmdevelrpms}}
-
 {{Anchor|Exceptions}}
 
 === Exceptions ===
