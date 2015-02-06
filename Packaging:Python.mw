@@ -94,7 +94,7 @@ Using the macros has several benefits.
 When installing python modules we include several different types of files.
 <ul>
 <li>*.py source files because they are used when generating tracebacks</li>
-<li>*.pyc and *.pyo byte compiled files
+<li>*.pyc and *.pyo byte compiled files (and, if present, the enclosing __pycache__ directory in most cases)</li>
 <ul><li>python will try to create them at runtime if they don't exist which leads to spurious SELinux AVC denials in the logs</li>
 <li>If the system administrator invokes python with -OO, .pyos will be created with no docstrings.  This can break some programs.</li>
 </ul>
@@ -108,31 +108,25 @@ versions of them.
 
 == Byte compiling ==
 
-Python will automatically try to byte compile files when it runs in order to speed up startup the next time it is run.  These files are saved in files with the extension of .pyc (compiled python) or .pyo (optimized compiled python).  These files are a byte code that is portable across OSes.  If you do not include them in your packages, python will try to create them when the user runs the program.  If the system administrator uses them, then the files will be successfully written.  Later, when the package is removed, the .pyc and .pyo files will be left behind on the filesystem.  To prevent that the byte compiled files need to be compiled and included in the <code>%files</code> section.  Normally, byte compilation is done for you by the <code>brp-python-bytecompile</code> script. This script runs after the <code>%install</code> section of the spec file has been processed and byte compiles any .py files that it finds (this recompilation puts the proper filesystem paths into the modules otherwise tracebacks would include the <code>%{buildroot}</code> in them).  All that you need to do is include the files in the <code>%files</code> section.  The following are all acceptable ways to accomplish this:
+Python will automatically try to byte compile files when it runs in order to speed up startup the next time it is run.  These files are saved in files with the extension of .pyc (compiled python) or .pyo (optimized compiled python). With current versions of python 3, these files will be located inside a directory named <code>__pycache__</code>.  Older versions of python will simply place them alongside the .py files.
+
+The .pyc and .pyo files contain byte code that is portable across OSes.  If you do not include them in your packages, python will try (and generally fail) to create them when the user runs the program.  If the system administrator runs the program, then the files will be successfully written, causing stray .pyc and .pyo files which will not be removed when the package is removed.  To prevent that the byte compiled files need to be compiled and included in the <code>%files</code> section.  Normally, byte compilation is done for you by the <code>brp-python-bytecompile</code> script. This script runs after the <code>%install</code> section of the spec file has been processed and byte compiles any .py files that it finds (this recompilation puts the proper filesystem paths into the modules otherwise tracebacks would include the <code>%{buildroot}</code> in them).
+
+You must include in your package the .pyc and .pyo files.  If the build process creates a __pycache__ directory in a subdirectory of  %{python3_sitearch} or %{python3_sitelib}, you must also include all items in the __pycache__ directory.  (You should not include the directories %{python3_sitearch}/__pycache__ or %{python3_sitelib}/__pycache__ because they are already owned by the python3-libs package.)
+
+All that you need to do is include the files in the <code>%files</code> section (replacing %{python3_sitelib} with the appropriate macro for your package):
 
 <pre>
-%install
-install -d $RPM_BUILD_ROOT%{python2_sitelib}/foo
-install -pm 0644 foo.py $RPM_BUILD_ROOT%{python2_sitelib}/foo/
-
-Either:
-
 %files
-%{python2_sitelib}/foo/
+%{python3_sitelib}/foo/
+</pre>
 
-Or:
+or, if the python code installs directly into %{python3_sitelib}:
 
+<pre>
 %files
-%dir %{python2_sitelib}/foo
-%{python2_sitelib}/foo/*
-
-Or even:
-
-%files
-%dir %{python2_sitelib}/foo
-%{python2_sitelib}/foo/foo.py
-%{python2_sitelib}/foo/foo.pyc
-%{python2_sitelib}/foo/foo.pyo
+%{python3_sitelib}/foo.py
+%{python3_sitelib}/__pycache__/*
 </pre>
 
 {{admon/warning|Avoid INSTALLED_FILES|python's distutils has an <code>INSTALLED_FILES</code> feature that lists which files are installed when you run <code>python setup.py install</code>.  Do not use it for packaging as that will not list the directories which need to be specified in the <code>%files</code> section as well. Using globs in the <code>%files</code> section is simpler and safer.}}
