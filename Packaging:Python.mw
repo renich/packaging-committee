@@ -42,7 +42,7 @@ In RHEL 6 and older, python2 packages that install python modules need to define
 
 Note that the use of <code>%{!? [...]}</code> does allow this to work without the check for rhel versions but putting the conditional in documents when we can remove the entire stanza from the spec file.
 
-In Fedora 13 and greater, the following macros are defined for you:
+In Fedora, the following macros are defined for you:
 {|
 !Macro!!Normal Definition!!Notes
 |-
