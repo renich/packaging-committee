@@ -371,10 +371,6 @@ You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%ch
 {{admon/warning|Order can be important|As you can see in the <code>%install</code> section, the order in which you do the python2 versus python3 install can sometimes matter.  You need to be aware of when the install is writing to the same file in both packages (in this example, a script in <code>%{_bindir}</code> and make sure that you're getting the version you expect.}}
 
 <pre>
-%clean
-rm -rf $RPM_BUILD_ROOT
-
-
 %files
 %license psfl.txt zpl.txt
 %doc docs
