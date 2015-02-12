@@ -1587,7 +1587,7 @@ If you install a sysctl configuration snippet foobar.conf into %{_sysctldir} (/u
 %sysctl_apply fooar.conf
 </pre>
 
-If you install a binfmt configuration snippet waldo.conf into /usr/lib/binfmt.d/ you must invoke %binfmt_apply in your %post section:
+If you install a binfmt configuration snippet waldo.conf into %{_binfmtdir} (/usr/lib/binfmt.d/) you must invoke %binfmt_apply in your %post section:
 
 <pre>
 %binfmt_apply waldo.conf
