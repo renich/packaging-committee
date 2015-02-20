@@ -266,7 +266,7 @@ BuildRequires:  python3-devel
 %endif # if with_python3
 </pre>
 
-When we build the python3 module in addition to the python3 module we need both <code>python2-devel</code> and <code>python3-devel</code>.
+When we build the python3 module in addition to the python2 module we need both <code>python2-devel</code> and <code>python3-devel</code>.
 
 <pre>
 %description
