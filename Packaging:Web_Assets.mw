@@ -40,11 +40,11 @@ All packages that contain static content that is only useful within the package 
 
 == Server Location ==
 
-All HTTP daemons in the distribution should make <code>%{_webassetdir}</code> available in <code>/_sysassets</code>.
+All HTTP daemons in the distribution should make <code>%{_webassetdir}</code> available in <code>/.sysassets</code>.
 
 Therefore, if the <code>fabulous-web-icons</code> package ships an icon as <code>%{_webassetdir}/fabulous-web-icons/important.png</code>, you can include it in a web application with the following HTML:
 
-<pre>&lt;img src="/_sysassets/fabulous-web-icons/important.png"&gt;</pre>
+<pre>&lt;img src="/.sysassets/fabulous-web-icons/important.png"&gt;</pre>
 
 Regardless, web applications may want to make subdirectories of <code>%{_webassetdir}</code> available under their own directory via aliases or symlinks for compatibility purposes or to eliminate needless deviation from upstream.
 
