@@ -58,8 +58,6 @@ In Fedora, the following macros are defined for you:
 |-
 |python3_sitearch||/usr/lib64/python3.X/site-packages on x86_64<BR>/usr/lib/python3.X/site-packages on x86||Where python3 extension modules that are compiled C are installed
 |-
-|py3dir||%{_builddir}/python3-%{name}-%{version}-%{release}||Directory to use when building python3 modules from the same source tarball as python2 modules
-|-
 |py_byte_compile|| (script) ||Defined in python3-devel.  See the [#Bytecompiling_with_the_correct_python_version bytecompiling] section for usage
 |-
 |python3_version|| 3.X ||Defined in python3-devel.  Useful when running programs with Python version in filename, such as nosetest-%{python3_version}
@@ -296,36 +294,41 @@ Here we define the python3 subpackage.  Note that we use <code>%package -n</code
 
 <pre>
 %prep
-%setup -q -n %{srcname}-%{version}
-
+%setup -qc
+mv %{srcname}-%{version} python2
+pushd python2
 %patch0 -p1 -b .testfix
 
 find -name '*.txt' | xargs chmod -x
+# copy common doc files to top dir
+cp -pr docs psfl.txt zpl.txt ../
+popd
 
 %if 0%{?with_python3}
-rm -rf %{py3dir}
-cp -a . %{py3dir}
-find %{py3dir} -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python3}|'
+cp -a python2 python3
+find python3 -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python3}|'
 %endif # with_python3
 
-find -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python2}|'
+find python2 -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python2}|'
+
 </pre>
 
 
-Our method in building from the same code to make the two separate modules is to keep each build as independent as possible.  To do that, we copy the source tree to <code>%{py3dir}</code> so that the python 2 sources are entirely independent from the python 3 sources.  Some things to watch out for:
+Our method in building from the same code to make the two separate modules is to keep each build as independent as possible.  To do that, we copy the source tree to <code>python3</code> so that the python 2 sources are entirely independent from the python 3 sources. {{admon/note|NOTE:|Instead of making two copies of the source tree, you can build for both python2 and python3 from one directory if the source already supports this.}} Some things to watch out for:
 
-* Be sure to clean up the <code>%{py3dir}</code> before performing the copy.  It's easy to forget that since <code>%setup</code> does that automatically for the python2 module.
 * Make sure that you are copying the correct code.  The example is copying the code from within the top directory of the untarred source.  If the <code>%prep</code> has changed directory you will need to change back to the tarball location.
-* Patching the source code is done before copying to <code>%{py3dir}</code>.  Since you have both a python2 and a python3 directory you might be tempted to patch each one separately.  '''Resist!'''  Upstream for your package has chosen to distribute a single source tree that builds for both python2 and python3.  For your patches to [[Staying_close_to_upstream_projects| get into upstream]], you need to write patches that work with both as well.}}
+* Patching the source code is done before copying to <code>python3</code>.  Since you have both a python2 and a python3 directory you might be tempted to patch each one separately.  '''Resist!'''  Upstream for your package has chosen to distribute a single source tree that builds for both python2 and python3.  For your patches to [[Staying_close_to_upstream_projects| get into upstream]], you need to write patches that work with both as well.}}
 
 <code>rpmbuild</code> resets the directory at the end of each phase, so you don't need to restore the directory at the end of <code>%prep</code>.
 
 <pre>
 %build
+pushd python2
 CFLAGS="$RPM_OPT_FLAGS" %{__python2} setup.py build
+popd
 
 %if 0%{?with_python3}
-pushd %{py3dir}
+pushd python3
 CFLAGS="$RPM_OPT_FLAGS" %{__python3} setup.py build
 popd
 %endif # with_python3
@@ -335,7 +338,7 @@ popd
 # overwritten with every setup.py install (and we want the python2 version
 # to be the default for now).
 %if 0%{?with_python3}
-pushd %{py3dir}
+pushd python3
 %{__python3} setup.py install --skip-build --root $RPM_BUILD_ROOT
 
 rm -rf %{buildroot}%{python3_sitelib}/setuptools/tests
@@ -345,7 +348,9 @@ chmod +x %{buildroot}%{python3_sitelib}/setuptools/command/easy_install.py
 popd
 %endif # with_python3
 
+pushd python2
 %{__python2} setup.py install --skip-build --root $RPM_BUILD_ROOT
+popd
 
 rm -rf ${buildroot}%{python2_sitelib}/setuptools/tests
 
@@ -356,13 +361,13 @@ chmod +x %{buildroot}%{python2_sitelib}/setuptools/command/easy_install.py
 %{__python2} setup.py test
 
 %if 0%{?with_python3}
-pushd %{py3dir}
+pushd python3
 %{__python3} setup.py test
 popd
 %endif # with_python3
 </pre>
 
-You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%check</code> sections follow a common pattern.  They do the normal steps for building the python2 module but then they switch to <code>%{py3dir}</code> and run the same steps for python3.  Creating the new sections is generally pretty easy.  First copy the existing code.  Then wrap it with a <code>pushd/popd</code> to <code>%{py3dir}</code>.  The usage of <code>pushd/popd</code> commands will ensure that the directories are logged.  Finally, convert all macro references:
+You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%check</code> sections follow a common pattern.  They do the normal steps for building the python2 module but then they switch to <code>python3</code> and run the same steps for python3.  Creating the new sections is generally pretty easy.  First copy the existing code.  Then wrap it with a <code>pushd/popd</code> to <code>python3</code>.  The usage of <code>pushd/popd</code> commands will ensure that the directories are logged.  Finally, convert all macro references:
 
 * <code>%{__python2}</code> becomes <code>%{__python3}</code>
 * <code>%{python2_sitelib}</code> becomes <code>%{python3_sitelib}</code>
