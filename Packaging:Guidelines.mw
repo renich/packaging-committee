@@ -1650,19 +1650,20 @@ Packages in the Fedora buildsystem are built in a mock chroot with no access to 
 If your package introduces build time circular dependencies, you should use this macro to bootstrap your package:
 
 <pre>
-# Set this to 0 after we've bootstrapped
+# When we are bootstrapping, we drop some dependencies, and/or build time tests.
+# Set this to 0 after we've bootstrapped.
 %{!?_with_bootstrap: %global bootstrap 1}
 
 [...]
 
-%if 0%{?bootstrap}
+%if ! 0%{?bootstrap}
 # dependencies for %%check
 BuildRequires: foo
 %endif
 
 [...]
 
-%if 0%{?bootstrap}
+%if ! 0%{?bootstrap}
 %check
 make check
 %endif
