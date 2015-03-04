@@ -352,7 +352,7 @@ pushd python2
 %{__python2} setup.py install --skip-build --root $RPM_BUILD_ROOT
 popd
 
-rm -rf ${buildroot}%{python2_sitelib}/setuptools/tests
+rm -rf %{buildroot}%{python2_sitelib}/setuptools/tests
 
 find %{buildroot}%{python2_sitelib} -name '*.exe' | xargs rm -f
 chmod +x %{buildroot}%{python2_sitelib}/setuptools/command/easy_install.py
