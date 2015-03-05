@@ -1774,7 +1774,11 @@ Guidelines for Perl packages: [[Packaging:Perl]]
 === PHP ===
 Guidelines for PHP packages: [[Packaging:PHP]] 
 
+=== Preupgrade Assistant ===
+Guidelines for Preupgrade Assistant packages: [[Packaging:PreupgradeAssistant]]
+
 {{Anchor|PythonGuidelines}}
+
 === Python ===
 Guidelines for Python addon modules: [[Packaging:Python]] 
 
