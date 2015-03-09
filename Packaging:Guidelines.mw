@@ -527,15 +527,15 @@ Similarly, filenames that contain non-ASCII characters must be encoded as UTF-8.
 
 {{Anchor|PackageDocumentation}}
 == Documentation ==
-Any relevant documentation included in the source distribution should be included in the package as %doc. Irrelevant documentation include build instructions, the omnipresent ''INSTALL'' file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. ''README.MSDOS''.  Pay also attention about which subpackage you include documentation in, for example API documentation belongs in the -devel subpackage, not the main one.  Or if there's a lot of documentation, consider putting it into a subpackage.  In this case, it is recommended to use <code>*-doc</code> as the subpackage name, and <code>Documentation</code> as the value of the <code>Group</code> tag.
+Any relevant documentation included in the source distribution should be included in the package in the proper documentation directory. Irrelevant documentation includes build instructions, the omnipresent ''INSTALL'' file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. ''README.MSDOS''.  Also pay attention about which subpackage you include documentation in.  For example API documentation belongs in the <code>-devel</code> subpackage, not the main one.  Or if there's a lot of documentation, consider putting it into a subpackage.  In this case, it is recommended to use <code>*-doc</code> as the subpackage name.
 
-Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this is to remove all executable permissions from <code>%doc</code> files (<code>chmod -x</code>).
+Marking a ''relative'' path with <code>%doc</code> in the <code>%files</code> section will cause RPM to copy the referenced file or directory from <code>%_builddir</code> to the proper location for documentation.  Files can also be placed in <code>%_pkgdocdir</code>, and the build scripts of the software being packaged may do this automatically when called in <code>%install</code>.  However, mixing these methods is problematic and may result in duplicated or conflicting files, so use of <code>%doc</code> with ''relative'' paths and installation of files directly into <code>%_pkgdocdir</code> in the same source package is forbidden.
 
-If a package includes something as <code>%doc</code>, it must not affect the runtime of the packaged application(s). To summarize: If it is in <code>%doc</code>, the included programs must run properly if it is not present.
+Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this in most cases is to remove all executable permissions from files in <code>%_pkgdocdir</code>.
+
+Files located in <code>%_pkgdocdir</code> must not affect the runtime of the packaged software.  The software must function properly and with unchanged functionality if those files are modified, removed or not installed at all.
 
 Although license files are documentation, they are treated specially (including using a different tag. Please see [[Packaging:LicensingGuidelines]] for how to handle them.
-
-{{Anchor|Changelogs}}
 
 == Changelogs ==
 ''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packages, and QA people to easily spot the changes that you make.
