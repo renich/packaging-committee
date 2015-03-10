@@ -46,9 +46,15 @@ In Fedora, the following macros are defined for you:
 {|
 !Macro!!Normal Definition!!Notes
 |-
-|__python2||/usr/bin/python2||Python 2 interpreter.  Also the default python interpreter
+|__python||<code>%{__python2}</code>||Default Python interpreter. Currently links to Python2 interpreter
+|-
+|__python2||/usr/bin/python2||Python 2 interpreter.  Also the current default python interpreter
 |-
 |__python3||/usr/bin/python3||Python 3 interpreter
+|-
+|python_sitelib||<code>%{python2_sitelib}</code>||Where pure python modules are installed for the default Python implementation
+|-
+|python_sitearch||<code>%{python2_sitearch}</code>||Where python extension modules that are compiled C are installed for the default Python implementation
 |-
 |python2_sitelib||/usr/lib/python2.X/site-packages||Where pure python2 modules are installed
 |-
@@ -66,7 +72,11 @@ In Fedora, the following macros are defined for you:
 |-
 |}
 
-{{admon/note|%{__python} deprecated|The unversioned macros, <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are deprecated.  You should use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter instead.  This is future proofing for the time when things will be switched over to python3 by default instead of python2.}}
+{{admon/note|The generic %{_python} macros|
+The unversioned macros, <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are generic macros that will always point to the default implementation.  You may only use them with applications that need to choose to use the system's default version of python.  (Currently this is the python2 interpreter.)
+This is future proofing for the time when things will be switched over to python3 by default instead of python2.
+You should use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter instead.
+}}
 
 During <code>%install</code> or when listing <code>%files</code> you can use the <code>python2_sitearch</code> and <code>python2_sitelib</code> macros to specify where the installed modules are to be found.  For instance:
 
