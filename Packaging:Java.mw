@@ -96,48 +96,6 @@ In certain cases it might be necessary to create compatibility packages that pro
 
 {{admon/note|Ant and Maven compatibility|build-classpath and related tools will resolve versioned jar files if versioned jar is asked for. Maven will use dependency information will return versioned jar if it matches the version asked for in the pom file.}}
 
-== Packaging and using EE APIs ==
-There are a number of various project providing implementations for Java EE APIs. To simplify packaging and use of these APIs certain standardization is necessary. 
-
-=== EE API List ===
-Following is a list of EE APIs as of Java EE 6[http://docs.oracle.com/javaee/6/api/] with chosen packages that provide implementations:
-* javax.activation - JDK
-* javax.annotation - JDK
-* javax.el - tomcat-el-2.2-api
-* javax.enterprise.inject - cdi-api
-* javax.inject - atinject
-* javax.jws - JDK
-* javax.mail - javamail  
-* javax.management - JDK
-* javax.management.remote - JDK
-* javax.persistence - geronimo-jpa
-* javax.security.auth.message - geronimo-jaspic-spec 
-* javax.servlet - tomcat-servlet-3.0-api 
-* javax.servlet.jsp - glassfish-jsp/glassfish-jsp-api
-* javax.servlet.jsp.jstl - jakarta-taglibs-standard
-* javax.transaction - JDK
-* javax.ws.rs - jsr-311
-* javax.wsdl - wsdl4j
-* javax.xml - JDK
-* javax.xml.bind - JDK	 
-* javax.xml.rpc - axis
-* javax.xml.soap - JDK
-* javax.xml.stream - JDK 
-* javax.xml.ws - JDK
-
-=== Packages providing APIs ===
-In addition to following generic guidelines they '''MUST''':
-* Add '''Provides: javax.XXX''' from the [[#EE_API_List|EE API list]]
-* Add directory %{_javadir}/javax.XXX that will contain symlinks to all implementation jar files and their dependencies
-
-At one time there '''CAN BE''' multiple API implementations but there '''MUST''' be at most one package having specific '''javax.XXX''' virtual provide.
-
-=== Packages using APIs ===
-Packages that need to use EE API '''SHOULD''' use:
-* '''Requires: javax.XXX''' from the [[#EE_API_List|EE API list]]
-* '''build-classpath javax.XXX''' or equivalent instead of relying on package-specific jar name.
-
-
 == Packaging JAR files that use JNI ==
 {{Anchor|JNI}}
 === Applicability ===
