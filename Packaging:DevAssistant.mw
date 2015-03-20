@@ -42,6 +42,7 @@ We recommend you use the tool [https://github.com/devassistant/dap2rpm dap2rpm],
 
 * Files are installed via the <code>%install_assistant</code> macro
 * Using the above macro automatically creates a list of files stored in the file <code>dap-list</code>, which can then be used in the <code>%files</code> section.
+* If the package contains licensing files, they should be marked as such by running the <code>%install_assistant</code> macro with argument(s) <code>-L LICENSE_FILE1 LICENSE_FILE2...</code>. The licensing files must be stored only in the <code>doc</code> directory of the DAP.
 * If installed manually, the package files are installed into <code>%{buildroot}%{assistant_path}</code> in subdirectories conforming to the DAP layout, i. e. the <code>assistants/crt/foo</code> directory is installed into <code>%{buildroot}%{assistant_path}/assistants/crt/foo</code>.
 
 == Check section ==
@@ -113,7 +114,7 @@ Observe the generated `Makefile` to see all available options.
 %repack_assistant
 
 %install
-%install_assistant
+%install_assistant -L LICENSE NOTICE
 
 %check
 %check_assistant
@@ -127,7 +128,10 @@ Observe the generated `Makefile` to see all available options.
 == Sample %files section when specified manually ==
 
 <pre>%files
-%doc %{assistant_path}/doc/%{shortname}
+%license %{assistant_path}/doc/LICENSE
+%license %{assistant_path}/doc/NOTICE
+%dir %{assistant_path}/doc/%{shortname}
+%doc %{assistant_path}/doc/%{shortname}/README.rst
 %{assistant_path}/assistants/crt/%{shortname}*
 %{assistant_path}/files/crt/%{shortname}*
 %{assistant_path}/icons/crt/%{shortname}*
