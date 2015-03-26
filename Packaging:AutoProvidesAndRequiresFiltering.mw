@@ -107,7 +107,7 @@ On a x86_64 machine, the pidgin-libnotify provides <code>pidgin-libnotify.so()(6
 To filter this out, we could use:
 
 <pre>
-%global __provides_filter_from ^%{_libdir}/purple-2/.*\\.so$
+%global __provides_exclude_from ^%{_libdir}/purple-2/.*\\.so$
 </pre>
 
 === Private Libraries ===
