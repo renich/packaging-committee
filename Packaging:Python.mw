@@ -368,7 +368,9 @@ find %{buildroot}%{python2_sitelib} -name '*.exe' | xargs rm -f
 chmod +x %{buildroot}%{python2_sitelib}/setuptools/command/easy_install.py
 
 %check
+pushd python2
 %{__python2} setup.py test
+popd
 
 %if 0%{?with_python3}
 pushd python3
