@@ -792,7 +792,7 @@ Libtool archives, ''foo.la'' files, should not be included. Packages using libto
 * In general, packagers are strongly encouraged not to ship static libs unless a compelling reason exists.
 
 * We want to be able to track which packages are using static libraries (so we can find which packages need to be rebuilt if a security flaw in a static library is fixed, for instance). There are two scenarios in which static libraries are packaged:
-# '''Static libraries and shared libraries.''' In this case, the static libraries must be placed in a ''*-static'' subpackage. Separating the static libraries from the other development files in ''*-devel'' allow us to track this usage by checking which packages <code>BuildRequire</code> the ''*-static'' package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries.
+# '''Static libraries and shared libraries.''' In this case, the static libraries must be placed in a ''*-static'' subpackage. Separating the static libraries from the other development files in ''*-devel'' allow us to track this usage by checking which packages <code>BuildRequire</code> the ''*-static'' package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries.  If the ''*-static'' subpackage requires headers or other files from ''*-devel'' in order to be useful it must require the ''*-devel'' subpackage.
 # '''Static libraries only.''' When a package only provides static libraries you can place all the static library files in the ''*-devel'' subpackage.  When doing this you also must have a virtual Provide for the ''*-static'' package:
 <pre>%package devel
 Provides: foo-static = %{version}-%{release}</pre>
@@ -802,6 +802,7 @@ Packages which explicitly need to link against the static version must <code>Bui
 * If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the ''*-devel'' subpackage. The devel subpackage must have a virtual Provide for the ''*-static'' package, and packages dependent on it must <code>BuildRequire</code> the ''*-static'' package.
 
 {{Anchor|HeaderOnlyLibraries}}
+
 === Packaging Header Only Libraries ===
 
 Certain libraries, especially some C++ template libraries, are header only libraries.  Since the code is generated during compile time, they act just like static libraries and need to be treated as such.
