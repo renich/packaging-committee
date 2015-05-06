@@ -38,11 +38,11 @@ if [ ! -e %{_sysconfdir}/foo/foo.conf ]; then
 fi
 </pre>
 
-* Then it must use the value of the Fedora <code>VARIANT</code> to symlink one of the divergent config files (or the default) to the final config file location. It will get this value by importing the contents of /etc/os-release as shell values.
+* Then it must use the value of the Fedora <code>VARIANT_ID</code> to symlink one of the divergent config files (or the default) to the final config file location. It will get this value by importing the contents of /etc/os-release as shell values.  Known values of this field at the time of this writing are "server", "workstation" and "cloud". For more detail, see [http://www.freedesktop.org/software/systemd/man/os-release.html#VARIANT_ID= the os-release(5) man page].
 <pre>
     . /etc/os-release || :
-    case "$VARIANT" in
-        Server)
+    case "$VARIANT_ID" in
+        server)
             ln -sf foo-server.conf %{_sysconfdir}/foo/foo.conf || :
             ;;
         *)
@@ -80,18 +80,18 @@ if [ ! -e %{_sysconfdir}/firewalld/firewalld.conf ]; then
     # Import /etc/os-release to get the variant definition
     . /etc/os-release || :
 
-    case "$VARIANT" in
-        Server)
+    case "$VARIANT_ID" in
+        server)
             ln -sf firewalld-server.conf %{_sysconfdir}/firewalld/firewalld.conf || :
             ln -sf org.fedoraproject.FirewallD1.server.policy %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy || :
             ;;
-        Workstation)
+        workstation)
             ln -sf firewalld-workstation.conf %{_sysconfdir}/firewalld/firewalld.conf || :
             ln -sf org.fedoraproject.FirewallD1.desktop.policy %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy || :
             ;;
         *)
-            ln -sf firewalld-standard.conf %{_sysconfdir}/firewalld/firewalld.conf || :
-            # The standard firewall policy will be the same as Server
+            ln -sf firewalld-default.conf %{_sysconfdir}/firewalld/firewalld.conf || :
+            # The default firewall policy will be the same as Server
             ln -sf org.fedoraproject.FirewallD1.server.policy %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.policy || :
             ;;
         esac
@@ -103,7 +103,7 @@ fi
 ...
 %attr(0750,root,root) %dir %{_sysconfdir}/firewalld
 %ghost %config(noreplace) %{_sysconfdir}/firewalld/firewalld.conf
-%config(noreplace) %{_sysconfdir}/firewalld/firewalld-standard.conf
+%config(noreplace) %{_sysconfdir}/firewalld/firewalld-default.conf
 %config(noreplace) %{_sysconfdir}/firewalld/firewalld-server.conf
 %config(noreplace) %{_sysconfdir}/firewalld/firewalld-workstation.conf
 ...
