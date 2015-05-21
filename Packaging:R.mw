@@ -123,8 +123,8 @@ rm -rf $RPM_BUILD_ROOT
 %dir %{_datadir}/R/library/%{packname}
 %doc %{_datadir}/R/library/%{packname}/doc
 %doc %{_datadir}/R/library/%{packname}/html
-%doc %{_datadir}/R/library/%{packname}/DESCRIPTION
 %doc %{_datadir}/R/library/%{packname}/NEWS
+%{_datadir}/R/library/%{packname}/DESCRIPTION
 %{_datadir}/R/library/%{packname}/INDEX
 %{_datadir}/R/library/%{packname}/NAMESPACE
 %{_datadir}/R/library/%{packname}/Meta
