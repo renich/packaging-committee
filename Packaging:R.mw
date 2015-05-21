@@ -198,8 +198,8 @@ Most (if not all) R addon modules come with a built-in check. This can be trigge
 Note that frequently, R packages have circular dependency loops when running <code>R CMD check</code>. If you hit such a case, you can comment out the check to break the dependency loop, and leave a comment explaining the circular dependency problem.
 
 === Documentation files ===
-The <code>R CMD INSTALL</code> operation will install all of the files, including documentation files. The doc, html, NEWS, and DESCRIPTION files/directories need to be marked as <code>%doc</code>.
-Note that other files, such as INDEX, NAMESPACE, and help/ are not <code>%doc</code>, since proper R functionality depends on their presence. Be careful not to duplicate <code>%doc</code> files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
+The <code>R CMD INSTALL</code> operation will install all of the files, including documentation files. The doc, html and NEWS files/directories need to be marked as <code>%doc</code>.
+Note that other files, such as DESCRIPTION, INDEX, NAMESPACE, and help/ are not <code>%doc</code>, since proper R functionality depends on their presence. Be careful not to duplicate <code>%doc</code> files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
 
 ==== R documentation ====
 R documentation is written in Tex. rpmlint sometimes complains that these Tex files are not utf-8 files, but the encoding is normally specified in the file when needed, so this error is safe to ignore (and you should not try to re-encode the files).
