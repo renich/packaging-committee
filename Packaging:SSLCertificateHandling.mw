@@ -8,7 +8,7 @@ The certificate is signed by a trusted "certificate authority", and contains a p
 
 As well as authentication for servers, certificates are often used to authenticate clients. For example for VPN connections, and also your 'Fedora certificate' used for koji access is an X.509 certificate.
 
-In this draft, we are only concerned with ''your'' certificates, where you have the corresponding private key and they are used to identify yourself.
+In this guideline, we are only concerned with ''your'' certificates, where you have the corresponding private key and they are used to identify yourself.
 
 These certificates are often stored in files, commonly either a PKCS#12 file (e.g. <code>/usr/share/doc/openvpn/sample/sample-keys/client.p12</code>) or a PKCS#7 or PEM file (e.g. <code>~/.fedora.cert</code>).
 
