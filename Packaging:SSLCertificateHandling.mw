@@ -65,7 +65,9 @@ This form is already accepted by some programs such as the OpenConnect VPN clien
 
 == PKCS#11 Providers ==
 
-* Packages providing PKCS#11 modules SHOULD also provide a corresponding module file in the directory specified by  <code>pkg-config p11-kit-1 --variable p11_module_configs</code> ''(currently <code>/usr/share/p11-kit/modules</code>)'' so that the new module is automatically visible in well-behaved applications.
+* Packages providing a PKCS#11 module DSO file SHOULD also provide a corresponding [http://p11-glue.freedesktop.org/doc/p11-kit/pkcs11-conf.html#config-module module configuration file] in the directory specified by <code>pkg-config p11-kit-1 --variable p11_module_configs</code> ''(currently <code>/usr/share/p11-kit/modules</code>)'' so that the new module is automatically visible in well-behaved applications.
+
+ Packages providing PKCS#11 module DSO file SHOULD also provide a corresponding module configuration file
 
 = Rationale =
 
