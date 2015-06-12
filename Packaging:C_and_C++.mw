@@ -1,6 +1,10 @@
-There are two basic categories of C and C++ packages: applications and libraries. The following are general packaging guidelines for C and C++ applications and libraries. Some of these guidelines will also apply to packages that use cpp to process C or C++ headers.
+This page contains best practices for C and C++ applications in Fedora, from development, debugging, and maintenance to packaging.
 
-== BuildRequires for C and C++ applications ==
+== Packaging C and C++ applications ==
+
+There are two basic categories of C and C++ packages: applications and libraries. Some of these guidelines will also apply to packages that use cpp to process C or C++ headers.
+
+=== BuildRequires and Requires ===
 
 If your application is a C or C++ application you must list a `BuildRequires` against `gcc`, `gcc-c++` or `clang`. Those packages will include everything that is required to build a standards conforming C or C++ application.
 
