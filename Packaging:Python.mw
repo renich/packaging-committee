@@ -27,6 +27,9 @@ BuildRequires: python3-devel
 
 A package that has both python2 and python3 files will need to BuildRequire both.
 
+== Provides ==
+Python2 packages need to provide a python2 version of their name.  So, for example, a python package of the "foo" module needs to include <code>Provides: python2-foo</code>.
+
 == Macros ==
 In RHEL 6 and older, python2 packages that install python modules need to define <code>__python2</code>, <code>python2_sitelib</code>, and <code>python2_sitearch</code> macros.  This is not needed in current Fedora or with python3 modules as the macros are defined by <code>rpm</code> and the <code>python3-devel</code> package.  To define those conditionally you can use this:
 
@@ -268,6 +271,7 @@ BuildRequires:  python2-devel
 %if 0%{?with_python3}
 BuildRequires:  python3-devel
 %endif # if with_python3
+Provides:	python2-setuptools
 </pre>
 
 When we build the python3 module in addition to the python2 module we need both <code>python2-devel</code> and <code>python3-devel</code>.
