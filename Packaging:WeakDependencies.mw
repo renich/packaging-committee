@@ -115,10 +115,3 @@ the targeted package.
 
 Note, that EPEL or other third party repositories may have (and are encouraged 
 to have) a different policy.
-
-== Compatibility ==
-
-Weak dependencies are not supported and are completely ignored by yum. Therefore 
-packages must not rely on weak dependencies up to Fedora 22 where yum is still 
-supported. While hints can still be used Requires: must not be replaced by 
-Recommends: until Fedora 23.
