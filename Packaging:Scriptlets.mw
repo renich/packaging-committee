@@ -311,7 +311,7 @@ Use this when a desktop entry has a ''''''MimeType key.
 %postun
 /usr/bin/update-desktop-database &> /dev/null || :
 </pre>
-Note: For FC5+, this scriptlet follows the same convention as mimeinfo files and gtk-icon-cache.  Namely, the spec file should not Require desktop-file-utils for this.  For older releases, one should
+Note: This scriptlet follows the same convention as mimeinfo files and gtk-icon-cache.  Namely, the spec file should not Require desktop-file-utils for this.  For older releases, one should
 <pre>
 Requires(post): desktop-file-utils
 Requires(postun): desktop-file-utils
@@ -319,6 +319,7 @@ Requires(postun): desktop-file-utils
 (See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
 
 {{Anchor|mimeinfo}}
+
 == mimeinfo ==
 
 Use this when a package drops an XML file in %{_datadir}/mime/packages.
