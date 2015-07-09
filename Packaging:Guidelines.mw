@@ -358,7 +358,7 @@ The %clean section is not required for F-13 and above.  Each package for F-12 an
 
 {{Anchor|Requires}}
 
-== Requires ==
+== Package dependencies ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
 
 Build requirements are different. There's no automatic dependency find procedure for them, which means that you must explicitly list stuff that the package requires to build successfully. Typically, some -devel packages are listed there. Refer to the [[#BuildRequires|  BuildRequires section]] .
@@ -393,14 +393,16 @@ $ gtk-config --libs
 
 This means that gtk+-devel should contain
 
-Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}
+<code>Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}</code>
 
-{{Anchor|PreReq}}
+=== Weak dependencies ===
+
+Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Supplements:</code> and <code>Enhances:</code>) can be used to specify relationships between packages which are less strict than mandatory requirements.  Please see [[Packaging:WeakDependencies]] for guidelines on using these tags.
+
 === PreReq ===
 
 Packages should not use the PreReq tag. Once upon a time, in dependency loops PreReq used to "win" over the conventional Requires when RPM determined the installation order in a transaction. This is no longer the case.
 
-{{Anchor|FileDeps}}
 === File Dependencies ===
 
 Rpm gives you the ability to depend on files instead of packages.  Whenever possible you should avoid file dependencies outside of /etc, /bin, /sbin, /usr/bin, or /usr/sbin.  Using file dependencies outside of those directories requires yum (and other depsolvers using the repomd format) to download and parse a large xml file looking for the dependency. Helping the depsolvers avoid this processing by depending on the package instead of the file saves our end users a lot of time. There are times when other technical considerations outweigh these considerations. One specific example is packages installing into %{_libdir}/mozilla/plugins. In this case, mandating a specific browser in your package just to own this directory could drag in a large amount of needless packages. Requiring the directory to resolve the dependency is the better choice.
