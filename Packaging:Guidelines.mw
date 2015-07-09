@@ -144,11 +144,11 @@ If a Fedora package does not successfully compile, build or work on an architect
 
 === Noarch with unported dependencies ===
 
-Sometimes you are working on a noarch package that can only run in locations that a different, arched package builds on.  This is common for packages written in a scripting language which depend on the language's interpreter package, for instance.  If the arched package that your package deps on isn't available on all architectures Fedora (or EPEL) targets you run into a situation where you may need to exclude your package from certain architectures' yum repositories or prevent it from building on certain architectures in the buildsystem.
+Sometimes you are working on a noarch package that can only run in locations that a different, arched package builds on.  This is common for packages written in a scripting language which depend on the language's interpreter package, for instance.  If the arched package that your package deps on isn't available on all architectures Fedora (or EPEL) targets you run into a situation where you may need to exclude your package from certain architectures' package repositories or prevent it from building on certain architectures in the buildsystem.
 
 ==== Requires ====
 
-When your package needs the problematic dependency at runtime but not at build time then you only need to keep it from entering the yum repositories for that architecture.  There is a relatively simple workaround for this:
+When your package needs the problematic dependency at runtime but not at build time then you only need to keep it from entering the package repositories for that architecture.  There is a relatively simple workaround for this:
 
 <pre>
 BuildArch: noarch
