@@ -456,10 +456,11 @@ This would prevent yum-builddep or similar tools that use the SRPM's requirement
 
 Fedora packages which use <code>pkg-config</code> to build against a library (e.g. 'foo') on which they depend, '''SHOULD''' express their build dependency correctly as <code>pkgconfig(foo)</code>. For more information, see [[Packaging:PkgConfigBuildRequires]].
 
-== Conditional dependencies ==
+== Conditional build-time dependencies ==
 If the spec file contains conditional dependencies selected based on presence of optional <code>--with(out) foo</code> arguments to <code>rpmbuild</code>, build the source RPM to be submitted with the default options, ie. so that none of these arguments are present in the <code>rpmbuild</code> command line.  The reason is that those requirements get "serialized" into the resulting source RPM, ie. the conditionals no longer apply.
 
 {{Anchor|summary}}
+
 == Summary and description ==
 The summary should be a short and concise description of the package. The description expands upon this. Do not include installation instructions in the description; it is not a manual. If the package requires some manual configuration or there are other important instructions to the user, refer the user to the documentation in the package. Add a ''README.Fedora'', or similar, if you feel this is necessary. Also, please make sure that there are no lines in the description longer than 80 characters.
 
