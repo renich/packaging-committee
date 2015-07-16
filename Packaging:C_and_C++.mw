@@ -1,4 +1,4 @@
-This page contains best practices for C and C++ applications in Fedora, from development, debugging, and maintenance to packaging.
+This page contains best practices for packages that make use of or depend on C or C++ in Fedora, from development, debugging, and maintenance to packaging.
 
 == Packaging C and C++ applications ==
 
