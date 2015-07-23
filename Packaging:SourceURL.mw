@@ -98,9 +98,9 @@ Once the commit hash and git tag are known, you can define them in your spec fil
 <pre>
 %global commit0 40-CHARACTER-HASH-VALUE
 %global gittag0 GIT-TAG
-%global shortcommit0 %(c=%{commit}; echo ${c:0:7})    [GitHub]
-%global shortcommit0 %(c=%{commit}; echo ${c:0:11})   [Bitbucket]
-%global shortcommit0 %(c=%{commit}; echo ${c:0:7})    [GitLab]
+%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})    [GitHub]
+%global shortcommit0 %(c=%{commit0}; echo ${c:0:11})   [Bitbucket]
+%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})    [GitLab]
 </pre>  
                                                          
 Note that the numeric identifier after commit, gittag and shortcommit matches the associated identifier of the Source: tag.
@@ -172,7 +172,7 @@ If for some reason that isn't feasible, an alternative is to rebuild the tarball
 # tar cvjf %{name}-%{version}.tar.gz %{name}/
 </pre>
 
-Keep in mind that the version specified reflects that of the project and '''NOT''' the submodule.  
+Keep in mind that the version specified reflects that of the project and '''NOT''' the submodule.
 
 == Using %{version} ==
 
