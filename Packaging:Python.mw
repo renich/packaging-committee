@@ -142,6 +142,12 @@ or, if the python code installs directly into %{python3_sitelib}:
 
 {{admon/warning|Including egg info|When you run <code>%{__python2} setup.py install</code> in any current Fedora, distutils generates a <code>.egg-info</code> file with metadata about the python module that is installed.  These files need to be included as well. (See [https://fedoraproject.org/wiki/Packaging:Python#Packaging_eggs_and_setuptools_concerns Packaging eggs and setuptools concerns] )}}
 
+=== Optimization ===
+
+Fedora packages running with python < 3.5 (including any version of python 2) '''must not''' invoke python with the <code>-OO</code> option or set the environment variable <code>PYTHONOPTIMIZE</code> to 2 or greater.  (Using -O or <code>PYTHONOPTIMIZE</code> less than 2 is fine, though unnecesary.)
+ 
+Similarly, any <code>.pyo</code> shipped in a Fedora package for python < 3.5 '''must no''' have been byte compiled using optimization level 2 or higher. 
+
 === Bytecompiling with the correct python version ===
 
 When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python?_sitelib}</code> and <code>%{python?_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.1 runtime needs to be below <code>%{_usr}/lib/python3.1/site-packages</code>
@@ -184,7 +190,6 @@ make install DESTDIR=%{buildroot}
 The <code>%py_byte_compile</code> macro takes two arguments.  The first is the python interpreter to use for byte compiling.  The second is a file or directory to byte compile.  If the second argument is a directory, the macro will recursively byte compile any *.py file in the directory.
 
 {{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python2}</code>}}
-
 
 
 == Common SRPM vs split SRPMs ==
