@@ -1,6 +1,6 @@
 = Python guidelines for Fedora 21, EPEL 6 and EPEL 5 =
 
-Fedora 22 and EPEL7 have full support for python3 and additional macros which make packaging python modules much simpler.  However, Fedora 21 does not yet have these, and EPEL 6 and 5 don't have python3 at all.  Keeping a single spec across all of these versions is significantly more verbose.  This is a copy of the packaging guidelines from before the new macros were added; it may be updated to include additional changes which do not reference the functionality.
+Fedora 22 and EPEL7 have full support for python3 and additional macros which make packaging python modules much simpler.  However, Fedora 21 does not yet have these macros, and EPEL 6 and 5 don't have python3 at all.  Keeping a single spec across all of these versions is significantly more verbose.  This is a copy of the packaging guidelines from before the new macros were added; it may be updated to include additional changes which do not reference the functionality.
 
 == Python Version Support ==
 
