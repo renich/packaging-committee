@@ -463,8 +463,8 @@ For other executables, the general rule is:
 * If only one executable is to be shipped, then it owns its own slot and should use /usr/bin/python3 from Fedora 22 on.
 * If executables are to be shipped for both python 2 and python 3:
 ** Both python 2 and python 3 variants must provide symlinks with a '-X' and '-X.Y' suffix (python runtime major version, or python runtime major.minor version), unless upstream already provides appropriately versioned executables without the dash.
-** The unversioned executable '''must''' be the python 3 version.
-** For example, the python 3 version of "coverage" '''must''' ship executables <code>/usr/bin/coverage</code>, <code>/usr/bin/coverage-2</code> and <code>/usr/bin/coverage-2.7</code>, while the python 3 version '''must''' provide <code>/usr/bin/coverage-3</code> and <code>/usr/bin/coverage-3.4</code> (assuming python3 is Python 3.4).
+** The unversioned executable '''must''' be the python 2 version.
+** For example, the python 2 version of "coverage" '''must''' ship executables <code>/usr/bin/coverage</code>, <code>/usr/bin/coverage-2</code> and <code>/usr/bin/coverage-2.7</code>, while the python 3 version '''must''' provide <code>/usr/bin/coverage-3</code> and <code>/usr/bin/coverage-3.4</code> (assuming python3 is Python 3.4).
 ** For compatibility packages, the Python version is appended *after* the specific package version, for example <code>/usr/bin/coverage-v1.2-3</code> and <code>/usr/bin/coverage-v1.2-3.4</code> for python3-coverage1.2 compat package.
 See [http://lists.fedoraproject.org/pipermail/devel/2010-January/129217.html this thread] and a newer thread [https://lists.fedoraproject.org/pipermail/packaging/2014-December/010360.html] for discussions of this.
 
