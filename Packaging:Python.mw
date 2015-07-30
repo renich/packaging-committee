@@ -56,7 +56,7 @@ In Fedora 22 and newer, as well as RHEL7, the following macros are defined for y
 |-
 |python3_sitearch||/usr/lib64/python3.X/site-packages on x86_64<BR>/usr/lib/python3.X/site-packages on x86||Where python3 extension modules that are compiled C are installed
 |-
-|py_byte_compile|| (script) ||Defined in python3-devel.  See the [https://fedoraproject.org/wiki/User:Tibbs/PythonAppendix#Manual_byte_compilation|byte compiling] section for usage
+|py_byte_compile|| (script) ||Defined in python3-devel.  See the [[Packaging:PythonAppendix#Manual_byte_compilation|byte compiling]] section for usage
 |-
 |python3_version|| 3.X ||Defined in python3-devel.  Useful when running programs with Python version in filename, such as nosetest-%{python3_version}
 |-
@@ -130,7 +130,7 @@ Fedora packages running with python < 3.5 (including any version of python 2) ''
 Similarly, any <code>.pyo</code> shipped in a Fedora package for python < 3.5 '''must not''' have been byte compiled using optimization level 2 or higher.
 
 === Manual byte compilation ===
-For more details on the internals of byte compilation, please see [[User:Tibbs/PythonAppendix|the appendix]].
+For more details on the internals of byte compilation, please see [[Packaging:PythonAppendix#Manual_byte_compilation|the appendix]].
 
 == Common SRPM vs split SRPMs ==
 
@@ -151,7 +151,7 @@ version, which should always be the case in Fedora.)
 There are cases where it is not possible to build in a single directory.  Most
 commonly this happens when the sources are modified during the build process to
 convert them from python2 to python3 using the the >code>2to3</code> tool.  In
-that case, please see [[User:Tibbs/PythonAppendix#Using_separate_build_directories|the appendix]].
+that case, please see [[PackagingPythonAppendix#Using_separate_build_directories|the appendix]].
 
 As you can see in the <code>%install</code> section below, the order in which
 you do the python2 versus python3 install can sometimes matter.  You need to be
