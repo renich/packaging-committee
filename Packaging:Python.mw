@@ -24,7 +24,7 @@ Packages building for python3 will need <code>BuildRequires: python3-devel</code
 Packages building for for both will need build dependencies on both.
 
 == Provides ==
-Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below) but if the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly.
+Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below).  If the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly, though see the </code>%python_provide</code> macro below.
 
 The python3 subpackage '''must''' provide <code>python3-example</code>.  However, as the naming guidelines mandate that the python3 subpackage be named <code>python3-example</code>, this will always happen automatically.
 
@@ -33,6 +33,8 @@ The python3 subpackage '''must''' provide <code>python3-example</code>.  However
 In addition, the subpackage corresponding to the current system runtime '''must''' provide <code>Provides: python-example</code>.  However, the system version of python in Fedora will almost certainly change at some point in the future.
 
 To avoid having to alter every python module package when this change happens, and to allow the same spec to build for releases with different system versions of python, a convenient <code>%python_provide</code> macro is provided.  When provided with the name of the current subpackage, it will evaluate to either the proper <code>Provide:</code> line or nothing at all as appropriate for the version of the system runtime.  Thus if the package follows the suggested subpackage naming scheme as shown in the below example, placing this macro in the definition of each subpackage will guarantee that the necessary <code>Provide:</code> line appears where it should, and does not appear where it shouldn't.
+
+Finally, if the <code>%python_provide</code> is called with <code>python-example</code> (no python major version in the name) then it will evaluate to either <code>Provides: python2-example</code> or <code>Provides: python3-example</code> depending the version of the current system runtime.
 
 == Macros ==
 In Fedora 22 and newer, as well as RHEL7, the following macros are defined for you:
