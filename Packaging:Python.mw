@@ -45,7 +45,7 @@ In Fedora 22 and newer, as well as RHEL7, the following macros are defined for y
 |-
 |__python3||/usr/bin/python3||Python 3 interpreter
 |-
-|python_provide|| (Lua script) ||Evaluates the proper <code>Provides:</code> string for the given package name.  See [[Packaging:Python#Provides|here]] for an example.
+|python_provide|| (Lua script) ||Given a package name, evaluates to either <code>Provides: python-example</code> or nothing at all depending on the version of the system runtime.  See [[Packaging:Python#The_.25python_provide_macro|here]] for an example.
 |-
 |python_sitelib||<code>%{python2_sitelib}</code>||Where pure python modules are installed for the default Python implementation
 |-
