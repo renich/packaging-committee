@@ -147,11 +147,7 @@ Many times when you package a python module you will want to create a module for
 
 The following is a very simple spec file for a module building for both python2
 and python3.  It builds both versions in the same directory; this is possible
-because setuptools uses different build directories for different python
-versions and architectures.  In addition, python3 will include the version of
-the interpreter in the names of generated files, so the build products don't
-conflict.  (Of course this only works if a package builds for a single python2
-version, which should always be the case in Fedora.)
+because the build products for different versions of Python usually do not conflict.
 
 There are cases where it is not possible to build in a single directory.  Most
 commonly this happens when the sources are modified during the build process to
