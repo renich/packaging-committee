@@ -156,7 +156,7 @@ version, which should always be the case in Fedora.)
 There are cases where it is not possible to build in a single directory.  Most
 commonly this happens when the sources are modified during the build process to
 convert them from python2 to python3 using the the >code>2to3</code> tool.  In
-that case, please see [[PackagingPythonAppendix#Using_separate_build_directories|the appendix]].
+that case, please see [[Packaging:PythonAppendix#Using_separate_build_directories|the appendix]].
 
 As you can see in the <code>%install</code> section below, the order in which
 you do the python2 versus python3 install can sometimes matter.  You need to be
