@@ -151,8 +151,4 @@ OCaml scripts do not need to be changed (unless resolving the security issue req
 * https://www.redhat.com/archives/fedora-devel-list/2007-May/msg01280.html - Proposal to include MD5 sums in RPM deps.
 * https://bugzilla.redhat.com/show_bug.cgi?id=433783 - Common rpmlint errors and warnings in OCaml packages.
 
-= Footnotes =
-
-[[FootNote]]
-
 [[Category:Packaging guidelines]]
