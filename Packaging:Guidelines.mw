@@ -225,11 +225,8 @@ System services may need to store run-time variable data somewhere before <code>
 For now, applications can use <code>/run</code> or <code>/var/run</code> almost interchangably. <code>/run</code> <b>MUST</b> be used when the application can be started during boot before <code>/var</code> may be mounted.
 
 === Binaries in /bin and /sbin ===
-{{admon/note||This section is only relevant on versions of Fedora older than 17 and EPEL.}}
-
 Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
 
-{{Anchor|NoFilesOrDirectoriesUnderSrv}}
 === No Files or Directories under /srv, /usr/local, or /home/$USER ===
 
 The [http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM FHS says] :
