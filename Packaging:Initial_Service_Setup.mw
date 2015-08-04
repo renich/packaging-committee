@@ -28,6 +28,59 @@ The sscg (Self-Signed Certificate Generator) tool should be used to generate sel
 
 {{admon/warning|F23+ Only|The sscg tool is currently only available on Fedora 23 and newer.}}
 
+<div class="toccolours mw-collapsible mw-collapsed" style="width:100%">
+Documentation for sscg is not yet available online, but here is its usage output:
+<div class="mw-collapsible-content"><pre>
+usage: sscg [-h] [--debug] [--cert-format {PEM,ASN1}] [--lifetime LIFETIME]
+            [--key-strength {512,1024,2048,4096}]
+            [--hash-alg {md4,md5,ripemd160,sha,sha1,sha224,sha256,sha384,sha512,whirlpool}]
+            --package PACKAGE [--ca-file CA_FILE] --cert-file CERT_FILE
+            --cert-key-file CERT_KEY_FILE [--hostname HOSTNAME]
+            [--subject-alt-names SUBJECT_ALT_NAMES [SUBJECT_ALT_NAMES ...]]
+            [--country COUNTRY] [--state STATE] [--locality LOCALITY]
+            [--organization ORGANIZATION]
+            [--organizational-unit ORGANIZATIONAL_UNIT]
+
+Generate a self-signed service certificate
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --debug               Enable logging of debug messages.
+
+Output:
+  --cert-format {PEM,ASN1}
+                        Certificate file format. Default=PEM
+  --lifetime LIFETIME   Certificate lifetime (days). Default=3650 (10 years)
+  --key-strength {512,1024,2048,4096}
+                        Strength of the certificate private keys in bits.
+                        Default=2048
+  --hash-alg {md4,md5,ripemd160,sha,sha1,sha224,sha256,sha384,sha512,whirlpool}
+                        Hashing algorithm to use for signing. Default=sha256
+  --package PACKAGE     The name of the package needing a certificate
+  --ca-file CA_FILE     Path where the public CA certificate will be stored.
+                        Default: ca.crt in service certificate directory
+  --cert-file CERT_FILE
+                        Path where the public service certificate will be
+                        stored.
+  --cert-key-file CERT_KEY_FILE
+                        Path where the private key of the service certificate
+                        will be stored
+
+Certificate Details:
+  --hostname HOSTNAME   The valid hostname of the certificate. Must be an
+                        FQDN. Default: system hostname
+  --subject-alt-names SUBJECT_ALT_NAMES [SUBJECT_ALT_NAMES ...]
+                        One or more additional valid hostnames for the
+                        certificate
+  --country COUNTRY     Certificate DN: Country (C)
+  --state STATE         Certificate DN: State (ST)
+  --locality LOCALITY   Certificate DN: Locality (L)
+  --organization ORGANIZATION
+                        Certificate DN: Organization (O)
+  --organizational-unit ORGANIZATIONAL_UNIT
+                        Certificate DN: Organizational Unit (OU)
+</pre></div></div>
+
 === More on self-signed certificates ===
 If your service makes use of the SSL/TLS protocol for transport security, your service will require a service certificate. Ideally the administrator deploying a new service should obtain an X.509 certificate from an appropriate Certificate Authority (CA), which should be from a globally operating CA (such as a commercial SSL certificate vendor) if your service will be available on the public Internet, or from a private CA (such as a domain controller CA) if your service will run inside an Intranet.
 
