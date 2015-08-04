@@ -352,9 +352,6 @@ Fedora does not require the presence of the BuildRoot tag in the spec and if one
 
 All current versions of Fedora (and their respective RPM versions) treat the Group tag as optional. Packages may include a Group: field for compatibility with EPEL, but are not required to do so.
 
-
-{{Anchor|Clean}}
-
 == %clean ==
 The %clean section is not required in Fedora.
 
