@@ -47,7 +47,7 @@ installation for reasonable use cases, especially for building virtual machines
 or containers that have a single purpose only and do not require the full 
 feature set of the package. 
 
-{{admon/warning|Not functional on F23 install media|The tools used to compose the install media for Fedora 23 are not aware of weak dependencies.  Make sure that any recommended packages are explicitly listed in the compose configurations.}}
+{{admon/warning|Not functional on F23 install media|The tools used to compose the install media for Fedora 23 are not aware of weak dependencies.  Make sure that any recommended packages are explicitly listed in the compose configurations.  See [https://fedorahosted.org/fesco/ticket/1462 this] FESCo ticket for more information.}}
 
 Typical use cases for weak dependencies are:
 * Documentation
