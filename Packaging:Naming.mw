@@ -104,16 +104,6 @@ Documentation packages (as approved by the Fedora Documentation Project) can be 
 
 {{Anchor|SpecName}}
 
-== Spec file name ==
-The spec file should be named using the %{name}.spec scheme. This is to make it easier for people to find the appropriate spec when they install a src.rpm.
-
-Example:
-<pre>
-If your package is named foo-1.0.0-1.src.rpm, then the spec file should be named foo.spec.
-</pre>
-
-There is normally no need to include the <code>%{version}</code> in the spec file name. If you are packaging multiple versions of a package for simultaneous use, they should already reflect the version in the <code>%{name}.spec</code> scheme (refer to [[#MultiplePackages|  Multiple Packages with the same base name]]  for details).  In normal cases adding the version can cause the spec file's history to be lost when a package's version is upgraded.
-
 == Package Versioning ==
 
 In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  This example shows that the Fedora-14 package will properly upgrade the Fedora-13 package.
