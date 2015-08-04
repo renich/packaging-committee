@@ -28,8 +28,6 @@ installation feature rich. They also allow packages to specify preferences for
 specific providers while maintaining the flexibility of virtual provides, for 
 example, preferring ruby vs jruby or community-mysql vs mariadb.
 
-{{admon|note
-
 == Weak dependencies ==
 
 Weak dependencies are by default treated similarly to regular 
