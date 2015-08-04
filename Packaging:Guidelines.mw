@@ -7,11 +7,7 @@ It is the reviewer's responsibility to point out specific problems with a packag
 Please remember that any package that you submit must also conform to the [[Packaging:ReviewGuidelines|  Review Guidelines]] .
 
 '''Author:''' [[TomCallaway|  Tom 'spot' Callaway]]  (based on many other documents)<BR>
-'''Revision:''' 1.03<BR>
-'''Initial Draft:''' Wednesday Feb 23, 2005<BR>
-'''Last Revised:''' Thursday Apr 12, 2012<BR>
 
-{{Anchor|Naming}}
 == Naming ==
 
 You should go through the [[Packaging:NamingGuidelines]]  to ensure that your package is named appropriately.
@@ -19,8 +15,6 @@ You should go through the [[Packaging:NamingGuidelines]]  to ensure that your pa
 == Version and Release ==
 
 Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging:NamingGuidelines#Package_Versioning]]
-
-{{Anchor|Legal}}
 
 == Legal ==
 
