@@ -356,9 +356,7 @@ All current versions of Fedora (and their respective RPM versions) treat the Gro
 {{Anchor|Clean}}
 
 == %clean ==
-The %clean section is not required for F-13 and above.  Each package for F-12 and below (or EPEL 5) MUST have a %clean section, which contains <code>rm -rf %{buildroot}</code> ([[Packaging:Guidelines#UsingBuildRootOptFlags|or $RPM_BUILD_ROOT]]).<BR>
-
-{{Anchor|Requires}}
+The %clean section is not required in Fedora.
 
 == Package dependencies ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
