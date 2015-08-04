@@ -936,9 +936,7 @@ desktop-file-install                                    \
 desktop-file-validate %{buildroot}/%{_datadir}/applications/foo.desktop
 </pre>
 
-{{admon/warning|--vendor and desktop-file-install| For F19 and onwards, do '''not''' apply a vendor tag to .desktop files (using --vendor).  New packages should not add a vendor tag to any older branches either.  The vendor tag is implemented by adding a vendor prefix to the .desktop filename which breaks some tools.  If an existing package has a vendor tag in previous Fedora releases it must continue to do so but only in those releases. This is mostly for the sake of user menu-editing which bases off of .desktop file/path names and thus break if the filename changes.}}
-
-{{Anchor|macros}}
+Do '''not''' apply a vendor tag to .desktop files (using --vendor).
 
 == AppData files ==
 
