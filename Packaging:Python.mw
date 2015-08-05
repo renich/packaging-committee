@@ -24,7 +24,7 @@ Packages building for python3 will need <code>BuildRequires: python3-devel</code
 Packages building for for both will need build dependencies on both.
 
 == Provides ==
-Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below).  If the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly (but see the </code>%python_provide</code> macro below).
+Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below).  If the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly (but see the <code>%python_provide</code> macro below).
 
 The python3 subpackage '''must''' provide <code>python3-example</code>.  However, as the naming guidelines mandate that the python3 subpackage be named <code>python3-example</code>, this will happen automatically.
 
