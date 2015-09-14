@@ -167,7 +167,7 @@ the version you expect.
 Name:           python-%{srcname}
 Version:        1.2.3
 Release:        1%{?dist}
-Summary:        An example python module
+Summary:        %{sum}
 
 License:        MIT
 URL:            http://pypi.python.org/pypi/%{srcname}
@@ -180,7 +180,7 @@ BuildRequires:  python2-devel python3-devel
 An python module which provides a convenient example.
 
 %package -n python2-%{srcname}
-Summary:        An example python module
+Summary:        %{sum}
 %{?python_provide:%python_provide python2-%{srcname}}
 
 %description -n python2-%{srcname}
@@ -188,7 +188,7 @@ An python module which provides a convenient example.
 
 
 %package -n python3-%{srcname}
-Summary:        An example python module
+Summary:        %{sum}
 %{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname}
@@ -196,7 +196,7 @@ An python module which provides a convenient example.
 
 
 %prep
-%autosetup
+%autosetup -n %{srcname}-%{version}
 
 %build
 %py2_build
