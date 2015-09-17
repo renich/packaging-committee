@@ -26,7 +26,7 @@ A few examples that should '''not''' be considered system-specific configuration
 
 The sscg (Self-Signed Certificate Generator) tool should be used to generate self-signed certificates in a secure manner.
 
-{{admon/warning|F23+ Only|The sscg tool is currently only available on Fedora 23 and newer.}}
+{{admon/warning|F23+ Only|The sscg tool is currently only available on Fedora 22 and newer.}}
 
 <div class="toccolours mw-collapsible mw-collapsed" style="width:100%">
 Documentation for sscg is not yet available online, but here is its usage output:
