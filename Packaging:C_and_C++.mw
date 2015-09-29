@@ -16,4 +16,10 @@ You need not include a <code>BuildRequires</code> or <code>Requires</code> on <c
 
 Please refer to [https://fedoraproject.org/wiki/Packaging:Guidelines#Compiler Packaging:Guidelines Compiler] for the list of supported compilers for C and C++ compilers.
 
+=== Question and Answer ===
+
+Q: Do I need to include a <code>Requires: libgcc</code>
+
+A: No. The core runtimes, particularly <code>glibc</code> will provide you with everything you need to run using a C runtime, and that includes <code>libcc</code>
+
 [[Category:Packaging guidelines]]
