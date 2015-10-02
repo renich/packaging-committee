@@ -18,8 +18,12 @@ Please refer to [https://fedoraproject.org/wiki/Packaging:Guidelines#Compiler Pa
 
 === Question and Answer ===
 
-Q: Do I need to include a <code>Requires: libgcc</code>
+Q: Do I need a <code>Requires: glibc</code> to ensure I have the C runtime installed for my application?
 
-A: No. The core runtimes, particularly <code>glibc</code> will provide you with everything you need to run using a C runtime, and that includes <code>libcc</code>
+A: No. RPM will automatically determine what ELF libraries you need based on the binaries in your package. This is sufficient to cause glibc to be installed.
+
+Q: Do I need to include a <code>Requires: libgcc</code>?
+
+A: If you are using an API from <code>libgcc</code> directly, then yes, you must have a <code>Requires: libgcc</code>. In general though <code>glibc</code> requires <code>libgcc</code>, so it is always installed.
 
 [[Category:Packaging guidelines]]
