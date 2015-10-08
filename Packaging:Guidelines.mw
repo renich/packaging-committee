@@ -1385,18 +1385,6 @@ The "alternatives" tool provides a means for parallel installation of packages w
 
 When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see [[Packaging:EnvironmentModules]].
 
-{{Anchor|Bundling}}
-
-== Bundling of multiple projects ==
-Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
-
-However, when this is unavoidable, packagers must apply for a Bundling Exception with the Fedora Packaging Committee. For more information on Bundling and applying for a Bundling Exception, please read [[Packaging:No_Bundled_Libraries]].
-
-{{Anchor|AvoidFontBundling}}
-=== Avoid bundling of fonts in other packages ===
-Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging:FontsPolicy|1]]), and should never be packaged in a private application directory instead of the system-wide font repositories.
-For more information, see: [[Packaging:FontsPolicy#Package_layout_for_fonts]].
-
 == Patch Guidelines ==
 
 === All patches should have an upstream bug link or comment ===
