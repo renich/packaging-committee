@@ -2,28 +2,29 @@
 
 Message Passing Interface (MPI) is an API for parallelization of programs across multiple nodes and has been around since 1994 [http://en.wikipedia.org/wiki/Message_Passing_Interface]. MPI can also be used for parallelization on SMP machines and is considered very efficient in it too (close to 100% scaling on parallelizable code as compared to ~80% commonly obtained with threads due to unoptimal memory allocation on NUMA machines). Before MPI, about every manufacturer of supercomputers had their own programming language for writing programs; MPI made porting software easy.
 
-There are many MPI implementations available, such as [http://www.lam-mpi.org/ LAM-MPI] (in Fedora, obsoleted by Open MPI), [http://www.open-mpi.org/ Open MPI] (the default MPI compiler in Fedora and the MPI compiler used in RHEL), [http://www.mcs.anl.gov/research/projects/mpi/mpich1/ MPICH] (Not yet in Fedora), [http://www.mcs.anl.gov/research/projects/mpich2/ MPICH2] (in Fedora) and
-[http://mvapich.cse.ohio-state.edu/ MVAPICH1 and MVAPICH2] (are in RHEL but not yet in Fedora).
+There are many MPI implementations available, such as [http://www.open-mpi.org/ Open MPI] (the default MPI compiler in Fedora and the MPI compiler used in RHEL), [http://www.mpich.org/ MPICH] (in Fedora and RHEL) and
+[http://mvapich.cse.ohio-state.edu/ MVAPICH1 and MVAPICH2] (in RHEL but not yet in Fedora).
 
 As some MPI libraries work better on some hardware than others, and some software works best with some MPI library, the selection of the library used must be done in user level, on a session specific basis. Also, people doing high performance computing may want to use more efficient compilers than the default one in Fedora (gcc), so one must be able to have many versions of the MPI compiler each compiled with a different compiler installed at the same time. This must be taken into account when writing spec files.
 
 == Packaging of MPI compilers ==
 
-The MPI compiler RPMs <b>MUST</b> be possible to build with other compilers as well and support simultaneous installation of versions compiled with different compilers (e.g. in addition to a version compiled with <code>{gcc,g++,gfortran}</code> a version compiled with <code>{gcc34,g++34,g77}</code> must be possible to install and use simultaneously as gfortran does not fully support Fortran 77). To do this, the files of MPI compilers <b>MUST</b> be installed in the following directories:
+The files of MPI compilers <b>MUST</b> be installed in the following directories:
 {|
 ! File type !! Placement
 |-
-|Binaries||<code>%{_libdir}/%{name}%{?_cc_name_suffix}/bin</code>
+|Binaries||<code>%{_libdir}/%{name}/bin</code>
 |-
-|Libraries||<code>%{_libdir}/%{name}%{?_cc_name_suffix}/lib</code>
+|Libraries||<code>%{_libdir}/%{name}/lib</code>
 |-
-|[[PackagingDrafts/Fortran|Fortran modules]]||<code>%{_fmoddir}/%{name}%{?_cc_name_suffix}/</code>
+|[[PackagingDrafts/Fortran|Fortran modules]]||<code>%{_fmoddir}/%{name}</code>
 |-
-|Architecture specific [[Packaging/Python|Python modules]]||<code>%{python_sitearch}/%{name}%{?_cc_name_suffix}/</code>
+|Architecture specific [[Packaging/Python|Python modules]]||<code>%{python2_sitearch}/%{name}
+%{python3_sitearch}/%{name}
+</code>
 |-
-|Config files||<code>%{_sysconfdir}/%{name}-%{_arch}%{?_cc_name_suffix}/</code>
+|Config files||<code>%{_sysconfdir}/%{name}-%{_arch}</code>
 |}
-Here <code>%{?_cc_name_suffix}</code> is null when compiled with the normal <code>{gcc,g++,gfortran}</code> combination, but would be e.g. <code>-gcc34</code> for <code>{gcc34,g++34,g77}</code>.
 
 
 
@@ -31,41 +32,19 @@ As include files and manual pages are bound to overlap between different MPI imp
 {|
 !File type !! Placement
 |-
-|Man pages||<code>%{_mandir}/%{name}-%{_arch}%{?_cc_name_suffix}/</code>
+|Man pages||<code>%{_mandir}/%{name}-%{_arch}</code>
 |-
-|Include files||<code>%{_includedir}/%{name}-%{_arch}%{?_cc_name_suffix}/</code>
+|Include files||<code>%{_includedir}/%{name}-%{_arch}</code>
 |}
 
 
-Architecture and compiler (<code>%{?_cc_name_suffix}</code>) independent parts (except headers which go into <code>-devel</code>) <b>MUST</b> be placed in a <code>-common</code> subpackage that is <code>BuildArch: noarch</code> on >= Fedora 11.
-
-
-The MPI compiler's spec file <b>MUST</b> support the use of the following variables to compile with other compilers
-<pre>
-# We only compile with gcc, but other people may want other compilers.
-# Set the compiler here.
-%global opt_cc gcc
-# Optional CFLAGS to use with the specific compiler...gcc doesn't need any,
-# so uncomment and define to use
-#global opt_cflags
-%global opt_cxx g++
-#global opt_cxxflags
-%global opt_f77 gfortran
-#global opt_fflags
-%global opt_fc gfortran
-#global opt_fcflags
-
-# Optional name suffix to use...we leave it off when compiling with gcc, but
-# for other compiled versions to install side by side, it will need a
-# suffix in order to keep the names from conflicting.
-#global cc_name_suffix -gcc
-</pre>
+Architecture independent parts (except headers which go into <code>-devel</code>) <b>MUST</b> be placed in a <code>-common</code> subpackage that is <code>BuildArch: noarch</code>.
 
 The runtime of MPI compilers (mpirun, the libraries, the manuals etc) <b>MUST</b> be packaged into %{name}, and the development headers and libraries into %{name}-devel.
 
 As the compiler is installed outside <code>PATH</code>, one needs to load the relevant variables before being able to use the compiler or run MPI programs. This is done using [[Packaging/EnvironmentModules|environment modules]].
 
-The module file <b>MUST</b> be installed under <code>%{_sysconfdir}/modulefiles/mpi/</code>.  This allows as user with only one mpi implementation installed to load the module with:
+The module file <b>MUST</b> be installed under <code>%{_sysconfdir}/modulefiles/mpi</code>.  This allows as user with only one mpi implementation installed to load the module with:
 
 <pre>
 module load mpi
@@ -80,27 +59,30 @@ conflict mpi
 to prevent concurrent loading of multiple mpi modules.
 
 
-The module file <b>MUST</b> prepend the MPI bindir <code>%{_bindir}/%{name}-%{_arch}%{?_opt_cc_suffix}</code> into the users PATH, set LD_LIBRARY_PATH to <code>%{_libdir}/%{name}%{?_opt_cc_suffix}/</code> and PYTHONPATH to <code>%{python_sitearch}/%{name}%{?_cc_name_suffix}/</code>. The module file <b>MUST</b> also set some helper variables (primarily for use in spec files):
+The module file <b>MUST</b> prepend <code>$MPI_BIN</code> into the user's <code>PATH</code> and prepend <code>$MPI_LIB</code> to <code>LD_LIBRARY_PATH</code>.
+The module file <b>MUST</b> also set some helper variables (primarily for use in spec files):
 {|
 ! Variable !! Value !! Explanation
 |-
-|<code>MPI_BIN</code>||<code>%{_libdir}/%{name}%{?_opt_cc_suffix}/bin</code>||Binaries compiled against the MPI stack
+|<code>MPI_BIN</code>||<code>%{_libdir}/%{name}/bin</code>||Binaries compiled against the MPI stack
 |-
-|<code>MPI_SYSCONFIG</code>||<code>%{_sysconfdir}/%{name}-%{_arch}%{?opt_cc_suffix}/</code>||MPI stack specific configuration files
+|<code>MPI_SYSCONFIG</code>||<code>%{_sysconfdir}/%{name}-%{_arch}</code>||MPI stack specific configuration files
 |-
-|<code>MPI_FORTRAN_MOD_DIR</code>||<code>%{_fmoddir}/%{name}%{?_opt_cc_suffix}/</code>||MPI stack specific Fortran module directory
+|<code>MPI_FORTRAN_MOD_DIR</code>||<code>%{_fmoddir}/%{name}</code>||MPI stack specific Fortran module directory
 |-
-|<code>MPI_INCLUDE</code>||<code>%{_includedir}/%{name}-%{_arch}%{?_opt_cc_suffix}/</code>||MPI stack specific headers
+|<code>MPI_INCLUDE</code>||<code>%{_includedir}/%{name}-%{_arch}</code>||MPI stack specific headers
 |-
-|<code>MPI_LIB</code>||<code>%{_libdir}/%{name}%{?_opt_cc_suffix}/lib</code>||Libraries compiled against the MPI stack
+|<code>MPI_LIB</code>||<code>%{_libdir}/%{name}/lib</code>||Libraries compiled against the MPI stack
 |-
-|<code>MPI_MAN</code>||<code>%{_mandir}/%{name}-%{_arch}%{?_opt_cc_suffix}/</code>||MPI stack specific man pages
+|<code>MPI_MAN</code>||<code>%{_mandir}/%{name}-%{_arch}</code>||MPI stack specific man pages
 |-
-|<code>MPI_PYTHON_SITEARCH</code>||<code>%{python_sitearch}/%{name}%{?_cc_name_suffix}/</code>||MPI stack specific Python modules
+|<code>MPI_PYTHON2_SITEARCH</code>||<code>%{python2_sitearch}/%{name}</code>||MPI stack specific Python 2 modules
 |-
-|<code>MPI_COMPILER</code>||<code>%{name}-%{_arch}%{?_cc_name_suffix}</code>||Name of compiler package, for use in e.g. spec files
+|<code>MPI_PYTHON3_SITEARCH</code>||<code>%{python3_sitearch}/%{name}</code>||MPI stack specific Python 3 modules
 |-
-|<code>MPI_SUFFIX</code>||<code>%{?_cc_name_suffix}_%{name}</code>||The suffix used for programs compiled against the MPI stack
+|<code>MPI_COMPILER</code>||<code>%{name}-%{_arch}</code>||Name of compiler package, for use in e.g. spec files
+|-
+|<code>MPI_SUFFIX</code>||<code>_%{name}</code>||The suffix used for programs compiled against the MPI stack
 |}
 As these directories may be used by software using the MPI stack, the MPI runtime package <b>MUST</b> own all of them.
 
@@ -121,23 +103,25 @@ As these directories may be used by software using the MPI stack, the MPI runtim
 </pre>
 loading and unloading the compiler in spec files is as easy as <code>%{_openmpi_load}</code> and <code>%{_openmpi_unload}</code>.
 
+Automatic setting of the module loading path in python interpreters is done using a <code>.pth</code> file placed in one of the directories normally searched for modules (<code>%{python2_sitearch}</code>, <code>%{python3_sitearch}</code>). Those <code>.pth</code> files should append the directory specified with $MPI_PYTHON2_SITEARCH or $MPI_PYTHON3_SITEARCH environment variable, depending on the interpreter version, to <code>sys.path</code>, and do nothing if those variables are unset. Module files <b>MUST NOT</b> set PYTHONPATH directly, since it cannot be set for both Python versions at the same time.
+
 If the environment module sets compiler flags such as <code>CFLAGS</code> (thus overriding the ones exported in <code>%configure</code>, the RPM macro <b>MUST</b> make them use the Fedora optimization flags <code>%{optflags}</code> once again (as in the example above in which the openmpi-%{_arch} module sets CFLAGS).
 
 == Packaging of MPI software ==
 
 Software that supports MPI <b>MUST</b> be packaged also in serial mode [i.e. no MPI], if it is supported by upstream. (for instance: <code>foo</code>).
 
-If possible, the packager <b>MUST</b> package versions for each MPI compiler in Fedora (e.g. if something can only be built with mpich2 and mvapich2, then lam and openmpi packages do not need to be made).
+If possible, the packager <b>MUST</b> package versions for each MPI compiler in Fedora (e.g. if something can only be built with mpich and mvapich2, then mvapich1 and openmpi packages do not need to be made).
 
 MPI implementation specific files <b>MUST</b> be installed in the directories used by the used MPI compiler (<code>$MPI_BIN</code>, <code>$MPI_LIB</code> and so on). 
 
-The binaries MUST be suffixed with <code>$MPI_SUFFIX</code> (e.g. _openmpi for Open MPI, _mpich2 for MPICH2 and _lam for LAM/MPI). This is for two reasons: the serial version of the program can still be run when an MPI module is loaded and the user is always aware of the version s/he is running. This does not need to hurt the use of shell scripts:
+The binaries MUST be suffixed with <code>$MPI_SUFFIX</code> (e.g. _openmpi for Open MPI, _mpich for MPICH and _mvapich2 for MVAPICH2). This is for two reasons: the serial version of the program can still be run when an MPI module is loaded and the user is always aware of the version s/he is running. This does not need to hurt the use of shell scripts:
 <pre>
 # Which MPI implementation do we use?
 
-#module load mpi/lam-i386
+#module load mpi/mvapich2-i386
 #module load mpi/openmpi-i386
-module load mpi/mpich2-i386
+module load mpi/mpich-i386
 
 # Run preprocessor
 foo -preprocess < foo.in
@@ -149,13 +133,13 @@ mpirun -np 4 bar${MPI_SUFFIX} -process
 bar -collect
 </pre>
 
-The MPI enabled bits <b>MUST</b> be placed in a subpackage with the suffix denoting the MPI compiler used (for instance: <code>foo-openmpi</code> for Open MPI [the traditional MPI compiler in Fedora] or <code>foo-mpich2</code> for MPICH2). For directory ownership and to guarantee the pickup of the correct MPI runtime, the MPI subpackages <b>MUST</b> require the correct MPI compiler's runtime package.
+The MPI enabled bits <b>MUST</b> be placed in a subpackage with the suffix denoting the MPI compiler used (for instance: <code>foo-openmpi</code> for Open MPI [the traditional MPI compiler in Fedora] or <code>foo-mpich</code> for MPICH). For directory ownership and to guarantee the pickup of the correct MPI runtime, the MPI subpackages <b>MUST</b> require the correct MPI compiler's runtime package.
 
-Each MPI build of shared libraries <b>SHOULD</b> have a separate -libs subpackage for the libraries (e.g. foo-mpich2-libs). As in the case of MPI compilers, library configuration (in <code>/etc/ld.so.conf.d</code>) <b>MUST NOT</b> be made.
+Each MPI build of shared libraries <b>SHOULD</b> have a separate -libs subpackage for the libraries (e.g. foo-mpich-libs). As in the case of MPI compilers, library configuration (in <code>/etc/ld.so.conf.d</code>) <b>MUST NOT</b> be made.
 
-In case the headers are the same regardless of the compilation method and architecture (e.g. 32-bit serial, 64-bit Open MPI, MPICH2), they <b>MUST</b> be split into a separate <code>-headers</code> subpackage (e.g. 'foo-headers'). Fortran modules are architecture specific and as such are placed in the (MPI implementation specific) <code>-devel</code> package (foo-devel for the serial version and foo-openmpi-devel for the Open MPI version).
+In case the headers are the same regardless of the compilation method and architecture (e.g. 32-bit serial, 64-bit Open MPI, MPICH), they <b>MUST</b> be split into a separate <code>-headers</code> subpackage (e.g. 'foo-headers'). Fortran modules are architecture specific and as such are placed in the (MPI implementation specific) <code>-devel</code> package (foo-devel for the serial version and foo-openmpi-devel for the Open MPI version).
 
-Each MPI build <b>MUST</b> have a separate -devel subpackage (e.g. foo-mpich2-devel) that includes the development libraries and <code>Requires: %{name}-headers</code> if such a package exists. The goal is to be able to install and develop using e.g. 'foo-mpi-devel' without needing to install e.g. mpich2 and lam or the serial version of the package.
+Each MPI build <b>MUST</b> have a separate -devel subpackage (e.g. foo-mpich-devel) that includes the development libraries and <code>Requires: %{name}-headers</code> if such a package exists. The goal is to be able to install and develop using e.g. 'foo-mpich-devel' without needing to install e.g. openmpi or the serial version of the package.
 
 Files must be shared between packages as much as possible. Compiler independent parts, such as data files in <code>%{_datadir}/%{name}</code> and man files <b>MUST</b> be put into a <code>-common</code> subpackage that is required by all of the binary packages (the serial package and all of the MPI packages).
 
@@ -169,22 +153,16 @@ Requires: %{name}-common = %{version}-%{release}
 
 %package common
 
-%package lam
-BuildRequires: lam-devel
-# Require explicitly for dir ownership and to guarantee the pickup of the right runtime
-Requires: lam
-Requires: %{name}-common = %{version}-%{release}
-
-%package mpi
+%package openmpi
 BuildRequires: openmpi-devel
 # Require explicitly for dir ownership and to guarantee the pickup of the right runtime
 Requires: openmpi
 Requires: %{name}-common = %{version}-%{release}
 
-%package mpich2
-BuildRequires: mpich2-devel
+%package mpich
+BuildRequires: mpich-devel
 # Require explicitly for dir ownership and to guarantee the pickup of the right runtime
-Requires: mpich2
+Requires: mpich
 Requires: %{name}-common = %{version}-%{release}
 
 %build
@@ -207,48 +185,36 @@ export CXX=mpicxx
 export FC=mpif90
 export F77=mpif77
 
-# Build LAM version
-%{_lam_load}
-%dobuild
-%{_lam_unload}
-
 # Build OpenMPI version
 %{_openmpi_load}
 %dobuild
 %{_openmpi_unload}
 
-# Build mpich2 version
-%{_mpich2_load}
+# Build mpich version
+%{_mpich_load}
 %dobuild
-%{_mpich2_unload}
+%{_mpich_unload}
 
 %install
 # Install serial version
 make -C serial install DESTDIR=%{buildroot} INSTALL="install -p" CPPROG="cp -p"
-
-# Install LAM version
-%{_lam_load}
-make -C $MPI_COMPILER install DESTDIR=%{buildroot} INSTALL="install -p" CPPROG="cp -p"
-%{_lam_unload}
 
 # Install OpenMPI version
 %{_openmpi_load}
 make -C $MPI_COMPILER install DESTDIR=%{buildroot} INSTALL="install -p" CPPROG="cp -p"
 %{_openmpi_unload}
 
-# Install MPICH2 version
-%{_mpich2_load}
+# Install MPICH version
+%{_mpich_load}
 make -C $MPI_COMPILER install DESTDIR=%{buildroot} INSTALL="install -p" CPPROG="cp -p"
-%{_mpich2_unload}
+%{_mpich_unload}
 
 
 %files # All the serial (normal) binaries
 
 %files common # All files shared between the serial and different MPI versions
 
-%files lam # All lam linked files
-
 %files openmpi # All openmpi linked files
 
-%files mpich2 # All mpich2 linked files
+%files mpich # All mpich linked files
 </pre>
