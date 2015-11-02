@@ -1,12 +1,10 @@
-This page contains best practices for packages that make use of or depend on C or C++ in Fedora, from package development all the way to package maintenance.
+= Introduction =
 
-= C and C++ =
+The C and C++ languages and runtimes are one of the most common development frameworks for packages in fedora. As such there is a wide variety of quality, style, and convention in all of those packages. The follow document provides best practice for certain aspects of C and C++ packaging.
 
-The C and C++ languages and runtimes are one of the most common development frameworks for packages in fedora. As such there is a wide variety of quality, style, and convention in all of those packages. The follow document provides best practice for certain aspects of C and C++.
+= Packaing =
 
-== Packaing ==
-
-=== BuildRequires and Requires ===
+== BuildRequires and Requires ==
 
 If your application is a C or C++ application you must list a <code>BuildRequires</code> against <code>gcc</code>, <code>gcc-c++</code> or <code>clang</code>. Those packages will include everything that is required to build a standards conforming C or C++ application.
 
@@ -18,7 +16,7 @@ You need not include a <code>BuildRequires</code> or <code>Requires</code> on <c
 
 Please refer to [https://fedoraproject.org/wiki/Packaging:Guidelines#Compiler Packaging:Guidelines Compiler] for the list of supported compilers for C and C++ compilers.
 
-=== Packaging Q&A ===
+== Packaging Q&A ==
 
 Q: Do I need a <code>Requires: glibc</code> to ensure I have the C runtime installed for my application?
 
@@ -28,13 +26,13 @@ Q: Do I need to include a <code>Requires: libgcc</code>?
 
 A: If you are using an API from <code>libgcc</code> directly, then yes, you must have a <code>Requires: libgcc</code>. In general though <code>glibc</code> requires <code>libgcc</code>, so it is always installed.
 
-== Libraries ==
+= Libraries =
 
 Libraries should have unique shared object names (SONAMEs via <code>-Wl,-soname=libfoo.so</code>) that do not conflict with other library SONAMEs used in the distribution. For example there should be only one <code>libfoo.so</code> in the distribution. The exception is when there are multiple implementations of the same library <code>libfoo.so</code> provided by different authors and each conflicts with the other. In this case both <code>libfoo.so</code> must provide exactly the same interface, but with a different implementation. Having two <code>libfoo.so</code> each with a different API is bad practice and makes it harder to package and distribute those packages.
 
 Libraries should versions all of their symbols using a version script. Versioning allows the library to avoid changing the SONAME when the API changes and instead compatibility functions can be written to provide backwards compatibility for older applications.
 
-== Applications ==
+= Applications =
 
 No additional suggestions are provided for applications at this time.
 
