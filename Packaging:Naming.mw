@@ -19,7 +19,7 @@ But do check [[#Separators]] for additional restrictions on using the <code>-._+
 
 === General Naming ===
 
-Package names should be in lower case and uses dashes in preference to 
+Package names should be in lower case and use dashes in preference to 
 underscores.  You can take some cues from the name of the upstream tarball, 
 the project name from which this software came, and the name which has been used for this 
 package by other distributions/packagers in the past.  You can also request 
