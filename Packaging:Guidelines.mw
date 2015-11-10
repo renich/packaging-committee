@@ -1,5 +1,3 @@
-<!-- page was renamed from PackagingGuidelines
--->
 = Packaging Guidelines =
 
 It is the reviewer's responsibility to point out specific problems with a package and a packager's responsibility to deal with those issues. The reviewer and packager work together to determine the severity of the issues (whether they block a package or can be worked on after the package is in the repository.) The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the Fedora Packaging Committee.
@@ -64,7 +62,7 @@ If you are unsure if something is considered approved content, ask on fedora-dev
 
 Some software is not functional or useful without the presence of external code dependencies in the runtime operating system environment. When those external code dependencies are non-free, legally unacceptable, or binary-only (with the exception of permissible firmware), then the dependent software is not acceptable for inclusion in Fedora. If the code dependencies are acceptable for Fedora, then they should be packaged and included in Fedora as a pre-requisite for inclusion of the dependent software. Software which downloads code bundles from the internet in order to be functional or useful is not acceptable for inclusion in Fedora (regardless of whether the downloaded code would be acceptable to be packaged in Fedora as a proper dependency).
 
-This also means that packages which are not functional or useful without code or packages from third-party sources are not acceptable for inclusion in Fedora. 
+This also means that packages which are not functional or useful without code or packages from third-party sources are not acceptable for inclusion in Fedora.
 
 {{Anchor|SourceRequirement}}
 
@@ -101,7 +99,7 @@ When you encounter prebuilt binaries in a package you '''MUST''':
 {{Anchor|Spec Legibility}}
 
 == Spec File Naming ==
-The spec file '''must''' be named <code>%{name}.spec</code>. That is, if your package is named <code>example</code>, the spec file must be named <code>example.spec</code>. 
+The spec file '''must''' be named <code>%{name}.spec</code>. That is, if your package is named <code>example</code>, the spec file must be named <code>example.spec</code>.
 
 == Spec Legibility ==
 All Fedora Package Spec Files must be legible. If the reviewer is unable to read the spec file, it will be impossible to perform a review. Fedora Spec files are not the place for entries into the [http://www.ioccc.org/ Obfuscated Code Contest].
@@ -129,7 +127,7 @@ All Fedora packages must successfully compile and build into binary rpms on at l
 Content, code which does not need to compile or build, and architecture independent code (noarch) are notable exceptions.
 
 === Architecture Build Failures ===
-If a Fedora package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in <code>ExcludeArch</code>. Each architecture listed in <code>ExcludeArch</code> needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding <code>ExcludeArch</code> line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number.  The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues: 
+If a Fedora package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in <code>ExcludeArch</code>. Each architecture listed in <code>ExcludeArch</code> needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding <code>ExcludeArch</code> line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number.  The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues:
 
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-x86 FE-ExcludeArch-x86]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=FE-ExcludeArch-x64 FE-ExcludeArch-x64]
@@ -211,7 +209,7 @@ Fedora's rpm includes a macro for libexecdir, <code>%{_libexecdir}</code>. Packa
 If upstream's build scripts support the use of <code>%{_libexecdir}</code> then that is the most appropriate place to configure it (eg. passing <code>--libexecdir=%{libexecdir}/%{name}</code> to autotools configure).  If upstream's build scripts do not support that, <code>%{_libdir}/%{name}</code> is a valid second choice.  If you have to patch support for using one of these directories in, then you should patch in LIBEXECDIR, preferably configurable at build time (so distributions that do not have <code>/usr/libexec</code> can set LIBEXECDIR to another directory more appropriate for their distro.
 
 === Multilib Exempt Locations ===
-If a package is exempt from multilib, it may use <code>%{_prefix}/lib</code> instead of <code>%{_libdir}</code>. Packages that contain architecture specific files that would ordinarily be installed into <code>%{_libexecdir}</code> are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption. 
+If a package is exempt from multilib, it may use <code>%{_prefix}/lib</code> instead of <code>%{_libdir}</code>. Packages that contain architecture specific files that would ordinarily be installed into <code>%{_libexecdir}</code> are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption.
 
 === /run ===
 System services may need to store run-time variable data somewhere before <code>/var/run</code> is mounted. Currently, many programs are abusing <code>/dev</code> for that purpose. A few distributions have figured out elaborate hacks to use <code>/var/run</code> even before <code>/var</code> itself is mounted to do this. These are seen as less than ideal, however. Several major distributions have committed to support using <code>/run</code> for this purpose instead.
@@ -340,9 +338,9 @@ Second, the Epoch (if used) must be listed when adding a versioned dependency to
 
 rpm --query --qf "%{EPOCH}\n" packagename
 
-Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific. 
+Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific.
 
-A dependency is made arch-specific by appending the macro %{?_isa} to the package name. For example: 
+A dependency is made arch-specific by appending the macro %{?_isa} to the package name. For example:
 <pre>
 Requires: foo
 </pre>
@@ -400,7 +398,7 @@ RPM attempts to auto-generate Requires (and Provides) at build time, but in some
 
 == BuildRequires ==
 
-It is important that your package list all necessary build dependencies using the BuildRequires?: tag. You may assume that enough of an environment exists for RPM to function and execute basic shell scripts, but you should not assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system may change over time. 
+It is important that your package list all necessary build dependencies using the BuildRequires?: tag. You may assume that enough of an environment exists for RPM to function and execute basic shell scripts, but you should not assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system may change over time.
 
 === BuildRequires and %{_isa} ===
 
@@ -441,7 +439,7 @@ Packagers should be careful how they use trademarks in Summary or Description. T
 * Never use "(TM)" or "(R)" (or the unicode equivalents, ™/®). It is incredibly complicated to use these properly, so it is actually safer for us to not use them at all.
 * Use trademarks in a way that is not ambiguous. Avoid phrasing like "similar to" or "like". Some examples:
 
-* '''BAD:''' It is similar to Adobe Photoshop. 
+* '''BAD:''' It is similar to Adobe Photoshop.
 * '''GOOD:''' It supports Adobe Photoshop PSD files, ...
 
 * '''BAD:''' A Linux version of Microsoft Office
@@ -508,7 +506,7 @@ In some situations, it may be useful for packagers to have multiple changelog en
 In this situation, you have added this changelog entry, but have not built the package yet:
 
 <pre>
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
 - Fix spelling errors in package description
 </pre>
 
@@ -516,8 +514,8 @@ The next day, you make additional changes to the spec, and need to add a new cha
 
 <pre>
 * Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description 
-- Add a patch to fix compilation problems on F15 
+- Fix spelling errors in package description
+- Add a patch to fix compilation problems on F15
 </pre>
 
 Please remember that this is only acceptable if 1.0-1 has not yet been built.
@@ -529,7 +527,7 @@ You can do this any number of times, until you actually build 1.0-1 in the build
 In this situation, you have added this changelog entry, but have not built the package yet:
 
 <pre>
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
 - Fix spelling errors in package description
 </pre>
 
@@ -539,7 +537,7 @@ The next day, you make additional changes to the spec, and need to add a new cha
 * Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
 - Add a patch to fix compilation problems on F15
 
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1 
+* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
 - Fix spelling errors in package description
 </pre>
 
@@ -552,8 +550,8 @@ You can do this any number of times, until you actually build 1.0-1 in the build
 As man pages are the traditional method of getting help on a Unix system, packages should contain them for all executables. If some man pages are absent, packagers should work with upstream to add them. It is also occasionally possible to find pages created by other distributions, or to use the output of the help2man program; those are often useful as a starting point.  When installing man pages, note that they should be installed uncompressed as the build system will compress them as needed. The compression method may change, so it is important to reference the pages in the %files section with a pattern that takes this into account:
 
 <pre>
-%files 
-%{_mandir}/man1/foo.1* 
+%files
+%{_mandir}/man1/foo.1*
 </pre>
 
 == Compiler ==
@@ -563,7 +561,7 @@ Fedora uses gcc as the compiler (for all languages that gcc supports). Packages 
 == Compiler flags ==
 Compilers used to build packages must honor the applicable compiler flags set in the system rpm configuration.  Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.
 
-For C, C++, and Fortran code, the [[Packaging:RPMMacros#Build_flags_macros_and_variables| %{optflags} macro]] contains these flags.  
+For C, C++, and Fortran code, the [[Packaging:RPMMacros#Build_flags_macros_and_variables| %{optflags} macro]] contains these flags.
 Overriding these flags for performance optimizations (for instance, -O3 instead of -O2) is generally discouraged.  If you can present benchmarks that show a
 significant speedup for this particular code, this could be revisited on a case-by-case basis.  Adding to and overriding or filtering parts of
 these flags is permitted if there's a good reason to do so; the rationale for doing so must be documented in the specfile.
@@ -574,7 +572,7 @@ There are certain, security related flags that are commonly allowed.  These flag
 
 PIE adds security to executables by composing them entirely of position-independent code. Position-independent code (PIC) is machine instruction code that executes properly regardless of where in memory it resides. PIE allows Exec Shield to use address space layout randomization to prevent attackers from knowing where existing executable code is during a security attack using exploits that rely on knowing the offset of the executable code in the binary, such as return-to-libc attacks.
 
-To use this in your spec, add: 
+To use this in your spec, add:
 
 <pre>
 %global _hardened_build 1
@@ -584,15 +582,15 @@ This adds <code>-fPIC</code> (if <code>-fPIE</code> is not already present) to t
 
 If your package meets any of the following criteria you <b>MUST</b> enable the PIE compiler flags:
 
-* Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle. 
+* Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle.
 
-* Your package has suid binaries, or binaries with capabilities. 
+* Your package has suid binaries, or binaries with capabilities.
 
-* Your package runs as root. 
+* Your package runs as root.
 
 If your package meets the following criteria you <b>should consider</b> enabling the PIE compiler flags:
 
-* Your package accepts/processes untrusted input. 
+* Your package accepts/processes untrusted input.
 
 FESCo maintains a [[Hardened_Packages|list of packages]] that <b>MUST</b> have PIE turned on.  Other packages may enable the flags at the maintainer's discretion.
 
@@ -646,7 +644,7 @@ Subpackages are often extensions for their base package and in that case they sh
 
 If you end up in a situation where the main package depends on the subpackage and the subpackage on the main package you should think carefully about why you don't have everything in the main package.
 
-When a subpackage requires the base package, it must do so using a fully versioned arch-specific (for non-noarch packages) dependency: 
+When a subpackage requires the base package, it must do so using a fully versioned arch-specific (for non-noarch packages) dependency:
 <pre>
 Requires: %{name}%{?_isa} = %{version}-%{release}
 </pre>
@@ -770,11 +768,11 @@ It may be tempting to make the header library package noarch, since the header f
 
 A package should not include or build against a local copy of a library that exists on a system. The package should be patched to use the system libraries. This prevents old bugs and security holes from living on after the core system libraries have been fixed.
 
-In this RPM packaging context, the definition of the term 'library' includes: compiled third party source code resulting in shared or static linkable files, interpreted third party source code such as Python, PHP and others. At this time JavaScript intended to be served to a web browser on another computer is specifically exempted from this but this will likely change in the future. 
+In this RPM packaging context, the definition of the term 'library' includes: compiled third party source code resulting in shared or static linkable files, interpreted third party source code such as Python, PHP and others. At this time JavaScript intended to be served to a web browser on another computer is specifically exempted from this but this will likely change in the future.
 
 Note that for C and C++ there's only one "system" in Fedora but for some other languages we have parallel stacks.  For instance, python, python3, jython, and pypy are all implementations of the python language but they are separate interpreters with slightly different implementations of the language.  Each stack is considered its own "system" and can each contain its own copy of a library.
 
-Some packages may be granted an exception to this. Please see the [[Packaging:No Bundled Libraries|No Bundled Libraries]] page for rationale, the process for being granted an exception, and the requirements if your package is bundling. 
+Some packages may be granted an exception to this. Please see the [[Packaging:No Bundled Libraries|No Bundled Libraries]] page for rationale, the process for being granted an exception, and the requirements if your package is bundling.
 
 For information on how to remove bundled libraries, see: [[Packaging:Treatment_Of_Bundled_Libraries|Treatment Of Bundled Libraries]].
 
@@ -792,7 +790,7 @@ There is a tool called ''check-rpaths'' which is included in the ''rpmdevtools''
 
 When ''check-rpaths'' is run, you might see output like this:
 <pre>
-ERROR   0001: file '/usr/bin/xapian-tcpsrv' contains a standard rpath '/usr/lib64' in [/usr/lib64] 
+ERROR   0001: file '/usr/bin/xapian-tcpsrv' contains a standard rpath '/usr/lib64' in [/usr/lib64]
 </pre>
 
 Any rpath flagged by check-rpaths '''MUST''' be removed.
@@ -860,19 +858,13 @@ Configuration for package managers in Fedora <b>MUST ONLY</b> reference the offi
 
 In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the [[Packaging:Per-Product_Configuration| Per-Product Configuration Guidelines]] for instructions on how to create packages that need to behave differently between Fedora.next Products.
 
-{{Anchor|Init}}
-{{Anchor|Initscripts}}
-
-== Systemd ==
-
-As of Fedora 15, Systemd unit files are supported in Fedora. There are detailed guidelines for Systemd unit files here:
-[[Packaging:Systemd]]
-
 === Initscripts ===
 
-Older versions of Fedora supported SystemV-style initscripts, but they are now considered obsolete for Fedora 15+. There are detailed guidelines for SysV-style initscripts here: [[Packaging:SysVInitScript]] 
+SystemV-style initscripts are forbidden Fedora.  Systemd units must be used instead.
 
-{{Anchor|desktop}}
+== Systemd units==
+
+Detailed guidelines for packaging systemd units and systemd-managed services are [[Packaging:Systemd|here]].
 
 == Desktop files ==
 
@@ -894,7 +886,7 @@ The short name without file extension is preferred, because it allows for icon t
 Additionally, there are scriptlets for packages to use to update the icon cache to ensure that the Desktop files are able to load the included icon files. See [[Packaging:ScriptletSnippets#Icon_Cache]].
 
 === .desktop file creation ===
-If the package doesn't already include and install its own .desktop file, you need to make your own. You can do this by including a .desktop file you create as a Source: (e.g. Source3: %{name}.desktop) or generating it in the spec file. Here are the contents of a sample .desktop file (comical.desktop): 
+If the package doesn't already include and install its own .desktop file, you need to make your own. You can do this by including a .desktop file you create as a Source: (e.g. Source3: %{name}.desktop) or generating it in the spec file. Here are the contents of a sample .desktop file (comical.desktop):
 
 <pre>
 [Desktop Entry]
@@ -937,11 +929,11 @@ Do '''not''' apply a vendor tag to .desktop files (using --vendor).
 Packages containing graphical applications should include AppData files.  See [[Packaging:AppData]] for the relevant guidelines.
 
 == Macros ==
-Packagers are strongly encouraged to use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach: 
-* The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two. 
-* %{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path. 
+Packagers are strongly encouraged to use macros instead of hard-coded directory names (see [[Packaging:RPMMacros]] ). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach:
+* The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two.
+* %{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path.
 
-Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, <code>rm</code> should be used in preference to <code>%{__rm}</code>, but <code>%{__python}</code> is acceptable. 
+Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, <code>rm</code> should be used in preference to <code>%{__rm}</code>, but <code>%{__python}</code> is acceptable.
 
 Having macros in a Source: or Patch: line is a matter of style.  Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used.  In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid.  spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
@@ -952,7 +944,7 @@ rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 
 {{Anchor|%autosetup}}
 === %autosetup ===
-As an alternative to the usual %setup macro, %autosetup exists in current versions of Fedora (RPM 4.11+) and (in addition to the normal %setup tasks) will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, we do not recommend that you specify a VCS with %autosetup. For more details on proper use of %autosetup, see ​http://www.rpm.org/wiki/PackagerDocs/Autosetup. 
+As an alternative to the usual %setup macro, %autosetup exists in current versions of Fedora (RPM 4.11+) and (in addition to the normal %setup tasks) will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, we do not recommend that you specify a VCS with %autosetup. For more details on proper use of %autosetup, see ​http://www.rpm.org/wiki/PackagerDocs/Autosetup.
 
 {{Anchor|UsingBuildRootOptFlags}}
 === Using %{buildroot} and %{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS ===
@@ -1030,14 +1022,14 @@ Sometimes it is necessary to write a short script (perhaps a one-liner) that is 
 
     1. Python
     2. Perl
-    3. Standard programs used in shell programing, for instance gawk or sed 
+    3. Standard programs used in shell programing, for instance gawk or sed
     4. Lua (as supported by the native lua interpreter in rpm)
 
 Additionally, if your package cannot build without a specific scripting language (such as Ruby, or Tcl), and therefore already has a BuildRequires on that language, it may also be called from the spec file.
 
 Note: If you call perl or python in your spec file (and it is not already a BuildRequires for the package), you need to explicitly add a BuildRequires for perl or python.
 
-Rationale: Use of fringe scripting languages, or languages unrelated to the package being built, leads to a more complex dependency graph and causes problems when bootstrapping or rebuilding the OS. Also, limiting the languages used makes working on Fedora spec files more uniform, and easier for more packagers. 
+Rationale: Use of fringe scripting languages, or languages unrelated to the package being built, leads to a more complex dependency graph and causes problems when bootstrapping or rebuilding the OS. Also, limiting the languages used makes working on Fedora spec files more uniform, and easier for more packagers.
 
 == %global preferred over %define ==
 
@@ -1123,7 +1115,7 @@ make DESTDIR=%{buildroot} install
 %files -f %{name}.lang -f bar.lang
 %doc LICENSE README
 %{_bindir}/%{name}
-%{_mandir}/man1/bar.1.gz                                                                                                                                                                                        
+%{_mandir}/man1/bar.1.gz
 
 %changelog
 * Fri Jan 13 2012 Karel Volny <kvolny@redhat.com> 0.1-2
@@ -1257,17 +1249,17 @@ The use of RPM's facility for generating relocatable packages is strongly discou
 {{Anchor|FileAndDirectoryOwnership}}
 == File and Directory Ownership ==
 
-Your package should own all of the files that are installed as part of the %install process.  
+Your package should own all of the files that are installed as part of the %install process.
 
 In most cases, it should not be necessary for multiple packages to contain identical copies of the same file. However, if it is necessary, multiple packages may contain identical copies of the same file, as long as the following requirements are met:
 
-* The packages sharing ownership of the identical files are built from a single SRPM. 
+* The packages sharing ownership of the identical files are built from a single SRPM.
 
 OR
 
-* The packages sharing ownership of the identical files are not in a dependency chain (e.g. if package A requires package B, they should not both contain identical files, either A or B must own the common files, but not both.) 
+* The packages sharing ownership of the identical files are not in a dependency chain (e.g. if package A requires package B, they should not both contain identical files, either A or B must own the common files, but not both.)
 
-In addition, identical files are defined as files which are always identical in content, checksum, permissions, and location on the filesystem in each package. 
+In addition, identical files are defined as files which are always identical in content, checksum, permissions, and location on the filesystem in each package.
 
 Directory ownership is a little more complex than file ownership. Packages must own all directories they put files in, except for:
 * any directories owned by the <code>filesystem</code>, <code>man</code>, or other explicitly created <code>-filesystem</code> packages
@@ -1334,7 +1326,7 @@ Solution: Both the git and bzr packages should own the /etc/bash_completion.d di
 
 An example involving Perl modules:
 
-Assume <code>perl-A-B</code> depends on <code>perl-A</code> and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.  
+Assume <code>perl-A-B</code> depends on <code>perl-A</code> and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.
 The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the <code>perl-A</code> package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A.  So the <code>perl-A-B</code> package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
 
 {{Anchor|DuplicateFiles}}
@@ -1433,7 +1425,7 @@ Normally, patches to a package should be listed in <code>PatchN:</code> tags in 
 
 Applying patches directly from RPM_SOURCE_DIR is not allowed. Please see Packaging:RPM_Source_Dir for the complete rationale.
 
-The maintainer may deviate from these rules when the upstream of the package provides an extremely large patch or a tarball of patches against a base release. In this case the tarball of patches may be listed as a <code>SourceN:</code> line and the patches would be applied by untarring the archive and then applying the distributed patch(es) using the regular /usr/bin/patch command. Additional patches to the package (for instance, generated by the Fedora maintainer to fix bugs) would still be listed in <code>PatchN:</code> lines and be applied by %patch macros after the patches from the tarball were applied. Maintainers and reviewers should be cautious when exercising this exception as shipping an update as a patchset may be a sign that the patchset is not from the actual upstream or that the patches should be reviewed for correctness rather than simply accepted as the upstream code base. 
+The maintainer may deviate from these rules when the upstream of the package provides an extremely large patch or a tarball of patches against a base release. In this case the tarball of patches may be listed as a <code>SourceN:</code> line and the patches would be applied by untarring the archive and then applying the distributed patch(es) using the regular /usr/bin/patch command. Additional patches to the package (for instance, generated by the Fedora maintainer to fix bugs) would still be listed in <code>PatchN:</code> lines and be applied by %patch macros after the patches from the tarball were applied. Maintainers and reviewers should be cautious when exercising this exception as shipping an update as a patchset may be a sign that the patchset is not from the actual upstream or that the patches should be reviewed for correctness rather than simply accepted as the upstream code base.
 
 
 {{Anchor|Epochs}}
@@ -1448,7 +1440,7 @@ Release: 3%{?dist}
 Epoch: 1
 </pre>
 
-A package with those definitions would be considered greater than a package with a higher version or a higher release. Since Epoch is confusing to humans (and can never be removed from a package once used), it should only be used in Fedora '''as a last resort''' to resolve upgrade ordering of a package, and should be avoided wherever possible. 
+A package with those definitions would be considered greater than a package with a higher version or a higher release. Since Epoch is confusing to humans (and can never be removed from a package once used), it should only be used in Fedora '''as a last resort''' to resolve upgrade ordering of a package, and should be avoided wherever possible.
 
 Also, Epoch complicates normal packaging guidelines. If a package uses an Epoch, it must be referred to in any place where <code>%{version}-%{release}</code> is used. For example, if a package being depended upon has an Epoch, this must be listed when adding a versioned dependency:
 
@@ -1547,7 +1539,7 @@ Obsoletes: foo <= 2:1.0-4   # Important: We set the Obsoletes release to 4 to be
 
 Explicit Provides: need to be aware of whether the package is supplying things that can be used in an arch-independent or arch-specific fashion. For packages that are not noarch, Provides: should be made arch-specific by applying the %{?_isa} macro to the end of the text string in Provides (e.g. Provides: foo%{?_isa} = 2:%{version}-%{release}). Packages that explicitly Provide: things that can be used in an arch-independent way—i.e., packages whose dependents don't need to be of the same arch—need not apply this macro. In some cases, a package will supply multiple elements, some of which may be consumed only by dependents of an identical arch and some which may be consumed by dependents of any arch. In such cases, both arch-specific and arch-independent Provides: are warranted.
 
-Examples of packages that should explicitly provide only arch-specific Provides: include native code libraries or plug-ins and their associated -devel packages. Packages that should explicitly provide only arch-independent Provides: include most stand-alone programs (in addition to all noarch packages). Even though these programs may themselves be arch-specific, clients that run them should not care about their arch in most cases. A package that explicitly provides, for example, both a native code library as well as an interpreted language interface to that library should have both arch-specific (for clients of the native code library) and arch-independent (for clients of the interpreted language interface) Provides:. 
+Examples of packages that should explicitly provide only arch-specific Provides: include native code libraries or plug-ins and their associated -devel packages. Packages that should explicitly provide only arch-independent Provides: include most stand-alone programs (in addition to all noarch packages). Even though these programs may themselves be arch-specific, clients that run them should not care about their arch in most cases. A package that explicitly provides, for example, both a native code library as well as an interpreted language interface to that library should have both arch-specific (for clients of the native code library) and arch-independent (for clients of the interpreted language interface) Provides:.
 
 If there is no standard naming for a package or other long term naming compatibility requirements involved with the rename, the Provides should be assumed to be deprecated and short lived and removed in the distro release after the next one (ie. if introduced in FC-X, keep in all subsequent package revisions for distros FC-X and FC-(X+1), drop in FC-(X+2)), and the distro version where it is planned to be dropped documented in a comment in the specfile.  Maintainers of affected packages should be notified and encouraged to switch to use the new name.  Forward compatibility Provides: in older distro branches can be considered in order to make it possible for package maintainers to keep same simple specfiles between branches but still switch to the newer name.
 
@@ -1563,7 +1555,7 @@ For details on how to package cron files, refer to: [[Packaging:CronFiles]]
 If an update to your package resolves a known security concern (at the time of the update) with a Common Vulnerabilities and Exposures (CVE) number assigned to it, you should mention the CVE number in the RPM changelog entry.
 
 == Build time network access ==
-Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (ie, for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository. 
+Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (ie, for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository.
 
 == Bootstrapping ==
 
@@ -1626,15 +1618,15 @@ Guidelines for Drupal7 packages [[Packaging:Drupal7]]
 {{Anchor|EclipseGuidelines}}
 
 === Eclipse ===
-Guidelines for Eclipse plugin packages: [[Packaging:EclipsePlugins]] 
+Guidelines for Eclipse plugin packages: [[Packaging:EclipsePlugins]]
 
 {{Anchor|EmacsGuidelines}}
 === Emacs ===
-Guidelines for Emacs/X-Emacs packages: [[Packaging:Emacs]] 
+Guidelines for Emacs/X-Emacs packages: [[Packaging:Emacs]]
 
 {{Anchor|FontGuidelines}}
 === Fonts ===
-Guidelines for font packages: [[Packaging:FontsPolicy]] 
+Guidelines for font packages: [[Packaging:FontsPolicy]]
 
 {{Anchor|FortranGuidelines}}
 === Fortran ===
@@ -1651,14 +1643,14 @@ Guidelines for Haskell packages: [[Packaging:Haskell]]
 
 {{Anchor|JavaGuidelines}}
 === Java ===
-Guidelines for java packages: [[Packaging:Java]] 
+Guidelines for java packages: [[Packaging:Java]]
 
 === JavaScript ===
-Guidelines for browser javascript packages: [[Packaging:JavaScript]] 
+Guidelines for browser javascript packages: [[Packaging:JavaScript]]
 
 {{Anchor|LibreOfficeGuidelines}}
 === LibreOffice ===
-Guidelines for LibreOffice extension packages: [[Packaging:LibreOfficeExtensions]] 
+Guidelines for LibreOffice extension packages: [[Packaging:LibreOfficeExtensions]]
 
 {{Anchor|LispGuidelines}}
 
@@ -1667,7 +1659,7 @@ Guidelines for lisp packages: [[Packaging:Lisp]]
 
 {{Anchor|MonoGuidelines}}
 === Mono ===
-Guidelines for Mono packages: [[Packaging:Mono]] 
+Guidelines for Mono packages: [[Packaging:Mono]]
 
 {{Anchor|MPIGuidelines}}
 === MPI ===
@@ -1680,7 +1672,7 @@ Guidelines for Node.js packages: [[Packaging:Node.js]]
 {{Anchor|OCamlGuidelines}}
 
 === OCaml ===
-Guidelines for OCaml packages: [[Packaging:OCaml]] 
+Guidelines for OCaml packages: [[Packaging:OCaml]]
 
 {{Anchor|OctaveGuidelines}}
 === Octave ===
@@ -1688,11 +1680,11 @@ Guidelines for Octave packages: [[Packaging:Octave]]
 
 {{Anchor|PerlGuidelines}}
 === Perl ===
-Guidelines for Perl packages: [[Packaging:Perl]] 
+Guidelines for Perl packages: [[Packaging:Perl]]
 
 {{Anchor|PHPGuidelines}}
 === PHP ===
-Guidelines for PHP packages: [[Packaging:PHP]] 
+Guidelines for PHP packages: [[Packaging:PHP]]
 
 === Preupgrade Assistant ===
 Guidelines for Preupgrade Assistant packages: [[Packaging:PreupgradeAssistant]]
@@ -1700,19 +1692,19 @@ Guidelines for Preupgrade Assistant packages: [[Packaging:PreupgradeAssistant]]
 {{Anchor|PythonGuidelines}}
 
 === Python ===
-Guidelines for Python addon modules: [[Packaging:Python]] 
+Guidelines for Python addon modules: [[Packaging:Python]]
 
 {{Anchor|RGuidelines}}
 === R ===
-Guidelines for R module packages: [[Packaging:R]] 
+Guidelines for R module packages: [[Packaging:R]]
 
 {{Anchor|RubyGuidelines}}
 === Ruby ===
-Guidelines for Ruby packages: [[Packaging:Ruby]] 
+Guidelines for Ruby packages: [[Packaging:Ruby]]
 
 {{Anchor|SugarGuidelines}}
 === Sugar ===
-Guidelines for Sugar Activity packages: [[Packaging:SugarActivityGuidelines]] 
+Guidelines for Sugar Activity packages: [[Packaging:SugarActivityGuidelines]]
 
 {{Anchor|TclGuidelines}}
 === Tcl/Tk ===
