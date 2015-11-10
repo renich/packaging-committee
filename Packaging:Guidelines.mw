@@ -366,6 +366,10 @@ This means that gtk+-devel should contain
 
 Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Supplements:</code> and <code>Enhances:</code>) can be used to specify relationships between packages which are less strict than mandatory requirements.  Please see [[Packaging:WeakDependencies]] for guidelines on using these tags.
 
+=== Rich/Boolean dependencies ===
+
+Packages in Fedora must not use the new rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM 1.13.  While RPM itself may support such dependencies, the build system and package manager need to support it as well.
+
 === PreReq ===
 
 Packages should not use the PreReq tag. Once upon a time, in dependency loops PreReq used to "win" over the conventional Requires when RPM determined the installation order in a transaction. This is no longer the case.
