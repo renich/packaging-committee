@@ -861,7 +861,7 @@ Configuration for package managers in Fedora <b>MUST ONLY</b> reference the offi
 
 In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the [[Packaging:Per-Product_Configuration| Per-Product Configuration Guidelines]] for instructions on how to create packages that need to behave differently between Fedora.next Products.
 
-=== Initscripts ===
+== Initscripts ==
 
 SystemV-style initscripts are forbidden Fedora.  Systemd units must be used instead.
 
