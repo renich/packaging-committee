@@ -19,7 +19,7 @@ The files of MPI compilers <b>MUST</b> be installed in the following directories
 |-
 |[[PackagingDrafts/Fortran|Fortran modules]]||<code>%{_fmoddir}/%{name}</code>
 |-
-|Architecture specific [[Packaging/Python|Python modules]]||<code>%{python2_sitearch}/%{name}
+|[[Packaging/Python|Python modules]]||<code>%{python2_sitearch}/%{name}
 %{python3_sitearch}/%{name}
 </code>
 |-
