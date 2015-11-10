@@ -368,7 +368,7 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 
 === Rich/Boolean dependencies ===
 
-Packages in Fedora must not use the new rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM 1.13.  While RPM itself may support such dependencies, the build system and package manager need to support it as well.
+Packages in Fedora must not use the new rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM 4.13.  While RPM itself may support such dependencies, the build system and package manager need to support it as well.
 
 === PreReq ===
 
