@@ -2,7 +2,7 @@
 
 The C and C++ languages and runtimes are one of the most common development frameworks for packages in fedora. As such there is a wide variety of quality, style, and convention in all of those packages. The follow document provides best practice for certain aspects of C and C++ packaging.
 
-= Packaing =
+= Packaging =
 
 == BuildRequires and Requires ==
 
