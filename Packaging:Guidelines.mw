@@ -1604,96 +1604,36 @@ Applications which make use the SSL or TLS cryptographic protocols must follow [
 
 Some applications have specific guidelines written for them, located on their own pages in the Packaging: Namespace.
 
-{|
-! Application/Language !! Guideline Page
-
-|-
-| Ada || [[Packaging:Ada]]
-
-|-
-| D || [[Packaging:D]]
-
-|-
-| DevAssistant/DAP || [[Packaging:DevAssistant]]
-
-|-
-| Drupal 7 || [[Packaging:Drupal7]]
-
-|-
-| Eclipse plugins || [[Packaging:EclipsePlugins]]
-
-|-
-| Emacs/XEmacs || [[Packaging:Emacs]]
-
-|-
-| Fonts || [[Packaging:FontsPolicy]]
-
-|-
-| Fortran || [[Packaging:Fortran]]
-
-|-
-| Globus Toolkit || [[Packaging:Globus]]
-
-|-
-| Haskell || [[Packaging:Haskell]]
-
-|-
-| Java || [[Packaging:Java]]
-
-|-
-| JavaScript || [[Packaging:JavaScript]]
-
-|-
-| LibreOffice extensions || [[Packaging:LibreOfficeExtensions]]
-
-|-
-| Lisp || [[Packaging:Lisp]]
-
-|-
-| Mono || [[Packaging:Mono]]
-
-|-
-| MPI || [[Packaging:MPI]]
-
-|-
-| Node.js || [[Packaging:Node.js]]
-
-|-
-| OCaml || [[Packaging:OCaml]]
-
-|-
-| Octave || [[Packaging:Octave]]
-
-|-
-| Perl || [[Packaging:Perl]]
-
-|-
-| PHP || [[Packaging:PHP]]
-
-|-
-| Preupgrade Assistant || [[Packaging:PreupgradeAssistant]]
-
-|-
-| Python || [[Packaging:Python]]
-
-|-
-| R modules || [[Packaging:R]]
-
-|-
-| Ruby || [[Packaging:Ruby]]
-
-|-
-| Sugar activities || [[Packaging:SugarActivityGuidelines]]
-
-|-
-| Tcl/Tk extensions || [[Packaging:Tcl]]
-
-|-
-| Shared Web Assets || [[Packaging:Web Assets]]
-
-|-
-| Wordpress extensions || [[Packaging:WordPress plugin packaging guidelines]]
-
-|}
+<div style="column-count:4;-moz-column-count:4;-webkit-column-count:4">
+* [[Packaging:Ada|Ada]]
+* [[Packaging:D|D]]
+* [[Packaging:DevAssistant|DevAssistant/DAP]]
+* [[Packaging:Drupal7|Drupal 7]]
+* [[Packaging:EclipsePlugins|Eclipse plugins]]
+* [[Packaging:Emacs|Emacs/XEmacs]]
+* [[Packaging:FontsPolicy|Fonts]]
+* [[Packaging:Fortran|Fortran]]
+* [[Packaging:Globus|Globus Toolkit]]
+* [[Packaging:Haskell|Haskell]]
+* [[Packaging:Java|Java]]
+* [[Packaging:JavaScript|JavaScript]]
+* [[Packaging:LibreOfficeExtensions|LibreOffice Extensions]]
+* [[Packaging:Lisp|Lisp]]
+* [[Packaging:Mono|Mono]]
+* [[Packaging:MPI|MPI]]
+* [[Packaging:Node.js|Node.js]]
+* [[Packaging:OCaml|OCaml]]
+* [[Packaging:Octave|Octave]]
+* [[Packaging:Perl|Perl]]
+* [[Packaging:PHP|PHP]]
+* [[Packaging:PreupgradeAssistant|Preupgrade Assistant]]
+* [[Packaging:Python|Python]]
+* [[Packaging:R|R modules]]
+* [[Packaging:Ruby|Ruby]]
+* [[Packaging:SugarActivityGuidelines|Sugar activities]]
+* [[Packaging:Tcl|Tcl/Tk extensions]]
+* [[Packaging:Web Assets|Shared web assets]]
+* [[Packaging:WordPress plugin packaging guidelines|Wordpress extensions]]
+</div>
 
 [[Category:Packaging guidelines]]
