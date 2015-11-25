@@ -1606,6 +1606,7 @@ Some applications have specific guidelines written for them, located on their ow
 
 <div style="column-count:4;-moz-column-count:4;-webkit-column-count:4">
 * [[Packaging:Ada|Ada]]
+* [[Packaging:C and C++|C and C++]]
 * [[Packaging:D|D]]
 * [[Packaging:DevAssistant|DevAssistant/DAP]]
 * [[Packaging:Drupal7|Drupal 7]]
