@@ -28,7 +28,7 @@ gacutil -i bin/mono-1.0/release/MySql.Data.dll -f -package mysql-connector-net -
 
 %files
 %{_monogacdir}/MySql.Data
-%{_monodir}/mysql-connector-net/MySql.Data.dll
+%{_monodir}/mysql-connector-net/
 </pre>
 
 gacutil format
