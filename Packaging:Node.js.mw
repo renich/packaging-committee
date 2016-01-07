@@ -145,10 +145,6 @@ Node.js and npm require that dependencies explicitly be included or linked into 
 
 {{admon/note|Include even in modules without dependencies|While it isn't strictly necessary in modules that don't have dependencies, include it anyway so you don't have to worry about adding it if the package adds dependencies in the future.}}
 
-=== %check ===
-
-For convienence, %nodejs_symlink_deps also accepts a <code>--check</code> argument, which will make it operate in the current working directory instead of the buildroot.  You can use this in the <code>%check</code> section of RPM spec files to make dependencies available for running tests.  When this argument is used, development dependencies as listed in the "devDependencies" key in ''package.json'' are also linked.
-
 == Removing bundled modules ==
 Some node modules contain copies of other libraries in their source tree.  You must remove these in <code>%prep</code>.  Simply running <code>rm -rf node_modules</code> is sufficient for most modules.
 
@@ -218,6 +214,20 @@ The Fedora version of <code>node-gyp</code> will handle the fact that shared ver
 === Filtering Unwanted Provides ===
 
 RPM automatically adds some unwanted virtual provides to the shared object files included with native modules.  To remove them, add <code>%{?nodejs_default_filter}</code> to the top of the package's spec file.  For more information, see [[Packaging:AutoProvidesAndRequiresFiltering]].
+
+== Build testing in %check ==
+
+All Node.js module spec files must include a <code>%check</code> section that contains (at minimum) the line:
+
+<pre>
+%{__nodejs} -e 'require("./")'
+</pre>
+
+This test ensures that the module is actually loadable, which will help avoid situations where a new upstream release has added a new dependency without the packager noticing.
+
+Any other tests made available by upstream should also be run wherever possible. 
+
+For convienence, %nodejs_symlink_deps also accepts a <code>--check</code> argument, which will make it operate in the current working directory instead of the buildroot.  You can use this in the <code>%check</code> section to make dependencies available for running tests.  When this argument is used, development dependencies as listed in the "devDependencies" key in ''package.json'' are also linked.
 
 == Handling Multiple Version Scenarios ==
 
