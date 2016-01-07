@@ -18,7 +18,7 @@ If the package doesn't already include and install its own <code>.appdata.xml</c
   <project_license>GPL-2.0+ and GFDL-1.3</project_license>
   <name>Comical</name>
   <summary>A Comic Archive Reader</summary>
-  <summary xml:lang="fr">Un Comic Archive Lecteur</fr>
+  <summary xml:lang="fr">Un Comic Archive Lecteur</summary>
   <description>
     <p>
       Comical is an easy to use and cross-platform CBR and CBZ reader which
