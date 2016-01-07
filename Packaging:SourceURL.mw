@@ -164,11 +164,7 @@ If for some reason that isn't feasible, an alternative is to rebuild the tarball
 <pre>
 # The source of this package was pulled from upstreams's vcs.
 # Use the following command to generate the tar ball:
-# git clone http://HOSTING-SERVICE/OWNER/%{name}.git
-# cd %{name}
-# git submodule init
-# git submodule update
-# cd ..
+# git clone --recursive http://HOSTING-SERVICE/OWNER/%{name}.git
 # tar cvjf %{name}-%{version}.tar.gz %{name}/
 </pre>
 
