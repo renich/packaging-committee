@@ -12,7 +12,7 @@ BuildRequires: nodejs-packaging
 Additional BuildRequires are necessary for native modules.  See [[#Building native modules with node-gyp]] for more information.
 
 == Macros ==
-In Fedora 18 and later, as well as EPEL 6, the following macros are defined for you:
+The following macros are defined for you:
 
 {|
 !Macro!!Normal Definition!!Notes
