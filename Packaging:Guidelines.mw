@@ -686,22 +686,19 @@ libfoobar.so.0.n
 </pre>
 The ''n'' should initially be a small integer (for instance, "1").   we use two digits here ("0.n") because the common practice with upstreams is to use only a single digit here.  Using multiple digits helps us avoid potential future conflicts.  Do not forget to add the SONAME field (see below) to the library.
 
-When new versions of the library are released, you should use the
-{{package|abi-compliance-checker}} tool to check for differences in the build shared
-libraries, and if it detects any incompatibilities, bump the ''n'' number by one.
+When new versions of the library are released, you should use an
+[[How_to_check_for_ABI_changes_in_a_package|ABI comparison tool]] to check for ABI differences in the built shared
+libraries.  If it detects any incompatibilities, bump the ''n'' number by one.
 
 ==== SONAME handling ====
 
 When running an executable linked to shared object with SONAME field, the
-dynamic linker check for this field instead of filename to determine which
-object to link with. This allows developers to simply link against the
-unversioned library symlink and the dynamic linker will still links against the
+dynamic linker checks for this field instead of filename to determine the 
+object with which it should link. This allows developers to simply link against the
+unversioned library symlink and the dynamic linker will link against the
 correct object.
 
-Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these.  ldconfig uses the SONAME as the value for a symlink to the actual filename.  Then the dynamic linker uses that symlink to find the library, disregarding the actual filename.  The dynamic linker also
-does only simple equality check on the field and does not check for ABI
-incompatibilities and similar problems. This is the main reason for using the
-{{package|abi-compliance-checker}} tool and the name bumping.
+Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these.  ldconfig uses the SONAME as the value for a symlink to the actual filename.  The dynamic linker then uses that symlink to find the library, disregarding the actual filename.  The dynamic linker merely does a simple equality check on the field and does not check for ABI incompatibilities or similar problems. This is the main reason for using an [[How_to_check_for_ABI_changes_in_a_package|ABI comparison tool]] and incrementing the the SONAME.
 
 The SONAME field is written to the shared object by linker, using (at least in
 case of <code>ld</code>) the <code>-soname SONAME</code> flags. This can be
