@@ -73,15 +73,10 @@ These tarballs store the contents of the module inside a <code>package</code> di
 
 The V8 JavaScript runtime used by Node.js uses a Just-in-Time (JIT) compiler that is specially tuned to individual architectures, and must be manually ported to any new architectures that wish to support it.  Node.js packages must include an ExclusiveArch line that restricts them to only these architectures.
 
-In Fedora 19 and later, the <code>%{nodejs_arches}</code> macro is provided by the <code>redhat-rpm-config</code> package to make this easy, so pure JavaScript modules must use:
+The <code>%{nodejs_arches}</code> macro is provided to make this easy, so pure JavaScript modules must use:
 
 <pre>
 ExclusiveArch: %{nodejs_arches} noarch
-</pre>
-
-In Fedora 18 and EPEL, the architectures must be manually specified, so pure JavaScript modules must use:
-<pre>
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
 </pre>
 
 Native (binary) modules must omit <code>noarch</code> and list only <code>%{nodejs_arches}</code> or the list of architectures as appropriate.
