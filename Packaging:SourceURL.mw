@@ -138,9 +138,9 @@ Source0:  https://gitlab.com/OWNER/%{name}/repository/archive.tar.gz?ref=GIT-TAG
 ...
 
 %prep
-%setup -qn %{name}-%{version}               [GitHub]
-%setup -qn OWNER-%{name}-%{shortcommit0}    [BitBucket]
-%setup -qn %{name}.git                      [GitLab]
+%autosetup -n %{name}-%{version}               [GitHub]
+%autosetup -n OWNER-%{name}-%{shortcommit0}    [BitBucket]
+%autosetup -n %{name}.git                      [GitLab]
 </pre>
 
 === Git Submodules ===
@@ -152,9 +152,9 @@ An example %prep section (assuming the use of Commit Revision) would be:
 
 <pre>
 %prep
-%setup -qn %{name}-%{commit0} -a 1               [GitHub]
-%setup -qn OWNER-%{name}-%{shortcommit0} -a 1    [BitBucket]
-%setup -qn %{name}.git -a 1                      [GitLab]
+%autosetup -n %{name}-%{commit0} -a 1               [GitHub]
+%autosetup -n OWNER-%{name}-%{shortcommit0} -a 1    [BitBucket]
+%autosetup -n %{name}.git -a 1                      [GitLab]
 rmdir SUBMODULE                                  [Remove SUBMODULE]
 mv -f %{name}-%{commit1} SUBMODULE               [Move SUBMODULE TO %{name}]
 </pre>  
