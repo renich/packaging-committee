@@ -309,26 +309,17 @@ So you'd want to use <code>Requires: /sbin/ifconfig</code> in your spec file.
 == Use rpmlint ==
 Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the <code>-i</code> switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, <code>dnf install foo-1.0-1.f20.x86_64.rpm; rpmlint foo</code> will perform a set of tests on the foo package that <code>rpmlint foo-1.0-1.f20.x86_64.rpm</code> cannot.  A community-maintained page on rpmlint issues can be found [[Common_Rpmlint_issues|here]].
 
-== Tags ==
-*The ''Packager'' tag should not be used in spec files. The identities of the packagers are evident from the changelog entries. By not using the ''Packager'' tag, you also avoid seeing bad binaries rebuilt by someone else with your name in the header.  See also the '''Maximum RPM definition of the Packager tag''' at [http://www.rpm.org/max-rpm/s1-rpm-inside-tags.html#S3-RPM-INSIDE-PACKAGER-TAG www.rpm.org] .  If you need to include information about the packager in the rpms ''you'' built, use <code>%packager</code> in your <code>~/.rpmmacros</code> instead.
-*The ''Vendor'' tag should not be used. It is set automatically by the build system.
-*The ''Copyright'' tag is deprecated. Use the ''License'' tag instead, as detailed in [[Packaging:LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
-*The ''Summary'' tag value should not end in a period. If this bothers you from a grammatical point of view, sit down, take a deep breath, and get over it.
-*Usually, the ''Pre<code></code>Req'' tag should be replaced by plain ''Requires''.   For more info, see Maximum RPM snapshot's  [http://www.rpm.org/max-rpm-snapshot/s1-rpm-depend-manual-dependencies.html#S3-RPM-DEPEND-FINE-GRAINED fine grained dependencies chapter] .
-* The ''Source'' tag documents where to find the upstream sources for the rpm.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL]]  Guidelines
-
-{{Anchor|BuildRoot}}
-
-== BuildRoot tag ==
-
-Fedora does not require the presence of the BuildRoot tag in the spec and if one is defined it will be ignored.  The buildroot will automatically be cleaned before commands in %install are called so there is no need to clean it manually.
-
-== Group tag ==
-
-All current versions of Fedora (and their respective RPM versions) treat the Group tag as optional. Packages may include a Group: field for compatibility with EPEL, but are not required to do so.
-
-== %clean ==
-The %clean section is not required in Fedora.
+== Tags and Sections ==
+* The <code>BuildRoot:</code> tag is unnecessary.
+* The <code>Group:</code> tag is unnecessary.
+* The <code>%clean</code> section is unnecessary.
+* It is not necessary to remove the contents of the buildroot as the first line of <code>%install</code>.
+* The <code>Packager:</code> tag should not be used.  If you need to include information about the packager in the rpms ''you'' built, define the <code>%packager</code> macro in your <code>~/.rpmmacros</code> file instead.
+* The <code>Vendor:</code> tag should not be used.
+* The <code>Copyright:</code> tag should not be used.  Use the <code>License</code> tag instead, as detailed in [[Packaging:LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
+* The <code>Summary:</code> tag value should not end in a period.
+* The <code>PreReq:</code> tag should not be used.
+* The </code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
 
 == Package dependencies ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
@@ -341,7 +332,7 @@ First, if the lowest possible requirement is so old that nobody has a version ol
 
 Second, the Epoch (if used) must be listed when adding a versioned dependency to achieve robust epoch-version-release comparison. See [[#Use_of_Epochs]] for details. A quick way to check the Epoch of package foo is to run:
 
-rpm --query --qf "%{EPOCH}\n" packagename
+</code>rpm --query --qf "%{EPOCH}\n" packagename</code>
 
 Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific.
 
@@ -374,10 +365,6 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 === Rich/Boolean dependencies ===
 
 Packages in Fedora must not use the new rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM 4.13.  While RPM itself may support such dependencies, the build system and package manager need to support it as well.
-
-=== PreReq ===
-
-Packages should not use the PreReq tag. Once upon a time, in dependency loops PreReq used to "win" over the conventional Requires when RPM determined the installation order in a transaction. This is no longer the case.
 
 === File Dependencies ===
 
