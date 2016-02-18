@@ -388,7 +388,7 @@ BuildRequires: systemd
 %systemd_postun_with_restart apache-httpd.service
 </pre>
 
-Some services do not support being restarted (e.g. D-Bus and various storage daemons). If your service should not be restarted upon upgrade, then use the following <code>%post</code> scriptlet instead of the one shown above:
+Some services do not support being restarted (e.g. D-Bus and various storage daemons). If your service should not be restarted upon upgrade, then use the following <code>%postun</code> scriptlet instead of the one shown above:
 <pre>
 %postun
 %systemd_postun apache-httpd.service
