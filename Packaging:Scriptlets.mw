@@ -368,7 +368,7 @@ Packages containing systemd unit files need to use scriptlets to ensure proper h
 {{admon/note|What is a new package?|In this context, a new package is a package which has never included a SysV initscript.}}
 
 ==== Scriptlets ====
-The systemd package in Fedora 18+ provides a set of helper macros to handle systemd scriptlet operations. These macros are functionally equivalent to the manual scriptlets used in older versions of Fedora, but they also add support for systemd "presets", as documented here: https://fedoraproject.org/wiki/Features/PackagePresets
+The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in [[Features/PackagePresets]].
 Note that the %systemd_requires macro must not be used.
 
 <pre>
@@ -385,20 +385,21 @@ BuildRequires: systemd
 %systemd_preun apache-httpd.service
 
 %postun
-%systemd_postun_with_restart apache-httpd.service 
+%systemd_postun_with_restart apache-httpd.service
 </pre>
 
 Some services do not support being restarted (e.g. D-Bus and various storage daemons). If your service should not be restarted upon upgrade, then use the following <code>%post</code> scriptlet instead of the one shown above:
 <pre>
 %postun
-%systemd_postun
+%systemd_postun apache-httpd.service
 </pre>
 
-If your package includes one or more systemd units that need to be enabled by default on package installation, they '''must''' be covered by the [[Starting_services_by_default | Fedora preset policy]].
+If your package includes one or more systemd units that need to be enabled by default on package installation, they '''must''' be covered by the [[Packaging:DefaultServices | Fedora preset policy]].
 
-For details on what these macros evaluate to, refer to the following sources:<BR>
-http://cgit.freedesktop.org/systemd/systemd/tree/src/core/macros.systemd.in<BR>
-http://www.freedesktop.org/software/systemd/man/daemon.html
+For details on what these macros evaluate to, refer to the following sources:<br>
+https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in,<br>
+https://github.com/systemd/systemd/blob/master/src/core/triggers.systemd.in and<br>
+http://www.freedesktop.org/software/systemd/man/daemon.html.
 
 === Packages migrating to a systemd unit file from a SysV initscript ===
 
