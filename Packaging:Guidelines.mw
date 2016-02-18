@@ -21,10 +21,8 @@ There are various legal concerns to consider when packaging for Fedora.
 {{Anchor|LegalLicensing}}
 === Licensing ===
 
-You should review [[Licensing:Main]]  and the [[Packaging:LicensingGuidelines]]  to ensure that your package is licensed appropriately.
+You should review [[Licensing:Main]] and the [[Packaging:LicensingGuidelines]] to ensure that your package is licensed appropriately.
 
-
-{{Anchor|CodeVsContent}}
 === Code Vs Content ===
 It is important to make distinction between computer executable code and content.
 While code is permitted (assuming, of course, that it has an open source compatible license, is not legally questionable, etc.), only some kinds of content are permissable.
