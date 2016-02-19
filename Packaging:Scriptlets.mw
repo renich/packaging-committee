@@ -1,14 +1,12 @@
-<!-- page was renamed from PackagingDrafts/ScriptletSnippets
--->
-= RPM scriptlet recipes =
+== RPM scriptlet recipes ==
 Rpm spec files have several sections which allow packages to run code on installation and removal.  These scriptlets are mostly used to update the running system with information from the package.  This page offers a quick overview of the RPM scriptlets and a number of common recipes for scriptlets in packages.  For a more complete treatment of scriptlets, please see the [http://www.rpm.org/max-rpm-snapshot/ Maximum RPM book] .
 
 '''Contents:'''
 
-= Default Shell =
+== Default Shell ==
 In Fedora, you can assume that the default shell (/bin/sh) is bash. Thus, all scriptlets can safely assume that if they are running in shell code, they are running within bash.
 
-= Syntax =
+== Syntax ==
 The basic syntax is similar to the %build, %install, and other sections of the rpm spec file.  The scripts support a special flag, -p which allows the scriptlet to invoke a single program directly rather than having to spawn a shell to invoke the programs.  (ie: %post -p /sbin/ldconfig)
 
 The scriptlets also take an argument, passed into them by the controlling rpmbuild process.  This argument, accessed via $1 is the number of packages of this name which will be left on the system when the action completes, except for %pretrans and %posttrans which are always run with $1 as 0 (%pretrans and %posttrans are available in rpm 4.4 and later).  So for the common case of install, upgrade, and uninstall we have:
@@ -42,9 +40,7 @@ Except in some really exceptional cases (if any), we want all scriptlets to exit
 
 Non-zero exit codes from scriptlets break installs/upgrades/erases so that no further actions will be taken for that package in a transaction (see scriptlet ordering below), which may for example prevent an old version of a package from being erased on upgrades, leaving behind duplicate rpmdb entries and possibly stale, unowned files on the filesystem. There are some cases where letting the transaction to proceed when some things in scriptlets failed may result in partially broken setup. It is however often limited to that package only whereas letting a transaction to proceed with some packages dropped out on the fly is more likely to result in broader system wide problems.
 
-{{Anchor|order}}
-
-= Scriptlet Ordering =
+== Scriptlet Ordering ==
 The scriptlets in %pre and %post are respectively run before and after a package is installed.  The scriptlets %preun and %postun are run before and after a package is uninstalled.  The scriptlets %pretrans and %posttrans are run at start and end of a transaction.  On upgrade, the scripts are run in the following order:
 
 # %pretrans of new package
@@ -62,11 +58,11 @@ The scriptlets in %pre and %post are respectively run before and after a package
 # %triggerpostun of other packages (if they're setu off by uninstalling the old package)
 # %posttrans of new package
 
-= Writing scriptlets =
+== Writing scriptlets ==
 
 Some tips for writing good scriptlets
 
-== Saving state between scriptlets ==
+=== Saving state between scriptlets ===
 
 Sometimes a scriptlet needs to save some state from an earlier running scriptlet in order to use it at a later running scriptlet.  This is especially common when trying to optimize the scriptlets.  Examples:
 
@@ -77,7 +73,7 @@ To address these issues scriptlets that run earlier need to write out informatio
 
 {{admon/note||We're asking that the <code>%{_localstatedir}/lib/rpm-state/</code> directory be owned by either the rpm or filesystem packages in Fedora.  Until that happens, a package that is providing this functionality needs to own <code>%{_localstatedir}/lib/rpm-state/</code> as well as their subdirectory of it.}}
 
-== Macros ==
+=== Macros ===
 Complex scriptlets may be placed in rpm macros.  This has two benefits:
 
 # The standard package authors only have to remember the macros, not the complex stuff that it does
@@ -87,10 +83,9 @@ When writing the macros, the FPC will still want to review the macros (and perha
 
 One principle that the FPC follows is that macros must not contain the start of scriptlet tags (for instance, <code>%pre</code>).  This also means that a single macro must not be defined to do things in both <code>%pre</code> and <code>%post</code>.  Instead, write one macro that performs the actions in <code>%pre</code> and a separate macro that performs the actions in <code>%post</code>.  This principle makes it so that all spec files can use your macros in the same manner even if they already have a <code>%pre</code> or <code>%post</code> defined.
 
-= Snippets =
+== Snippets ==
 
-{{Anchor|shlibs}}
-== Shared libraries ==
+=== Shared libraries ===
 Installing shared libraries requires running /sbin/ldconfig to update the dynamic linker's cache files.  These can be invoked like:
 <pre>
 %post
@@ -105,20 +100,16 @@ It is also common to invoke these with the '-p' option as they are often the onl
 </pre>
 If applicable, the latter way is recommended because doing so will automatically add appropriate dependencies on /sbin/ldconfig to the package (and FWIW, will prevent unnecessarily launching a shell process in the scriptlets).
 
-{{Anchor|users}}
-== Users and groups ==
+=== Users and groups ===
 These are discussed on a [[Packaging/UsersAndGroups|  separate page]] 
 
-{{Anchor|services}}
-== Services ==
-=== Initscripts Conventions ===
+=== Services ===
+==== Initscripts Conventions ====
 
 Full guidelines for SysV-style initscripts can be found here: [[Packaging/SysVInitScript]]  <BR>
 Scriptlet specifics can be found here: [[Packaging/SysVInitScript#InitscriptScriptlets]] 
 
-{{Anchor|gconf}}
-
-== GConf ==
+=== GConf ===
 GConf is a configuration scheme currently used by the GNOME desktop.  Programs which use it setup default values in a [NAME] .schemas file which is installed under %{_sysconfdir}/gconf/schemas/[NAME] .schemas.  These defaults are then registered with the gconf daemon which monitors the configuration values and alerts applications when values the applications are interested in change.  The schema files also provide documentation about what each value in the configuration system means (which gets displayed when you browse the database in the gconf-editor program).
 
 For packaging purposes, we have to disable schema installation during build, and also register the values in the [NAME] .schemas file with the gconf daemon on installation and unregister them on removal.  Due to the ordering of the scriptlets, this is a four step process.
@@ -192,7 +183,7 @@ and deregister the schemas.  When a package is uninstalled, the
 <code>%preun</code> scriptlet is used.  <code>%gconf_schema_remove</code> takes
 the list of schemas that this package currently provides and removes them for us.
 
-=== Rebuilds for changes to macros ===
+==== Rebuilds for changes to macros ====
 When macros change, packages that make use of them have to be rebuilt to
 pick up the changes.  This repoquery command can be used to find the schema
 including packages to rebuild:
@@ -200,10 +191,10 @@ including packages to rebuild:
 repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 </pre>
 
-=== EPEL Notes ===
+==== EPEL Notes ====
 EPEL does not have macros.gconf2, so please follow the instructions found here: [[Packaging:EPEL#GConf]]
 
-== GSettings Schema ==
+=== GSettings Schema ===
 
 GSettings is the configuration system used by the GNOME 3 desktop. It replaces the older GConf
 system, which was used in GNOME 2. GSettings has pluggable backends, the 'native' one for GNOME is using DConf to store settings. The GSettings API and utilities are part of the glib2 package.
@@ -220,7 +211,7 @@ fi
     /usr/bin/glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 </pre>
 
-== gdk-pixbuf loaders ==
+=== gdk-pixbuf loaders ===
 
 gdk-pixbuf is a library that is part of the gdk-pixbuf2 package. It is for loading images in various formats in GNOME. gdk-pixbuf can be extended by implementing loaders for image formats in loadable modules. These loadable modules have to be installed in %{_libdir}/gdk-pixbuf-2.0/2.10.0/loaders. To avoid opening all modules in that directory unnecessarily, gdk-pixbuf maintains a cache with information about the available modules in the text file %{_libdir}/gdk-pixbuf-2.0/2.10.0/loaders.cache. This cache file needs to be updated when the set of installed modules changes, by calling the /usr/bin/gdk-pixbuf-query-loaders binary. Multilib considerations force us to install the binary in -32 and -64 variants.
 
@@ -239,7 +230,7 @@ fi
 Note the use of %{__isa_bits}, which is an rpm macro that expands to either 32 or 64,
 depending on the architecture of the package.
 
-== GTK+ modules ==
+=== GTK+ modules ===
 
 The GTK+ toolkit (in the gtk3 package) can be extended by loadable modules which can provide theme engines, input methods, print backends or other functionality. These modules have to be installed in subdirectories of %{_libdir}/gtk-3.0 or %{_libdir}/gtk-3.0/3.0.0. For the input methods, GTK+ maintains a cache in the text file %{_libdir}/gtk-3.0/3.0.0/immodules.cache. This cache file needs to be updated when the set of installed input methods changes, by calling the gtk-query-immodules-3.0 binary. Multilib considerations force us to install the binary in -32 and -64 variants.
 
@@ -257,7 +248,7 @@ fi
 
 The 3.0 in the binary name is there because gtk2 has its own utility for the same purpose, called gtk-query-immodules-2.0. Note the use of %{__isa_bits}, which is an rpm macro that expands to either 32 or 64, depending on the architecture of the package.
 
-== GIO modules ==
+=== GIO modules ===
 GIO is a library that is part of the glib2 package. It is a low-level part of the GNOME stack.  GIO can be extended by implementing [http://library.gnome.org/devel/gio/2.26/extending-gio.html extension points] in loadable modules. These loadable modules have to be installed in %{_libdir}/gio/modules. To avoid opening all modules in that directory
 unnecessarily, GIO maintains a cache with information about the available modules in the
 text file giomodule.cache in the same directory. This cache file needs to be updated when the set of installed modules changes, by calling the gio-querymodules binary. Multilib considerations force us to install the binary in -32 and -64 variants.
@@ -278,7 +269,7 @@ depending on the architecture of the package.
 
 {{Anchor|info}}
 
-== Texinfo ==
+=== Texinfo ===
 The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
 When installing or removing a package, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation.
 
@@ -297,12 +288,10 @@ fi
 
 These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time.  The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
 
-{{Anchor|scrollkeeper}}
-== Scrollkeeper ==
+=== Scrollkeeper ===
 In all current Fedora, rarian has replaced scrollkeeper.  There is no scriptlet needed for rarian.  For instructions on what to do in EPEL releases, see [[Packaging:EPEL#Scrollkeeper]]
 
-{{Anchor|desktopdb}}
-== desktop-database ==
+=== desktop-database ===
 Use this when a desktop entry has a ''''''MimeType key.
 <pre>
 %post
@@ -318,9 +307,7 @@ Requires(postun): desktop-file-utils
 </pre>
 (See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
 
-{{Anchor|mimeinfo}}
-
-== mimeinfo ==
+=== mimeinfo ===
 
 Use this when a package drops an XML file in %{_datadir}/mime/packages.
 <pre>
@@ -338,10 +325,7 @@ fi
 
 Note that similarly to the gtk-update-icon-cache code, these scriptlets should be run only if the user has update-mime-info installed and without a specific Requires: shared-mime-info.  If shared-mime-info is not installed, update-mime-database won't be run when this package is installed.  This does not matter because it will be run when the shared-mime-info package is installed.
 
-{{Anchor|iconcache}}
-
-== Icon Cache ==
-
+=== Icon Cache ===
 If an application installs icons into one of the subdirectories in <code>%{_datadir}/icons/</code> (such as <code>hicolor</code> in the following examples), icon caches must be updated so that the installed icons show up in menus right after package installation.  This consists of updating the timestamp of the top-level icon directory where the icons were installed, and running <code>gtk-update-icon-cache</code>.  'touch'ing the top-level dir is done so that environments compatible with the [http://standards.freedesktop.org/icon-theme-spec/latest/ar01s08.html Icon theme specification] can refresh their caches, and <code>gtk-update-icon-cache</code> which is additionally required for GNOME also does its work based on the dir timestamp.
 
 Note that no dependencies should be added for this. If gtk-update-icon-cache is not available, there's nothing that would be needing the cache update, ditto if "touch" is not available, there's nothing that would benefit from icon cache updates installed yet either. Not adding the dependency on gtk-update-icon-cache (ie. gtk2 >= 2.6.0) or "touch" makes it easier to use the package (or the same specfile) on systems where it's not available nor needed, such as older distro versions or (very) trimmed down installations, and generally results in less entries in specfiles, rpmdb, and repo metadatas.
@@ -360,11 +344,11 @@ fi
 /usr/bin/gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 </pre>
 
-== Systemd ==
+=== Systemd ===
 
 Packages containing systemd unit files need to use scriptlets to ensure proper handling of those services. Services can either be enabled or disabled by default. To determine which case your specific service falls into, please refer to FESCo's policy here: [[Starting_services_by_default]]. On upgrade, a package may only restart a service if it is running; it may not start it if it is off.  Also, the service may not enable itself if it is currently disabled.
 
-=== New Packages ===
+==== New Packages ====
 {{admon/note|What is a new package?|In this context, a new package is a package which has never included a SysV initscript.}}
 
 ==== Scriptlets ====
@@ -401,7 +385,7 @@ https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in,<br>
 https://github.com/systemd/systemd/blob/master/src/core/triggers.systemd.in and<br>
 http://www.freedesktop.org/software/systemd/man/daemon.html.
 
-=== Packages migrating to a systemd unit file from a SysV initscript ===
+==== Packages migrating to a systemd unit file from a SysV initscript ====
 
 When updating from a package containing a SysV initscript to a package containing a systemd unit file, we "start-over fresh" with default start and stop policy from the new package and do not migrate what the user had previously configured.  For this reason, you can simply use the above scriptlets and not worry about converting the sysv information to something relevant to systemd.
 
@@ -409,7 +393,7 @@ When updating from a package containing a SysV initscript to a package containin
 
 [[Category:Packaging guidelines]]
 
-== Shells ==
+=== Shells ===
 
 <code>/etc/shells</code> is a text file which controls whether an application can be used as a system login shell of users. It contains the set of valid shells which can be used in the system.  If you are packaging a new shell, you need to add entries to this file that reference the added shells.  See: <code>man 5 SHELLS</code> for more information.
 
