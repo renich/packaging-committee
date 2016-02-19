@@ -1,7 +1,6 @@
-= Guidelines for packaging PHP addon modules =
-
-
-== Different kinds of packages ==
+<div style="float: right;" class="toclimit-1">__TOC__</div>
+<div style="font-size: 175%;">Fedora Packaging Guidelines for PHP addon modules</div>
+== Different types of PHP packages ==
 
 There are basically 4 different kinds of php modules, which are packaged for Fedora:
 
@@ -20,10 +19,7 @@ While upstream used the same package and distribution format for PECL and PEAR, 
 
 Other channels must be configured at RPM build time and at at RPM installation time.
 
-{{Anchor|NamingScheme}}
-
 == Naming scheme ==
-
 * PECL packages from standard pecl channel should be named php-pecl-PECLPackageName-%{version}-%{release}.%{arch}.rpm.
 * PEAR packages from standard pear channel should be named php-pear-PEARPackageName-%{version}-%{release}.noarch.rpm. 
 * CHANNEL packages should be named php-channel-ChannelAlias-%{version}-%{release}.noarch.rpm
@@ -150,10 +146,6 @@ PECL extension '''MUST''' have ABI check (see previous)
 A PECL package '''MUST''' also have:
 
 <pre>
-BuildRequires: php-pear
-Requires(post): %{__pecl}
-Requires(postun): %{__pecl}
-
 Provides:     php-pecl(foo) = %{version}
 Provides:     php-pecl(foo)%{?_isa}  = %{version}
 </pre>
@@ -307,9 +299,14 @@ You may need to define a few additional macros to extract some information from 
 %{!?__pecl:     %{expand: %%global __pecl     %{_bindir}/pecl}}
 %{!?php_extdir: %{expand: %%global php_extdir %(php-config --extension-dir)}}
 </pre>
+In Fedora 24 and later, module (un)registration is handled automatically by file triggers in the php-pear package.
 
-And here are some recommended scriptlets for properly registering and unregistering the module:
+For older releases, here are some recommended scriptlets for properly registering and unregistering a module:
 <pre>
+BuildRequires: php-pear
+Requires(post): %{__pecl}
+Requires(postun): %{__pecl}
+
 %post
 %{pecl_install} %{pecl_xmldir}/%{name}.xml >/dev/null || :
 
