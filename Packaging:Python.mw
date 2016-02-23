@@ -35,7 +35,7 @@ In addition, the subpackage corresponding to the current system runtime '''must'
 
 To avoid having to alter every python module package when this change happens, and to allow the same spec to build for releases with different system versions of python, a convenient <code>%python_provide</code> macro is provided.  When given (as an argument) the name of the current subpackage, it will evaluate to either the proper <code>Provide:</code> line or nothing at all as appropriate for the version of the system runtime.  Thus if the package follows the suggested subpackage naming scheme as shown in the below example, placing this macro in the definition of each subpackage will guarantee that the necessary <code>Provide:</code> line appears where it should, and does not appear where it shouldn't.
 
-Finally, if the <code>%python_provide</code> is called with <code>python-example</code> (no python major version in the name) then it will evaluate to either <code>Provides: python2-example</code> or <code>Provides: python3-example</code> depending the version of the current system runtime.
+Finally, if the <code>%python_provide</code> is called with <code>python-example</code> (no python major version in the name) then it will evaluate to either <code>Provides: python2-example</code> or <code>Provides: python3-example</code> depending on the version of the current system runtime.
 
 == Macros ==
 The following macros are defined for you:
