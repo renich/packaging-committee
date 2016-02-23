@@ -8,7 +8,7 @@ The langpack ecosystem does not need any procedural logic in the form of plugins
 
  Supplements: (%{name} = %{version}-%{release} and langpacks-<langcode>)
 
-===Example===
+==Example==
 
 Suppose you have a package with following spec file:
 
@@ -18,7 +18,7 @@ Suppose you have a package with following spec file:
  /usr/share/pear-data/Horde_Perms/locale/
  ...
 
-In order to create langpacks for each language (''/usr/share/pear-data/Horde_Perms/locale/<language>/LC_MESSAGES/Horde_Perms.mo'' translations), you would need to define a new subpackage for each package. The snippet below shows the definition of langpacks for ''bs'' and ''cs'' languages by altering the ''php-horde-Horde-Perms.spec'' file defined above.
+In order to create langpacks for each language (''/usr/share/pear-data/Horde_Perms/locale/<language>/LC_MESSAGES/Horde_Perms.mo'' translations), you would need to define a new subpackage for each package. The snippet below shows a macro for automating the definition of langpacks, along with the definition of langpacks for ''bs'' and ''cs'' languages.  This would replace the lines shown above.  Note that this macro definition is specific to the example package; you will need to modify it as appropriate for your package.
 
  Name: php-horde-Horde-Perms
  ...
@@ -34,7 +34,7 @@ In order to create langpacks for each language (''/usr/share/pear-data/Horde_Per
  %{2} language data for %{name}.\
  \
  %files langpack-%{1}\
- %{_datadir}/pear-data/Horde_Perms/locale/%{1}/LC_MESSAGES/Horde_Perms.mo<br />
+ %{_datadir}/pear-data/Horde_Perms/locale/%{1}/<br />
  %lang_subpkg bs Bosnian
  %lang_subpkg cs Czech
  ...
