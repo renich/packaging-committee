@@ -1,5 +1,4 @@
-<div style="font-size: 175%;">Fedora Packaging Guidelines for Langpack addons</div>
-
+{{DISPLAYTITLE:Fedora Packaging Guidelines for Language Packs}}
 The idea behind "langpacks" is to separate translations or language specific content into subpackages in the case that the size of the files is huge or the package is part of a core image that should be minimal.
 
 Subpackages that exist solely to contain additional language translations or content must be named in the form <pkgname>-langpack-<langcode>, where <pkgname> is the name of the package that the langpacks belong to and <langcode> is a valid language code from ''/usr/share/xml/iso-codes/iso_639_3.xml'' or from ''/usr/share/i18n/locales/''. Specifically, the langcode value used in the package name must agree with the langcode identifier used in the directory path by upstream for the translation or language files.
