@@ -38,7 +38,7 @@ To avoid having to alter every python module package when this change happens, a
 Finally, if the <code>%python_provide</code> is called with <code>python-example</code> (no python major version in the name) then it will evaluate to either <code>Provides: python2-example</code> or <code>Provides: python3-example</code> depending the version of the current system runtime.
 
 == Macros ==
-In Fedora 22 and newer, as well as RHEL7, the following macros are defined for you:
+The following macros are defined for you:
 {| class="mw-collapsible mw-collapsed wikitable" style="width:100%"
 !Macro!!Normal Definition!!Notes
 |-
