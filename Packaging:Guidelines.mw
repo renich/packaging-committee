@@ -1035,19 +1035,19 @@ Note that %define and %global differ in more ways than just scope: the body of a
 
 == Handling Locale Files ==
 
-Translation files may be handled by different programs for different frameworks.  Make sure you BuildRequire the correct package or else your package could fail to generate translation files in the buildroot.
+Translation files may be handled by different programs for different frameworks.  Make sure you add BuildRequires: for the correct package or else your package could fail to generate translation files in the buildroot.
 
 If the package uses gettext for translations, add
 <pre>
 BuildRequires: gettext
 </pre>
 
-For Qt-based packages that use the Linguist tool chain, for the localisation utilities add
+For Qt-based packages that use the Linguist tool chain, for the localization utilities add
 <pre>
 BuildRequires: qt-devel
 </pre>
 
-Fedora includes an rpm macro called <code>%find_lang</code>. This macro will locate all of the locale files that belong to your package (by name), and put this list in a file. You can then use that file to include all of the locales. <code>%find_lang</code> should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for <code>%find_lang</code> is usually:
+If you have few enough locale files that they can all go into one package, you can use the <code>%find_lang</code> macro. (If you need to split your package into separate language packs, please see [[Packaging:Langpacks|the langpack guidelines]].)   This macro will locate all of the them belonging to your package (by name), and put this list in a file.     You can then use that file to include all of the locales. <code>%find_lang</code> should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for <code>%find_lang</code> is usually:
 <pre>
 %find_lang %{name}
 </pre>
@@ -1116,7 +1116,6 @@ make DESTDIR=%{buildroot} install
 
 </pre>
 
-{{Anchor|whyfindlang}}
 === Why do we need to use %find_lang? ===
 
 Using <code>%find_lang</code> helps keep the spec file simple, and helps avoid several other packaging mistakes.
@@ -1133,7 +1132,7 @@ Using <code>%find_lang</code> helps keep the spec file simple, and helps avoid s
 </pre>
 * As new locale files appear in later package revisions, <code>%find_lang</code> will automatically include them when it is run, preventing you from having to update the spec any more than is necessary.
 
-Keep in mind that usage of <code>%find_lang</code> in packages containing locales is a MUST.
+Keep in mind that usage of <code>%find_lang</code> in packages containing locales is a MUST unless the locale files are broken out into langpacks.  In which case, you should follow [[Packaging:Langpacks|the langpack guidelines]].
 
 == Log Files ==
 
