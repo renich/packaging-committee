@@ -1177,9 +1177,8 @@ to your <code>~/.rpmmacros</code> file -- even on UP machines -- as this will ex
 
 {{Anchor|Scriptlets}}
 == Scriptlets ==
-Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging:ScriptletSnippets]].
+Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging:Scriptlets]].
 
-{{Anchor|ScriptletConditionals}}
 === Running scriptlets only in certain situations ===
 When the rpm command executes the scriptlets in a package it indicates if the action preformed is an install, erase, upgrade or reinstall by passing an integer argument to the script in question according to the following:
 <pre>
