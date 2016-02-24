@@ -153,7 +153,7 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 A recipe for python:
 <pre>
 # we don't want to provide private python extension libs in either the python2 or python3 dirs
-%global __provides_exclude_from ^(%{python_sitearch}|%{python3_sitearch})/.*\\.so$
+%global __provides_exclude_from ^(%{python2_sitearch}|%{python3_sitearch})/.*\\.so$
 </pre>
 
 === %_docdir filtering ===
