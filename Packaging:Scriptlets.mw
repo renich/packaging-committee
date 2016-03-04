@@ -355,13 +355,9 @@ Packages containing systemd unit files need to use scriptlets to ensure proper h
 {{admon/note|What is a new package?|In this context, a new package is a package which has never included a SysV initscript.}}
 
 ==== Scriptlets ====
-The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in [[Features/PackagePresets]].
-Note that the %systemd_requires macro must not be used.
-
+The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in [[Features/PackagePresets]].  The <code>%systemd_requires</code> macro is a shortcut for listing the per-scriptlet dependencies on systemd.
 <pre>
-Requires(post): systemd
-Requires(preun): systemd
-Requires(postun): systemd
+%{?systemd_requires}
 BuildRequires: systemd
 
 [...]
