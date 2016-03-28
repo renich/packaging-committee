@@ -7,13 +7,21 @@
 
 == Packaging Tips ==
 
-=== File Locations ===
+=== File Locations and Architectures ===
 
 For a while, Fedora considered mono packages to be architecture-specific, and installed assemblies to %{_libdir}. However, after discussions with upstream, we now consider mono packages to be architecture (and platform) independent. This means that mono packages should be correctly installed into the GAC in in %{_monogacdir} or installed into /usr/lib/PACKAGENAME.
 
 As a notable exception, any ELF binary libraries generated in a mono package must be correctly installed into %{_libdir}, because these files are architecture-specific.
 
 Also, even though we consider mono packages to be architecture independent, they must not be marked as "noarch". Although the assemblies are the same, the files may differ due to strings referring to the build architecture.
+
+In addition, because some architectures simply do not support mono, every mono package (either a library or a mono-using application) must include
+
+<pre>
+ExclusiveArch: %{mono_arches}
+</pre>
+
+The <code>%mono_arches</code> must be used instead of a list of architectures in order to facilitate changes to the architecture list.
 
 === gacutil in a spec file ===
 
