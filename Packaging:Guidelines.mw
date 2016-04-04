@@ -331,7 +331,7 @@ First, if the lowest possible requirement is so old that nobody has a version ol
 
 Second, the Epoch (if used) must be listed when adding a versioned dependency to achieve robust epoch-version-release comparison. See [[#Use_of_Epochs]] for details. A quick way to check the Epoch of package foo is to run:
 
-</code>rpm --query --qf "%{EPOCH}\n" packagename</code>
+<code>rpm --query --qf "%{EPOCH}\n" packagename</code>
 
 Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific.
 
