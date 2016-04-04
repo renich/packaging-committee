@@ -1514,7 +1514,7 @@ $provEVR refers to an (Epoch-)Version-Release tuple the original unchanged packa
 
 If a package supersedes/replaces an existing package without being a compatible enough replacement as defined in above, use only the Obsoletes from above.
 
-If the provided package had an Epoch set, it must be preserved in both the Provides and Obsoletes.  It may and should be removed from the actual new package.
+If the obsoleted package had an Epoch set, it must be preserved in both the Provides and Obsoletes.  It may and should be removed from the actual new package.
 
 Example: foo being renamed to bar, bar is compatible with foo, and the last foo package release being foo-1.0-3%{?dist} with Epoch: 2; add to bar (and similarly for all subpackages as applicable):
 
