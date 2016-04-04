@@ -318,7 +318,7 @@ Run rpmlint on binary and source rpms to examine them for common errors, and fix
 * The <code>Copyright:</code> tag should not be used.  Use the <code>License</code> tag instead, as detailed in [[Packaging:LicensingGuidelines]] . Contact the upstream author if there is any doubt about what license the software is distributed under.
 * The <code>Summary:</code> tag value should not end in a period.
 * The <code>PreReq:</code> tag should not be used.
-* The </code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
+* The <code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
 
 == Package dependencies ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
