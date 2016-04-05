@@ -852,7 +852,7 @@ In the Fedora.next world, we will have a set of curated Fedora Products as well 
 
 == Initscripts ==
 
-SystemV-style initscripts are forbidden Fedora.  Systemd units must be used instead.
+SystemV-style initscripts are forbidden in Fedora.  Systemd units must be used instead.
 
 == Systemd units==
 
