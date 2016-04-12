@@ -42,7 +42,7 @@ The macros <code>%__requires_exclude_from</code> and <code>%__provides_exclude_f
 # Do not check any files in docdir for requires
 %global __requires_exclude_from ^%{_docdir}/.*$
 
-# Do not check .so files in the python_sitelib directory
+# Do not check .so files in the python_sitearch directory
 # or any files in the application's directory for provides
 %global __provides_exclude_from ^(%{python2_sitearch}/.*\\.so|%{_datadir}/myapp/.*)$
 </pre>
