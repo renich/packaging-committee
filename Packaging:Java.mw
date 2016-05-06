@@ -66,7 +66,7 @@ If java-headless requirement is insufficient package '''MUST''' have Requires:
 * The javadoc subpackage '''MUST''' be declared <code>noarch</code> even if main package is architecture specific.
 
 == No class-path in MANIFEST.MF ==
-* JAR files '''MUST NOT''' include <code>classh-path</code> entry inside META-INF/MANIFEST.MF
+* JAR files '''MUST NOT''' include <code>class-path</code> entry inside META-INF/MANIFEST.MF
 
 == Hardcoded paths ==
 Packages '''MUST NOT''' hardcode paths to JAR files they use.  When package needs to reference a JAR file, packager '''SHOULD''' use one of tools designed to locating JAR files in the system.
