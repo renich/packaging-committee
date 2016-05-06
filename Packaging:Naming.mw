@@ -413,9 +413,10 @@ SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
 
 {{Anchor|AddonEclipse}}
 == Addon Packages (Eclipse plugins) ==
-Eclipse plugin packages MUST be named <code>eclipse-<projectname></code>. For example, a package of the anyedit plugin for Eclipse would by named <code>eclipse-anyedit</code>.
+Eclipse plugin packages MUST be named <code>eclipse-<projectname></code>. For example, a package of the AnyEdit plugin for Eclipse would be named <code>eclipse-anyedit</code>.
 
 {{Anchor|AddonEmacs}}
+
 == Addon Packages (emacs components) ==
 Packages of emacs add-on components (code that adds additional functionality to emacs compatible editors) have their own naming
 scheme. It is often the case that a component will add functionality to several different compatible editors, such as GNU
