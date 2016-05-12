@@ -1,9 +1,5 @@
-This document seeks to document the conventions and customs surrounding the proper packaging of perl modules in Fedora.  It does not intend to cover all situations, but to codify those practices which have served the Fedora perl community well.
-
-== Perl SIG ==
-People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel mailing list], where are discussed latest issues.
-
-New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
+{{DISPLAYTITLE:Fedora Packaging Guidelines for Perl}}
+<div style="float: right;" class="toclimit-2">__TOC__</div>
 
 == License tag ==
 
@@ -181,6 +177,11 @@ Summary of tools used for updates and helpful comments can be found here [[Perl/
 == Useful tips ==
 Some modules try to pull in modules from cpan. Instead of patching makefile, you can easily add
 PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
+
+== Perl SIG ==
+People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel mailing list], where are discussed latest issues.
+
+New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
 <pre>
 %build
