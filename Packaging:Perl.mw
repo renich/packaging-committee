@@ -8,7 +8,7 @@ Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many Pe
 Note also that under the new [[Licensing|  license tag guidelines]], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as Perl itself."
 
 <pre>
-License:  GPL+ or Artistic
+License: GPL+ or Artistic
 </pre>
 
 == Directory Ownership ==
@@ -36,11 +36,11 @@ As stated in [[Packaging:Guidelines#BuildRequires_2]], a package must explicitly
 
 Below is a list of Perl-related build dependencies you may need.
 
-* perl-generators – Automatically generates run-time Requires and Provides for installed Perl files. Whenever you install a Perl script or a Perl module, you must include a build dependency on this package.
+* <code>perl-generators</code> – Automatically generates run-time Requires and Provides for installed Perl files. Whenever you install a Perl script or a Perl module, you must include a build dependency on this package.
 
-* perl – The Perl interpreter must be listed as a build dependency if it is called in any way, either explicitly via <code>perl</code> or <code>%__perl</code>, or as part of your package's build system.
+* <code>perl</code> – The Perl interpreter must be listed as a build dependency if it is called in any way, either explicitly via <code>perl</code> or <code>%__perl</code>, or as part of your package's build system.
 
-* perl-devel - Provides Perl header files. If building architecture-specific code which links to libperl.so library (e.g. an XS Perl module), you must include <code>BuildRequires: perl-devel</code>.
+* <code>perl-devel</code> - Provides Perl header files. If building architecture-specific code which links to <code>libperl.so</code> library (e.g. an XS Perl module), you must include <code>BuildRequires: perl-devel</code>.
 
 If a specific Perl module is required at build time, use <code>perl(''MODULE'')</code> syntax as documented above. This applies to so called ''core'' modules as well, since they may move in and out of the base Perl package over time.
 
@@ -62,14 +62,14 @@ Requires:  perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 
 This is to ensure that Perl packages have a dependency on the particular version of Perl it was built against, or on a newer version of Perl that provides backward compatibility with it.
 
-For example, perl-5.8.8 provided not only perl(:MODULE_COMPAT_5.8.8), but also perl(:MODULE_COMPAT_5.8.7), etc., because backward compatibility was guaranteed for Fedora Perl 5.8.x.
+For example, <code>perl-5.8.8</code> provided not only <code>perl(:MODULE_COMPAT_5.8.8)</code>, but also <code>perl(:MODULE_COMPAT_5.8.7)</code>, etc., because backward compatibility was guaranteed for Fedora Perl 5.8.x.
 
-On the other hand, perl-5.10.1 implements some incompatible changes to module tree layout and libperl.so build options.  Once the compatibility aids are removed, perl-5.10.1 and above will no longer provide perl(:MODULE_COMPAT_5.10.0).
+On the other hand, <code>perl-5.10.1</code> implements some incompatible changes to module tree layout and <code>libperl.so</code> build options.  Once the compatibility aids are removed, <code>perl-5.10.1</code> and above will no longer provide <code>perl(:MODULE_COMPAT_5.10.0)</code>.
 
-In the future, it is possible that perl-5.12.2 will provide not only perl(:MODULE_COMPAT_5.12.[012]), but also perl(:MODULE_COMPAT_5.10.[123]), if the backward compatibility with all versions >= 5.10.1 is maintained.
+In the future, it is possible that <code>perl-5.12.2</code> will provide not only <code>perl(:MODULE_COMPAT_5.12.[012])</code>, but also <code>perl(:MODULE_COMPAT_5.10.[123])</code>, if the backward compatibility with all versions >= 5.10.1 is maintained.
 
-==== Packages that link to libperl ====
-Some packages link to libperl.so, usually to provide embedded Perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires, because the automaticaly generated dependency on libperl.so does not include any interface version number.
+==== Packages that link to <code>libperl</code> ====
+Some packages link to <code>libperl.so</code>, usually to provide embedded Perl functionality. All of these packages must also use the versioned <code>MODULE_COMPAT</code> dependency, because the automatically generated dependency on <code>libperl.so</code> does not include any interface version number.
 
 === Filtering Requires and Provides ===
 RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] for information.
@@ -86,11 +86,15 @@ use base 'Class::Accessor::Fast';
 ...
 use base 'Class::Accessor';</pre>
 A tell-tale sign of this particular construct is that the package contains a dependency on <code>perl(base)</code>, but this is not the only situation in which dependencies can be missed. This package needed additional dependencies as follows:
+
 <pre>
-Requires: perl(Class::Accessor), perl(Class::Accessor::Fast)</pre>
+Requires: perl(Class::Accessor), perl(Class::Accessor::Fast)
+</pre>
+
 In general, it's a good idea to look at the upstream package's documentation for details of other dependencies.
 
 Another similar example of missing requirements can be seen in <code>perl-Spreadsheet-WriteExcel</code>:
+
 <pre>
 package Spreadsheet::WriteExcel::Utility;
 ...
@@ -99,10 +103,13 @@ use autouse 'Date::Manip' => qw(ParseDate Date_Init);
 </pre>
 
 Similarly, it possible to miss Provides:, as was the case in [http://bugzilla.redhat.com/167797 Bug #167797] , where the <code>perl-DBD-Pg</code> package failed to Provide: <code>perl(DBD::Pg)</code> due to the following construct in <code>DBD::Pg</code> version 1.43:
+
 <pre>
 { package DBD::Pg;
 </pre>
+
 The usual way of writing this, and what's expected by RPM, is:
+
 <pre>
 {
 package DBD::Pg;
@@ -113,10 +120,10 @@ If something is missing, it can be fixed either by using manual Provides: entrie
 
 == URL tag ==
 
-For CPAN-based packages the URL tag should use a non-versioned search.cpan.org URL.  E.g., if one were packaging the module Net::XMPP, the URL would be:
+For CPAN-based packages the URL tag should use a non-versioned search.cpan.org URL.  E.g., if one were packaging the module <code>Net::XMPP</code>, the URL would be:
 
 <pre>
-URL:            http://search.cpan.org/dist/Net-XMPP/
+URL: http://search.cpan.org/dist/Net-XMPP/
 </pre>
 
 == Testing and Test Suites ==
@@ -133,10 +140,10 @@ There are a couple caveats here:
 
 * Optional tests do not need to be enabled if they will cause circular build deps
 * Tests which require network or display access should be disabled for the buildsystem, but with a method provided for local builds
-* Tests which do not test package functionality should still be invoked, but their exclusion not be considered a blocker (e.g. Test::Pod::Coverage, Test::Kwalitee and the like)
-* Author, "release candidate", or smoke tests do not need to be enabled e.g. tests using Perl::Critic
+* Tests which do not test package functionality should still be invoked, but their exclusion not be considered a blocker (e.g. <code>Test::Pod::Coverage</code>, <code>Test::Kwalitee</code> and the like)
+* Author, "release candidate", or smoke tests do not need to be enabled e.g. tests using <code>Perl::Critic</code>.
 
-Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package perl-JSON-Any (JSON::Any) provides a common interface to JSON, JSON::XS, JSON::PC, JSON::Syck and JSON::DWIM; JSON::PC and JSON::DWIM are not currently in Fedora and do not need to be packaged as, e.g. JSON::XS enables JSON::Any.
+Additionally, for "meta" packages that provide a common interface to a number of similar modules, it is not necessary to package all of the modules that the package supports so long as at least one module exists to allow the meta package to provide functionality.  For instance, the package <code>perl-JSON-Any</code> (<code>JSON::Any</code>) provides a common interface to <code>JSON</code>, <code>JSON::XS</code>, <code>JSON::PC</code>, <code>JSON::Syck</code> and <code>JSON::DWIM</code>; <code>JSON::PC</code> and <code>JSON::DWIM</code> are not currently in Fedora and do not need to be packaged as, e.g. <code>JSON::XS</code> enables <code>JSON::Any</code>.
 
 == Conditionally enabling/disabling tests ==
 
@@ -148,16 +155,17 @@ One common way to disable a test for mock but enable it locally is to use a <cod
 ./Build test
 </pre>
 
-With this construct, an offending test will be removed and not executed, unless "--with network_tests" is passed to <code>rpmbuild</code> or %_with_network_tests is defined somewhere, e.g. in a user's <code>$HOME/.rpmmacros</code>.  This approach preserves the test suite for local builds while working within the technical limitations of the buildsystem.
+With this construct, an offending test will be removed and not executed, unless <code>--with network_tests</code> is passed to <code>rpmbuild</code> or %_with_network_tests is defined somewhere, e.g. in a user's <code>$HOME/.rpmmacros</code>.  This approach preserves the test suite for local builds while working within the technical limitations of the buildsystem.
+
 
 == Makefile.PL vs Build.PL ==
 
 Perl modules typically utilize one of two different buildsystems:
 
-* Ext<code></code>Utils::Make<code></code>Maker
-* Module::Build
+* <code>ExtUtils::MakeMaker</code>
+* <code>Module::Build</code>
 
-The two different styles are easily recognizable:  Ext<code></code>Utils::Make<code></code>Maker employs the Makefile.PL build file, and is the "classical" approach; Module::Build is a newer approach, with support for things Make<code></code>Maker cannot do.  While the ultimate choice of which system to employ is clearly in the hands of upstream, if Build.PL is present in a distribution the packager should employ that build framework unless there is a good reason otherwise.
+The two different styles are easily recognizable:  <code>ExtUtils::MakeMaker</code> employs the <code>Makefile.PL</code> build file, and is the "classical" approach; <code>Module::Build</code> is a newer approach, with support for things MakeMaker cannot do.  While the ultimate choice of which system to employ is clearly in the hands of upstream, if <code>Build.PL</code> is present in a distribution the packager should employ that build framework unless there is a good reason to do otherwise.
 
 See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 
