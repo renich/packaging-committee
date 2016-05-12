@@ -5,8 +5,6 @@ People around Perl, who are packaging, maintaining & reviewing packages. If you 
 
 New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
-{{Anchor|licensetag}}
-
 == License tag ==
 
 Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
@@ -16,8 +14,6 @@ Note also that under the new [[Licensing|  license tag guidelines]], it's import
 <pre>
 License:  GPL+ or Artistic
 </pre>
-
-{{Anchor|DirectoryOwnership}}
 
 == Directory Ownership ==
 
@@ -37,8 +33,6 @@ In general, a noarch Perl package must own:
 %{perl_vendorarch}/*
 %exclude %dir %{perl_vendorarch}/auto/
 </pre>
-
-{{Anchor|requiresandprovides}}
 
 == Build Dependencies ==
 
@@ -110,11 +104,14 @@ use autouse 'Date::Manip' => qw(ParseDate Date_Init);
 
 Similarly, it possible to miss Provides:, as was the case in [http://bugzilla.redhat.com/167797 Bug #167797] , where the <code>perl-DBD-Pg</code> package failed to Provide: <code>perl(DBD::Pg)</code> due to the following construct in <code>DBD::Pg</code> version 1.43:
 <pre>
-{ package DBD::Pg;</pre>
+{ package DBD::Pg;
+</pre>
 The usual way of writing this, and what's expected by RPM, is:
 <pre>
 {
-package DBD::Pg;</pre>
+package DBD::Pg;
+</pre>
+
 So it's wise to examine the Provides: of your packages to check that they are sane and complete.
 If something is missing, it can be fixed either by using manual Provides: entries, or by patching the source to use a format that RPM can parse correctly.
 
@@ -171,8 +168,6 @@ See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 == .h files in module packages ==
 
 It is not uncommon for binary module packages to include .h files, see e.g. <code>perl-DBI</code>, <code>perl-Glib</code>, <code>perl-Gtk2</code>.  For a variety of reasons these should not be split off into a -devel package.
-
-
 
 == cpanspec ==
 
