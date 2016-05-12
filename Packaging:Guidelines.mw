@@ -223,9 +223,6 @@ If a package is exempt from multilib, it may use <code>%{_prefix}/lib</code> ins
 === <code>/run</code> ===
 System services should store small volatile run-time data in <code>/run</code>. This is a tmpfs backed directory that is mounted in very early boot, before any services are started (and before <code>/var</code> is available). <code>/var/run</code> is a legacy symlink to <code>/run</code>.
 
-=== Binaries in /bin and /sbin ===
-Binaries placed into /bin and /sbin must not depend upon libraries stored in /usr/lib (or /usr/lib64). Binaries which depend on libraries in /usr/lib* must live in either /usr/bin or /usr/sbin.
-
 === No Files or Directories under /srv, /usr/local, or /home/$USER ===
 
 The [http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM FHS says] :
