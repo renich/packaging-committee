@@ -3,9 +3,9 @@
 
 == License tag ==
 
-Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
+Perl itself is dual licensed, under both the GPL and Artistic licenses.  Many Perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
 
-Note also that under the new [[Licensing|  license tag guidelines]], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as perl itself."
+Note also that under the new [[Licensing|  license tag guidelines]], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as Perl itself."
 
 <pre>
 License:  GPL+ or Artistic
@@ -13,7 +13,7 @@ License:  GPL+ or Artistic
 
 == Directory Ownership ==
 
-As specified in the [[Packaging:Guidelines#File_and_Directory_Ownership | general Packaging Guidelines]], perl packages are expected to share ownership of certain directories.
+As specified in the [[Packaging:Guidelines#File_and_Directory_Ownership | general Packaging Guidelines]], Perl packages are expected to share ownership of certain directories.
 
 In general, a noarch Perl package must own:
 
@@ -48,19 +48,19 @@ If you need to limit your package to a specific Perl version, use <code>perl(:VE
 
 == Perl Requires and Provides ==
 
-Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given perl module.  Packages should use this methodology, and not require the package name directly.  For example, a package requiring the perl module Readonly should not explicitly require <code>perl-Readonly</code>, but rather <code>perl(Readonly)</code>, which the <code>perl-Readonly</code> package provides.
+Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given Perl module.  Packages should use this methodology, and not require the package name directly.  For example, a package requiring the Perl module Readonly should not explicitly require <code>perl-Readonly</code>, but rather <code>perl(Readonly)</code>, which the <code>perl-Readonly</code> package provides.
 
-It is recommended to include explicit dependencies for core modules, because they can move between sub-packages or disappear from core perl.
+It is recommended to include explicit dependencies for core modules, because they can move between sub-packages or disappear from core Perl.
 
 === Versioned MODULE_COMPAT_ Requires ===
 
-All perl modules must include the versioned MODULE_COMPAT Requires:
+All Perl modules must include the versioned MODULE_COMPAT Requires:
 
 <pre>
 Requires:  perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 </pre>
 
-This is to ensure that perl packages have a dependency on the particular version of Perl it was built against, or on a newer version of Perl that provides backward compatibility with it.
+This is to ensure that Perl packages have a dependency on the particular version of Perl it was built against, or on a newer version of Perl that provides backward compatibility with it.
 
 For example, perl-5.8.8 provided not only perl(:MODULE_COMPAT_5.8.8), but also perl(:MODULE_COMPAT_5.8.7), etc., because backward compatibility was guaranteed for Fedora Perl 5.8.x.
 
@@ -69,7 +69,7 @@ On the other hand, perl-5.10.1 implements some incompatible changes to module tr
 In the future, it is possible that perl-5.12.2 will provide not only perl(:MODULE_COMPAT_5.12.[012]), but also perl(:MODULE_COMPAT_5.10.[123]), if the backward compatibility with all versions >= 5.10.1 is maintained.
 
 ==== Packages that link to libperl ====
-Some packages link to libperl.so, usually to provide embedded perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires, because the automaticaly generated dependency on libperl.so does not include any interface version number.
+Some packages link to libperl.so, usually to provide embedded Perl functionality. All of these packages must also use the versioned MODULE_COMPAT Requires, because the automaticaly generated dependency on libperl.so does not include any interface version number.
 
 === Filtering Requires and Provides ===
 RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see [[https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl]] for information.
@@ -181,7 +181,7 @@ PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
 == Perl SIG ==
 People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel mailing list], where are discussed latest issues.
 
-New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
+New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora Perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
 <pre>
 %build
