@@ -201,13 +201,14 @@ The best strategy for things like this is to write code that can be built on any
 
 == Filesystem Layout ==
 
-Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard (FHS)]  with regards to filesystem layout. The FHS defines where files should be placed on the system. Fedora packages must follow the FHS. Any deviation from the FHS should be rationalized when the package is reviewed.
+Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard] with regards to filesystem layout, with exceptions noted below. The FHS defines where files should be placed on the system.
 
-{{admon/note||Some interpretations of the FHS say that the FHS does not prevent distributions from creating and using directories outside of the listed hierarchies (for instance, adding new toplevel directories to <code>/</code> or adding new directories under <code>/usr</code>). For the purposes of the Fedora Packaging Guidelines, new directories of this sort are not allowed unless listed in the Guidelines. If you feel the need for a new directory, please contact the FPC with a rationale for the directory and what category of software belongs in that directory. You may need to read the FHS to tell if a directory is already part of an FHS approved hierarchy.}}
+=== Exceptions ===
 
-There are notable exceptions to this guideline for libexecdir (as specified in the [http://www.gnu.org/prep/standards/standards.html#index-libexecdir-139 GNU Coding Standards]), <code>/run</code> (which has been widely adopted by Linux distributions even though a new version of the FHS has not been released that includes it) and /usr/target for cross-compilers.
+* Fedora allows cross-compilers to place files in <code>/usr/target</code>.
 
-{{Anchor|libexecdir}}
+* Fedora does not allow new directories directly under <code>/</code> or <code>/usr</code> without FPC approval.
+
 === Libexecdir ===
 
 The [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard]  does not include any provision for libexecdir, but Fedora packages may store appropriate files there. Libexecdir (aka, <code>/usr/libexec</code> on Fedora systems) should only be used as the directory for executable programs that are designed primarily to be run by other programs rather than by users.
@@ -220,7 +221,6 @@ If upstream's build scripts support the use of <code>%{_libexecdir}</code> then 
 If a package is exempt from multilib, it may use <code>%{_prefix}/lib</code> instead of <code>%{_libdir}</code>. Packages that contain architecture specific files that would ordinarily be installed into <code>%{_libexecdir}</code> are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption.
 
 === <code>/run</code> ===
-
 System services should store small volatile run-time data in <code>/run</code>. This is a tmpfs backed directory that is mounted in very early boot, before any services are started (and before <code>/var</code> is available). <code>/var/run</code> is a legacy symlink to <code>/run</code>.
 
 === Binaries in /bin and /sbin ===
