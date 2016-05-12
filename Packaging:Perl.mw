@@ -62,8 +62,6 @@ Perl packages use the virtual <code>perl(Foo)</code> naming to indicate a given 
 
 It is recommended to include explicit dependencies for core modules, because they can move between sub-packages or disappear from core perl.
 
-{{admon/caution|Do not explicitly buildrequire "perl-devel"|Explicitly requiring <code>perl-devel</code>, even when wrapped in a conditional construct, is strongly discouraged, and is generally considered a blocker at review and a packaging bug.  Instead, see the next section on requiring core modules -- making sure that these core modules are BR'ed when used will pull in the correct development Perl packages.}}
-
 === Versioned MODULE_COMPAT_ Requires ===
 
 All perl modules must include the versioned MODULE_COMPAT Requires:
