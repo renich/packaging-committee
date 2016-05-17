@@ -36,5 +36,5 @@ Unit files must correspond to the Fedora Packaging [[Packaging:ScriptletSnippets
 
 If the service should be enabled by default, it must be added to one of the distribution presets files (see above).
 
-For services which meet one of the conditions listed above, a ticket should be filed against the 
-[https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&component=fedora-release&short_desc=PRESETS:+enable+...+by+default&version=rawhide fedora-release package]. If the preset should be changed for versions other than rawhide, indicate that in the ticket.
+For services which meet one of the conditions listed above, a ticket should be filed 
+[https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&format=fedora-systemd-request here]. If the preset should be changed for versions other than rawhide, indicate that in the ticket.
