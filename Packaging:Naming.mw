@@ -440,7 +440,7 @@ perl-Cache-Cache (Cache-Cache is the CPAN distribution name)
 For details on the PHP naming scheme, see [[Packaging/PHP#NamingScheme]] .
 
 == Addon Packages (Python modules) ==
-Python packaging is complicated by the fact that are two partially incompatible
+Python packaging is complicated by the fact that there are two partially incompatible
 language versions in use, here called Python2 and Python3.  However, the
 common case is for one source package to produce a binary package for each
 Python version, and this results in a naming convention where the source package
@@ -448,9 +448,9 @@ does not generally produce a binary package of the same name.
 
 The package name should reflect the upstream name of the Python module, and
 should generally take into account the name of the module used when importing
-it in Python scripts..  This name will be prefixed depending on the type of the package.
+it in Python scripts.  This name will be prefixed depending on the type of the package.
 
-Note that when a module has a dot in its name, the [[#Separators| usual rule]]
+Note that when a module that has a dot in its name, the [[#Separators| usual rule]]
 about changing "." to "-" applies.
 
 === Python source package naming ===
