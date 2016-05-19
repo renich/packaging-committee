@@ -3,7 +3,6 @@
 '''Original Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
 
 
-{{Anchor|CommonCharacterSet}}
 == Common Character Set for Package Naming ==
 While Fedora is an international community, for consistency and usability, there needs to be a common character set for package naming.
 
@@ -62,8 +61,6 @@ tcp_wrappers
 
 If in doubt, ask on devel@lists.fedoraproject.org.
 
-{{Anchor|Transliteration}}
-
 === When Upstream Naming is outside of the specified character set ===
 Fedora recognizes that the task of converting text to the specified ASCII character set (aka transliteration) is difficult. Accordingly, when the upstream name is outside of the specified ASCII character set, the Fedora package maintainer should first contact the upstream for that software and ask them for a transliteration of the name for Fedora to use.
 
@@ -71,14 +68,12 @@ If (and only if) the upstream is unable, unwilling, or unavailable to provide a 
 
 When deciding how to transliterate a package name, the Fedora packager should look to see what (if any) other distributions have done for that package's name, and take that into account.
 
-{{Anchor|OriginalProvides}}
 === Extra Provides ===
 Transliterated packages may Provide: the original, non-transliterated name, but are not required to do so.
 
 == Conflicting Package Names ==
 Conflicting package names, even if they differ by case alone, are not allowed.  Please see [[Packaging:Conflicts#Conflicting Package Names]] for more details.
 
-{{Anchor|MultiplePackages}}
 == Multiple packages with the same base name ==
 For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name should reflect this fact. One package should use the base name with no versions and all other addons should note their version in the name.
 
@@ -102,8 +97,6 @@ Note that "v8" and "3.13" are separated by an underscore.  This makes the packag
 === Documentation Packages with Embedded OS versioning ===
 Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
 
-{{Anchor|SpecName}}
-
 == Package Versioning ==
 
 In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  This example shows that the Fedora-14 package will properly upgrade the Fedora-13 package.
@@ -114,7 +107,6 @@ The one time where we temporarily break the upgrade path is from released Fedora
 
 <code>rpm</code>'s understanding of what package is newer comes from the values of the <code>Epoch</code>, <code>Version</code>, and <code>Release</code> tags.  The next few sections explain what values to use in those tags to ensure that the EVR consistently increases.
 
-{{Anchor|PackageVersion}}
 === Version Tag ===
 The Version field in the spec is where the maintainer should put the current version of the software being packaged.
 If the version is non-numeric (contains tags that are not numbers), you may need to include the additional non-numeric characters in the release field.
@@ -133,20 +125,16 @@ There are four cases where the version contains non-numeric characters:
 * it is not necessary when the following release tag guidelines are followed properly.
 * it is not supported by rpm in currently supported Fedora releases.
 * it introduces another special character to achieve something which can be handled in other ways.}}
-{{Anchor|PackageRelease}}
 
 === Release Tag ===
 The release tag of packages which are not pre- or post-release or snapshots must consist of a positive integer release number and a %{?dist} tag: <code>42%{?dist}</code>.  When a minor change (spec file changed, patch added/removed) occurs, or a package is rebuilt to use newer headers or libraries, the release number is incremented. If a major change (new version of the software being packaged) occurs, the version number is changed to reflect the new software version, and the release number is reset to 1.  It is important to follow these guidelines because automated tools will occasionally be used to increment releases and rebuild packages.
 
-{{Anchor|NonNumericRelease}}
 ==== Non-Numeric Version in Release ====
 There are three cases in which non-numeric versions occur in the Release field:
 
 * Snapshot packages
 * Pre-release packages
 * Post-release packages
-
-{{Anchor|SnapshotPackages}}
 
 ===== Snapshot packages =====
 
@@ -188,8 +176,6 @@ kismet-1.0-4.20050515cvs%{?dist} (bugfix to the post-release cvs checkout)
 kismet-1.0-5.20050517cvs%{?dist} (new cvs checkout, note the increment of %{X})
 </pre>
 
-{{Anchor|PreReleasePackages}}
-
 ===== Pre-Release packages =====
 Non-numeric versioned "pre-release" packages can be problematic so they must be treated with care.
 These are cases where the upstream "pre-release" version has letters rather than simple numbers in their version.  Often they have tags like alpha, beta, rc, or letters like a and b denoting that it is a version before the "final" number.  Unfortunately, we cannot simply put these letters into the version tag, so we'll use the Release field for this.
@@ -200,9 +186,7 @@ Release Tag for Pre-Release Packages:
 Where <code>%{X}</code> is the release number increment, and <code>%{alphatag}</code> is the string that came from the version.
 In this case, the period '.' is used as the delimiter between the release number increment, and the non-numeric version string. No other extra characters may appear in the Release field. This is to prevent Release values such as "3jpp_2fc.42-spotwashere%{?dist}".
 
-{{Anchor|ReleaseTagExamples}}
 ===== Examples =====
-{{Anchor|PreReleaseExampleMozilla}}
 {|
 |+ '''Example (mozilla pre-release)'''
 |-
@@ -220,7 +204,6 @@ In this case, the period '.' is used as the delimiter between the release number
 |}
 
 
-{{Anchor|PreReleaseExampleAlsaLib}}
 {|
 |+ '''Example (alsa-lib pre-release)'''
 |-
@@ -296,8 +279,6 @@ In this case, the period '.' is used as the delimiter between the release number
 | <code>alsa-lib-0.9.2-2%{?dist}</code> || (this is a new patch on top of 0.9.2 "final")
 |}
 
-{{Anchor|PostReleasePackages}}
-
 ===== Post-Release packages =====
 Like pre-release packages, non-numeric versioned "post-release" packages can be problematic and also must be treated with care. These fall under two generic categories:
 
@@ -325,12 +306,9 @@ It is important to be careful with the post-release scheme, to ensure that packa
 
 Also, packagers using the post-release scheme should put a comment in their spec file with a brief description of the upstream conventions for naming/versioning that are being worked around.
 
-{{Anchor|DistTag}}
 ==== The %{?dist} Tag ====
 Use of the <code>%{?dist}</code> tag in the Release field is mandatory.
 Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
-
-{{Anchor|DistBump}}
 
 ==== Minor release bumps for old branches ====
 Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in F20 and F21, and only F20 needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F20 < F21, but that is a waste of time and energy for the newer branches which do not need to be touched.
@@ -355,29 +333,21 @@ As necessary, the last digit (the minor release bump) can be incremented on a pe
 '''BE CAREFUL WITH THIS!''' You always want to make sure that packages in branches can be upgraded to packages in more recent branches. Or to put it simply, F20< FC21 < F22. There is a tool in the rpmdevtools package called <code>rpmdev-vercmp</code>. This tool will prompt you for two sets of Epoch, Version, and Release, then tell you which is considered newer by rpm.
 
 
-{{Anchor|CaseSensitivity}}
-
 == Case Sensitivity ==
 In Fedora packaging, the maintainer should use his/her best judgement when considering how to name the package. While case sensitivity is not a mandatory requirement, case should only be used where necessary. Keep in mind to respect the wishes of the upstream maintainers. If they refer to their application as "ORBit", you should use "ORBit" as the package name, and not "orbit". However, if they do not express any preference of case, you should default to lowercase naming.<BR>
 <BR>
 The exception to this is for perl module packaging. The CPAN Group and Type should be capitalized in the name, as if they were proper nouns . (Refer to '''[[#AddonPerl|  Addon Packages (perl modules)]] ''' for details.)
 
-{{Anchor|PackageRename}}
-
 == Renaming/replacing existing packages ==
 See: [[Packaging:Guidelines#Renaming.2FReplacing_Existing_Packages]]
-
-{{Anchor|DocumentationSubPackages}}
 
 == Documentation SubPackages ==
 Large documentation files should go in a subpackage. This subpackage must be named with the format: <code>%{name}-doc</code> .
 The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity.
 
-{{Anchor|FontPackages}}
 == Font Packages ==
 Packages containing fonts must be named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase. For a full explanation, see [[Packaging/FontsPolicy#Naming]].
 
-{{Anchor|AddonGeneral}}
 == Addon Packages (General) ==
 If a new package is considered an "addon" package that enhances or adds a new functionality to an existing Fedora package without being useful on its own, its name should reflect this fact.<BR>
 <BR>
@@ -387,15 +357,13 @@ The new package ("child") should prepend the "parent" package in its name, in th
 <pre>
 gnome-applet-netmon (netmon applet for gnome, relies on gnome)
 php-adodb (adodb functionality for php, relies on php)
-python-twisted (the twisted module for python, relies on python)
+python3-twisted (the twisted module for python3, relies on python3)
 xmms-cdread (direct cd read functionality for xmms, relies on xmms)
 </pre>
 
 When the addon package is a language binding, note that the language itself is always the parent.  Thus, a lua binding for the "randomdb" database would be <code>lua-randomdb</code>, not <code>randomdb-lua</code>.  Also note that some packages may have grandfathered names using the opposite ordering.
 
 There are some exceptions to this general addon package naming policy, and they are noted below.<BR>
-
-{{Anchor|AddonHttpdPamSDL}}
 
 == Addon Packages (httpd, pam, and SDL) ==
 Packages that rely on Apache httpd, pam, or SDL as a parent use a slightly different naming scheme.
@@ -411,11 +379,8 @@ SDL_gfx (Additional graphics components for SDL, relies on SDL)
 SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
 </pre>
 
-{{Anchor|AddonEclipse}}
 == Addon Packages (Eclipse plugins) ==
 Eclipse plugin packages MUST be named <code>eclipse-<projectname></code>. For example, a package of the AnyEdit plugin for Eclipse would be named <code>eclipse-anyedit</code>.
-
-{{Anchor|AddonEmacs}}
 
 == Addon Packages (emacs components) ==
 Packages of emacs add-on components (code that adds additional functionality to emacs compatible editors) have their own naming
@@ -439,7 +404,6 @@ xemacs-muse (muse component subpackage that provides XEmacs specific files)
 emacs-autex (autex component only for GNU Emacs)
 </pre>
 
-{{Anchor|AddonErlang}}
 == Addon Packages (erlang modules) ==
 Packages of erlang modules (thus they rely on erlang as a parent) have their own naming scheme. They should take into account the upstream name of the erlang module. This makes a package name format of <code>erlang-$NAME</code>. When in doubt, use the name of the module that you use when importing it into a script.
 
@@ -456,11 +420,9 @@ OCaml modules, libraries and syntax extensions should be named ocaml-foo.  Examp
 
 This naming does not apply to applications written in OCaml, which can be given their normal name.  Examples include: mldonkey, virt-top, cduce.
 
-{{Anchor|AddonOpenOffice.org}}
 == Addon Packages (LibreOffice extensions) ==
 Packages of LibreOffice extensions (thus they rely on LibreOffice as a parent) have their own naming scheme. They must take into account the upstream name of the LibreOffice extension. This makes a package name format of <code>libreoffice-$NAME</code>.
 
-{{Anchor|AddonPerl}}
 
 == Addon Packages (perl modules) ==
 Packages of perl modules (thus they rely on perl as a parent) use a slightly different naming scheme. They should be named perl-CPANDIST where CPANDIST is the name of the packaged CPAN module distribution (which is almost always also the unit of perl module packaging).  In the rare cases when a CPAN module distribution needs to be split into smaller subpackages eg. due to dependencies, the extra subpackages should be named perl-CPANDIST-Something.<BR>
@@ -471,11 +433,9 @@ perl-Archive-Zip (Archive-Zip is the CPAN distribution name)
 perl-Cache-Cache (Cache-Cache is the CPAN distribution name)
 </pre>
 
-{{Anchor|AddonPHP}}
 == Addon Packages (php modules) ==
 For details on the PHP naming scheme, see [[Packaging/PHP#NamingScheme]] .
 
-{{Anchor|AddonPython}}
 == Addon Packages (python modules) ==
 Packages of python modules (thus they rely on python as a parent) use a slightly different naming scheme. They should take into account the upstream name of the python module. This makes a package name format of <code>python-$NAME</code>. When in doubt, use the name of the module that you type to import it in a script.
 
@@ -487,7 +447,6 @@ python-tpg (python module named tpg)
 </pre>
 
 When a module has a dot in its name, the [[#Separators| usual rule]] about changing "." to "-" applies.
-{{Anchor|Python3}}
 
 == Addon Packages (python3 modules) ==
 
@@ -516,7 +475,6 @@ So all python3 modules '''MUST''' have python3 in their name.  Other than that, 
 |}
 
 
-{{Anchor|AddonR}}
 
 == Addon Packages (R modules) ==
 Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of <code>R-$NAME</code>. When in doubt, use the name of the module that you type to import it in R.
@@ -528,16 +486,11 @@ R-RScaLAPACK (R module named RScaLAPACK)
 R-waveslim (R module named waveslim)
 </pre>
 
-{{Anchor|AddonSugar}}
 == Addon Packages (Sugar Activities) ==
 The name for all packaged Sugar activities must be prefixed with sugar-. For more details, see [[Packaging/SugarActivityGuidelines]] .
 
-{{Anchor|AddonTCL}}
-
 == Addon Packages (Tcl/Tk extensions) ==
 The name for all packaged Tcl/Tk extensions must be prefixed with tcl-. This rule applies even for Tcl/Tk packages that are already prefixed with tcl in the name. For more details, see [[Packaging/Tcl#NamingConventions]].
-
-{{Anchor|AddonLocale}}
 
 == Addon Packages (locales) ==
 If a package adds a locale to an existing parent package, then it can use an underscore in the locale.
@@ -548,7 +501,6 @@ ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
 ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
 </pre>
 
-{{Anchor|AddonTeX}}
 == Addon Packages (TeX) ==
 As Fedora has switched TeX environments in the past, TeX packages should not
 be named after the TeX environment (TeX Live or teTeX) but instead should
