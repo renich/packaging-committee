@@ -478,7 +478,7 @@ Python3 binary packages shoud be named with a prefix of <code>python3-</code>.
 Previously there were two other conventions for Python package naming, and some
 packages using these naming rules persist in Fedora.
 
-* Python2 module packages were named using a <code>python-</code> prefix.
+* Python2 module binary packages were named using a <code>python-</code> prefix.
 
 * Python module packages with names containing "py" were not required to use any prefix.
 
