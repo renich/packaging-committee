@@ -2,7 +2,9 @@
 
 '''Original Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
 
-{{admon/note|"Binary" packages|Throughout this guideline, the term "binary package" refers to the result of builing a source package (using rpmbuild or mock, for example) even though it may be noarch and contain no actual binaries.}}
+{{admon/note|"Binary" packages|Throughout this guideline, the term "binary
+package" refers to the result of building a source package (using rpmbuild or
+mock, for example) even though it may contain no actual binaries.}}
 
 == Common Character Set for Package Naming ==
 While Fedora is an international community, for consistency and usability, there needs to be a common character set for package naming.
