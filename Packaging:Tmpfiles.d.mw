@@ -1,5 +1,5 @@
 == Overview ==
-tmpfiles.d is a service in Fedora 15 and later for managing temporary files and runtime directories for daemons.  In this guideline we mainly concentrate on how it is used to populate <code>/run</code> and <code>/run/lock</code>.  Since <code>/run</code> is a <code>tmpfs</code> filesystem, it and its contents must be recreated on every reboot.  For files intended to be created there, this should normally not pose any problems.  However, directories will often need to be created ahead of time.  This is best done using the tmpfiles.d mechanism.
+tmpfiles.d is a service for managing temporary files and runtime directories for daemons.  In this guideline we mainly concentrate on how it is used to populate <code>/run</code> and <code>/run/lock</code>.  Since <code>/run</code> is a <code>tmpfs</code> filesystem, it and its contents must be recreated on every reboot.  For files intended to be created there, this should normally not pose any problems.  However, directories will often need to be created ahead of time.  This is best done using the tmpfiles.d mechanism.
 
 == tmpfiles.d configuration ==
 
