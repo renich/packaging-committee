@@ -1607,6 +1607,7 @@ Some applications have specific guidelines written for them, located on their ow
 * [[Packaging:Emacs|Emacs/XEmacs]]
 * [[Packaging:FontsPolicy|Fonts]]
 * [[Packaging:Fortran|Fortran]]
+* [[Packaging:GAP|GAP]]
 * [[Packaging:Globus|Globus Toolkit]]
 * [[Packaging:Haskell|Haskell]]
 * [[Packaging:Java|Java]]
