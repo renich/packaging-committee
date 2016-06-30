@@ -7,9 +7,17 @@ The original author of these documents is [[TomCallaway|  Tom 'spot' Callaway]],
 
 Report issues with these guidelines, including typos, [https://fedorahosted.org/fpc/ here].  The wiki discussion pages are not read by the Committee.
 
+== General Exception Policy ==
+
+As these guidelines can never cover all possible contingencies, there will always be packages which need exceptions. It is the packager's responsibility to follow these guidelines as closely as is feasible and to clearly document, as comments in the package specfile, instances where they cannot be followed.
+
+If, in a guideline, the language "should" or "is suggested" is used and it is not feasible for the package to conform to that guideline, the packager may deviate from the it. The nature of the deviation and the reasoning behind it MUST be documented in the specfile.
+
+Where the language "must", "is required to" or "needs to" is used, the packager may deviate from the guideline only with approval from the packaging committee. Please follow the procedure at ​the [[Packaging_Committee#Bringing_Issues_to_the_Committee|Packaging Committee]] page for making these requests. 
+
 == Naming ==
 
-You should go through the [[Packaging:NamingGuidelines]]  to ensure that your package is named appropriately.
+You should go through the [[Packaging:NamingGuidelines]] to ensure that your package is named appropriately.
 
 == Version and Release ==
 
