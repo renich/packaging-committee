@@ -1,6 +1,5 @@
-= Package Naming and Versioning Guidelines =
-
-'''Original Author:''' [[TomCallaway|  Tom 'spot' Callaway]] <BR>
+{{DISPLAYTITLE:Fedora Package Naming and Versioning Guidelines}}
+<div style="float: right;" class="toclimit-2">__TOC__</div>
 
 {{admon/note|"Binary" packages|Throughout this guideline, the term "binary package" refers to the result of building a source package (using rpmbuild or mock, for example) even though it may contain no actual binaries.}}
 
@@ -514,5 +513,8 @@ ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
 As Fedora has switched TeX environments in the past, TeX packages should not
 be named after the TeX environment (TeX Live or teTeX) but instead should
 carry the prefix "tex-".
+
+== Authorship ==
+The original author of these guidelines was [[TomCallaway|Tom 'spot' Callaway]].  They are now maintained by the [[Packaging_Committee|Packaging Committee]] with input from the Fedora community.
 
 [[Category:Packaging_guidelines]]
