@@ -1,0 +1,236 @@
+== Package Versioning ==
+
+In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  This example shows that the Fedora-14 package will properly upgrade the Fedora-13 package.
+
+A more complex example.  Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  Fedora-13 gets an updated foo package: <code>foo-1.0.1-1.fc13</code>.  This update is EVR higher than the package Fedora-13 shipped with so that's good.  However, it is also EVR higher than what Fedora-14 shipped with so we need to make a Fedora-14 update at the same time, likely: <code>foo-1.0.1-1.fc14</code>.  making that update means that someone updating from Fedora-13 with updates enabled will get the correct package on Fedora-14 with updates enabled.
+
+The one time where we temporarily break the upgrade path is from released Fedora to rawhide.  It is allowable to temporarily have a higher EVR in a released Fedora vs rawhide in cases where we need to get a fix out to users of the Fedora releases quickly (for instance, for a security issue) but the fixed package does not currently build in rawhide (for instance, because of a change in a dependent library that requires porting effort).  The changes should be checked into Fedora's SCM for rawhide although there is not yet a build and getting a rawhide build that restores the upgrade path should be a priority.
+
+<code>rpm</code>'s understanding of what package is newer comes from the values of the <code>Epoch</code>, <code>Version</code>, and <code>Release</code> tags.  The next few sections explain what values to use in those tags to ensure that the EVR consistently increases.
+
+=== Version Tag ===
+The Version field in the spec is where the maintainer should put the current version of the software being packaged.
+If the version is non-numeric (contains tags that are not numbers), you may need to include the additional non-numeric characters in the release field.
+
+There are four cases where the version contains non-numeric characters:
+
+* Pre-release packages: Packages released as "pre-release" versions, prior to a "final" version. Example tags include "alpha", "beta", "rc", "cvs". Unfortunately, we cannot simply put these letters into the version tag, so we use the Release field for this. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+
+* Post-release packages: Packages released after a "final" version. These packages contain the same numeric version as the "final" version, but have an additional non-numeric identifier. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+
+* Snapshot packages: Packages built from cvs or subversion snapshots. These packages could be either "pre" or "post" release packages. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+
+* JPackage derived Fedora packages: Packages which derive from JPackage RPMS follow a special policy. Details can be found here: [[Packaging/JPackagePolicy|JPackagePolicy]] 
+
+{{admon/note|Non-use of tilde "~"|rpm-4.10 and above support the Debian-style tilde character which causes a piece of the version to sort before anything else.  At the moment, using this is not permitted for these reasons:
+* it is not necessary when the following release tag guidelines are followed properly.
+* it is not supported by rpm in currently supported Fedora releases.
+* it introduces another special character to achieve something which can be handled in other ways.}}
+
+=== Release Tag ===
+The release tag of packages which are not pre- or post-release or snapshots must consist of a positive integer release number and a %{?dist} tag: <code>42%{?dist}</code>.  When a minor change (spec file changed, patch added/removed) occurs, or a package is rebuilt to use newer headers or libraries, the release number is incremented. If a major change (new version of the software being packaged) occurs, the version number is changed to reflect the new software version, and the release number is reset to 1.  It is important to follow these guidelines because automated tools will occasionally be used to increment releases and rebuild packages.
+
+==== Non-Numeric Version in Release ====
+There are three cases in which non-numeric versions occur in the Release field:
+
+* Snapshot packages
+* Pre-release packages
+* Post-release packages
+
+===== Snapshot packages =====
+
+Snapshot packages contain data about where the snapshot came from as well as
+ordering information for rpm.  The information about the snapshot will be
+called %{checkout} in this section.
+
+%{checkout} consists of the date that the snapshot is made in YYYYMMDD
+format, a short (2-5 characters) string identifying the type of revision
+control system or that this is a snapshot, and optionally, up to 13
+characters (ASCII) alphanumeric characters that could be useful in finding
+the revision in the revision control system.
+
+For instance, if you create a snapshot from a git repository on January 2,
+2011 with git hash 9e88d7e9efb1bcd5b41a408037bb7cfd47220a64, %{checkout}
+string could be any of the following:
+
+<pre>
+20110102snap
+20110102git
+20110102git9e88d7e
+</pre>
+
+If the snapshot package is considered a "pre-release package",
+follow the guidelines listed in Pre-Release Packages for snapshot packages,
+using the %{checkout} that you decide on above.  (For instance, in
+kismet-0-0.3.20040204svn, 20040204svn is the %{checkout})
+
+If the snapshot is a "post-release package", follow the
+guidelines in the Post-Release Packages section.  Where the %{posttag} in
+that section is the %{checkout} string you decided on above.
+
+Example (post-release cvs):
+<pre>
+kismet-1.0-1%{?dist} (this is the formal release of kismet 1.0)
+kismet-1.0-2%{?dist} (this is a bugfix build to the 1.0 release)
+kismet-1.0-3.20050515cvs%{?dist} (move to a post-release cvs checkout)
+kismet-1.0-4.20050515cvs%{?dist} (bugfix to the post-release cvs checkout)
+kismet-1.0-5.20050517cvs%{?dist} (new cvs checkout, note the increment of %{X})
+</pre>
+
+===== Pre-Release packages =====
+Non-numeric versioned "pre-release" packages can be problematic so they must be treated with care.
+These are cases where the upstream "pre-release" version has letters rather than simple numbers in their version.  Often they have tags like alpha, beta, rc, or letters like a and b denoting that it is a version before the "final" number.  Unfortunately, we cannot simply put these letters into the version tag, so we'll use the Release field for this.
+
+Release Tag for Pre-Release Packages:
+<code>0.%{X}.%{alphatag}%{?dist}</code>
+
+Where <code>%{X}</code> is the release number increment, and <code>%{alphatag}</code> is the string that came from the version.
+In this case, the period '.' is used as the delimiter between the release number increment, and the non-numeric version string. No other extra characters may appear in the Release field. This is to prevent Release values such as "3jpp_2fc.42-spotwashere%{?dist}".
+
+===== Examples =====
+{|
+|+ '''Example (mozilla pre-release)'''
+|-
+! Source Archive !! Description
+|-
+|style=white-space:nowrap| <code>mozilla-1.4a.tar.gz</code> || (this is a pre-release, version 1.4a of mozilla)
+|-
+| <code>mozilla-1.4.tar.gz</code> || (this is what the 1.4 release will actually look like)
+|-
+! Release Tag !! Explanation
+|-
+| <code>mozilla-1.4-0.1.a%{?dist}</code> || (so, this is the acceptable Fedora <code>%{name}-%{version}-%{release}</code>)
+|-
+| <code>mozilla-1.4-1%{?dist}</code> || (and this is what the 1.4 release Fedora <code>%{name}-%{version}-%{release}</code> should be)
+|}
+
+
+{|
+|+ '''Example (alsa-lib pre-release)'''
+|-
+! Source Archive !! Description
+|-
+|style=white-space:nowrap| <code>alsa-lib-0.9.2beta1.tar.gz</code> || (this is a beta release of alsa-lib, version 0.9.2beta1)
+|-
+! Release Tag !! Explanation
+|-
+| <code>alsa-lib-0.9.2-0.1.beta1%{?dist}</code> || (this is the correct Fedora <code>%{name}-%{version}-%{release}</code>)
+|-
+| <code>alsa-lib-0.9.2-0.2.beta1%{?dist}</code> || (this is an incremented Fedora <code>%{name}-%{version}-%{release}</code>. Note that the first 0 is not incremented.)
+|}
+
+
+{|
+|+ '''Example (kismet pre-release svn checkout)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>kismet-0-0.1.20040110svn%{?dist}</code> || (this is a pre-release, svn checkout of kismet)
+|-
+| <code>kismet-0-0.2.20040110svn%{?dist}</code> || (this is a bugfix to the previous package)
+|-
+| <code>kismet-0-0.3.20040204svn%{?dist}</code> || (this is a new svn checkout, note the increment of <code>%{X}</code>)
+|-
+| <code>kismet-1.0-1%{?dist}</code> || (this is the formal release of kismet 1.0)
+|}
+
+
+{|
+|+ '''Upgrade Path Example (mozilla)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>mozilla-1.4-0.1.a%{?dist}</code> || (this is the Fedora package for 1.4a, as [[#PreReleaseExampleMozilla|above]])
+|-
+| <code>mozilla-1.4-0.2.a%{?dist}</code> || (this is the first patch on top of 1.4a)
+|-
+| <code>mozilla-1.4-0.3.a%{?dist}</code> || (this is another new patch on top of 1.4a)
+|-
+| <code>mozilla-1.4-0.4.b%{?dist}</code> || (this is the first build after upgrade to 1.4b)
+|-
+| <code>mozilla-1.4-0.5.b%{?dist}</code> || (this is a new patch on top of 1.4b)
+|-
+| <code>mozilla-1.4-1%{?dist}</code> || (this is after moving to 1.4 "final", and to a normal version)
+|-
+| <code>mozilla-1.4-2%{?dist}</code> || (this is a new patch on top of 1.4 "final")
+|}
+
+
+{|
+|+ '''Upgrade Path Example (alsa-lib)'''
+|-
+! Release Tag !! Explanation
+|-
+|style=white-space:nowrap| <code>alsa-lib-0.9.2-0.1.beta1%{?dist}</code> || (this is the Fedora package for 0.9.2beta1, as [[#PreReleaseExampleAlsaLib|above]])
+|-
+| <code>alsa-lib-0.9.2-0.2.beta1%{?dist}</code> || (this is a new patch on top of 0.9.2beta1)
+|-
+| <code>alsa-lib-0.9.2-0.3.beta2%{?dist}</code> || (this is after upgrading to 0.9.2beta2)
+|-
+| <code>alsa-lib-0.9.2-0.4.beta3%{?dist}</code> || (this is after upgrading to 0.9.2beta3)
+|-
+| <code>alsa-lib-0.9.2-0.5.beta3%{?dist}</code> || (this is a new patch on top of 0.9.2beta3)
+|-
+| <code>alsa-lib-0.9.2-0.6.rc1%{?dist}</code> || (this is after upgrading to 0.9.2rc1)
+|-
+| <code>alsa-lib-0.9.2-0.7.rc2%{?dist}</code> || (this is after upgrading to 0.9.2rc2)
+|-
+| <code>alsa-lib-0.9.2-1%{?dist}</code> || (this is after upgrading to 0.9.2 "final", version becomes normal)
+|-
+| <code>alsa-lib-0.9.2-2%{?dist}</code> || (this is a new patch on top of 0.9.2 "final")
+|}
+
+===== Post-Release packages =====
+Like pre-release packages, non-numeric versioned "post-release" packages can be problematic and also must be treated with care. These fall under two generic categories:
+
+* Properly ordered simple versions. These are usually due to quick bugfix releases, such as openssl-0.9.6b  or gkrellm-2.1.7a. As new versions come out, the non-numeric tag is properly incremented (e.g. openssl-0.9.6c) or the numeric version is increased and the non-numeric tag is dropped (openssl-0.9.7). In this case, the non-numeric characters are permitted in the Version: field.
+* When upstream uses versions that attempt to have meaning to humans instead of being easy for a computer to order. For example, GA1, CR2, PR3. In this case, the non-numeric string can be put in the Release: field using the following syntax: <code>%{X}.%{posttag}</code>
+
+In this syntax, <code>%{X}</code> is the release number increment, and <code>%{posttag}</code> is the string that came from the version. Here, the period '.' is used as the delimiter between the release number increment and the non-numeric version string. No other extra characters may appear in the Release field.
+
+Example (complicated post-release):
+<pre>
+foo-1.1.0-0.1.BETA%{?dist} (this is a prerelease, first beta)
+foo-1.1.0-0.2.BETA1%{?dist} (this is a prerelease, second beta)
+foo-1.1.0-0.3.BETA2%{?dist} (this is a prerelease, third beta)
+foo-1.1.0-0.4.CR1%{?dist} (this is a prerelease, candidate release 1)
+foo-1.1.0-0.5.CR2%{?dist} (this is a prerelease, candidate release 2)
+foo-1.1.0-1%{?dist} (final release)
+foo-1.1.0-2.GA1%{?dist} (post release, GA1)
+foo-1.1.0-3.CP1%{?dist} (post release, CP1, after GA1)
+foo-1.1.0-4.CP2%{?dist} (post release, CP2, after CP1)
+foo-1.1.0-5.SP1%{?dist} (post release, SP1, after CP2)
+foo-1.1.0-6.SP1_CP1%{?dist} (post release, SP1_CP1, after SP1)
+</pre>
+
+It is important to be careful with the post-release scheme, to ensure that package ordering is correct. It may be necessary to use Epoch to ensure that the current package is considered newer than the previous package. In such cases, the packager should try to convince upstream to be more reasonable with their post-release versioning.
+
+Also, packagers using the post-release scheme should put a comment in their spec file with a brief description of the upstream conventions for naming/versioning that are being worked around.
+
+==== The %{?dist} Tag ====
+Use of the <code>%{?dist}</code> tag in the Release field is mandatory.
+Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
+
+==== Minor release bumps for old branches ====
+Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in F20 and F21, and only F20 needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F20 < F21, but that is a waste of time and energy for the newer branches which do not need to be touched.
+
+In this case, you can add an extra digit (prefixed by a period) to the very end of the release tag in the F20 branch, instead of bumping it the usual way.
+Example: <BR>
+<pre>
+
+Release: 1%{?dist}
+</pre>
+
+<pre>
+
+Release: 1%{?dist}.1
+</pre>
+
+This will make a <code>foo-1.0-1.fc20.1</code> package, which is still less than the <code>foo-1.0-1.fc21</code> package in the F21 branch.
+
+As necessary, the last digit (the minor release bump) can be incremented on a per-branch basis as needed.  However, this must never be used in rawhide, because it is always unnecessary there.  Simply increment the appropriate portion of Release: in rawhide.
+
+
+'''BE CAREFUL WITH THIS!''' You always want to make sure that packages in branches can be upgraded to packages in more recent branches. Or to put it simply, F20< FC21 < F22. There is a tool in the rpmdevtools package called <code>rpmdev-vercmp</code>. This tool will prompt you for two sets of Epoch, Version, and Release, then tell you which is considered newer by rpm.
+
+[[Category:Packaging_guidelines]]
