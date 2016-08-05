@@ -74,8 +74,6 @@ Sometimes a scriptlet needs to save some state from an earlier running scriptlet
 
 To address these issues scriptlets that run earlier need to write out information that is used in <code>%posttrans</code>.  We recommend using a subdirectory of <code>%{_localstatedir}/lib/rpm-state/</code> for that.  For instance, the eclipse plugin scripts touch a file in <code>%{_localstatedir}/lib/rpm-state/eclipse/</code> when they're installed.  The <code>%posttrans</code> runs a script that checks if that file exists.  If it does, it performs its action and then deletes the file.  That way the script only performs its action once per transaction.
 
-{{admon/note||We're asking that the <code>%{_localstatedir}/lib/rpm-state/</code> directory be owned by either the rpm or filesystem packages in Fedora.  Until that happens, a package that is providing this functionality needs to own <code>%{_localstatedir}/lib/rpm-state/</code> as well as their subdirectory of it.}}
-
 === Macros ===
 Complex scriptlets may be placed in rpm macros.  This has two benefits:
 
