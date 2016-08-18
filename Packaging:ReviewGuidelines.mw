@@ -4,9 +4,10 @@
 This is a set of guidelines for Package Reviews. Note that a complete list of things to check for would be impossible, but every attempt has been made to make this document as comprehensive as possible. Reviewers and contributors (packagers) should use their best judgement whenever items are unclear, and if in doubt, ask on the [https://lists.fedoraproject.org/mailman/listinfo/packaging Fedora packaging list] .
 
 == Package Review Process ==
-Contributors and reviewers should follow the [[Package Review Process]].
+Contributors and reviewers MUST follow the [[Package Review Process]], with the following exceptions:
 
-{{Anchor|ThingsToCheckOnReview}}
+* FPC grants an explicit exemption from the process, as indicated [[Packaging_Committee#Review_Process_Exception_Procedure|here]].
+* The package is being created so that multiple versions of the same package can coexist in the distribution.  The package MUST be properly named according to the [[Packaging:Naming#Multiple_packages_with_the_same_base_name|naming guidelines]] and MUST NOT conflict with all other versions of the same package.  If these requirements are not met, an exemption is required as above.
 
 == Things To Check On Review ==
 
