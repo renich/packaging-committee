@@ -73,14 +73,16 @@ Sometimes a scriptlet needs to save some state from an earlier running scriptlet
 To address these issues scriptlets that run earlier need to write out information that is used in <code>%posttrans</code>.  We recommend using a subdirectory of <code>%{_localstatedir}/lib/rpm-state/</code> for that.  For instance, the eclipse plugin scripts touch a file in <code>%{_localstatedir}/lib/rpm-state/eclipse/</code> when they're installed.  The <code>%posttrans</code> runs a script that checks if that file exists.  If it does, it performs its action and then deletes the file.  That way the script only performs its action once per transaction.
 
 === Macros ===
-Complex scriptlets may be placed in rpm macros.  This has two benefits:
+If RPM file triggers are not appropriate, complex scriptlets which are shared between multiple packages MAY be placed in RPM macros.  This has two benefits:
 
-# The standard package authors only have to remember the macros, not the complex stuff that it does
-# The macros' implementations may change without having to update the package
+* The standard package authors only have to remember the macros, not the complex stuff that it does
+* The macros' implementations may change without having to update the package
 
 When writing the macros, the FPC will still want to review the macros (and perhaps include the implementation of the macros in the guideline to show packagers what's happening behind the scenes).
 
-One principle that the FPC follows is that macros must not contain the start of scriptlet tags (for instance, <code>%pre</code>).  This also means that a single macro must not be defined to do things in both <code>%pre</code> and <code>%post</code>.  Instead, write one macro that performs the actions in <code>%pre</code> and a separate macro that performs the actions in <code>%post</code>.  This principle makes it so that all spec files can use your macros in the same manner even if they already have a <code>%pre</code> or <code>%post</code> defined.
+One principle that the FPC follows is that macros generally don't contain the start of scriptlet tags (for instance, <code>%pre</code>) because this makes it difficult to do additional work in the scriptlet.  This also means that a single macro can not be defined to do things in both <code>%pre</code> and <code>%post</code>.  Instead, write one macro that performs the actions in <code>%pre</code> and a separate macro that performs the actions in <code>%post</code>.  This principle makes it so that all spec files can use your macros in the same manner even if they already have a <code>%pre</code> or <code>%post</code> defined.
+
+Of course, in the above situation it is better to use RPM file triggers if at all possible.
 
 == Snippets ==
 
