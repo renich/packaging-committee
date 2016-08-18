@@ -296,6 +296,8 @@ These two scriptlets tell install-info to add entries for the info pages to the 
 In all current Fedora, rarian has replaced scrollkeeper.  There is no scriptlet needed for rarian.  For instructions on what to do in EPEL releases, see [[Packaging:EPEL#Scrollkeeper]]
 
 === desktop-database ===
+{{admon/note|F23 and F24 only|This scriptlet SHOULD NOT be used in Fedora 25 or later.}}
+
 Use this when a desktop entry has a ''''''MimeType key.
 <pre>
 %post
