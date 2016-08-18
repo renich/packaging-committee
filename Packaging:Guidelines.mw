@@ -1345,9 +1345,10 @@ In the past (pre rpm 4.4), it was necessary to have a <code>%defattr</code> sect
 
 == Users and Groups ==
 
-Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging:UsersAndGroups]]  document.
+Some packages require or benefit from dedicated runtime user and/or group accounts.  Guidelines for handling these cases are in a separate [[Packaging:UsersAndGroups]] document.
 
-{{Anchor|WebApplications}}
+Note that system services packaged for Fedora MUST NOT run as the <code>nobody</code> user, but MUST instead allocate their own system user.
+
 == Web Applications ==
 
 Web applications packaged in Fedora should put their content into /usr/share/%{name} and NOT into /var/www/. This is done because:
