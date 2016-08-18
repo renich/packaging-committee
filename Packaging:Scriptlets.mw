@@ -310,6 +310,7 @@ Requires(postun): desktop-file-utils
 (See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
 
 === mimeinfo ===
+{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
 
 Use this when a package drops an XML file in %{_datadir}/mime/packages.
 <pre>
