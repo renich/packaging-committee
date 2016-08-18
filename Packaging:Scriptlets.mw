@@ -4,6 +4,8 @@
 == RPM scriptlet recipes ==
 RPM spec files have several sections which allow packages to run code on installation and removal.  These scriptlets are mostly used to update the running system with information from the package.  This page offers a quick overview of the RPM scriptlets and a number of common recipes for scriptlets in packages.  For a more complete treatment of scriptlets, please see the [http://www.rpm.org/max-rpm-snapshot/ Maximum RPM book].
 
+RPM as of Fedora 24 also has functionality to automatically run scripts when files are placed in certain locations.  (See [http://www.rpm.org/wiki/FileTriggers].)  This potentially obviates the need for most of the scriptlets on this page, but is not currently implemented for all packages.
+
 == Default Shell ==
 In Fedora, you can assume that the default shell (/bin/sh) is bash. Thus, all scriptlets can safely assume that if they are running in shell code, they are running within bash.
 
