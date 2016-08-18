@@ -229,6 +229,7 @@ Note the use of %{__isa_bits}, which is an rpm macro that expands to either 32 o
 depending on the architecture of the package.
 
 === GTK+ modules ===
+{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
 
 The GTK+ toolkit (in the gtk3 package) can be extended by loadable modules which can provide theme engines, input methods, print backends or other functionality. These modules have to be installed in subdirectories of %{_libdir}/gtk-3.0 or %{_libdir}/gtk-3.0/3.0.0. For the input methods, GTK+ maintains a cache in the text file %{_libdir}/gtk-3.0/3.0.0/immodules.cache. This cache file needs to be updated when the set of installed input methods changes, by calling the gtk-query-immodules-3.0 binary. Multilib considerations force us to install the binary in -32 and -64 variants.
 
