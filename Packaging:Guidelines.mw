@@ -1589,7 +1589,7 @@ Please note that usage of pre-built binaries in bootstrap still needs an excepti
 {{Anchor|ApplicationSpecificGuidelines}}
 
 == System cryptographic policies ==
-Applications which make use the SSL or TLS cryptographic protocols must follow [[Packaging:CryptoPolicies]].
+Applications which make use the SSL or TLS cryptographic protocols MUST follow [[Packaging:CryptoPolicies]].
 
 == Packaging for EPEL ==
 For the most part, these guidelines and the application-specific guidelines below cover packaging for both Fedora and EPEL.  However, there are necessarily some differences.  When packaging for EPEL, please also consult [https://fedoraproject.org/wiki/EPEL:Packaging the EPEL packaging guidelines] for additional information.
