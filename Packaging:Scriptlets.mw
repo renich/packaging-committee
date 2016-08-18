@@ -2,9 +2,7 @@
 <div style="float: right;" class="toclimit-2">__TOC__</div>
 
 == RPM scriptlet recipes ==
-RPM spec files have several sections which allow packages to run code on installation and removal.  These scriptlets are mostly used to update the running system with information from the package.  This page offers a quick overview of the RPM scriptlets and a number of common recipes for scriptlets in packages.  For a more complete treatment of scriptlets, please see the [http://www.rpm.org/max-rpm-snapshot/ Maximum RPM book] .
-
-'''Contents:'''
+RPM spec files have several sections which allow packages to run code on installation and removal.  These scriptlets are mostly used to update the running system with information from the package.  This page offers a quick overview of the RPM scriptlets and a number of common recipes for scriptlets in packages.  For a more complete treatment of scriptlets, please see the [http://www.rpm.org/max-rpm-snapshot/ Maximum RPM book].
 
 == Default Shell ==
 In Fedora, you can assume that the default shell (/bin/sh) is bash. Thus, all scriptlets can safely assume that if they are running in shell code, they are running within bash.
