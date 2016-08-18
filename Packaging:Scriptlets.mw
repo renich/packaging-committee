@@ -192,7 +192,7 @@ EPEL does not have macros.gconf2, so please follow the instructions found here: 
 
 === GSettings Schema ===
 
-{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
+{{admon/note|F23 only|This scriptlet SHOULD NOT be used in Fedora 24 or later.}}
 
 GSettings is the configuration system used by the GNOME 3 desktop. It replaces the older GConf
 system, which was used in GNOME 2. GSettings has pluggable backends, the 'native' one for GNOME is using DConf to store settings. The GSettings API and utilities are part of the glib2 package.
@@ -210,7 +210,7 @@ fi
 </pre>
 
 === gdk-pixbuf loaders ===
-{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
+{{admon/note|F23 only|This scriptlet SHOULD NOT be used in Fedora 24 or later.}}
 
 gdk-pixbuf is a library that is part of the gdk-pixbuf2 package. It is for loading images in various formats in GNOME. gdk-pixbuf can be extended by implementing loaders for image formats in loadable modules. These loadable modules have to be installed in %{_libdir}/gdk-pixbuf-2.0/2.10.0/loaders. To avoid opening all modules in that directory unnecessarily, gdk-pixbuf maintains a cache with information about the available modules in the text file %{_libdir}/gdk-pixbuf-2.0/2.10.0/loaders.cache. This cache file needs to be updated when the set of installed modules changes, by calling the /usr/bin/gdk-pixbuf-query-loaders binary. Multilib considerations force us to install the binary in -32 and -64 variants.
 
@@ -230,7 +230,7 @@ Note the use of %{__isa_bits}, which is an rpm macro that expands to either 32 o
 depending on the architecture of the package.
 
 === GTK+ modules ===
-{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
+{{admon/note|F23 only|This scriptlet SHOULD NOT be used in Fedora 24 or later.}}
 
 The GTK+ toolkit (in the gtk3 package) can be extended by loadable modules which can provide theme engines, input methods, print backends or other functionality. These modules have to be installed in subdirectories of %{_libdir}/gtk-3.0 or %{_libdir}/gtk-3.0/3.0.0. For the input methods, GTK+ maintains a cache in the text file %{_libdir}/gtk-3.0/3.0.0/immodules.cache. This cache file needs to be updated when the set of installed input methods changes, by calling the gtk-query-immodules-3.0 binary. Multilib considerations force us to install the binary in -32 and -64 variants.
 
@@ -249,7 +249,7 @@ fi
 The 3.0 in the binary name is there because gtk2 has its own utility for the same purpose, called gtk-query-immodules-2.0. Note the use of %{__isa_bits}, which is an rpm macro that expands to either 32 or 64, depending on the architecture of the package.
 
 === GIO modules ===
-{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
+{{admon/note|F23 only|This scriptlet SHOULD NOT be used in Fedora 24 or later.}}
 
 GIO is a library that is part of the glib2 package. It is a low-level part of the GNOME stack.  GIO can be extended by implementing [http://library.gnome.org/devel/gio/2.26/extending-gio.html extension points] in loadable modules. These loadable modules have to be installed in %{_libdir}/gio/modules. To avoid opening all modules in that directory
 unnecessarily, GIO maintains a cache with information about the available modules in the
@@ -310,7 +310,7 @@ Requires(postun): desktop-file-utils
 (See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
 
 === mimeinfo ===
-{{admon/note|F23 only|This scriptlet is not required in Fedora 24 or later.}}
+{{admon/note|F23 only|This scriptlet SHOULD NOT be used in Fedora 24 or later.}}
 
 Use this when a package drops an XML file in %{_datadir}/mime/packages.
 <pre>
