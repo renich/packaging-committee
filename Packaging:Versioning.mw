@@ -1,4 +1,5 @@
-== Package Versioning ==
+{{DISPLAYTITLE:Guidelines for Versioning Fedora Packages}}
+<div style="float: right;" class="toclimit-2">__TOC__</div>
 
 In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-13 ships with <code>foo-1.0-1.fc13</code> and Fedora-14 ships with <code>foo-1.0-2.fc14</code>.  This example shows that the Fedora-14 package will properly upgrade the Fedora-13 package.
 
