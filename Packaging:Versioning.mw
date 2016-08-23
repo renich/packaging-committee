@@ -25,7 +25,6 @@ There are four cases where the version contains non-numeric characters:
 
 {{admon/note|Non-use of tilde "~"|rpm-4.10 and above support the Debian-style tilde character which causes a piece of the version to sort before anything else.  At the moment, using this is not permitted for these reasons:
 * it is not necessary when the following release tag guidelines are followed properly.
-* it is not supported by rpm in currently supported Fedora releases.
 * it introduces another special character to achieve something which can be handled in other ways.}}
 
 === Release Tag ===
