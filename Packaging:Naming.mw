@@ -3,7 +3,7 @@
 
 {{admon/note|"Binary" packages|Throughout this guideline, the term "binary package" refers to the result of building a source package (using rpmbuild or mock, for example) even though it may contain no actual binaries.}}
 
-== Versioning Guidelines ==
+== Versioning guidelines have moved ==
 This document previously contained information on both naming and versioning.  The versioning guidelines are now at [[Packaging:Versioning]].
 
 == Common Character Set for Package Naming ==
