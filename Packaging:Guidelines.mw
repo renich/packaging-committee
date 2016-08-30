@@ -1171,7 +1171,7 @@ When downloading sources, patches etc, consider using a client that preserves th
 == Parallel make ==
 Whenever possible, invocations of <code>make</code> should be done as
 <pre>
-make %{?_smp_mflags}
+%make_build
 </pre>
 This generally speeds up builds and especially on SMP machines.
 
@@ -1181,7 +1181,6 @@ Do make sure, however, that the package builds cleanly this way as some make fil
 </pre>
 to your <code>~/.rpmmacros</code> file -- even on UP machines -- as this will expose most of these errors.
 
-{{Anchor|Scriptlets}}
 == Scriptlets ==
 Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: [[Packaging:Scriptlets]].
 
