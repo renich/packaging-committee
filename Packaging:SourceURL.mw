@@ -130,7 +130,7 @@ Source0:  https://gitlab.com/OWNER/%{name}/repository/archive.tar.gz?ref=%{commi
 
 If the release corresponds to a git tag with a sane numeric version, you must use that version to populate the Version: tag in the spec file. If it does not, look at the source code to see if a version is indicated there, and use that value. If no numeric version is indicated in the code, you may set Version to 0, and treat the package as a "pre-release" package (and make use of the %{shortcommit0} macro). See [[Packaging:NamingGuidelines#Pre-Release_packages|Pre-Release packages]] for details.
  
-Alternately, if you are using a specific revision that is either a pre-release revision or a post-release revision, you must follow the "snapshot" guidelines. They are documented here: [[Packaging:NamingGuidelines#Snapshot_packages|Snapshot packages]]. You can substitute %{shortcommit0} for %{checkout} in that section.
+Alternately, if you are using a specific revision that is either a pre-release revision or a post-release revision, you must follow the "snapshot" guidelines. They are documented here: [[Packaging:NamingGuidelines#Snapshot_packages|Snapshot packages]]. You can substitute %{shortcommit0} for the git hash in %{checkout} in that section.
 
 === Git Tags ===
 
