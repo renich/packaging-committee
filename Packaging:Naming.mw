@@ -78,7 +78,9 @@ Transliterated packages may Provide: the original, non-transliterated name, but 
 Conflicting package names, even if they differ by case alone, are not allowed.  Please see [[Packaging:Conflicts#Conflicting Package Names]] for more details.
 
 == Multiple packages with the same base name ==
-For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name should reflect this fact. One package should use the base name with no versions and all other addons should note their version in the name.
+For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name MUST reflect this fact. One package should use the base name (with no version information).  All other packages derived from it MUST include the base name suffixed by either:
+* the package version (see below)
+* a dash followed by a descriptive suffix such as "-stable" which provides some indication as to the nature of the packaged version. 
 
 '''Example:'''
 <BR>The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility.<BR>
@@ -86,6 +88,8 @@ The most current version of python-sqlalchemy has <code>Name: python-sqlalchemy<
 The previous version of python-sqlalchemy has <code>Name: python-sqlalchemy0.5</code> <BR>
 Removing the dot in the version number may be optionally done and is seen frequently in older packages.  Keeping the dot is preferred in new packages as it is less ambiguous what version foo1.1.6 refers to than foo116.<BR>
 Note that we do not use delimiters in the name in this situation.  We attach the version number to the name.  
+
+Please also note that strings such as "-latest" can often become misleading over time if the package (in *all* active Fedora releases) is not kept updated with the latest upstream version.
 
 === Underscores ===
 There is one time when a delimiter between a compat package's base name and the version are necessary.  When the compat package's base name ends in a digit the version '''MUST''' be separated from the rest of the package with an underscore.
