@@ -80,7 +80,7 @@ Conflicting package names, even if they differ by case alone, are not allowed.  
 == Multiple packages with the same base name ==
 For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name MUST reflect this fact. One package should use the base name (with no version information).  All other packages derived from it MUST include the base name suffixed by either:
 * the package version (see below)
-* a dash followed by a descriptive suffix such as "-stable" which provides some indication as to the nature of the packaged version. 
+* a dash followed by a descriptive suffix such as "stable" which provides some indication as to the nature of the packaged version. 
 
 '''Example:'''
 <BR>The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility.<BR>
