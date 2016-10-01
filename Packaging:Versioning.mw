@@ -210,9 +210,9 @@ Use of the <code>%{?dist}</code> tag in the Release field is mandatory.
 Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
 
 ==== Minor release bumps for old branches ====
-Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in F20 and F21, and only F20 needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F20 < F21, but that is a waste of time and energy for the newer branches which do not need to be touched.
+Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in F{{FedoraVersionNumber|previous}} and F{{FedoraVersionNumber|current}}, and only F{{FedoraVersionNumber|previous}} needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F{{FedoraVersionNumber|previous}} < F{{FedoraVersionNumber|current}}, but that is a waste of time and energy for the newer branches which do not need to be touched.
 
-In this case, you can add an extra digit (prefixed by a period) to the very end of the release tag in the F20 branch, instead of bumping it the usual way.
+In this case, you can add an extra digit (prefixed by a period) to the very end of the release tag in the F{{FedoraVersionNumber|previous}} branch, instead of bumping it the usual way.
 Example: <BR>
 <pre>
 
@@ -224,11 +224,11 @@ Release: 1%{?dist}
 Release: 1%{?dist}.1
 </pre>
 
-This will make a <code>foo-1.0-1.fc20.1</code> package, which is still less than the <code>foo-1.0-1.fc21</code> package in the F21 branch.
+This will make a <code>foo-1.0-1.fc{{FedoraVersionNumber|previous}}.1</code> package, which is still less than the <code>foo-1.0-1.fc{{FedoraVersionNumber|current}}</code> package in the F{{FedoraVersionNumber|current}} branch.
 
 As necessary, the last digit (the minor release bump) can be incremented on a per-branch basis as needed.  However, this must never be used in rawhide, because it is always unnecessary there.  Simply increment the appropriate portion of Release: in rawhide.
 
 
-'''BE CAREFUL WITH THIS!''' You always want to make sure that packages in branches can be upgraded to packages in more recent branches. Or to put it simply, F20< FC21 < F22. There is a tool in the rpmdevtools package called <code>rpmdev-vercmp</code>. This tool will prompt you for two sets of Epoch, Version, and Release, then tell you which is considered newer by rpm.
+'''BE CAREFUL WITH THIS!''' You always want to make sure that packages in branches can be upgraded to packages in more recent branches. Or to put it simply, F{{FedoraVersionNumber|previous}} < FC{{FedoraVersionNumber|current}} < F{{FedoraVersionNumber|next}}. There is a tool in the rpmdevtools package called <code>rpmdev-vercmp</code>. This tool will prompt you for two sets of Epoch, Version, and Release, then tell you which is considered newer by rpm.
 
 [[Category:Packaging_guidelines]]
