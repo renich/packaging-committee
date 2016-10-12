@@ -153,3 +153,5 @@ PIDFile=/var/run/tog-pegasus/cimserver.pid
 [Install]
 WantedBy=multi-user.target
 </pre>
+
+[[Category:Packaging guidelines]]
