@@ -1,3 +1,3 @@
-At one point (pre Fedora 8), packages containing "addon" kernel modules were permitted. This is no longer the case. Fedora strongly encourages kernel module packagers to submit their code into the upstream kernel tree.
+The Packaging:KernelModules page used to be transcluded into the main guidelines page.  Instead its contents have been pasted there.
 
-The reference documentation on how to package kernel modules in the "kmod" style has been preserved [[Obsolete/KernelModules|  here]] .
+If you're seeing this page, you really should be looking [[Packaging:Guidelines#No_External_Kernel_Modules|here]] instead.
