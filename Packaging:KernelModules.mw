@@ -2,6 +2,4 @@ At one point (pre Fedora 8), packages containing "addon" kernel modules were per
 
 The reference documentation on how to package kernel modules in the "kmod" style has been preserved [[Obsolete/KernelModules|  here]] .
 
-[[Category:Packaging guidelines]]
 [[Category:Policy]]
-[[Category:Guidelines hackfest]]
