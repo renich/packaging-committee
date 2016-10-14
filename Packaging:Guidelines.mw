@@ -10,7 +10,6 @@ The original author of these documents is [[TomCallaway|  Tom 'spot' Callaway]],
 Report issues with these guidelines, including typos, [https://fedorahosted.org/fpc/ here].  The wiki discussion pages are not read by the Committee.
 
 == General Exception Policy ==
-
 As these guidelines can never cover all possible contingencies, there will always be packages which need exceptions. It is the packager's responsibility to follow these guidelines as closely as is feasible and to clearly document, as comments in the package specfile, instances where they cannot be followed.
 
 If, in a guideline, the language "should" or "is suggested" is used and it is not feasible for the package to conform to that guideline, the packager may deviate from the it. The nature of the deviation and the reasoning behind it MUST be documented in the specfile.
@@ -18,20 +17,15 @@ If, in a guideline, the language "should" or "is suggested" is used and it is no
 Where the language "must", "is required to" or "needs to" is used, the packager may deviate from the guideline only with approval from the packaging committee. Please follow the procedure at ​the [[Packaging_Committee#Bringing_Issues_to_the_Committee|Packaging Committee]] page for making these requests. 
 
 == Naming ==
-
 You should go through the [[Packaging:NamingGuidelines]] to ensure that your package is named appropriately.
 
 == Version and Release ==
-
 Documentation covering the proper way to use the Version and Release fields can be found here: [[Packaging:NamingGuidelines#Package_Versioning]]
 
 == Legal ==
-
 There are various legal concerns to consider when packaging for Fedora.
 
-{{Anchor|LegalLicensing}}
 === Licensing ===
-
 You should review [[Licensing:Main]] and the [[Packaging:LicensingGuidelines]] to ensure that your package is licensed appropriately.
 
 === Code Vs Content ===
@@ -66,20 +60,17 @@ Some examples of content which are not permissable:
 
 If you are unsure if something is considered approved content, ask on fedora-devel-list.
 
-{{Anchor|External Bits}}
 === Packages which are not useful without external bits ===
-
 Some software is not functional or useful without the presence of external code dependencies in the runtime operating system environment. When those external code dependencies are non-free, legally unacceptable, or binary-only (with the exception of permissible firmware), then the dependent software is not acceptable for inclusion in Fedora. If the code dependencies are acceptable for Fedora, then they should be packaged and included in Fedora as a pre-requisite for inclusion of the dependent software. Software which downloads code bundles from the internet in order to be functional or useful is not acceptable for inclusion in Fedora (regardless of whether the downloaded code would be acceptable to be packaged in Fedora as a proper dependency).
 
 This also means that packages which are not functional or useful without code or packages from third-party sources are not acceptable for inclusion in Fedora.
 
-{{Anchor|SourceRequirement}}
-
 == No External Kernel Modules ==
-{{:Packaging:KernelModules}}
+At one point (pre Fedora 8), packages containing "addon" kernel modules were permitted. This is no longer the case. Fedora strongly encourages kernel module packagers to submit their code into the upstream kernel tree.
+
+The reference documentation on how to package kernel modules in the "kmod" style has been preserved [[Obsolete/KernelModules|here]] .
 
 == No inclusion of pre-built binaries or libraries ==
-
 All program binaries and program libraries included in Fedora packages must be built from the source code that is included in the source package. This is a requirement for the following reasons:
 * Security: Pre-packaged program binaries and program libraries not built from the source code could contain parts that are malicious, dangerous, or just broken. Also, these are functionally impossible to patch.
 * Compiler Flags: Pre-packaged program binaries and program libraries not built from the source code were probably not compiled with standard Fedora compiler flags for security and optimization.
