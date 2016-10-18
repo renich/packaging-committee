@@ -312,7 +312,7 @@ Run rpmlint on binary and source rpms to examine them for common errors, and fix
 * The <code>BuildRoot:</code> tag and <code>%clean</code> section SHOULD NOT be used.
 * The contents of the buildroot SHOULD NOT be removed in the first line of <code>%install</code>.
 * The <code>Summary:</code> tag value SHOULD NOT end in a period.
-* The <code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this should be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
+* The <code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this SHOULD be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
 * The <code>Group:</code> tag is unnecessary.
 
 == Package dependencies ==
