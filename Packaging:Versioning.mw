@@ -1,5 +1,5 @@
 {{DISPLAYTITLE:Guidelines for Versioning Fedora Packages}}
-<div style="float: right;" class="toclimit-2">__TOC__</div>
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
 In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-{{FedoraVersionNumber|previous}} ships with <code>foo-1.0-1.fc{{FedoraVersionNumber|previous}}</code> and Fedora-{{FedoraVersionNumber|current}} ships with <code>foo-1.0-2.fc{{FedoraVersionNumber|current}}</code>.  This example shows that the Fedora-{{FedoraVersionNumber|current}} package will properly upgrade the Fedora-{{FedoraVersionNumber|previous}} package.
 
