@@ -381,7 +381,25 @@ Some services do not support being restarted (e.g. D-Bus and various storage dae
 %systemd_postun apache-httpd.service
 </pre>
 
-If your package includes one or more systemd units that need to be enabled by default on package installation, they '''must''' be covered by the [[Packaging:DefaultServices | Fedora preset policy]].
+If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the [[Packaging:DefaultServices | Fedora preset policy]].
+
+===== User units =====
+
+There are additional macros for user units (those installed under <code>%_userunitdir</code>) that should be used similarly to those for system units.   These enable and disable user units according to presets, and are <code>%systemd_user_post</code> (to be used in <code>%post</code>) and <code>%systemd_user_preun</code> (to be used in <code>%preun</code>).
+
+<pre>
+%{?systemd_requires}
+BuildRequires: systemd
+
+[...]
+%post
+%systemd_user_post %{name}.service
+
+%preun
+%systemd_user_preun %{name}.service
+</pre>
+
+===== Macro details =====
 
 For details on what these macros evaluate to, refer to the following sources:<br>
 https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in,<br>
