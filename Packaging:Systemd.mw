@@ -337,11 +337,6 @@ Packages with systemd unit files '''must''' put them into <code>%{_unitdir}</cod
 
 Please note that in order for the <code>%{_unitdir}</code> macro to exist, your package must have:
 <pre>
-BuildRequires: systemd-units
-</pre>
-
-On Fedora 18 and newer, the systemd-units subpackage has been merged into the base systemd package, so your package for those targets can instead include:
-<pre>
 BuildRequires: systemd
 </pre>
 
