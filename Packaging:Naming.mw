@@ -1,5 +1,5 @@
 {{DISPLAYTITLE:Guidelines for Naming Fedora Packages}}
-<div style="float: right;" class="toclimit-2">__TOC__</div>
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
 {{admon/note|"Binary" packages|Throughout this guideline, the term "binary package" refers to the result of building a source package (using rpmbuild or mock, for example) even though it may contain no actual binaries.}}
 
