@@ -173,12 +173,6 @@ See also [[PackagingTips/Perl#Makefile.PL_vs_Build.PL]] .
 
 It is not uncommon for binary module packages to include .h files, see e.g. <code>perl-DBI</code>, <code>perl-Glib</code>, <code>perl-Gtk2</code>.  For a variety of reasons these should not be split off into a -devel package.
 
-== cpanspec ==
-
-<code>cpanspec</code> is an excellent little tool to assist in creating Fedora-compliant packages from CPAN-based modules.  Its use as a starting point is recommended (but certainly not mandated).
-
-For more information, see: [[Perl/cpanspec]]
-
 == Updates of packages ==
 Summary of tools used for updates and helpful comments can be found here [[Perl/updates]].
 
