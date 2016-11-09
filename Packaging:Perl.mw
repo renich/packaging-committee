@@ -32,7 +32,7 @@ In general, a noarch Perl package must own:
 
 == Build Dependencies ==
 
-As stated in [[Packaging:Guidelines#BuildRequires_2]], a package must explicitly indicate its build dependencies (using <code>BuildRequires:</code>).  This includes any dependency on Perl.  While Perl may have been in the default buildroot at one time, this is not guaranteed.
+As stated in [[Packaging:Guidelines#BuildRequires_2]], a package must explicitly indicate its build dependencies (using <code>BuildRequires:</code>) outside of the minimal set required for RPM to build packages.  This includes any dependency on Perl.  While Perl may have been in the default buildroot at one time, this is not currently the case.
 
 Below is a list of Perl-related build dependencies you may need.
 
