@@ -79,27 +79,17 @@ Conflicting package names, even if they differ by case alone, are not allowed.  
 
 == Multiple packages with the same base name ==
 For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name MUST reflect this fact. One package should use the base name (with no version information).  All other packages derived from it MUST include the base name suffixed by either:
-* the package version (see below)
+
+* The package version, which SHOULD include the periods present in the original version.
+** If the base package name ends with a digit, a single underscore ("_") MUST be appended to the name, and the version MUST be appended to that, in order to avoid confusion over where the name ends and the version begins.
+** If the base package name does not end with a digit, the version MUST be directly appended to the package name with no intervening separator.
 * a dash followed by a descriptive suffix such as "stable" which provides some indication as to the nature of the packaged version. 
 
-'''Example:'''
-<BR>The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility.<BR>
-The most current version of python-sqlalchemy has <code>Name: python-sqlalchemy</code> <BR>
-The previous version of python-sqlalchemy has <code>Name: python-sqlalchemy0.5</code> <BR>
-Removing the dot in the version number may be optionally done and is seen frequently in older packages.  Keeping the dot is preferred in new packages as it is less ambiguous what version foo1.1.6 refers to than foo116.<BR>
-Note that we do not use delimiters in the name in this situation.  We attach the version number to the name.  
+'''Examples:'''
+* The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility.  The most current version of python-sqlalchemy is named <code>python-sqlalchemy</code> and an older supported version is <code>python-sqlalchemy0.5</code>.  No delimiter is used in this situation.
+* The most current version of the v8 package is named <code>v8</code>.  In order to package version "3.13", the package MUST be named <code>v8_3.13</code>.
 
-Please also note that strings such as "-latest" can often become misleading over time if the package (in *all* active Fedora releases) is not kept updated with the latest upstream version.
-
-=== Underscores ===
-There is one time when a delimiter between a compat package's base name and the version are necessary.  When the compat package's base name ends in a digit the version '''MUST''' be separated from the rest of the package with an underscore.
-
-'''Example'''
-<BR>We want to have a backwards compatible version of the v8 package in Fedora.<BR>
-The most current version of v8 has <code>Name: v8</code> <BR>
-The previous version of v8 has <code>Name: v8_3.13</code> <BR>
-Note that "v8" and "3.13" are separated by an underscore.  This makes the package name much more readable than <code>v83.13</code>.
-
+Please also note that strings such as "-latest" can often become misleading over time if the package (in '''all''' active Fedora releases) is not kept updated with the latest upstream version.
 
 === Documentation Packages with Embedded OS versioning ===
 Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
