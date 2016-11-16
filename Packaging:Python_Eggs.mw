@@ -16,9 +16,6 @@ The egg metadata can be used at runtime so they cannot be replaced with the rpm 
 == When to Provide Egg Metadata ==
 Since egg metadata establish a base of functionality that upstream authors can expect, we need to be sure to include the egg metadata files if a package builds them.  Any package that uses setuptools or distutils will build egg-info.
 
-{{admon/note|| In the past, when there was a requirement for egg metadata which was not provided by upstream, we would patch the requiring package to not require that package.  This behavior is deprecated and as packages are updated maintainers should follow the below guidelines to install egg metadata for the required packages.  Please see [[#Providing_Eggs_for_non-setuptools_packages|  Creating Egg Metadata for Non-setuptools Packages]] 
-}}
-
 == Upstream Egg Packages ==
 Do not distribute egg packages from upstream.  In Fedora, all packages must be
 rebuilt from source.  An egg package (which is different from egg ''metadata'')
