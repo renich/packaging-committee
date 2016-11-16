@@ -53,9 +53,6 @@ BuildRequires: python-setuptools
 %{python2_sitelib}/*
 </pre>
 
-{{admon/note||Older versions of setuptools used the --single-version-externally-managed commandline argument to create egg info and an expanded directory directly in site-packages. This is no longer necessary as --root creates things the way we want for packaging.
-}}
-
 == Providing Egg Metadata for Non-setuptools Packages ==
 
 {{admon/note||These instructions are only for distutils in RHEL5.  Fedora and newer EPEL will automatically generate egg-info files.}}
