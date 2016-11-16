@@ -71,11 +71,10 @@ BuildRequires: python-setuptools
 [...] 
 
 %build
-CFLAGS="$RPM_OPT_FLAGS" %{__python2} -c 'import setuptools; execfile("setup.py")' build
+CFLAGS="%{optflags}" %{__python2} -c 'import setuptools; execfile("setup.py")' build
 
 %install
-rm -rf $RPM_BUILD_ROOT
-%{__python2} -c 'import setuptools; execfile("setup.py")' install --skip-build --root $RPM_BUILD_ROOT
+%{__python2} -c 'import setuptools; execfile("setup.py")' install --skip-build --root %{buildroot}
 
 %files
 %{python2_sitelib}/*egg-info
@@ -96,13 +95,12 @@ Requires: python-setuptools
 
 %build
 # Build an egg file that we can then install from
-CFLAGS="$RPM_OPT_FLAGS" %{__python2} setup.py bdist_egg
+CFLAGS="%{optflags}" %{__python2} setup.py bdist_egg
 
 %install
-rm -rf $RPM_BUILD_ROOT
 # Install the egg so that only code that wants this particular version can get it.
-mkdir -p $RPM_BUILD_ROOT%{python2_sitelib}
-easy_install -m --prefix $RPM_BUILD_ROOT%{_usr} -Z dist/*.egg
+mkdir -p %{buildroot}/%{python2_sitelib}
+easy_install -m --prefix %{buildroot}/%{_usr} -Z dist/*.egg
 </pre>
 
 This creates the python egg under the %{python2_sitelib}/*.egg directory.  This module is not directly usable via the import statement.  Instead, the consuming package must setup the PYTHONPATH to reference the compat version before it imports the module.  This can be done in a variety of ways.
