@@ -1,5 +1,5 @@
 {{DISPLAYTITLE:Fedora Packaging Guidelines for Python}}
-<div style="float: right;" class="toclimit-2">__TOC__</div>
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
 == Python Version Support ==
 
