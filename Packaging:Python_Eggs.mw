@@ -53,30 +53,6 @@ BuildRequires: python-setuptools
 %{python2_sitelib}/*
 </pre>
 
-== Providing Egg Metadata for Non-setuptools Packages ==
-
-{{admon/note||These instructions are only for distutils in RHEL5.  Fedora and newer EPEL will automatically generate egg-info files.}}
-
-When we need to provide egg metadata in a non-setuptools package because another package requires that functionality we can modify our spec files to generate the egg-info:
-
-<pre>
-BuildRequires: python-setuptools
-
-[...] 
-
-%build
-CFLAGS="%{optflags}" %{__python2} -c 'import setuptools; execfile("setup.py")' build
-
-%install
-%{__python2} -c 'import setuptools; execfile("setup.py")' install --skip-build --root %{buildroot}
-
-%files
-%{python2_sitelib}/*egg-info
-%{python2_sitelib}/[MODULENAME] 
-</pre>
-
-By importing setuptools before executing setup.py we override the distutils functions that process the file with their setuptools equivalents.  Those functions create the egg-info files.
-
 == Multiple Versions ==
 
 Sometimes we want to keep an old version of a module around for compatibility.  When upstream has renamed the module for us, this is a straightforward creation of a new module.  For instance, python-psycopg and python-psycopg2.
