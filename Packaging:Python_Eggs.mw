@@ -1,4 +1,5 @@
-= Python Eggs =
+{{DISPLAYTITLE:Guidelines for Python Egg packaging}}
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
 Python packages provide extra metadata about the package in the form of egg metadata.  This document explains how to package those metadata.
 
