@@ -1214,7 +1214,7 @@ Further clarification: That should hold true irrespective of the builder's uid.
 
 === The %pretrans scriptlet ===
 
-Note that the %pretrans scriptlet will, in the particular case of system installation, run before anything at all has been installed. This implies that it cannot have any dependencies at all. For this reason, %pretrans is best avoided, but if you must use it, the script must be written in Lua. See http://www.rpm.org/wiki/PackagerDocs/RpmLua for more information.
+Note that the %pretrans scriptlet will, in the particular case of system installation, run before anything at all has been installed. This implies that it cannot have any dependencies at all. For this reason, %pretrans is best avoided, but if you must use it, the script must be written in Lua. See http://rpm.org/user_doc/lua.html for more information.
 
 
 {{Anchor|SeparateUserAccounts}}
