@@ -383,6 +383,8 @@ Some services do not support being restarted (e.g. D-Bus and various storage dae
 
 If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the [[Packaging:DefaultServices | Fedora preset policy]].
 
+If a package is suitable for installation without systemd (in a container image, for example) and does not require any of the systemd mechanisms such as tmpfiles.d, then the <code>%systemd_ordering</code> macro MAY be used instead of the <code>%systemd_requires</code> macro.
+
 ===== User units =====
 
 There are additional macros for user units (those installed under <code>%_userunitdir</code>) that should be used similarly to those for system units.   These enable and disable user units according to presets, and are <code>%systemd_user_post</code> (to be used in <code>%post</code>) and <code>%systemd_user_preun</code> (to be used in <code>%preun</code>).
