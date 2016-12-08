@@ -140,7 +140,7 @@ Bitbucket uses the %{shortcommit0} identifier as part of the archive directory s
 
 For the source tarball, you can use the following syntax:
 <pre>
-Source0:  https://github.com/OWNER/%{name}/archive/GIT-TAG.tar.gz#/%{name}-%{version}.tar.gz
+Source0:  https://github.com/OWNER/%{name}/archive/GIT-TAG/%{name}-%{version}.tar.gz
 Source0:  https://bitbucket.org/OWNER/%{name}/get/GIT-TAG.tar.gz#/%{name}-%{version}.tar.gz
 Source0:  https://gitlab.com/OWNER/%{name}/repository/archive.tar.gz?ref=GIT-TAG#/%{name}-%{version}.tar.gz
 ...
