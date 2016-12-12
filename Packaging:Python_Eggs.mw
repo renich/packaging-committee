@@ -14,7 +14,7 @@ Egg metadata have several uses including:
 The egg metadata can be used at runtime so they cannot be replaced with the rpm database which is only useful at install time or by tools specifically for Fedora.
 
 == When to Provide Egg Metadata ==
-Since egg metadata establish a base of functionality that upstream authors can expect, we need to be sure to include the egg metadata files if a package builds them.  Any package that uses setuptools or distutils will build egg-info.
+When upstream uses setuptools to provide egg metadata it will be automatically built and installed when you use the %py{2,3}_build and %py{2,3}_install macros.
 
 == Upstream Egg Packages ==
 Do not distribute egg packages from upstream.  In Fedora, all packages must be
