@@ -1,0 +1,72 @@
+{{DISPLAYTITLE:Fedora Packaging Guidelines for Meson}}
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
+
+This document provides best-practices for usage of [http://mesonbuild.com/ The Meson Build System] in packaging RPMs for Fedora. Meson is a buildsystem like automake (it generates code for make) which can generate code for some of lower-level build systems, for example [https://ninja-build.org/ ninja]. It's important to use %meson prefixed macro instead of %ninja, because backend could be easily changed.
+
+== BuildRequires ==
+
+You '''MUST''' add following BuildRequires:
+
+<pre>
+BuildRequires: meson
+</pre>
+
+== RPM Macros ==
+
+* <code>%__meson</code> -- meson executable
+* <code>%_vpath_srcdir</code> -- source directory ('''NOTE''': you can override it using <tt>%global</tt>, default: <code>.</code>)
+* <code>%_vpath_builddir</code> -- build directory ('''NOTE''': you can override it using <tt>%global</tt>, default: <code>%{_target_platform}</code>)
+* <code>%meson</code> -- function which defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (<tt>--libdir=%{_libdir}</tt> and such)
+* <code>%meson_build</code> -- alias for <code>%ninja_build -C %{_vpath_builddir}</code>
+* <code>%meson_install</code> -- alias for <code>%ninja_install -C %{_vpath_builddir}</code>
+* <code>%meson_test</code> -- alias for <code>%ninja_test -C %{_vpath_builddir}</code>
+
+{{admon/tip|For more information see source code|<tt>%{rpmmacrodir}/macros.meson</tt> (<tt>/usr/lib/rpm/macros.d/macros.meson</tt>)}}
+
+== Example RPM spec file ==
+
+<pre>
+%global _vpath_srcdir sdk/%{name}/projects/meson
+
+Name:           angelscript
+Version:        2.31.1
+Release:        1%{?dist}
+Summary:        Flexible cross-platform scripting library
+
+License:        zlib
+URL:            http://www.angelcode.com/angelscript/
+Source:         %{url}sdk/files/%{name}_%{version}.zip
+
+BuildRequires:  meson
+BuildRequires:  gcc
+
+%package devel
+Summary:        Development libraries and header files for %{name}
+Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+
+%description devel
+%{summary}.
+
+%prep
+%autosetup -c
+
+%build
+%meson
+%meson_build
+
+%install
+%meson_install
+
+%check
+%meson_test
+
+%post -p /sbin/ldconfig
+%postun -p /sbin/ldconfig
+
+%files
+%{_libdir}/lib%{name}.so.*
+
+%files devel
+%{_libdir}/lib%{name}.so
+%{_includedir}/%{name}.h
+</pre>
