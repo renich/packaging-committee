@@ -1,9 +1,9 @@
 {{DISPLAYTITLE:Fedora Packaging Guidelines for Meson}}
 <div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-This document provides best-practices for usage of [http://mesonbuild.com/ The Meson Build System] in packaging RPMs for Fedora. Meson is a buildsystem like automake (it generates code for make) which can generate code for some of lower-level build systems, for example [https://ninja-build.org/ ninja]. It's important to use %meson prefixed macro instead of %ninja, because backend could be easily changed.
+This document provides best practices for the usage of [http://mesonbuild.com/ the Meson build system] in Fedora packages. Meson is a build system (similar to automake) which can generate code for other lower-level build systems.  For example, it can generate code for [https://ninja-build.org/ ninja].  When packaging software which builds using Meson it's important to use the <code>%meson</code> macros instead of <code>%ninja</code> or other lower-level build system macros directly.  The backend used by Meson could change.
 
-== BuildRequires ==
+== Build Dependencies ==
 
 You '''MUST''' add following BuildRequires:
 
@@ -11,17 +11,29 @@ You '''MUST''' add following BuildRequires:
 BuildRequires: meson
 </pre>
 
-== RPM Macros ==
+== Available Macros ==
 
-* <code>%__meson</code> -- meson executable
-* <code>%_vpath_srcdir</code> -- source directory ('''NOTE''': you can override it using <tt>%global</tt>, default: <code>.</code>)
-* <code>%_vpath_builddir</code> -- build directory ('''NOTE''': you can override it using <tt>%global</tt>, default: <code>%{_target_platform}</code>)
-* <code>%meson</code> -- function which defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (<tt>--libdir=%{_libdir}</tt> and such)
-* <code>%meson_build</code> -- alias for <code>%ninja_build -C %{_vpath_builddir}</code>
-* <code>%meson_install</code> -- alias for <code>%ninja_install -C %{_vpath_builddir}</code>
-* <code>%meson_test</code> -- alias for <code>%ninja_test -C %{_vpath_builddir}</code>
+You will generally make use of these in your specs:
 
-{{admon/tip|For more information see source code|<tt>%{rpmmacrodir}/macros.meson</tt> (<tt>/usr/lib/rpm/macros.d/macros.meson</tt>)}}
+;<code>%meson</code>
+: Defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (<tt>--libdir=%{_libdir}</tt> and such)
+;<code>%meson_build</code>
+: An alias for <code>%ninja_build -C %{_vpath_builddir}</code>
+;<code>%meson_install</code>
+: An alias for <code>%ninja_install -C %{_vpath_builddir}</code>
+;<code>%meson_test</code>
+: An alias for <code>%ninja_test -C %{_vpath_builddir}</code>
+
+It is rarely necessary (but permissible) to use or alter these:
+
+;<code>%_vpath_srcdir</code>
+: Path (relative to the build directory) where the sources to be built are located (default: <code>.</code>)
+;<code>%_vpath_builddir</code>
+: Path (relative to the build directory) where the The build directory (default: <code>%{_target_platform}</code>)
+;<code>%__meson</code>
+: The path to the meson executable
+
+{{admon/tip|For more information see the source|<tt>%{rpmmacrodir}/macros.meson</tt> (<tt>/usr/lib/rpm/macros.d/macros.meson</tt>)}}
 
 == Example RPM spec file ==
 
