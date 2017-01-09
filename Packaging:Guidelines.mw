@@ -462,7 +462,7 @@ Files located in <code>%_pkgdocdir</code> must not affect the runtime of the pac
 Although license files are documentation, they are treated specially (including using a different tag. Please see [[Packaging:LicensingGuidelines]] for how to handle them.
 
 == Changelogs ==
-''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packages, and QA people to easily spot the changes that you make.
+''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packagers, and QA people to easily spot the changes that you make.
 
 If a particular change is related to a Bugzilla bug, include the bug ID in the changelog entry for easy reference, e.g.
 
