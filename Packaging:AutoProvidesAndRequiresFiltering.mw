@@ -168,5 +168,5 @@ By policy, nothing under <code>%_docdir</code> is allowed to either "provide" or
 
 == Additional Information ==
 
-Additional information about RPM's dependency generator can be found here: http://rpm.org/wiki/PackagerDocs/DependencyGenerator
+Additional information about RPM's dependency generator can be found here: http://rpm.org/user_doc/dependency_generators.html
 [[Category:Packaging_guidelines]]
