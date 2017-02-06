@@ -359,9 +359,7 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 
 === Rich/Boolean dependencies ===
 
-Packages for Fedora 23 and later may make limited use of the rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM 4.13.  They may be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However they may '''not''' currently be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
-
-Rich/Boolean dependencies are not supported in Fedora 22.
+Packages may make limited use of the rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM.  They may be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However they may '''not''' currently be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
 
 === File Dependencies ===
 
