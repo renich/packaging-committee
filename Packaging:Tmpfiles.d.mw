@@ -41,14 +41,16 @@ mkdir -p %{buildroot}%{_tmpfilesdir}
 install -m 0644 %{SOURCE1} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 
 # The next two lines may not be needed if the upstream's install script creates them
-mkdir -p %{buildroot}/run
+# Make sure permissions are correct
 install -d -m 0755 %{buildroot}/run/%{name}/
 
 # A bit contrived as most packages will either create a subdirectory or a single file.  Not both
-install -m 0644 %{buildroot}/run/%{name}.pid
+# Make sure permissions are correct
+install -m 0644 /dev/null %{buildroot}/run/%{name}.pid
 [...]
 
 %files
+# Use %attr() if needed to change ownership of these two items
 %dir /run/%{name}/
 %verify(not size mtime md5) /run/%{name}.pid
 %{_tmpfilesdir}/%{name}.conf
