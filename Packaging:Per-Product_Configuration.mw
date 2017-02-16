@@ -16,12 +16,13 @@ We want to ensure that all packages have sensible defaults for whichever Product
 === Global Default Configuration ===
 * The global default configuration MUST be provided by the package that requires it.
 * The global default configuration MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by -default. For example, if the package normally uses foo.conf, then the global default configuration MUST be named foo-default.conf
-* The product-specific configuration file MUST be located in an appropriate part of the /etc hierarchy if the configuration will be symlinked in place. If this is the case, the divergent config file MUST be specified as `%config(noreplace)` in %files as per the usual /etc packaging guidelines.
-* The product-specific configuration file MUST be located in an appropriate part of the /usr/share hierarchy if the configuration will be copied in place. If this is the case, the divergent config file MUST be specified as a normal file in the %files section
 
 === Per-Product Default Configuration ===
 * For each Product requiring a unique default configuration, the packager MUST provide a copy of the default configuration file, modified as appropriate for the specific product.
 * The product-specific configuration file MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by a dash followed by the name of the product. For example, if the package normally uses <code>foo.conf</code>, then the Server version MUST be named <code>foo-server.conf</code>.
+* If the configuration will be symlinked in place, the product-specific configuration file MUST be located in an appropriate part of the /etc hierarchy. The divergent config file MUST be specified as `%config(noreplace)` in %files as per the usual /etc packaging guidelines.
+* If the configuration will be copied in place, the product-specific configuration file MUST be located in an appropriate part of the /usr/share hierarchy. The divergent config file MUST be specified as a normal file in the %files section. 
+
 
 === Applying Configuration ===
 In order to apply the configuration, the packager MUST implement a mechanism in the <code>%posttrans</code> section of the specfile that behaves as follows:
@@ -53,6 +54,7 @@ fi
 
 * For tracking purposes, the package providing the various configuration files MUST also contain a virtual Provides: for each variant configuration that may be applied:
 <pre>
+Provides: variant_config(Atomic.host)
 Provides: variant_config(Cloud)
 Provides: variant_config(Server)
 Provides: variant_config(Workstation)
