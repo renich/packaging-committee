@@ -16,23 +16,23 @@ We want to ensure that all packages have sensible defaults for whichever Product
 {{admon/warning|These guidelines are not needed for all packages|Only packages whose defaults differ between Fedora Products are required to follow these instructions. Packages whose configuration is the same for all products can simply install the config files as they normally would.}}
 
 === Requirements ===
-* All packages <b>must</b> have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
-* Any package that requires a per-product default configuration <b>must</b> provide all alternate configuration files in the same package.
-* Any package that requires a configuration that differs between Products <b>must</b> obtain permission from that Product's Working Group before packaging it.
+* All packages MUST have a global default configuration. This configuration will be used whenever a Product-specific default configuration is not required. (For example, if a non-Product install is in use or only Fedora Cloud has a custom configuration and Fedora Workstation was installed).
+* Any package that requires a per-product default configuration MUST provide all alternate configuration files in the same package.
+* Any package that requires a configuration that differs between Products MUST obtain permission from that Product's Working Group before packaging it.
 
 === Global Default Configuration ===
 * The global default configuration MUST be provided by the package that requires it.
-* The global default configuration MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by -default. For example, if the package normally uses foo.conf, then the global default configuration must be named foo-default.conf
-* The product-specific configuration file MUST be located in an appropriate part of the /etc hierarchy if the configuration will be symlinked in place. If this is the case, the divergent config file must be specified as `%config(noreplace)` in %files as per the usual /etc packaging guidelines.
-* The product-specific configuration file MUST be located in an appropriate part of the /usr/share hierarchy if the configuration will be copied in place. If this is the case, the divergent config file must be specified as a normal file in the %files section
+* The global default configuration MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by -default. For example, if the package normally uses foo.conf, then the global default configuration MUST be named foo-default.conf
+* The product-specific configuration file MUST be located in an appropriate part of the /etc hierarchy if the configuration will be symlinked in place. If this is the case, the divergent config file MUST be specified as `%config(noreplace)` in %files as per the usual /etc packaging guidelines.
+* The product-specific configuration file MUST be located in an appropriate part of the /usr/share hierarchy if the configuration will be copied in place. If this is the case, the divergent config file MUST be specified as a normal file in the %files section
 
 === Per-Product Default Configuration ===
-* For each Product requiring a unique default configuration, the packager <b>must</b> provide a copy of the default configuration file, modified as appropriate for the specific product.
-* The product-specific configuration file must be named based on the package's normal naming scheme, with the main part of the name being suffixed by a dash followed by the name of the product. For example, if the package normally uses <code>foo.conf</code>, then the Server version must be named <code>foo-server.conf</code>.
+* For each Product requiring a unique default configuration, the packager MUST provide a copy of the default configuration file, modified as appropriate for the specific product.
+* The product-specific configuration file MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by a dash followed by the name of the product. For example, if the package normally uses <code>foo.conf</code>, then the Server version MUST be named <code>foo-server.conf</code>.
 
 === Applying Configuration ===
-In order to apply the configuration, the packager must implement a mechanism in the <code>%posttrans</code> section of the specfile that behaves as follows:
-* It must first check whether the final config file already exists. If so, the script <b>must</b> make no changes.
+In order to apply the configuration, the packager MUST implement a mechanism in the <code>%posttrans</code> section of the specfile that behaves as follows:
+* It MUST first check whether the final config file already exists. If so, the script MUST make no changes.
 <pre>
 %posttrans
 if [ ! -e %{_sysconfdir}/foo/foo.conf ]; then
@@ -40,7 +40,7 @@ if [ ! -e %{_sysconfdir}/foo/foo.conf ]; then
 fi
 </pre>
 
-* Then it must use the value of the Fedora <code>VARIANT_ID</code> to symlink one of the divergent config files (or the default) to the final config file location. It will get this value by importing the contents of /etc/os-release as shell values.  Known values of this field at the time of this writing are "server", "workstation" and "cloud". For more detail, see [http://www.freedesktop.org/software/systemd/man/os-release.html#VARIANT_ID= the os-release(5) man page].
+* Then it MUST use the value of the Fedora <code>VARIANT_ID</code> to symlink one of the divergent config files (or the default) to the final config file location. It will get this value by importing the contents of /etc/os-release as shell values.  Known values of this field at the time of this writing are "server", "workstation" and "cloud". For more detail, see [http://www.freedesktop.org/software/systemd/man/os-release.html#VARIANT_ID= the os-release(5) man page].
 <pre>
     . /etc/os-release || :
     case "$VARIANT_ID" in
@@ -53,12 +53,12 @@ fi
         esac
 </pre>
 
-* Lastly, the final config file location must be listed in the %files section with %ghost:
+* Lastly, the final config file location MUST be listed in the %files section with %ghost:
 <pre>
 %ghost %config(noreplace) %{_sysconfdir}/foo/foo.conf
 </pre>
 
-* For tracking purposes, the package providing the various configuration files must also contain a virtual Provides: for each variant configuration that may be applied:
+* For tracking purposes, the package providing the various configuration files MUST also contain a virtual Provides: for each variant configuration that may be applied:
 <pre>
 Provides: variant_config(Cloud)
 Provides: variant_config(Server)
