@@ -5,9 +5,24 @@ Alternatives provide means for parallel installation of packages which provide t
 <code>/path/original-file -> /etc/alternatives/packagename-original-file -> /path/original-file.suffix</code>
 For more information, see <code>update-alternatives(8)</code> manpage.
 
-== Recommended usage ==
-Alternatives can be used to allow parallel installation of software that can be used as a drop-in replacement and functions with sufficient similarity that users and other programs would, within reason, not need to know which variant is currently installed (for example: the various MTAs which all provide <code>/usr/sbin/sendmail</code>). Selection of which of the parallel-installed packages to use for a given alternativized file can only be done system-wide by a root-level user.
-Alternatives are not recommended to facilitate parallel installation of software whose selection should be done by users (for example: the various MPI environments).
+== Usage within Fedora ==
+Alternatives '''MAY''' be used to allow parallel installation of software when:
+* the software can be used as a drop-in replacement and functions with sufficient similarity that users and other programs would, within reason, not need to know which variant is currently installed
+'''AND'''
+* the selection of the software is only performed system-wide by the system administrator and end users do not have a need to switch between the variants.
+
+Inversely, alternatives '''MUST NOT''' be used when:
+* The software is not a drop-in replacement.  For instance, if common command line arguments are different between the two variants, alternatives '''MUST NOT''' be used.
+'''OR'''
+* End users will care which variant they are using.  If a non-root user would gain value by switching between the variants then alternatives '''MUST NOT''' be used.
+
+A good example of using alternatives are the various MTAs which all provide <code>/usr/sbin/sendmail</code> with similar command line arguments.
+
+Bad examples of using alternatives include:
+* the various MPI environments where users care both about which MPI environment they compile against and which one they run against
+* choice of editor when the user invokes "vi" where the user will care about feature availability, compatibility with plugins, etc
+
+Cases where parallel installation is desirable but alternatives is unsuitable may be scenarios where [[Packaging:EnvironmentModules|environment-modules]] is appropriate.  MPI and python-sphinx (from Fedora 26 on) are example packages using environment-modules for this purpose.
 
 == How to use alternatives ==
 If a package is using alternatives, the files which would otherwise conflict MUST be installed with an appropriate suffix (for example: <code>%{_sbindir}/sendmail.postfix</code> instead of <code>%{_sbindir}/sendmail</code>), the original locations MUST be touched (for example: <code>touch %{_sbindir}/sendmail</code>), the links set up by alternatives MUST be listed as %ghost in the file list and proper Requires: MUST be added, like in the examples below.
