@@ -21,8 +21,10 @@ We want to ensure that all packages have sensible defaults for whichever Product
 * Any package that requires a configuration that differs between Products <b>must</b> obtain permission from that Product's Working Group before packaging it.
 
 === Global Default Configuration ===
-* The global default configuration <b>must</b> be provided by the package that requires it.
-* The global default configuration <b>must</b> be named based on the package's normal naming scheme, with the main part of the name being suffixed by -default. For example, if the package normally uses foo.conf, then the global default configuration must be named foo-default.conf
+* The global default configuration MUST be provided by the package that requires it.
+* The global default configuration MUST be named based on the package's normal naming scheme, with the main part of the name being suffixed by -default. For example, if the package normally uses foo.conf, then the global default configuration must be named foo-default.conf
+* The product-specific configuration file MUST be located in an appropriate part of the /etc hierarchy if the configuration will be symlinked in place. If this is the case, the divergent config file must be specified as `%config(noreplace)` in %files as per the usual /etc packaging guidelines.
+* The product-specific configuration file MUST be located in an appropriate part of the /usr/share hierarchy if the configuration will be copied in place. If this is the case, the divergent config file must be specified as a normal file in the %files section
 
 === Per-Product Default Configuration ===
 * For each Product requiring a unique default configuration, the packager <b>must</b> provide a copy of the default configuration file, modified as appropriate for the specific product.
