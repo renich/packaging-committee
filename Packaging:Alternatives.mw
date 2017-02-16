@@ -1,6 +1,6 @@
-= Alternatives =
+{{DISPLAYTITLE:Fedora Packaging Guidelines for the Use of Alternatives}}
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-== What are alternatives ==
 Alternatives provide means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks (one per package) pointing to alternativized files like this:
 <code>/path/original-file -> /etc/alternatives/packagename-original-file -> /path/original-file.suffix</code>
 For more information, see <code>update-alternatives(8)</code> manpage.
@@ -10,7 +10,7 @@ Alternatives can be used to allow parallel installation of software that can be 
 Alternatives are not recommended to facilitate parallel installation of software whose selection should be done by users (for example: the various MPI environments).
 
 == How to use alternatives ==
-If a package is using alternatives, the files which would otherwise conflict must be installed with an appropriate suffix (for example: <code>%{_sbindir}/sendmail.postfix</code> instead of <code>%{_sbindir}/sendmail</code>), the original locations must be touched (for example: <code>touch %{_sbindir}/sendmail</code>), the links set up by alternatives must be listed as %ghost in the file list and proper Requires: must be added, like in the examples below.
+If a package is using alternatives, the files which would otherwise conflict MUST be installed with an appropriate suffix (for example: <code>%{_sbindir}/sendmail.postfix</code> instead of <code>%{_sbindir}/sendmail</code>), the original locations MUST be touched (for example: <code>touch %{_sbindir}/sendmail</code>), the links set up by alternatives MUST be listed as %ghost in the file list and proper Requires: MUST be added, like in the examples below.
 
 Putting the alternativized files in the file list ensures that they are owned by respective packages, which means that commands like:
 * rpm -qf /usr/bin/foo
