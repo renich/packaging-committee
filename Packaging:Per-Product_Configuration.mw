@@ -1,7 +1,6 @@
 {{DISPLAYTITLE:Per-Product Configuration Packaging Guidelines}}
 <div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-== Goals ==
 In the Fedora.next world, we have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs, but different target use-cases have different needs. The goal of this document is to set out the guidelines for creating per-Product configuration defaults.
 
 We want to ensure that all packages have sensible defaults for whichever Product on which they are installed, while also avoiding situations where users would have some packages installed with one Product's defaults and some packages with another.
