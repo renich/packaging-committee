@@ -5,13 +5,6 @@ In the Fedora.next world, we have a set of curated Fedora Products as well as th
 
 We want to ensure that all packages have sensible defaults for whichever Product on which they are installed, while also avoiding situations where users would have some packages installed with one Product's defaults and some packages with another.
 
-
-== Definitions ==
-
-<b>Fedora.next</b>: Umbrella term for planning Fedora's future. Currently covering the creation of the Fedora Products, Fedora Base Design and Fedora Environments and Stacks.<br>
-<b>$PRODUCT</b>: One of the Fedora.next Product deliverables, currently "Cloud", "Server" and "Workstation".<br>
-
-
 == Per-product Configuration Packaging ==
 {{admon/warning|These guidelines are not needed for all packages|Only packages whose defaults differ between Fedora Products are required to follow these instructions. Packages whose configuration is the same for all products can simply install the config files as they normally would.}}
 
