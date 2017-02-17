@@ -1472,7 +1472,7 @@ If you install a binfmt configuration snippet waldo.conf into %{_binfmtdir} (/us
 
 These have the effect of making the appropriate changes immediately upon package installation instead of requiring a reboot or manual activation.
 
-There are specific guidelines for handling tmpfiles.d configurations and directories (in /var/run and /var/lock): [[Packaging:Tmpfiles.d]]
+There are specific guidelines for handling tmpfiles.d configurations and directories (in /run and /run/lock): [[Packaging:Tmpfiles.d]]
 
 == Renaming/Replacing Existing Packages ==
 {{admon/note|FESCo Policy|FESCo has a [[Package_Renaming_Process#Re-review_required| package renaming policy]] that should be followed when renaming an existing package.}}
