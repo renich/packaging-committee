@@ -207,6 +207,8 @@ An python module which provides a convenient example.
 # Must do the python2 install first because the scripts in /usr/bin are
 # overwritten with every setup.py install, and in general we want the
 # python3 version to be the default.
+# If, however, we're installing separate executables for python2 and python3,
+# the order needs to be reversed so the unversioned executable is the python2 one.
 %py2_install
 %py3_install
 
@@ -219,14 +221,12 @@ An python module which provides a convenient example.
 %license COPYING
 %doc README.rst
 %{python2_sitelib}/*
-%{_bindir}/sample-exec-2.7
 
 %files -n python3-%{srcname}
 %license COPYING
 %doc README.rst
 %{python3_sitelib}/*
 %{_bindir}/sample-exec
-%{_bindir}/sample-exec-3.4
 
 %changelog
 </pre>
