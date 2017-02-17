@@ -37,6 +37,40 @@ To avoid having to alter every python module package when this change happens, a
 
 Finally, if the <code>%python_provide</code> is called with <code>python-example</code> (no python major version in the name) then it will evaluate to either <code>Provides: python2-example</code> or <code>Provides: python3-example</code> depending on the version of the current system runtime.
 
+== Automatic Provides with a standardized name ==
+
+Since Fedora 25, when building a Python package, RPM looks for <code>.dist-info</code> and <code>.egg-info</code> files or directories in the <code>%files</code> sections of all packages. If one or more are found, RPM parses them to find the '''standardized name''' (i.e. dist name, name on PyPI) of the packaged software, and then automatically creates two <code>Provides:</code> tags in the following format:
+
+<pre>
+Provides: pythonX.Ydist(CANONICAL_STANDARDIZED_NAME)
+Provides: pythonXdist(CANONICAL_STANDARDIZED_NAME)
+</pre>
+
+The <code>X</code> and <code>X.Y</code> are the Python version used (usually 2.7 or 3.5 and higher), and between the parentheses is the name of the software in a '''canonical format''' used by Python tools and services such as setuptools, pip and PyPI. The canonical name is obtained by switching the standardized name to lower case and converting all runs of non-alphanumeric characters to single “-” characters. Example: “The $$$ Tree” becomes “the-tree”.
+
+{{admon/note|Fedora 25| The second tag, <code>pythonXdist</code>, was added late in the Fedora 25 cycle. Packages do not have this tag unless they were rebuilt.}}
+
+=== Requires and BuildRequires with standardized names ===
+
+Starting with Fedora 26, these Provides tags can be used to list Requires and BuildRequires of a package using the ''standardized names'' (i.e. dist name, name on PyPI) of Python modules. To make it easier, you can use macros <code>%{py2_dist}</code> and <code>%{py3_dist}</code> that accept one or more parameters: the ''standardized name(s)'' of the desired Python software. They will convert the name(s) to the ''canonical format'' and create the proper <code>pythonXdist(...)</code> tag(s).
+
+{{admon/note|Fedora 25| As the tag <code>pythonXdist</code> was added late in the Fedora 25 cycle, if you want to use abovementioned macros to list dependencies, the dependencies need to be rebuilt unless they contain these tags already.}}
+
+In addition, you can use the %{py_dist_name} macro that simply transforms any ''standardized name'' to the ''canonical format''.
+
+For example:
+
+<pre>
+BuildRequires: %{py2_dist PyMySQL} >= 0.7.5
+# => BuildRequires: python2dist(pymysql) >= 0.7.5
+
+Requires: %{py3_dist virtualenv pyPEG2}
+# => Requires: python3dist(virtualenv) python3dist(pypeg2)
+
+%{py_dist_name 0-._.-._.-._.-._.-._.-._.-0}
+# => 0-0
+</pre>
+
 == Macros ==
 The following macros are defined for you:
 {| class="mw-collapsible mw-collapsed wikitable" style="width:100%"
