@@ -32,6 +32,9 @@ Information on other options is available on the [http://0pointer.de/public/syst
 In the spec file, the packager needs to install the tmpfiles.d conf file into the <code>%{_tmpfilesdir}</code> directory and also make sure the directory is included in the rpm.
 
 <pre>
+# The systemd package includes the definition of the _tmpfilesdir macro
+BuildRequires: systemd
+
 # tmpfiles.d configuration for the /run directory
 Source1:  %{name}-tmpfiles.conf
 [...]
