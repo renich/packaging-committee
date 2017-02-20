@@ -1585,6 +1585,7 @@ Some applications, languages and build systems have specific guidelines written 
 * [[Packaging:Langpacks|Language packs]]
 * [[Packaging:LibreOfficeExtensions|LibreOffice Extensions]]
 * [[Packaging:Lisp|Lisp]]
+* [[Packaging:Meson|The Meson buildsystem]]
 * [[Packaging:Mono|Mono]]
 * [[Packaging:MPI|MPI]]
 * [[Packaging:Node.js|Node.js]]
