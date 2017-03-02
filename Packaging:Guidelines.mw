@@ -382,7 +382,7 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 
 Packages may make limited use of the rich (or Boolean) dependency feature [[http://www.rpm.org/wiki/PackagerDocs/BooleanDependencies]] supported in RPM.  They may be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However they may '''not''' currently be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
 
-=== File Dependencies ===
+=== File and Dependencies ===
 
 RPM gives you the ability to depend on files or directories instead of packages.  Whenever possible you should avoid file and directory dependencies as they slow down dependency resolution and require the package manager to download file lists in addition to to regular dependency information.  There are, however, times when other technical considerations outweigh these considerations.  If the files or directories you need are prone to moving between packages of different names, it can be useful to depend on those files directly.
 
