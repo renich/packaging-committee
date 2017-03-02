@@ -136,30 +136,20 @@ If the executables have any dependencies which the libraries
 do not, then #1 MUST be followed.  Note that RPM itself may automatically
 add the necessary Provides: and these MUST not be duplicated in case #3.
 
-== Spec File Naming ==
-The spec file '''must''' be named <code>%{name}.spec</code>. That is, if your package is named <code>example</code>, the spec file must be named <code>example.spec</code>.
+== Spec Files ==
+The spec file ("spec") is a fundamental element in the packaging workflow.  Any change that is made to the package will include a change to the spec.  Because packages in Fedora are maintained by a community of packagers as well as automated tooling, it is important for the specs to follow certain conventions. The bulk of these packaging guidelines involves what goes into a spec, but here are a few general items.
 
-== Spec Legibility ==
-All Fedora Package Spec Files must be legible. If the reviewer is unable to read the spec file, it will be impossible to perform a review. 
+=== Spec File Naming ===
+The spec file MUST be named <code>%{name}.spec</code>. That is, if your package is named <code>example</code>, the spec file must be named <code>example.spec</code>.
 
-To help facilitate legibility, only macros and conditionals for Fedora and EPEL are allowed to be used in Fedora Packages.  Use of macros and conditionals for other distros, including Fedora derivatives, is not permitted in spec files of packages in the main Fedora repositories (unless those macros and conditionals are also present in Fedora).
+=== Spec Legibility ===
+All spec files MUST be legible and maintained in such a way that the community of packagers is able to understand and work with them.
 
-== Writing a package from scratch ==
-When writing a package from scratch, it is often convenient base your spec file on the Fedora specfile template (see [[Rpmdevtools]]).  However, note that this file can occasionally diverge from recommended practice as the packaging guidelines change.  Also, please put your preferences about spec file formatting and organization aside and try to conform to this template as much as possible. This is not because we believe this is the only right way to write a spec file, but because it makes it simpler for others to assist in the maintenance of those packages and often it makes it easier for QA to spot mistakes and quickly understand what you are trying to do.
+To help facilitate legibility, only macros and conditionals for Fedora and EPEL are allowed to be used in Fedora Packages.  Use of macros and conditionals for other distributions, including Fedora derivatives, is not permitted in spec files of packages in the main Fedora repositories unless those macros and conditionals are also present in Fedora.
 
-== Modifying an existing package ==
-If you base a package on an existing non-Fedora package, be careful to verify its correctness and to understand exactly what goes on. Do not submit a package without knowing what those strange, but innocent-looking commands do.
+=== Spec Maintenance and Canonicity ===
+Fedora's git repository is the canonical location for Fedora spec files.  Maintainers MUST expect that other maintainers and automated tooling will make changes to their packages, potentially without communicating prior to doing so (though communication is always encouraged).  If some maintainers are also attempting to keep copies of a spec in an outside repository, they MUST be prepared to merge changes made to the spec in Fedora's repository, and MUST NOT overwrite those changes with a copy from an external repository or using <code>fedpkg import</code>.
 
-In particular, you should
-*verify any sources and patches.
-*verify that the license stated in the spec file matches the actual license of the software (see [[#tags|  Tags]] ),
-*skim the summary and description for typos and oddities (see [[#summary|  Summary and description]] ),
-*make sure that the correct build root is used,
-*ensure that macro usage is consistent (see [[#macros|  Macros]] ).
-
-Keep old changelog entries to credit the original authors. Entries that are several years old or refer to ancient versions of the software may be erased. If you end up doing radical changes and re-write most of the spec file anyway, feel free to start the changelog from scratch. In other words, use your best judgement.
-
-{{Anchor|ArchitectureSupport}}
 == Architecture Support ==
 All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture, except where the package is useful only on a secondary architecture (such as an architecture-specific boot utility, microcode loader, or hardware configuration tool). Fedora packagers should make every effort to support all [[Architectures#Primary_Architectures|primary architectures]].
 
