@@ -1,234 +1,123 @@
 {{DISPLAYTITLE:Guidelines for Versioning Fedora Packages}}
 <div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-In Fedora we want to ensure that there is always an upgrade path from Fedora release to Fedora release and from Fedora release to the packages in updates.  To do that we need to make sure the packages in the newer Fedora releases have an equal or higher <code>Epoch:Version-Release</code> (EVR) than the ones in older releases.  For example, Fedora-{{FedoraVersionNumber|previous}} ships with <code>foo-1.0-1.fc{{FedoraVersionNumber|previous}}</code> and Fedora-{{FedoraVersionNumber|current}} ships with <code>foo-1.0-2.fc{{FedoraVersionNumber|current}}</code>.  This example shows that the Fedora-{{FedoraVersionNumber|current}} package will properly upgrade the Fedora-{{FedoraVersionNumber|previous}} package.
+In Fedora, the package versioning scheme (which encompasses both the <code>Version:</code> and <code>Release:</code> tags, as well as <code>Epoch:</code>) balances two separate goals:
 
-A more complex example.  Fedora-{{FedoraVersionNumber|previous}} ships with <code>foo-1.0-1.fc{{FedoraVersionNumber|previous}}</code> and Fedora-{{FedoraVersionNumber|current}} ships with <code>foo-1.0-2.fc{{FedoraVersionNumber|current}}</code>.  Fedora-{{FedoraVersionNumber|previous}} gets an updated foo package: <code>foo-1.0.1-1.fc{{FedoraVersionNumber|previous}}</code>.  This update is EVR higher than the package Fedora-{{FedoraVersionNumber|previous}} shipped with so that's good.  However, it is also EVR higher than what Fedora-{{FedoraVersionNumber|current}} shipped with so we need to make a Fedora-{{FedoraVersionNumber|current}} update at the same time, likely: <code>foo-1.0.1-1.fc{{FedoraVersionNumber|current}}</code>.  making that update means that someone updating from Fedora-{{FedoraVersionNumber|previous}} with updates enabled will get the correct package on Fedora-{{FedoraVersionNumber|current}} with updates enabled.
+* To provide information about the version of the packaged software to users.  When a package version does not correspond directly to the upstream version of the software, some useful information is conveyed such as the date a snapshot was taken or whether a pre- or post-release version has been packaged.
 
-The one time where we temporarily break the upgrade path is from released Fedora to rawhide.  It is allowable to temporarily have a higher EVR in a released Fedora vs rawhide in cases where we need to get a fix out to users of the Fedora releases quickly (for instance, for a security issue) but the fixed package does not currently build in rawhide (for instance, because of a change in a dependent library that requires porting effort).  The changes should be checked into Fedora's SCM for rawhide although there is not yet a build and getting a rawhide build that restores the upgrade path should be a priority.
+* To ensure proper ordering between updates to a package within a Fedora release, as well as between Fedora releases.  Within a release, Fedora does not allow package versions to go backwards, so the versioning scheme must produce successive versions which increase monotonically, even if the upstream versions don't have this property when compared using RPM's version comparison function.  The versioning scheme also ensures that for a package built at the same time for two different Fedora releases, the version in the newer release sorts higher than the version in the older release.
 
-<code>rpm</code>'s understanding of what package is newer comes from the values of the <code>Epoch</code>, <code>Version</code>, and <code>Release</code> tags.  The next few sections explain what values to use in those tags to ensure that the EVR consistently increases.
+Fedora's versioning scheme must adapt to whatever scheme any upstream developer may choose for versioning their software, while at the same time preserving the two goals above.
 
-=== Version Tag ===
-The Version field in the spec is where the maintainer should put the current version of the software being packaged.
-If the version is non-numeric (contains tags that are not numbers), you may need to include the additional non-numeric characters in the release field.
+The <code>Epoch:</code> tag, which provides the most significant input to RPM's version comparison function, SHOULD ONLY be used or incremented when necessary to avoid ordering issues.  If present, it MUST contain a positive integer.  <code>Epoch:</code> MUST NOT ever be decreased in any way.
 
-There are four cases where the version contains non-numeric characters:
+The tilde (<code>~</code>) notation which alters the way RPM does version comparisons MUST NOT be used.
 
-* Pre-release packages: Packages released as "pre-release" versions, prior to a "final" version. Example tags include "alpha", "beta", "rc", "cvs". Unfortunately, we cannot simply put these letters into the version tag, so we use the Release field for this. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+== Some definitions ==
 
-* Post-release packages: Packages released after a "final" version. These packages contain the same numeric version as the "final" version, but have an additional non-numeric identifier. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+Note that upstreams may each have their own terminology and it is in general impossible to define these terms with complete generality.  For some upstreams, every commit is itself considered a version.  Many upstreams never make releases, instead just letting users take whatever is in the code repository at any given time.
 
-* Snapshot packages: Packages built from cvs or subversion snapshots. These packages could be either "pre" or "post" release packages. Details can be found here: [[#NonNumericRelease|  Non-Numeric Version in Release]] 
+;release version
+: A version of the software which upstream has decided to release.  The act of releasing the software can be as simple as adding a git tag.  This includes so-called "point releases" or "patchlevels" which some upstreams make, since those are actually assigned versions and released.
 
-{{admon/note|Non-use of tilde "~"|rpm-4.10 and above support the Debian-style tilde character which causes a piece of the version to sort before anything else.  At the moment, using this is not permitted for these reasons:
-* it is not necessary when the following release tag guidelines are followed properly.
-* it introduces another special character to achieve something which can be handled in other ways.}}
+;snapshot
+: An archive taken from upstream's source code control system which is not associated with any release version.
 
-=== Release Tag ===
-The release tag of packages which are not pre- or post-release or snapshots must consist of a positive integer release number and a %{?dist} tag: <code>42%{?dist}</code>.  When a minor change (spec file changed, patch added/removed) occurs, or a package is rebuilt to use newer headers or libraries, the release number is incremented. If a major change (new version of the software being packaged) occurs, the version number is changed to reflect the new software version, and the release number is reset to 1.  It is important to follow these guidelines because automated tools will occasionally be used to increment releases and rebuild packages.
+;prerelease version
+: Before a release happens, many upstreams will decide which version that will release will have, and then produce "alphas", "betas", "release candidates", or the like which carry that new version but indicate that the release of that version has not yet been made.  These we call prerelease versions.  Any snapshots made while upstream is preparing for their release are also considered prerelease versions.
 
-==== Non-Numeric Version in Release ====
-There are three cases in which non-numeric versions occur in the Release field:
+;postrelease version
+: Any version which happens after a particular release is technically "post-release", but before upstream begins making prereleases for the next version, any snapshot is considered a postrelease version.
 
-* Snapshot packages
-* Pre-release packages
-* Post-release packages
+;non-sorting version sequence
+: A sequence of version strings which is not ordered in the same way that RPM's version comparison function would order it.  RPM has a somewhat complicated version comparison function which it will use to determine if a package is "newer".  If upstream's idea of what constitutes a "newer" version differs from RPM's implementation then simply using upstream's versions directly will result in updates which don't actually update any packages.
 
-===== Snapshot packages =====
+== Examples ==
 
-Snapshot packages contain data about where the snapshot came from as well as
-ordering information for rpm.  The information about the snapshot will be
-called %{checkout} in this section.
+Examples of many possible versioning scenarios are available from [[User:Tibbs/VersioningCleanupExamples]].
 
-%{checkout} consists of the date that the snapshot is made in YYYYMMDD
-format, a short (2-5 characters) string identifying the type of revision
-control system or that this is a snapshot, and optionally, up to 13
-characters (ASCII) alphanumeric characters that could be useful in finding
-the revision in the revision control system.
+== Simple versioning ==
 
-For instance, if you create a snapshot from a git repository on January 2,
-2011 with git hash 9e88d7e9efb1bcd5b41a408037bb7cfd47220a64, %{checkout}
-string could be any of the following:
+Most upstream versioning schemes are "simple"; they generate versions like "1.2.03.007p1".  They consists of one or more version components, separated by periods.  Each component is a whole number, potentially with leading zeroes.  The rightmost component can also include one or more ASCII letters, upper or lower case.  The value of a component must *never* be reduced (to a value which sorts lower) without a component somewhere to the left increasing.  Note that the version sequence ("1.4a", "1.4b", "1.4") does not meet this criterion, as "4" sorts lower than "4b".  The sequence ("1.4", "1.4a", "1.4b") is, however, simple.
 
-<pre>
-20110102snap
-20110102git
-20110102git9e88d7e
-</pre>
+This is a very common versioning scheme, and the vast majority of software projects use something which works like this.
 
-If the snapshot package is considered a "pre-release package",
-follow the guidelines listed in Pre-Release Packages for snapshot packages,
-using the %{checkout} that you decide on above.  (For instance, in
-kismet-0-0.3.20040204svn, 20040204svn is the %{checkout})
+To package '''release versions''' of software using this versioning scheme:
+* Use the upstream verbatim in the <code>Version:</code> tag.  Don't trim leading zeroes.
+* Use a <code>Release:</code> tag starting with 1 (never 0).  Append the [[Packaging:DistTag|Dist tag]].  Increment the release (by 1) for each update you make.  Reset to 1 whenever you change <code>Version:</code>.
 
-If the snapshot is a "post-release package", follow the
-guidelines in the Post-Release Packages section.  Where the %{posttag} in
-that section is the %{checkout} string you decided on above.
+== More complex versioning ==
 
-Example (post-release cvs):
-<pre>
-kismet-1.0-1%{?dist} (this is the formal release of kismet 1.0)
-kismet-1.0-2%{?dist} (this is a bugfix build to the 1.0 release)
-kismet-1.0-3.20050515cvs%{?dist} (move to a post-release cvs checkout)
-kismet-1.0-4.20050515cvs%{?dist} (bugfix to the post-release cvs checkout)
-kismet-1.0-5.20050517cvs%{?dist} (new cvs checkout, note the increment of %{X})
-</pre>
+There are several ways in which the simple scheme might not work in a particular situation:
 
-===== Pre-Release packages =====
-Non-numeric versioned "pre-release" packages can be problematic so they must be treated with care.
-These are cases where the upstream "pre-release" version has letters rather than simple numbers in their version.  Often they have tags like alpha, beta, rc, or letters like a and b denoting that it is a version before the "final" number.  Unfortunately, we cannot simply put these letters into the version tag, so we'll use the Release field for this.
+* Upstream has never chosen a version; only snapshots are available for packaging.
+* Upstream simply doesn't use a version scheme which orders properly under RPM's version comparison operation.
+* You wish to package a prerelease version (snapshot or otherwise).
+* You wish to package a postrelease snapshot.
+* Upstream was thought to be following one scheme but then changed in a way that can't be sorted.
+* You need to apply a small fix to a release branch of Fedora without updating the newer branches.
+* More than one of the above may apply (lucky you).  Follow all of the relevant recommendations below together.
 
-Release Tag for Pre-Release Packages:
-<code>0.%{X}.%{alphatag}%{?dist}</code>
+The methods for dealing with most of these issues involves potentially removing some information from the <code>Version:</code> tag while imposing additional structure onto the <code>Release:</code> tag.  There are potentially three fields which comprise the structured <code>Release:</code> tag:
 
-Where <code>%{X}</code> is the release number increment, and <code>%{alphatag}</code> is the string that came from the version.
-In this case, the period '.' is used as the delimiter between the release number increment, and the non-numeric version string. No other extra characters may appear in the Release field. This is to prevent Release values such as "3jpp_2fc.42-spotwashere%{?dist}".
+* package release number (<code><pkgrel></code>)
+* extra version information (<code><extraver></code>)
+* snapshot information (<code><snapinfo></code>)
+* minor release bump (<code><minorbump></code>)
 
-===== Examples =====
-{|
-|+ '''Example (mozilla pre-release)'''
-|-
-! Source Archive !! Description
-|-
-|style=white-space:nowrap| <code>mozilla-1.4a.tar.gz</code> || (this is a pre-release, version 1.4a of mozilla)
-|-
-| <code>mozilla-1.4.tar.gz</code> || (this is what the 1.4 release will actually look like)
-|-
-! Release Tag !! Explanation
-|-
-| <code>mozilla-1.4-0.1.a%{?dist}</code> || (so, this is the acceptable Fedora <code>%{name}-%{version}-%{release}</code>)
-|-
-| <code>mozilla-1.4-1%{?dist}</code> || (and this is what the 1.4 release Fedora <code>%{name}-%{version}-%{release}</code> should be)
-|}
+The package release number MUST always be present while the others may or may not be depending on the situation.
 
+Those items which are present are combined (with periods to separate them) to construct the final <code>Release:</code> tag.  In the usual notation where square brackets indicate that an item is optional:
 
-{|
-|+ '''Example (alsa-lib pre-release)'''
-|-
-! Source Archive !! Description
-|-
-|style=white-space:nowrap| <code>alsa-lib-0.9.2beta1.tar.gz</code> || (this is a beta release of alsa-lib, version 0.9.2beta1)
-|-
-! Release Tag !! Explanation
-|-
-| <code>alsa-lib-0.9.2-0.1.beta1%{?dist}</code> || (this is the correct Fedora <code>%{name}-%{version}-%{release}</code>)
-|-
-| <code>alsa-lib-0.9.2-0.2.beta1%{?dist}</code> || (this is an incremented Fedora <code>%{name}-%{version}-%{release}</code>. Note that the first 0 is not incremented.)
-|}
+* <code><pkgrel>[.<extraver>][.<snapinfo>]%{?dist}[.<minorbump>]</code>
 
+The actual values to be used for those three fields are situational and are referenced in the sections below.  Note that your particular situation might not result in the use of <code><extraver></code> or <code><snapinfo></code>, and in most situations <code><minorbump></code> won't be used at all.  Simply do not include those which you don't have.
 
-{|
-|+ '''Example (kismet pre-release svn checkout)'''
-|-
-! Release Tag !! Explanation
-|-
-|style=white-space:nowrap| <code>kismet-0-0.1.20040110svn%{?dist}</code> || (this is a pre-release, svn checkout of kismet)
-|-
-| <code>kismet-0-0.2.20040110svn%{?dist}</code> || (this is a bugfix to the previous package)
-|-
-| <code>kismet-0-0.3.20040204svn%{?dist}</code> || (this is a new svn checkout, note the increment of <code>%{X}</code>)
-|-
-| <code>kismet-1.0-1%{?dist}</code> || (this is the formal release of kismet 1.0)
-|}
+=== Upstream has never chosen a version ===
 
+When upstream has never chosen a version, you MUST use <code>Version: 0</code>.  "<code>0</code>" sorts lower than any other possible value that upstream might choose.  And if upstream does choose to release "version 0" then you can immediately move to using <code>Release: 1%{?dist}</code> with no ordering issues.
 
-{|
-|+ '''Upgrade Path Example (mozilla)'''
-|-
-! Release Tag !! Explanation
-|-
-|style=white-space:nowrap| <code>mozilla-1.4-0.1.a%{?dist}</code> || (this is the Fedora package for 1.4a, as [[#PreReleaseExampleMozilla|above]])
-|-
-| <code>mozilla-1.4-0.2.a%{?dist}</code> || (this is the first patch on top of 1.4a)
-|-
-| <code>mozilla-1.4-0.3.a%{?dist}</code> || (this is another new patch on top of 1.4a)
-|-
-| <code>mozilla-1.4-0.4.b%{?dist}</code> || (this is the first build after upgrade to 1.4b)
-|-
-| <code>mozilla-1.4-0.5.b%{?dist}</code> || (this is a new patch on top of 1.4b)
-|-
-| <code>mozilla-1.4-1%{?dist}</code> || (this is after moving to 1.4 "final", and to a normal version)
-|-
-| <code>mozilla-1.4-2%{?dist}</code> || (this is a new patch on top of 1.4 "final")
-|}
+=== Upstream uses invalid characters in the version ===
 
+It's possible that upstream uses characters besides ASCII letters (upper and lower case), digits and periods in its version.  They must be removed and potentially replaced with valid characters.  Any such alterations MUST be documented in the specfile.  It is not possible to cover all potential situations here, so it is left to the packager to alter the upstream versioning scheme consistently.
 
-{|
-|+ '''Upgrade Path Example (alsa-lib)'''
-|-
-! Release Tag !! Explanation
-|-
-|style=white-space:nowrap| <code>alsa-lib-0.9.2-0.1.beta1%{?dist}</code> || (this is the Fedora package for 0.9.2beta1, as [[#PreReleaseExampleAlsaLib|above]])
-|-
-| <code>alsa-lib-0.9.2-0.2.beta1%{?dist}</code> || (this is a new patch on top of 0.9.2beta1)
-|-
-| <code>alsa-lib-0.9.2-0.3.beta2%{?dist}</code> || (this is after upgrading to 0.9.2beta2)
-|-
-| <code>alsa-lib-0.9.2-0.4.beta3%{?dist}</code> || (this is after upgrading to 0.9.2beta3)
-|-
-| <code>alsa-lib-0.9.2-0.5.beta3%{?dist}</code> || (this is a new patch on top of 0.9.2beta3)
-|-
-| <code>alsa-lib-0.9.2-0.6.rc1%{?dist}</code> || (this is after upgrading to 0.9.2rc1)
-|-
-| <code>alsa-lib-0.9.2-0.7.rc2%{?dist}</code> || (this is after upgrading to 0.9.2rc2)
-|-
-| <code>alsa-lib-0.9.2-1%{?dist}</code> || (this is after upgrading to 0.9.2 "final", version becomes normal)
-|-
-| <code>alsa-lib-0.9.2-2%{?dist}</code> || (this is a new patch on top of 0.9.2 "final")
-|}
+After altering the version to be free of invalid characters, see [[#Unsortable versions]] below if the modifications, when applied to successive releases from upstream, will not order properly.
 
-===== Post-Release packages =====
-Like pre-release packages, non-numeric versioned "post-release" packages can be problematic and also must be treated with care. These fall under two generic categories:
+=== Unsortable versions ===
 
-* Properly ordered simple versions. These are usually due to quick bugfix releases, such as openssl-0.9.6b  or gkrellm-2.1.7a. As new versions come out, the non-numeric tag is properly incremented (e.g. openssl-0.9.6c) or the numeric version is increased and the non-numeric tag is dropped (openssl-0.9.7). In this case, the non-numeric characters are permitted in the Version: field.
-* When upstream uses versions that attempt to have meaning to humans instead of being easy for a computer to order. For example, GA1, CR2, PR3. In this case, the non-numeric string can be put in the Release: field using the following syntax: <code>%{X}.%{posttag}</code>
+When upstream uses a versioning scheme that does not sort properly, first see if there is any portion which can be removed from the right side of the version string such that the remainder is sortable.  This is often possible if upstream uses a sequence like ("1.2pre1", "1.2pre1", "1.2final"). If so, use the removed portion as "extra version information" above, and the remainder as the package version.  If this splitting left a leading or trailing periods from either value, remove them.
 
-In this syntax, <code>%{X}</code> is the release number increment, and <code>%{posttag}</code> is the string that came from the version. Here, the period '.' is used as the delimiter between the release number increment and the non-numeric version string. No other extra characters may appear in the Release field.
+If this is not possible, use Version: 0 and move the _entire_ version string into "extra version information".
 
-Example (complicated post-release):
-<pre>
-foo-1.1.0-0.1.BETA%{?dist} (this is a prerelease, first beta)
-foo-1.1.0-0.2.BETA1%{?dist} (this is a prerelease, second beta)
-foo-1.1.0-0.3.BETA2%{?dist} (this is a prerelease, third beta)
-foo-1.1.0-0.4.CR1%{?dist} (this is a prerelease, candidate release 1)
-foo-1.1.0-0.5.CR2%{?dist} (this is a prerelease, candidate release 2)
-foo-1.1.0-1%{?dist} (final release)
-foo-1.1.0-2.GA1%{?dist} (post release, GA1)
-foo-1.1.0-3.CP1%{?dist} (post release, CP1, after GA1)
-foo-1.1.0-4.CP2%{?dist} (post release, CP2, after CP1)
-foo-1.1.0-5.SP1%{?dist} (post release, SP1, after CP2)
-foo-1.1.0-6.SP1_CP1%{?dist} (post release, SP1_CP1, after SP1)
-</pre>
+=== Snapshots ===
 
-It is important to be careful with the post-release scheme, to ensure that package ordering is correct. It may be necessary to use Epoch to ensure that the current package is considered newer than the previous package. In such cases, the packager should try to convince upstream to be more reasonable with their post-release versioning.
+All snapshots MUST contain a snapshot information field (<code><snapinfo></code>) in the <code>Release:</code> tag.  That field must at minimum consist of the date in eight-digit "YYYYMMDD" format.  The packager MAY include up to 17 characters of additional information after the date.  The following formats are suggested:
 
-Also, packagers using the post-release scheme should put a comment in their spec file with a brief description of the upstream conventions for naming/versioning that are being worked around.
+* <code>YYYYMMDD.<revision></code>
+* <code>YYYYMMDD<scm><revision></code>
 
-==== The %{?dist} Tag ====
-Use of the <code>%{?dist}</code> tag in the Release field is mandatory.
-Please refer to the [[Packaging:DistTag]] documentation for the details on the appropriate way to do this.
+Where <code><scm></code> is a short string identifying the source code control system upstream uses (e.g. "git", "svn", "hg") or the string "snap".  <code><revision></code> is either a short git commit hash, a subversion revision number, or something else useful in identifying the precise revision in upstream's source code control system.   Obviously if CVS is used, no such revision information exists, so it would be omitted, but otherwise it SHOULD be included.
 
-==== Minor release bumps for old branches ====
-Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if foo = 1.0-1%{?dist} in F{{FedoraVersionNumber|previous}} and F{{FedoraVersionNumber|current}}, and only F{{FedoraVersionNumber|previous}} needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F{{FedoraVersionNumber|previous}} < F{{FedoraVersionNumber|current}}, but that is a waste of time and energy for the newer branches which do not need to be touched.
+=== Prerelease versions ===
 
-In this case, you can add an extra digit (prefixed by a period) to the very end of the release tag in the F{{FedoraVersionNumber|previous}} branch, instead of bumping it the usual way.
-Example: <BR>
-<pre>
+In the <code>Version:</code> tag, use the version that upstream has determined the next release will be.  For the <code><pkgrel></code> field of the <code>Release:</code> tag, use a number of the form "0.N" where N is an integer beginning with 1 and increasing for each revision of the package.  Prerelease versions MUST use a <code>Release:</code> tag strictly less than 1, as this is the sole indicator that a prerelease has been packaged.
 
-Release: 1%{?dist}
-</pre>
+=== Release and post-release versions ===
 
-<pre>
+For the <code><pkgrel></code> field of the <code>Release:</code> tag, use an integer beginning with 1 and increasing for each revision of the package.  Release and post-release versions MUST use a <code>Release:</code> tag greater than or equal to 1.
 
-Release: 1%{?dist}.1
-</pre>
+=== Upstream makes unsortable changes ===
 
-This will make a <code>foo-1.0-1.fc{{FedoraVersionNumber|previous}}.1</code> package, which is still less than the <code>foo-1.0-1.fc{{FedoraVersionNumber|current}}</code> package in the F{{FedoraVersionNumber|current}} branch.
+It is possible that upstream simply adopts a different versioning scheme, fails to follow an expected pattern, or even simply resets their version to some lower value.  If none of the above operations can help with giving a version which sorts properly, or give you a version which simply sorts lower than the packages already in Fedora, then you have little recourse but to increment the <code>Epoch:</code> tag, or to begin using it by adding <code>Epoch: 1</code>.  At the same time, try to work with upstream to hopefully minimize the need to involve <code>Epoch:</code> in the future.
 
-As necessary, the last digit (the minor release bump) can be incremented on a per-branch basis as needed.  However, this must never be used in rawhide, because it is always unnecessary there.  Simply increment the appropriate portion of Release: in rawhide.
+=== You need to change an old branch without rebuilding the others ===
 
+Sometimes, you may find yourself in a situation where an older branch needs a fix, but the newer branches are fine. For example, if pkg = 1.0-1%{?dist} in F{{FedoraVersionNumber|previous}} and F{{FedoraVersionNumber|current}}, and only F{{FedoraVersionNumber|previous}} needs a fix. Normally, you would need to bump the release in each of the branches to ensure that F{{FedoraVersionNumber|previous}} < F{{FedoraVersionNumber|current}}, but that is a waste of time and energy for the newer branches which do not need to be touched.
 
-'''BE CAREFUL WITH THIS!''' You always want to make sure that packages in branches can be upgraded to packages in more recent branches. Or to put it simply, F{{FedoraVersionNumber|previous}} < FC{{FedoraVersionNumber|current}} < F{{FedoraVersionNumber|next}}. There is a tool in the rpmdevtools package called <code>rpmdev-vercmp</code>. This tool will prompt you for two sets of Epoch, Version, and Release, then tell you which is considered newer by rpm.
+In this case, you MAY set <code><minorbump</code> to an in integer beginning with '1' and increasing by one for each minor bump you need to do.  Remove <code><minorbump></code> once you are able to increase the package release normally without introducing ordering issues.
 
-[[Category:Packaging_guidelines]]
+== Rawhide is allowed to lag temporarily ==
+
+A package MAY temporarily have a lower EVR in Rawhide when compared to a release branch of Fedora ONLY in the case where the package fails to build in Rawhide.  This permits important updates to be pushed to existing Fedora releases regardless of the current state of Rawhide.
+
+[[Category:Packaging guidelines]]
