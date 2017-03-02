@@ -1,6 +1,6 @@
 == Summary ==
 
-{{admon/note|EPEL Differences|RPM in Fedora has a standard method to enable filtering, which is documented here.  EPEL5 and EPEL6 do not have a recent enough version of rpm to follow these guidelines.  See [[EPEL:Packaging_Autoprovides_and_Requires_Filtering]] if your package is to be built there as well.}}
+{{admon/note|EPEL Differences|RPM in Fedora has a standard method to enable filtering, which is documented here.  EPEL6 does not have a recent enough version of rpm to follow these guidelines.  See [[EPEL:Packaging_Autoprovides_and_Requires_Filtering]] if your package is to be built there as well.}}
 
 The auto requires and provides system contained in RPM is quite useful; however, it sometimes picks up "private" package capabilities that shouldn't be advertised as global, things that are "just wrong", or things prohibited by policy (e.g. deps from inside <code>%{_docdir}</code>).
 
@@ -8,7 +8,6 @@ For example:
 
 * Various "plugin" packages (e.g. Pidgin, Perl, Apache, KDE) are marked as "providing" private shared libraries outside the system path.
 * Files in <code>%{_docdir}</code> are routinely scanned, and can trigger prov/req when this is explicitly forbidden by policy.
-
 
 This Guideline describes how to filter provides and requires on Fedora.
 
@@ -79,26 +78,20 @@ Perl extension modules can be filtered using this macro:
 %{?perl_default_filter}
 </pre>
 
-This is equivalent to:
+Essentially, this filters dependencies arising from <code>%doc</code> files, from non-Linux-related modules, and from errors in the automatic dependency generator.
+
+If you want to use both custom filters and <code>%perl_default_filter</code> then define your filters first and call <code>%perl_default_filter</code> afterwards.  The default filter macro will preserve the filters you previously defined.  For example:
 
 <pre>
-%global __provides_exclude_from %{perl_vendorarch}/auto/.*\\.so$|%{perl_archlib}/.*\\.so$|%{_docdir}
-%global __requires_exclude_from %{_docdir}
-%global __provides_exclude perl\\(VMS|perl\\(Win32|perl\\(DB\\)|perl\\(UNIVERSAL\\)
-%global __requires_exclude perl\\(VMS|perl\\(Win32
-</pre>
-
-If you want to use both <code>%perl_default_filter</code> and customized <code>%__provides_exclude*</code> or <code>%__requires_exclude*</code> macros be sure to use <code>%perl_default_filter</code> first and then customize it (<code>%perl_default_filter</code> overwrites what was previously set in the <code>%__provides_exclude*</code> and <code>%__requires_exclude*</code> macros.  Also be sure your customizations capture the original regex setup by <code>%perl_default_filter</code>.  For example:
-
-<pre>
+# Filter all provides from some directory
+%global __provides_exclude_from %{_libexecdir}/autoinst
+# Filter some specific requires by name
+%global __requires_exclude ^perl\\((autotest|basetest)
+# All of the default filters
 %{?perl_default_filter}
-%global __requires_exclude perl\\(VMS|perl\\(Win32|my_additional_pattern
 </pre>
-
-{{admon/note|Copy and paste strategy is a recognized tradeoff|This copy and paste is a tradeoff.  If the perl macro changes in simple ways (adding an additional pattern to the list of exclusions), you would need to update your spec file if you want to pick those up.  But the copy and paste protects you from more drastic changes to the perl macros that may not work with how you attempt to add a new pattern.  It also reduces the complexity of trying to anticipate the [https://fedorahosted.org/fpc/ticket/76#comment:5 errors that could be introduced] if the perl macros change.  Reducing the complexity reduces errors due to [http://lists.rpm.org/pipermail/rpm-list/2013-January/001359.html misunderstanding or mistyping] the means of handling those potential errors.}}
 
 == Examples ==
-
 
 === Pidgin plugin package ===
 
@@ -112,23 +105,18 @@ To filter this out, we could use:
 
 === Private Libraries ===
 
-{{admon/note|rpm in Fedora 20 has a change to the autodep generator|
-Instead of vain heuristics on DT_SONAME presence, filter out irregular sonames from all dependencies: linkable library names generally must contain ".so" and start with "lib" for the linker to find it at all, anything else is an exception of one kind or another (the prime exception of ld.so variants we handle here). This weeds out provides for most dlopen()'ed modules etc, and filtering both provides and requires by the same rules means we wont generate requires for things that wont be provided.}}
-
 At this time, filtering of private libraries is non-trivial.  This is because the symbols you want to filter from the private libraries are usually required by the public applications that the package ships.  In order to filter, you need to find out what symbols rpm is extracting for the private library and then remove those in both <code>%__provides_exclude</code> and <code>%__requires_exclude</code>.  
 
 As an example, pretend you are packaging an application foo that creates <code>%{_libdir}/foo/libprivate.so</code> that you want to filter and <code>%{_bindir}/foobar</code> that requires that private library.  You could:
 
-<ol>
-<li> First build the rpm: <code>$ rpmbuild -ba foo.spec</code></li>
-<li> then determine what provides rpm decided for the private library: <pre>$ rpm -qp foo-1.0-1.x86_64.rpm</code>
+* First build the rpm: <code>$ rpmbuild -ba foo.spec</code>
+* then determine what provides rpm decided for the private library: <code>$ rpm -qp foo-1.0-1.x86_64.rpm</code>:
 <pre>libprivate.so()(64bit)  
 foo = 1.0-1.fc19
 foo(x86-64) = 1.0-1.fc19
 </pre>
-</li>
-<li>See that "<code>libprivate.so()(64bit)</code>" appears to be the only symbol that rpm extracted for this package.  Note that on 32 bit, the provides will be <code>libprivate.so</code> so your regex needs to capture both.</li>
-<li>Add the excludes to the spec file for both requires and provides:
+* See that "<code>libprivate.so()(64bit)</code>" appears to be the only symbol that rpm extracted for this package.  Note that on 32 bit, the provides will be <code>libprivate.so</code> so your regex needs to capture both.</li>
+* Add the excludes to the spec file for both requires and provides:
 <pre>
 [...]
 %global _privatelibs libprivate[.]so.*
@@ -136,8 +124,6 @@ foo(x86-64) = 1.0-1.fc19
 %global __requires_exclude ^(%{_privatelibs})$
 [...]
 </pre>
-</li>
-</ol>
 
 You can take a look at a [http://lists.fedoraproject.org/pipermail/devel/2012-June/169190.html more complex example] on the mailing list. This can be a pain to maintain if the upstream changes the names of its private libraries but it is the only way to deal with this at present.  There may be a better means in [http://lists.rpm.org/pipermail/rpm-maint/2013-January/003349.html the future] but there are no solid plans on when those might be coded as of yet..
 
@@ -167,6 +153,5 @@ By policy, nothing under <code>%_docdir</code> is allowed to either "provide" or
 </pre>
 
 == Additional Information ==
-
 Additional information about RPM's dependency generator can be found here: http://rpm.org/user_doc/dependency_generators.html
 [[Category:Packaging_guidelines]]
