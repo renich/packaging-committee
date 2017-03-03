@@ -331,11 +331,10 @@ Run rpmlint on binary and source rpms to examine them for common errors, and fix
 
 == Tags and Sections ==
 * The <code>Copyright:</code>, <code>Packager:</code>, <code>Vendor:</code> and <code>PreReq:</code> tags MUST NOT be used.
-* The <code>BuildRoot:</code> tag and <code>%clean</code> section SHOULD NOT be used.
+* The <code>BuildRoot:</code> tag, <code>Group:</code> tag, and <code>%clean</code> section SHOULD NOT be used.
 * The contents of the buildroot SHOULD NOT be removed in the first line of <code>%install</code>.
 * The <code>Summary:</code> tag value SHOULD NOT end in a period.
 * The <code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this SHOULD be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
-* The <code>Group:</code> tag is unnecessary.
 
 == Package dependencies ==
 RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
