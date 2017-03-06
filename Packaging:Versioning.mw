@@ -85,7 +85,7 @@ After altering the version to be free of invalid characters, see [[#Unsortable v
 
 === Unsortable versions ===
 
-When upstream uses a versioning scheme that does not sort properly, first see if there is any portion which can be removed from the right side of the version string such that the remainder is sortable.  This is often possible if upstream uses a sequence like ("1.2pre1", "1.2pre1", "1.2final"). If so, use the removed portion as <code><extraver> above, and the remainder as the package version.  If this splitting left a leading or trailing periods from either value, remove them.
+When upstream uses a versioning scheme that does not sort properly, first see if there is any portion which can be removed from the right side of the version string such that the remainder is sortable.  This is often possible if upstream uses a sequence like ("1.2pre1", "1.2pre1", "1.2final"). If so, use the removed portion as <code><extraver></code> above, and the remainder as the package version.  If this splitting leaves a leading or trailing period in either value, remove it.
 
 If this is not possible, use Version: 0 and move the _entire_ version string into <code><extraver></code>.
 
