@@ -29,8 +29,6 @@ For reference purposes only, these are some possible values for <code>%dist</cod
 {|
 ! OS !! %{?dist} tag
 |-
-| RHEL 5 (all variants) ||.el5
-|-
 | RHEL 6 (all variants) || .el6
 |-
 | RHEL 7 (all variants) || .el7
