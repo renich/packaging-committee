@@ -1,10 +1,13 @@
-== Services which may be enabled by Default ==
+== Services which may be enabled by default ==
 Only services that meet the criteria below are permitted to be enabled by default on package installation.
 
 For the purposes of this document, a "service" is defined as one or more of:
 * A daemon or process started using a [http://www.freedesktop.org/software/systemd/man/systemd.service.html systemd service unit].
 * A daemon or process that is invoked by socket activation, either by using a [http://www.freedesktop.org/software/systemd/man/systemd.socket.html systemd socket unit], [http://standards.freedesktop.org/desktop-entry-spec/1.1/ar01s07.html D-BUS activation] or similar behavior.
 * A [http://www.freedesktop.org/software/systemd/man/systemd.timer.html systemd timer unit] that runs periodically.
+
+=== Restrictions ===
+Installation of the package providing the unit auto-started by this preset may not change the behavior of any other service running (or potentially running) on the system.
 
 === Locally running services ===
 If a service does not require manual configuration to be functional and does not listen on a network socket for connections originating on a separate physical or virtual machine, it may be enabled by default (but is not required to do so).
@@ -23,7 +26,6 @@ Some services which are permitted to be enabled by default as specific exception
 Example:
 * FESCo approves openssh-server to run by default on Fedora in general.
 * Workstation WG approves openssh-server to be disabled by default on the Workstation Edition.
-
 
 == Current list of enabled/disabled services ==
 * [https://pagure.io/fedora-release/blob/master/f/90-default.preset Fedora general]
