@@ -230,20 +230,10 @@ source package for the software targeted at Python2 should take a
 should have a name beginning with <code>python3-</code>.
 
 ==== Python2 binary package naming ====
-Python2 binary packages should be named using a <code>python2-</code> prefix.
+Python2 binary packages MUST be named using a <code>python2-</code> prefix.
 
 ==== Python3 binary package naming ====
-Python3 binary packages shoud be named with a prefix of <code>python3-</code>.
-
-==== Outdated Python package naming conventions ====
-Previously there were two other conventions for Python package naming, and some
-packages using these naming rules persist in Fedora.
-
-* Python2 module binary packages were named using a <code>python-</code> prefix.
-
-* Python module packages with names containing "py" were not required to use any prefix.
-
-Neither of these may be used for new Python packages.
+Python3 binary packages MUST be named with a prefix of <code>python3-</code>.
 
 === R modules ===
 Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of <code>R-$NAME</code>. When in doubt, use the name of the module that you type to import it in R.
