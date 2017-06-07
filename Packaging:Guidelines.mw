@@ -336,20 +336,18 @@ Run rpmlint on binary and source rpms to examine them for common errors, and fix
 * The <code>Summary:</code> tag value SHOULD NOT end in a period.
 * The <code>Source:</code> tags document where to find the upstream sources for the package.  In most cases this SHOULD be a complete URL to the upstream tarball.  For special cases, please see the [[Packaging:SourceURL|SourceURL Guidelines]].
 
-== Package dependencies ==
-RPM has very good capabilities of automatically finding dependencies for libraries and eg. Perl modules. In short, don't reinvent the wheel, but just let rpm do its job. There is usually no need to explicitly list eg. Requires: libX11 when the dependency has already been picked up by rpm in the form of depending on libraries in the libX11 package.
+== Package Dependencies ==
+All package dependencies (build-time or runtime, regular, weak or otherwise) MUST ALWAYS be satisfiable within the official Fedora repositories.
 
-Build requirements are different. There's no automatic dependency find procedure for them, which means that you must explicitly list stuff that the package requires to build successfully. Typically, some -devel packages are listed there. Refer to the [[#BuildRequires|  BuildRequires section]] .
+RPM can automatically determine dependencies for most compiled libraries and for some scripting languages such as Perl.  Automatically determined dependencies MUST NOT be duplicated by manual dependencies.
 
-Sometimes we know that a package requires eg. gtk+-devel 1.2 or newer to build (and thus gtk+ 1.2 or newer to run, but that's handled automatically). There are two things to consider here:
+Build dependencies, however, cannot be automatically determined and MUST be explicitly listed.  Refer to the [[#BuildRequires|  BuildRequires section]].
 
-First, if the lowest possible requirement is so old that nobody has a version older than that installed on any target distribution release, there's no need to include the version in the dependency at all. In that case we know the available software is new enough. For example, the version in gtk+-devel 1.2 dependency above is unnecessary for all Red Hat Linux distributions since (at least) release 6.2. As a rule of thumb, if the version is not required, don't add it just for fun.
+Versioned dependencies (build-time or runtime) SHOULD ONLY be used when actually necessary to guarantee that the proper version of a package is present.  If a versioned dependency would be satisfied by a version present in three previous Fedora releases then the then a versioned dependency is not needed and a regular unversioned dependency SHOULD be used instead.
 
-Second, the Epoch (if used) must be listed when adding a versioned dependency to achieve robust epoch-version-release comparison. See [[#Use_of_Epochs]] for details. A quick way to check the Epoch of package foo is to run:
+A versioned dependency on a package with a defined Epoch MUST be included in that dependency.  Otherwise the dependency will not function as expected.
 
-<code>rpm --query --qf "%{EPOCH}\n" packagename</code>
-
-Typically, the requirements for -devel packages need yet another look. They're not usually picked up automatically by rpm; and unless the generated RPMs will be noarch, -devel package dependencies on other -devel packages should be arch-specific.
+=== Architecture-specific Dependencies ===
 
 A dependency is made arch-specific by appending the macro %{?_isa} to the package name. For example:
 <pre>
@@ -375,15 +373,15 @@ This means that gtk+-devel should contain
 
 === Weak dependencies ===
 
-Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Supplements:</code> and <code>Enhances:</code>) can be used to specify relationships between packages which are less strict than mandatory requirements.  Please see [[Packaging:WeakDependencies]] for guidelines on using these tags.
+Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Supplements:</code> and <code>Enhances:</code>) MAY be used to specify relationships between packages which are less strict than mandatory requirements.  Please see [[Packaging:WeakDependencies]] for guidelines on using these tags.
 
 === Rich/Boolean dependencies ===
 
-Packages may make limited use of the [http://rpm.org/user_doc/boolean_dependencies.html rich (or Boolean) dependency feature] supported in RPM.  They may be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However they may '''not''' currently be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
+Packages MAY make limited use of the [http://rpm.org/user_doc/boolean_dependencies.html rich (or Boolean) dependency feature] supported in RPM.  They MAY be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However, currently they MUST NOT be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
 
 === File and Directory Dependencies ===
 
-RPM gives you the ability to depend on files or directories instead of packages.  Whenever possible you should avoid file and directory dependencies as they slow down dependency resolution and require the package manager to download file lists in addition to to regular dependency information.  There are, however, times when other technical considerations outweigh these considerations.  If the files or directories you need are prone to moving between packages of different names, it can be useful to depend on those files directly.
+RPM gives you the ability to depend on files or directories instead of packages.  Whenever possible you SHOULD avoid file and directory dependencies as they slow down dependency resolution and require the package manager to download file lists in addition to to regular dependency information.  There are, however, times when other technical considerations outweigh these considerations.  If the files or directories you need are prone to moving between packages of different names, it can be useful to depend on those files directly.
 
 Please also note that it is not uncommon for multiple packages to provide the same directory.  Directory dependencies SHOULD ONLY be used to express the dependency on that directory existing, not on any other functionality of any other package that might provide that directory.
 
