@@ -37,6 +37,8 @@ dependency. This allows users to exclude packages that would be added by weak
 dependencies or remove them later. (Future versions of dnf might also allow to 
 switch weak deps off on the command line.)
 
+As with regular dependencies, weak dependencies MUST be satisfiable within the official Fedora repositories.
+
 Weak dependencies may only be used in a package if the package still functions 
 without the dependency present. It is acceptable, however, to create packages 
 that have very limited functionality without adding any of its weak 
