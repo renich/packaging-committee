@@ -17,12 +17,14 @@ All python runtimes have a virtual provide for <code>python(abi) = $MAJOR-$MINOR
 
 python modules using these runtimes should have a corresponding "Requires" line on the python runtime that they are used with.  This is done automatically for files below <code>/usr/lib[^/]*/python${PYVER}</code>
 
-Mirroring policy for regular packages, the Python-version-specific subpackages of your package most not be removed in a release branch of Fedora.
+Mirroring the policy for regular packages, the Python-version-specific subpackages of your package most not be removed in a release branch of Fedora.
 
-== BuildRequires ==
-Packages building for python2 will need <code>BuildRequires: python2-devel</code>.
-Packages building for python3 will need <code>BuildRequires: python3-devel</code>.
-Packages building for for both will need build dependencies on both.
+== Dependencies ==
+Packages building for Python2 will need <code>BuildRequires: python2-devel</code>.
+Packages building for Python3 will need <code>BuildRequires: python3-devel</code>.
+Packages building for for both will need build-time dependencies on both.
+
+Packages MUST NOT have dependencies (either build-time or runtime) on packages named with the unversioned <code>python-</code> prefix unless no properly versioned package exists.  Dependencies on Python packages instead MUST use names beginning with <code>python2-</code> or <code>python3-</code> as appropriate.
 
 == Provides ==
 Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below).  If the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly (but see the <code>%python_provide</code> macro below).
