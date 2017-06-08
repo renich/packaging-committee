@@ -1199,23 +1199,14 @@ Build scripts of packages (%prep, %build, %install, %check and %clean) may only 
 
 Further clarification: That should hold true irrespective of the builder's uid.
 
-=== The %pretrans scriptlet ===
-
-Note that the %pretrans scriptlet will, in the particular case of system installation, run before anything at all has been installed. This implies that it cannot have any dependencies at all. For this reason, %pretrans is best avoided, but if you must use it, the script must be written in Lua. See http://rpm.org/user_doc/lua.html for more information.
-
-
-{{Anchor|SeparateUserAccounts}}
-
 == Build packages with separate user accounts ==
 When building software, which you have not conducted a full security-audit on, protect sensitive data, such as your GPG private key, in a separate user account.
 
 The same applies to reviewers/testers. Rebuild src.rpms in a separate account which does not have access to any sensitive data.
 
-{{Anchor|RelocatablePackages}}
 == Relocatable packages ==
 The use of RPM's facility for generating relocatable packages is strongly discouraged.  It is difficult to make work properly, impossible to use from the installer or from yum, and not generally necessary if other packaging guidelines are followed. However, in the unlikely event that you have a good reason to make a package relocatable, you MUST state this intent and reasoning in the request for package review.
 
-{{Anchor|FileAndDirectoryOwnership}}
 == File and Directory Ownership ==
 
 Your package should own all of the files that are installed as part of the %install process.
