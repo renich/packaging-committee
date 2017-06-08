@@ -215,7 +215,7 @@ fi
 These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time.  The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
 
 === desktop-database ===
-{{admon/note|F23 and F24 only|This scriptlet SHOULD NOT be used in Fedora 25 or later.}}
+{{admon/note|F24 only|This scriptlet SHOULD NOT be used in Fedora 25 or later.}}
 
 Use this when a desktop entry has a ''''''MimeType key.
 <pre>
