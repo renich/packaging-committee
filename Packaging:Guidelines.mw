@@ -407,7 +407,7 @@ RPM attempts to auto-generate Requires (and Provides) at build time, but in some
 
 {{Anchor|BuildRequires}}
 
-== BuildRequires ==
+== Build-Time Dependencies (BuildRequires) ==
 
 It is important that your package list all necessary build dependencies using the <code>BuildRequires:</code> tag. You may assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you should not assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system may change over time.
 
