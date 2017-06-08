@@ -89,9 +89,7 @@ When you encounter prebuilt binaries in a package you '''MUST''':
 * Remove all pre-built program binaries and program libraries in %prep prior to the building of the package. Examples include, but are not limited to, *.class, *.dll, *.DS_Store, *.exe, *.jar, *.o, *.pyc, *.pyo, *.egg, *.so, *.swf files.
 * Ask upstream to remove the binaries in their next release.
 
-{{Anchor|SourceRequirementExceptions}}
 === Exceptions ===
-
 * Some software (usually related to compilers or cross-compiler environments) cannot be built without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval. Please note that this exception, if granted, is limited to only the initial build of the package. You may bootstrap this build with a "bootstrap" pre-built binary, but after this is complete, you must immediately increment Release, drop the "bootstrap" pre-built binary, and build completely from source. Bootstrapped packages containing pre-built "bootstrap" binaries must not be pushed as release packages or updates under any circumstances.  These packages should contain the necessary logic to be built once bootstrapping is completed and the prebuilt programs are no longer needed.  Information about how you should break circular dependencies by bootstrapping can be found here: [[Packaging:Guidelines#Bootstrapping]]
 * An exception is made for binary firmware, as long as it meets the requirements documented here: [[Licensing:Main#Binary_Firmware]]
 * Some pre-packaged program binaries or program libraries may be under terms which do not permit redistribution, or be affected by legal scenarios such as patents. In such situations, simply deleting these files in %prep is not sufficient, the maintainer will need to make a modified source that does not contain these files. See: [[Packaging:SourceURL#When_Upstream_uses_Prohibited_Code]]
@@ -147,6 +145,12 @@ All spec files MUST be legible and maintained in such a way that the community o
 
 To help facilitate legibility, only macros and conditionals for Fedora and EPEL are allowed to be used in Fedora Packages.  Use of macros and conditionals for other distributions, including Fedora derivatives, is not permitted in spec files of packages in the main Fedora repositories unless those macros and conditionals are also present in Fedora.
 
+=== Spec file Encoding ===
+Unless you need to use characters outside the [http://commons.wikimedia.org/wiki/Image:Ascii_full.png ASCII repertoire] , you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8.  If you're in doubt as to what characters are ASCII, please refer to [http://commons.wikimedia.org/wiki/Image:Ascii_full.png this chart] .
+
+==== Non-ASCII Filenames ====
+Similarly, filenames that contain non-ASCII characters must be encoded as UTF-8. Since there's no way to note which encoding the filename is in, using the same encoding for all filenames is the best way to ensure users can read the filenames properly. If upstream ships filenames that are not encoded in UTF-8 you can use a utility like convmv (from the convmv package) to convert the filename in your %install section.
+
 === Spec Maintenance and Canonicity ===
 Fedora's git repository is the canonical location for Fedora spec files.  Maintainers MUST expect that other maintainers and automated tooling will make changes to their packages, potentially without communicating prior to doing so (though communication is always encouraged).  If some maintainers are also attempting to keep copies of a spec in an outside repository, they MUST be prepared to merge changes made to the spec in Fedora's repository, and MUST NOT overwrite those changes with a copy from an external repository or using <code>fedpkg import</code>.
 
@@ -167,12 +171,10 @@ If a Fedora package does not successfully compile, build or work on an architect
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ppc64le F-ExcludeArch-ppc64le]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-s390x F-ExcludeArch-s390x]
 
-=== Noarch with unported dependencies ===
-
+=== Noarch with Unported Dependencies ===
 Sometimes you are working on a noarch package that can only run in locations that a different, arched package builds on.  This is common for packages written in a scripting language which depend on the language's interpreter package, for instance.  If the arched package that your package deps on isn't available on all architectures Fedora (or EPEL) targets you run into a situation where you may need to exclude your package from certain architectures' package repositories or prevent it from building on certain architectures in the buildsystem.
 
-==== Requires ====
-
+==== Runtime Dependencies ====
 When your package needs the problematic dependency at runtime but not at build time then you only need to keep it from entering the package repositories for that architecture.  There is a relatively simple workaround for this:
 
 <pre>
@@ -184,8 +186,7 @@ ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, <code>%{nodejs_arches}</code>.  If it does exist, then you can use something like <code>ExclusiveArch:%{nodejs_arches} noarch</code> in your spec file.  Take a look at the Guidelines for the language to see if such a macro exists.
 
 ==== Arch-Specific Build-Time Dependencies ====
-
-Building a noarch package that has a dependency that isn't available on all arches is much more difficult to handle.  There is no way to specify architectures to exclude building on that koji will apply to a noarch package build.  Koji attempts to use any available builder to build a noarch package.
+Building a noarch package that has a dependency that isn't available on all arches is much more difficult to handle.  There is no way to specify to the build system that the package can only be built on certain architecture; it will attempt to use any available builder for a noarch package.
 
 In this case packagers '''MUST''' make their packages architecture specific.  Koji will then be able to use the package's <code>ExclusiveArch:</code> tag to tell what architectures cannot be used to build:
 
@@ -220,10 +221,7 @@ The best strategy for things like this is to write code that can be built on any
 %endif
 </pre>
 
-{{Anchor|layout}}
-
 == Filesystem Layout ==
-
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard] with regards to filesystem layout, with exceptions noted below. The FHS defines where files should be placed on the system.
 
 === Exceptions ===
@@ -458,16 +456,6 @@ Packagers should be careful how they use trademarks in Summary or Description. T
 
 If you're not sure, ask yourself, is there any chance someone may get confused and think that this package is the trademarked item? When in doubt, try to leave the trademark out.
 
-{{Anchor|PackageEncoding}}
-
-== Encoding ==
-Unless you need to use characters outside the [http://commons.wikimedia.org/wiki/Image:Ascii_full.png ASCII repertoire] , you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8.  If you're in doubt as to what characters are ASCII, please refer to [http://commons.wikimedia.org/wiki/Image:Ascii_full.png this chart] .
-
-{{Anchor|FilenameEncoding}}
-=== Non-ASCII Filenames ===
-Similarly, filenames that contain non-ASCII characters must be encoded as UTF-8. Since there's no way to note which encoding the filename is in, using the same encoding for all filenames is the best way to ensure users can read the filenames properly. If upstream ships filenames that are not encoded in UTF-8 you can use a utility like convmv (from the convmv package) to convert the filename in your %install section.
-
-{{Anchor|PackageDocumentation}}
 == Documentation ==
 Any relevant documentation included in the source distribution should be included in the package in the proper documentation directory. Irrelevant documentation includes build instructions, the omnipresent ''INSTALL'' file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. ''README.MSDOS''.  Also pay attention about which subpackage you include documentation in.  For example API documentation belongs in the <code>-devel</code> subpackage, not the main one.  Or if there's a lot of documentation, consider putting it into a subpackage.  In this case, it is recommended to use <code>*-doc</code> as the subpackage name.
 
