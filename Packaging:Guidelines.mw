@@ -183,7 +183,7 @@ ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 
 Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, <code>%{nodejs_arches}</code>.  If it does exist, then you can use something like <code>ExclusiveArch:%{nodejs_arches} noarch</code> in your spec file.  Take a look at the Guidelines for the language to see if such a macro exists.
 
-==== BuildRequires ====
+==== Arch-Specific Build-Time Dependencies ====
 
 Building a noarch package that has a dependency that isn't available on all arches is much more difficult to handle.  There is no way to specify architectures to exclude building on that koji will apply to a noarch package build.  Koji attempts to use any available builder to build a noarch package.
 
