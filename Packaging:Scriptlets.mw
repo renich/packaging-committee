@@ -42,7 +42,7 @@ All scriptlets MUST exit with the zero exit status. Because RPM in its default c
 
 Non-zero exit codes from scriptlets can break installs/upgrades/erases such that no further actions will be taken for that package in a transaction (see [[#Scriptlet Ordering]] below), which may for example prevent an old version of a package from being erased on upgrades, leaving behind duplicate rpmdb entries and possibly stale, unowned files on the filesystem. There are some cases where letting the transaction to proceed when some things in scriptlets failed may result in partially broken setup. It is however often limited to that package only whereas letting a transaction to proceed with some packages dropped out on the fly is more likely to result in broader system wide problems.
 
-== Scriptlet Ordering ==
+== Ordering ==
 The scriptlets in %pre and %post are respectively run before and after a package is installed.  The scriptlets %preun and %postun are run before and after a package is uninstalled.  The scriptlets %pretrans and %posttrans are run at start and end of a transaction.  On upgrade, the scripts are run in the following order:
 
 # %pretrans of new package
@@ -60,7 +60,11 @@ The scriptlets in %pre and %post are respectively run before and after a package
 # %triggerpostun of other packages (if they're setu off by uninstalling the old package)
 # %posttrans of new package
 
-== Writing scriptlets ==
+=== The %pretrans Scriptlet ===
+
+Note that the <code>%pretrans</code> scriptlet will, in the particular case of system installation, run before anything at all has been installed. This implies that it cannot have any dependencies at all. For this reason, <code>%pretrans</code> is best avoided, but if used it MUST (by necessity) be written in Lua. See http://rpm.org/user_doc/lua.html for more information.
+
+== Writing Scriptlets ==
 
 Some tips for writing good scriptlets
 
