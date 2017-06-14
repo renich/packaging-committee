@@ -1,25 +1,24 @@
-These guidelines are laid out in order of relevance to packaging.
+{{DISPLAYTITLE:Fedora Packaging Guidelines for Java}}
+<div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-
-== Introduction ==
-This page represents Fedora guidelines for packaging libraries and applications written in Java and related languages using Java Virtual Machine as bytecode interpreter. It '''DOES NOT''' aim to extensively describe packaging techniques and tips. RPM macros and commands used here are documented in man pages. Furthermore a separate [https://fedora-java.github.io/howto/latest/ Java Packaging HOWTO] describes Java packaging techniques in detail and includes examples, templates and documentation aimed at packagers and Java developers who are taking their first steps in Java RPM packaging.
+This page represents Fedora guidelines for packaging libraries and applications written in Java and related languages using Java Virtual Machine as bytecode interpreter. It does not aim to extensively describe packaging techniques and tips. RPM macros and commands used here are documented in man pages. Furthermore a separate [https://fedora-java.github.io/howto/latest/ Java Packaging HOWTO] describes Java packaging techniques in detail and includes examples, templates and documentation aimed at packagers and Java developers who are taking their first steps in Java RPM packaging.
 
 Fedora Java packaging is originally based on [http://www.jpackage.org JPackage Project] standards. Over time we have diverged in packaging tools in most areas but we mostly keep backward compatibility with older packages that make use of JPackage standards.
 
 
 == Package naming ==
 
-Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines | package naming guidelines]].
+Packages MUST follow the standard Fedora [[Packaging/NamingGuidelines | package naming guidelines]].
 
-Java API documentation '''MUST''' be placed into a sub-package called <code>%{name}-javadoc</code>.
+Java API documentation MUST be placed into a sub-package called <code>%{name}-javadoc</code>.
 
 == Release tags ==
-Packages '''MUST''' follow the standard Fedora [[Packaging/NamingGuidelines#Package_Versioning | package versioning guidelines]].
+Packages MUST follow the standard Fedora [[Packaging/NamingGuidelines#Package_Versioning | package versioning guidelines]].
 
 == Pre-built dependencies ==
-Packages '''MUST''' follow the standard Fedora [[Packaging:Guidelines#No_inclusion_of_pre-built_binaries_or_libraries | dependency bundling guidelines]].
+Packages MUST follow the standard Fedora [[Packaging:Guidelines#No_inclusion_of_pre-built_binaries_or_libraries | dependency bundling guidelines]].
 
-In particular <code>*.class</code> and <code>*.jar</code> files from upstream releases '''MUST NOT''' be used during build of Fedora packages and they '''MUST NOT''' be included in binary RPM.
+In particular <code>*.class</code> and <code>*.jar</code> files from upstream releases MUST NOT be used during build of Fedora packages and they MUST NOT be included in binary RPM.
 
 == JAR file installation ==
 
@@ -27,72 +26,72 @@ The following applies to all JAR files except [[#JNI|JNI-using JAR files]] and a
 
 === Split JAR files ===
 
-If a project offers the choice of packaging it as a single monolithic JAR or several ones, the split packaging '''SHOULD''' be preferred.
+If a project offers the choice of packaging it as a single monolithic JAR or several ones, the split packaging SHOULD be preferred.
 
 === Installation directory ===
 
-* All architecture-independent JAR files '''MUST''' go into <code>%{_javadir}</code> or its subdirectory.
+* All architecture-independent JAR files MUST go into <code>%{_javadir}</code> or its subdirectory.
 
 * For installation of architecture dependent JAR files, see [[#Packaging_JAR_files_that_use_JNI|Packaging JAR files that use JNI]].
 
 === Filenames ===
 
-* If the package provides a '''single''' JAR file installed filename '''SHOULD''' be <code>%{name}.jar</code>.
-* If the package provides '''multiple''' JAR file, files '''SHOULD''' be installed in a <code>%{name}</code> subdirectory
-* Versioned JAR files (<code>*-%{version}.jar</code>) '''MUST NOT''' be installed unless the package is a compatibility package
-* Packages '''CAN''' provide alternative filenames as long as they do not conflict with other packages
+* If the package provides a '''single''' JAR file installed filename SHOULD be <code>%{name}.jar</code>.
+* If the package provides '''multiple''' JAR files, they SHOULD be installed in a <code>%{name}</code> subdirectory
+* Versioned JAR files (<code>*-%{version}.jar</code>) MUST NOT be installed unless the package is a compatibility package
+* Packages MAY provide alternative filenames as long as they do not conflict with other packages
 
 
 {{admon/note|Note|Here %{name} refers either to package name, or name of subpackage where the jar is installed.}}
 
 == BuildRequires and Requires ==
-Java packages '''MUST''' BuildRequire their respective build system:
+Java packages MUST BuildRequire their respective build system:
 * <code>BuildRequires: maven-local</code> for packages built with Maven
 * <code>BuildRequires: ant</code> for packages built with ant
 * <code>BuildRequires: java-devel</code> for packages built with javac
 
-Java binary packages or their dependencies '''MUST''' have Requires (generated by RPM or manual) on:
+Java binary packages or their dependencies MUST have Requires (generated by RPM or manual) on:
 * <code>java-headless</code> or <code>java-headless >= 1:minimal_required_version</code>
 * <code>javapackages-tools</code>
 
-If java-headless requirement is insufficient package '''MUST''' have Requires:
+If java-headless requirement is insufficient package MUST have Requires:
 * <code>java</code> or <code>java >= 1:minimal_required_version</code>
 
 == Javadoc installation ==
 
-* javadoc documentation '''CAN''' be generated
-* If javadoc documentation is generated it '''MUST''' be installed into a directory of <code>%{_javadocdir}/%{name}</code> as part of javadoc subpackage
-* Directory or symlink <code>%{_javadocdir}/%{name}-%{version}</code> '''SHOULD NOT''' exist.
-* The javadoc subpackage '''MUST''' be declared <code>noarch</code> even if main package is architecture specific.
+* javadoc documentation MAY be generated
+* If javadoc documentation is generated it MUST be installed into a directory of <code>%{_javadocdir}/%{name}</code> as part of javadoc subpackage
+* Directory or symlink <code>%{_javadocdir}/%{name}-%{version}</code> SHOULD NOT exist.
+* The javadoc subpackage MUST be declared <code>noarch</code> even if main package is architecture specific.
 
 == No class-path in MANIFEST.MF ==
-* JAR files '''MUST NOT''' include <code>class-path</code> entry inside META-INF/MANIFEST.MF
+* JAR files MUST NOT include <code>class-path</code> entry inside META-INF/MANIFEST.MF
 
 == Hardcoded paths ==
-Packages '''MUST NOT''' hardcode paths to JAR files they use.  When package needs to reference a JAR file, packager '''SHOULD''' use one of tools designed to locating JAR files in the system.
+Packages MUST NOT hardcode paths to JAR files they use.  When package needs to reference a JAR file, packager SHOULD use one of tools designed to locating JAR files in the system.
 
 == Maven pom.xml files ==
-If upstream project is shipping Maven <code>pom.xml</code> files, these '''MUST''' be installed. Additionally package '''MUST''' install mapping between upstream artifact and filesystem by using the <code>%mvn_install</code> macro.
+If upstream project is shipping Maven <code>pom.xml</code> files, these MUST be installed. Additionally package MUST install mapping between upstream artifact and filesystem by using the <code>%mvn_install</code> macro.
 
 {{admon/note|Additional documentation|Additional artifact installation documentation is available for[https://fedora-java.github.io/howto/latest/#ant Ant projects] and [https://fedora-java.github.io/howto/latest/#maven Maven projects].}}
 
 
-If upstream project does not ship Maven <code>pom.xml</code> file, official [http://mvnrepository.com/ maven repository] should be searched and if there are <code>pom.xml</code> files they '''SHOULD''' be installed.
+If upstream project does not ship Maven <code>pom.xml</code> file, official [http://mvnrepository.com/ maven repository] should be searched and if there are <code>pom.xml</code> files they SHOULD be installed.
 
-If modifications to Maven pom.xml files are needed <code>%pom_*</code> family of macros '''SHOULD''' be used
+If modifications to Maven pom.xml files are needed <code>%pom_*</code> family of macros SHOULD be used
 
 {{admon/note|Additional documentation|Usage of %pom_* macros is documented in detail in [https://fedora-java.github.io/howto/latest/#helper_macros Java Packaging HOWTO].}}
 
 == Wrapper Scripts ==
-Applications wishing to provide a convenient method of execution '''SHOULD''' provide a wrapper script in <code>%{_bindir}</code>. Packages '''SHOULD''' use <code>%jpackage_script</code> to create these wrapper scripts.
+Applications wishing to provide a convenient method of execution SHOULD provide a wrapper script in <code>%{_bindir}</code>. Packages SHOULD use <code>%jpackage_script</code> to create these wrapper scripts.
 
 {{admon/note|Additional documentation|Usage of %jpackage_script macro is documented in [https://fedora-java.github.io/howto/latest#_generating_application_shell_scripts Java Packaging HOWTO].}}
 
 == Compatibility packages ==
 In certain cases it might be necessary to create compatibility packages that provide older API/ABI level of the same library. However creating these compatibility packages is strongly discouraged. To standardize and simplify packaging of such compatibility packages following rules apply:
 
-* Compatibility packages '''MUST''' be named in the same way as original except addition of version to package name,
-* Any JAR and POM files '''MUST''' be versioned.
+* Compatibility packages MUST be named in the same way as original except addition of version to package name,
+* Any JAR and POM files MUST be versioned.
 
 {{admon/note|Ant and Maven compatibility|build-classpath and related tools will resolve versioned jar files if versioned jar is asked for. Maven will use dependency information will return versioned jar if it matches the version asked for in the pom file.}}
 
@@ -106,9 +105,9 @@ Java programs that wish to make calls into native libraries do so via the Java N
 
 === Guideline ===
 
-* JNI packages '''MUST''' follow guidelines of ordinary Java packages with exceptions listed here
-* JAR files using JNI or containing JNI shared objects themselves '''MUST''' be placed in <code>%{_jnidir}</code> and '''CAN BE''' symlinked to <code>%{_libdir}/%{name}</code>.
-* JNI shared objects '''MUST''' be placed in <code>%{_libdir}/%{name}</code> 
+* JNI packages MUST follow guidelines of ordinary Java packages with exceptions listed here
+* JAR files using JNI or containing JNI shared objects themselves MUST be placed in <code>%{_jnidir}</code> and MAY be symlinked to <code>%{_libdir}/%{name}</code>.
+* JNI shared objects MUST be placed in <code>%{_libdir}/%{name}</code> 
 
 {{admon/note|Note|If the JNI-using code calls <code>System.loadLibrary</code> you'll have to patch it to use <code>System.load</code>, passing it the full path to the dynamic shared object. You can look at the [[JavaSystemLoadExample|example]].}}
 
