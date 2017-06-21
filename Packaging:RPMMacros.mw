@@ -22,10 +22,6 @@ Keep in mind that some of these macros may evaluate differently on older Fedora 
 %{_localstatedir}     /var
 %{_initddir}          %{_sysconfdir}/rc.d/init.d
 </pre>
-{{admon/important|Differences in EPEL 4 & 5|
-* <code>%{_initddir}</code> does not exist in EPEL 4 & 5, use the deprecated <code>%{_initrddir}</code> macro instead
-* <code>%{_sharedstatedir}</code> expands to <code>%{_prefix}/com</code> in EPEL 4 & 5
-}}
 
 === Other macros and variables for paths ===
 These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The <code>%{buildroot}</code> macro or the <code>$RPM_BUILD_ROOT</code> variable is the directory that should be assumed to be the root file system when installing files. It is used as the value for the <code>DESTDIR</code> variable.
@@ -61,8 +57,5 @@ The macros are usually used with <code>rpmbuild --define</code> to specify which
 %{_srcrpmdir}         %{_topdir}/SRPMS
 %{_buildrootdir}      %{_topdir}/BUILDROOT
 </pre>
-{{admon/important|Differences in EPEL 4 & 5|
-* <code>%{_buildrootdir}</code> does not exist in EPEL 4 & 5
-}}
 
 [[Category:Packaging guidelines]]
