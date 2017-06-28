@@ -166,9 +166,7 @@ If a Fedora package does not successfully compile, build or work on an architect
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-x64 F-ExcludeArch-x64]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ARM F-ExcludeArch-ARM]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-aarch64 F-ExcludeArch-aarch64]
-* [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ppc F-ExcludeArch-ppc]
-* [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ppc64 F-ExcludeArch-ppc64]
-* [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ppc64le F-ExcludeArch-ppc64le]
+* [https://bugzilla.redhat.com/show_bug.cgi?id=PPCTracker PPCTracker]
 * [https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-s390x F-ExcludeArch-s390x]
 
 === Noarch with Unported Dependencies ===
