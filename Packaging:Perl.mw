@@ -38,7 +38,7 @@ Below is a list of Perl-related build dependencies you may need.
 
 * <code>perl-generators</code> – Automatically generates run-time Requires and Provides for installed Perl files. Whenever you install a Perl script or a Perl module, you must include a build dependency on this package.
 
-* <code>perl</code> – The Perl interpreter must be listed as a build dependency if it is called in any way, either explicitly via <code>perl</code> or <code>%__perl</code>, or as part of your package's build system.
+* <code>perl-interpreter</code> – The Perl interpreter must be listed as a build dependency if it is called in any way, either explicitly via <code>perl</code> or <code>%__perl</code>, or as part of your package's build system.
 
 * <code>perl-devel</code> - Provides Perl header files. If building architecture-specific code which links to <code>libperl.so</code> library (e.g. an XS Perl module), you must include <code>BuildRequires: perl-devel</code>.
 
