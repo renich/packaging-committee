@@ -132,7 +132,7 @@ applications and libraries.  The following options are available to the packager
 
 If the executables have any dependencies which the libraries
 do not, then #1 MUST be followed.  Note that RPM itself may automatically
-add the necessary Provides: and these MUST not be duplicated in case #3.
+add the necessary Provides: and these MUST NOT be duplicated in case #3.
 
 == Spec Files ==
 The spec file ("spec") is a fundamental element in the packaging workflow.  Any change that is made to the package will include a change to the spec.  Because packages in Fedora are maintained by a community of packagers as well as automated tooling, it is important for the specs to follow certain conventions. The bulk of these packaging guidelines involves what goes into a spec, but here are a few general items.
