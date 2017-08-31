@@ -317,8 +317,6 @@ Examples of this:
 * <code>/usr/bin/bpython</code> augments the interpreter with a "curses" interface.  Again, it's reasonable to package both versions of this.
 * <code>/usr/bin/easy_install</code> installs a module into one of the Python runtimes: we need a version for each runtime.
 
-As an exception, for the packages that are part of a python runtime itself, we plan to package both versions of the executables, so that e.g. both the python 2 and python 3 versions of <code>2to3</code> are packaged.
-
 === Naming ===
 Many executables already contain a "-MAJOR.MINOR" suffix, for example <code>/usr/bin/easy_install-3.4</code>.  These obviously can be used as-is, as they won't conflict.
 
