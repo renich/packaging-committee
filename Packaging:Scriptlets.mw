@@ -214,24 +214,6 @@ fi
 
 These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time.  The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
 
-=== desktop-database ===
-{{admon/note|F24 only|This scriptlet SHOULD NOT be used in Fedora 25 or later.}}
-
-Use this when a desktop entry has a ''''''MimeType key.
-<pre>
-%post
-/usr/bin/update-desktop-database &> /dev/null || :
-
-%postun
-/usr/bin/update-desktop-database &> /dev/null || :
-</pre>
-Note: This scriptlet follows the same convention as mimeinfo files and gtk-icon-cache.  Namely, the spec file should not Require desktop-file-utils for this.  For older releases, one should
-<pre>
-Requires(post): desktop-file-utils
-Requires(postun): desktop-file-utils
-</pre>
-(See http://bugzilla.redhat.com/180898 and http://bugzilla.redhat.com/180899)
-
 === Icon Cache ===
 If an application installs icons into one of the subdirectories in <code>%{_datadir}/icons/</code> (such as <code>hicolor</code> in the following examples), icon caches must be updated so that the installed icons show up in menus right after package installation.  This consists of updating the timestamp of the top-level icon directory where the icons were installed, and running <code>gtk-update-icon-cache</code>.  'touch'ing the top-level dir is done so that environments compatible with the [http://standards.freedesktop.org/icon-theme-spec/latest/ar01s08.html Icon theme specification] can refresh their caches, and <code>gtk-update-icon-cache</code> which is additionally required for GNOME also does its work based on the dir timestamp.
 
