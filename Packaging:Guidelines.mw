@@ -1102,7 +1102,8 @@ make DESTDIR=%{buildroot} install
 %find_lang bar --with-man
 
 %files -f %{name}.lang -f bar.lang
-%doc LICENSE README
+%license LICENSE
+%doc README
 %{_bindir}/%{name}
 %{_mandir}/man1/bar.1.gz
 
