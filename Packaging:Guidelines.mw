@@ -1530,6 +1530,14 @@ Please note that usage of pre-built binaries in bootstrap still needs an excepti
 == System cryptographic policies ==
 Applications which make use the SSL or TLS cryptographic protocols MUST follow [[Packaging:CryptoPolicies]].
 
+== Shebang lines ==
+
+When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following `#!`, the following rules apply:
+
+* `env`, `/bin/env` and `/usr/bin/env` MUST NOT be used.  Packaged applications cannot depend upon what the user has in their personal `$PATH`.
+* Files which are not installed as executables SHOULD NOT have shebang lines.
+* Language-specific guidelines may have additional restrictions.
+
 == Packaging for EPEL ==
 For the most part, these guidelines and the application-specific guidelines below cover packaging for both Fedora and EPEL.  However, there are necessarily some differences.  When packaging for EPEL, please also consult [https://fedoraproject.org/wiki/EPEL:Packaging the EPEL packaging guidelines] for additional information.
 
