@@ -708,21 +708,21 @@ $ objdump -p /path/to/libfoo.so.0.n | grep 'SONAME'
 {{Anchor|StaticLibraries}}
 
 == Packaging Static Libraries ==
-Packages including libraries should exclude static libs as far as possible (eg by configuring with ''--disable-static'').  Static libraries should only be included in exceptional circumstances.  Applications linking against libraries should as far as possible link against shared libraries not static versions.
+Packages including libraries SHOULD exclude static libs as far as possible (eg by configuring with ''--disable-static'').  Applications linking against libraries SHOULD link against shared libraries not static versions.
 
-Libtool archives, ''foo.la'' files, should not be included. Packages using libtool will install these by default even if you configure with ''--disable-static'', so they may need to be removed before packaging.  Due to bugs in older versions of libtool or bugs in programs  that use it, there are times when it is not always possible to remove *.la files without modifying the program.  In most cases it is fairly easy to work with upstream to fix these issues.  Note that if you are updating a library in a stable release (not devel) and the package already contains *.la files, removing the *.la files should be treated as an API/ABI change -- ie: Removing them changes the interface that the library gives to the rest of the world and should not be undertaken lightly.
+Libtool archives, ''foo.la'' files, SHOULD NOT be included. Packages using libtool will install these by default even if you configure with ''--disable-static'', so they may need to be removed before packaging.  Due to bugs in older versions of libtool or bugs in programs  that use it, there are times when it is not always possible to remove *.la files without modifying the program.  In most cases it is fairly easy to work with upstream to fix these issues.  Note that if you are updating a library in a stable release (not devel) and the package already contains *.la files, removing the *.la files SHOULD be treated as an API/ABI change -- ie: Removing them changes the interface that the library gives to the rest of the world thus MUST follow Fedora policies for potentially destabilizing updates.
 
 {{Anchor|StaticInclusion}}
 === Packaging Static Libraries ===
-* In general, packagers are strongly encouraged not to ship static libs unless a compelling reason exists.
+* In general, packagers SHOULD NOT ship static libraries.
 
 * We want to be able to track which packages are using static libraries (so we can find which packages need to be rebuilt if a security flaw in a static library is fixed, for instance). There are two scenarios in which static libraries are packaged:
-# '''Static libraries and shared libraries.''' In this case, the static libraries must be placed in a ''*-static'' subpackage. Separating the static libraries from the other development files in ''*-devel'' allow us to track this usage by checking which packages <code>BuildRequire</code> the ''*-static'' package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries.  If the ''*-static'' subpackage requires headers or other files from ''*-devel'' in order to be useful it must require the ''*-devel'' subpackage.
-# '''Static libraries only.''' When a package only provides static libraries you can place all the static library files in the ''*-devel'' subpackage.  When doing this you also must have a virtual Provide for the ''*-static'' package:
+# '''Static libraries and shared libraries.''' In this case, the static libraries MUST be placed in a ''*-static'' subpackage. Separating the static libraries from the other development files in ''*-devel'' allow us to track this usage by checking which packages <code>BuildRequire</code> the ''*-static'' package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries.  If the ''*-static'' subpackage requires headers or other files from ''*-devel'' in order to be useful it MUST require the ''*-devel'' subpackage.
+# '''Static libraries only.''' When a package only provides static libraries you MAY place all the static library files in the ''*-devel'' subpackage.  When doing this you also MUST have a virtual Provide for the ''*-static'' package:
 <pre>%package devel
 Provides: foo-static = %{version}-%{release}</pre>
 
-Packages which explicitly need to link against the static version must <code>BuildRequire: foo-static</code>, so that the usage can be tracked.
+Packages which explicitly need to link against the static version MUST <code>BuildRequire: foo-static</code>, so that the usage can be tracked.
 
 * If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the ''*-devel'' subpackage. The devel subpackage must have a virtual Provide for the ''*-static'' package, and packages dependent on it must <code>BuildRequire</code> the ''*-static'' package.
 
