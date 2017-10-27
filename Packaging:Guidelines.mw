@@ -745,17 +745,10 @@ It may be tempting to make the header library package noarch, since the header f
 {{Anchor|StaticLinkage}}
 
 === Statically Linking Executables ===
-* Static linkage is a special exception and should be decided on a case-by-case basis.  The packager must provide rationale for linking statically, including precedences where available, to FESCO for approval.
-* If you link statically against a library, add yourself to the initialcc list for the library so you can watch for any security issues or bug fixes for which you'd want to rebuild your package against a new version of the library.  Here are [[PackageMaintainers/CVSAdminProcedure|  instructions]]  for making that request.
 
-==== Programs which don't need to notify FESCo ====
-* Programs written in OCaml do not normally link dynamically to OCaml libraries.  Because of that this requirement is waived.  (OCaml code that calls out to libraries written in C should still link dynamically to the C libraries, however.)
+Executables and libraries SHOULD NOT be linked statically against libraries which come from other packages.  (It is of course acceptable for files generated during a package's build process to be linked statically against <code>.a</code> files generated as part of that build process.)  
 
-* If a library you depend on '''only''' provides a static version your package can link against it provided that you <code>BuildRequire</code> the ''*-static'' subpackage. Packagers in such a situation should be aware that if a shared library becomes available, that you should adjust your package to use the shared library.
-
-==== Programs which have been granted exceptions ====
-* yaboot.  It's a boot loader that uses e2fsprogs-libs to read the filesystem.
-* GPRbuild.  It has a build-time dependency on itself, and uses libraries whose sonames change regularly.
+If it is necessary to link against .a files from a different package, a build dependency on the <code>-static</code> package (not just the <code>-devel</code> package) which provides those files MUST be present so that the usage can be tracked.
 
 == Bundling and Duplication of system libraries ==
 
