@@ -756,7 +756,17 @@ Fedora packages SHOULD make every effort to avoid having multiple, separate, ups
 
 All packages whose upstreams allow them to be built against system libraries MUST be built against system libraries.
 
-All packages whose upstreams have no mechanism to build against system libraries MAY opt to carry bundled libraries, but if they do, they MUST include <code>Provides: bundled(<libname>) = <version></code> in their RPM spec file.  In addition,  packages whose upstreams have no mechanism to build against system libraries MUST be contacted publicly about a path to supporting system libraries. If upstream refuses, this MUST be recorded in the spec file, either in comments placed adjacent to the <code>Provides:</code> above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the <code>Provides:</code> above.
+All packages whose upstreams have no mechanism to build against system libraries MAY opt to carry bundled libraries, but if they do, they MUST include an indication of what they bundle.  This provides a mechanism for locating libraries with bundled code which can, for example, assist in locating packages which may have particular security vulnerabilities.
+
+To indicate an instance of bundling, first determine the name and version of the bundled library:
+
+* If the bundled package also exists separately in the distribution, use the name of that package.  Otherwise consult the [[Packaging:Naming|naming guidelines]] to determine an appropriate name for the library as if it were entering the distribution as a separate package.
+
+* Use the [[Packaging:Versioning|versioning guidelines]] to determine an appropriate version for the library, if possible.  If the library has been forked from an upstream, use the upstream version that was most recently merged in or rebased onto, or the version the original library carried at the time of the fork.
+
+Then at an appropriate place in your spec, add <code>Provides: bundled(<libname>) = <version></code> where <code><libname></code> and <code><version></code> are the name and version you determined above.  If it was not possible to determine a version, use <code>Provides: bundled(<libname>)</code> instead.
+
+In addition to indicating bundling in this manner, packages whose upstreams have no mechanism to build against system libraries must be contacted publicly about a path to supporting system libraries. If upstream refuses, this must be recorded in the spec file, either in comments placed adjacent to the Provides: above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the <code>Provides:</code> above. 
 
 === Avoid bundling of fonts in other packages ===
 Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging:FontsPolicy|1]]), and should always be packaged in the system-wide font repositories instead of private application directories.
