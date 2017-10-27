@@ -759,11 +759,11 @@ It may be tempting to make the header library package noarch, since the header f
 
 == Bundling and Duplication of system libraries ==
 
-Fedora packages should make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
+Fedora packages SHOULD make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
 
-All packages whose upstreams allow them to be built against system libraries must be built against system libraries.
+All packages whose upstreams allow them to be built against system libraries MUST be built against system libraries.
 
-All packages whose upstreams have no mechanism to build against system libraries may opt to carry bundled libraries, but if they do, they must include <code>Provides: bundled(<libname>) = <version></code> in their RPM spec file.  In addition,  packages whose upstreams have no mechanism to build against system libraries must be contacted publicly about a path to supporting system libraries. If upstream refuses, this must be recorded in the spec file, either in comments placed adjacent to the <code>Provides:</code> above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the <code>Provides:</code> above.
+All packages whose upstreams have no mechanism to build against system libraries MAY opt to carry bundled libraries, but if they do, they MUST include <code>Provides: bundled(<libname>) = <version></code> in their RPM spec file.  In addition,  packages whose upstreams have no mechanism to build against system libraries MUST be contacted publicly about a path to supporting system libraries. If upstream refuses, this MUST be recorded in the spec file, either in comments placed adjacent to the <code>Provides:</code> above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the <code>Provides:</code> above.
 
 === Avoid bundling of fonts in other packages ===
 Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines ([[Packaging:FontsPolicy|1]]), and should always be packaged in the system-wide font repositories instead of private application directories.
