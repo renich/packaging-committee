@@ -373,7 +373,7 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 
 === Rich/Boolean dependencies ===
 
-Packages MAY make limited use of the [http://rpm.org/user_doc/boolean_dependencies.html rich (or Boolean) dependency feature] supported in RPM.  They MAY be used in <code>Suggests:</code>, <code>Enhances:</code> and <code>Supplements:</code> dependencies.  However, currently they MUST NOT be used in <code>Requires:</code> or <code>Recommends:</code> dependencies as this will cause issues with the package updates process.
+Packages MAY make full use of the [http://rpm.org/user_doc/boolean_dependencies.html rich (or Boolean) dependency feature] supported in RPM.
 
 === File and Directory Dependencies ===
 
