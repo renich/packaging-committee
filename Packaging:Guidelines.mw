@@ -1575,6 +1575,7 @@ Some applications, languages and build systems have specific guidelines written 
 * [[Packaging:Python|Python]]
 * [[Packaging:R|R modules]]
 * [[Packaging:Ruby|Ruby]]
+* [[Packaging:Rust|Rust]]
 * [[Packaging:SugarActivityGuidelines|Sugar activities]]
 * [[Packaging:Tcl|Tcl/Tk extensions]]
 * [[Packaging:Web Assets|Shared web assets]]
