@@ -748,7 +748,7 @@ It may be tempting to make the header library package noarch, since the header f
 
 Executables and libraries SHOULD NOT be linked statically against libraries which come from other packages.  (It is of course acceptable for files generated during a package's build process to be linked statically against <code>.a</code> files generated as part of that build process.)  
 
-If it is necessary to link against .a files from a different package, a build dependency on the <code>-static</code> package (not just the <code>-devel</code> package) which provides those files MUST be present so that the usage can be tracked.
+If it is necessary to link against <code>.a</code> files from a different package, a build dependency on the <code>-static</code> package (not just the <code>-devel</code> package) which provides those files MUST be present so that the usage can be tracked.
 
 == Bundling and Duplication of system libraries ==
 
