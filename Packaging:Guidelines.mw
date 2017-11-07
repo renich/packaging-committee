@@ -1542,9 +1542,9 @@ Applications which make use the SSL or TLS cryptographic protocols MUST follow [
 
 == Shebang lines ==
 
-When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following `#!`, the following rules apply:
+When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following <code>#!</code>, the following rules apply:
 
-* `env`, `/bin/env` and `/usr/bin/env` MUST NOT be used.  Packaged applications cannot depend upon what the user has in their personal `$PATH`.
+* <code>env</code>, <code>/bin/env</code> and <code>/usr/bin/env</code> MUST NOT be used.  Packaged applications cannot depend upon what the user has in their personal <code>$PATH</code>.
 * Files which are not installed as executables SHOULD NOT have shebang lines.
 * Language-specific guidelines may have additional restrictions.
 
