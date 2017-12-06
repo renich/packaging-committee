@@ -161,7 +161,7 @@ Fonts '''SHOULD''' be built from source whenever upstream provides them in a sou
 
 == Technical implementation ==
 
-Creating font packages or subpackages in Fedora is done using the ''fontpackages-devel'' package<ref>Built from the [[pkgdb:fontpackages|fontpackages]] srpm.</ref>. Its sources are published on [http://fedorahosted.org/ fedorahosted] in [http://fedorahosted.org/releases/f/o/fontpackages/ archive] and git (git://git.fedorahosted.org/fontpackages.git) formats.
+Creating font packages or subpackages in Fedora is done using the ''fontpackages-devel'' package<ref>Built from the [[pkgdb:fontpackages|fontpackages]] srpm.</ref>. Its sources are published on [http://pagure.io/ Pagure] in [https://pagure.io/fontpackages archive] and git (https://pagure.io/fontpackages.git) formats.
 
 It contains a set of commented fontconfig templates, and the two official Fedora fonts spec templates:
 * a [[Simple fonts spec template|simple template]] for font source packages containing a single font family,
