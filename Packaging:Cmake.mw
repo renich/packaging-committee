@@ -21,8 +21,7 @@ If kde-filesystem is installed, see /usr/lib/rpm/macros.d/macros.kde4
 
 
 %install
-make install DESTDIR=%{buildroot}
-
+%make_install
 
 %check
 ctest -V %{?_smp_mflags}
