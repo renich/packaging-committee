@@ -185,11 +185,5 @@ People around Perl, who are packaging, maintaining & reviewing packages. If you 
 
 New Perl packages should set the [https://lists.fedoraproject.org/mailman/listinfo/Perl-devel Fedora Perl SIG mailing list]  as a member of the initial-cc list for bugzilla.  This can be done by adding the user <code>perl-sig</code> to the initial CC list when creating the [[Package_SCM_admin_requests#New_Packages|New Package SCM Request]].
 
-<pre>
-%build
-PERL5_CPANPLUS_IS_RUNNING=1 %{__perl} Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
-</pre>
-
 [[Category:Perl]]
 [[Category:Packaging guidelines]]
