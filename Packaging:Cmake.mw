@@ -17,7 +17,7 @@ If kde-filesystem is installed, see /usr/lib/rpm/macros.d/macros.kde4
 <pre>
 %build
 %cmake .
-make %{?_smp_mflags}
+%make_build
 
 
 %install
