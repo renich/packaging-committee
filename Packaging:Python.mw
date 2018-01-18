@@ -52,13 +52,9 @@ Provides: pythonXdist(CANONICAL_STANDARDIZED_NAME)
 
 The <code>X</code> and <code>X.Y</code> are the Python version used (usually 2.7 or 3.5 and higher), and between the parentheses is the name of the software in a '''canonical format''' used by Python tools and services such as setuptools, pip and PyPI. The canonical name is obtained by switching the standardized name to lower case and converting all runs of non-alphanumeric characters to single “-” characters. Example: “The $$$ Tree” becomes “the-tree”.
 
-{{admon/note|Fedora 25| The second tag, <code>pythonXdist</code>, was added late in the Fedora 25 cycle. Packages do not have this tag unless they were rebuilt.}}
-
 === Requires and BuildRequires with standardized names ===
 
 Starting with Fedora 26, these Provides tags can be used to list Requires and BuildRequires of a package using the ''standardized names'' (i.e. dist name, name on PyPI) of Python modules. To make it easier, you can use macros <code>%{py2_dist}</code> and <code>%{py3_dist}</code> that accept one or more parameters: the ''standardized name(s)'' of the desired Python software. They will convert the name(s) to the ''canonical format'' and create the proper <code>pythonXdist(...)</code> tag(s).
-
-{{admon/note|Fedora 25| As the tag <code>pythonXdist</code> was added late in the Fedora 25 cycle, if you want to use abovementioned macros to list dependencies, the dependencies need to be rebuilt unless they contain these tags already.}}
 
 In addition, you can use the %{py_dist_name} macro that simply transforms any ''standardized name'' to the ''canonical format''.
 
