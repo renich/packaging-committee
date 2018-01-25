@@ -9,6 +9,8 @@ The original author of these documents is [[TomCallaway|  Tom 'spot' Callaway]],
 
 Report issues with these guidelines, including typos, [https://pagure.io/packaging-committee here].  The wiki discussion pages are not read by the Committee.
 
+<div class="toclimit-2">__TOC__</div>
+
 == Applicability ==
 In general, these guidelines apply to the currently released, non-end-of-life versions of Fedora, as well as the development version of Fedora (Rawhide). If a particular portion of these guidelines is relevant only to a subset of those releases, this will be specifically noted. However, please note that Rawhide can change rapidly, and there will be times when changes are visible there which are not yet reflected here.
 
