@@ -344,7 +344,7 @@ BuildRequires: systemd
 Systemd unit <code>.service</code> files must not be marked as <code>%config</code> files.
 
 == Unit files in spec file scriptlets ==
-Information on proper handling of unit files in spec file scriptlets can be found here: [[:Packaging:ScriptletSnippets#Systemd]]
+Information on proper handling of unit files in spec file scriptlets can be found here: [[:Packaging:Scriptlets#Systemd]]
 
 == Tmpfiles.d ==
 tmpfiles.d is a service provided systemd in Fedora 15 and later for managing temporary files and directories for daemons. For more information on how to use Tmpfiles.d in Fedora Packages, please see: [[:Packaging:Tmpfiles.d]]
