@@ -1112,7 +1112,7 @@ make DESTDIR=%{buildroot} install
 %license LICENSE
 %doc README
 %{_bindir}/%{name}
-%{_mandir}/man1/bar.1.gz
+%{_mandir}/man1/bar.1*
 
 %changelog
 * Fri Jan 13 2012 Karel Volny <kvolny@redhat.com> 0.1-2
