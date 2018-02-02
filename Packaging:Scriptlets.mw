@@ -91,20 +91,28 @@ Of course, in the above situation it is better to use RPM file triggers if at al
 
 == Snippets ==
 
-=== Shared libraries ===
-Installing shared libraries requires running /sbin/ldconfig to update the dynamic linker's cache files.  These can be invoked like:
+=== Shared Libraries ===
+On Fedora 28 and newer, no scriptlets are required when shared libraries are installed.  However, the following scriptlets MAY be used, as they will simply evaluate to nothing on newer Fedora releases.
+
+On Fedora 27 and older, ldconfig MUST be called properly in order to regenerate the dynamic linker's cache.  If the package or subpackage has no existing <code>%post</code> or <code>%postun</code> scriptlets, simply include the <code>%ldconfig_scriptlets</code> macro on its own line before the %files list.  As with other scriptlets, the <code>-n</code> option is used to apply the scriptlet to a subpackage.
+
 <pre>
-%post
-/sbin/ldconfig
-%postun
-/sbin/ldconfig
+[...]
+%install
+# Install the program
+
+%ldconfig_scriptlets -n libs
+
+%files -n libs
+license GPL
+[,,,]
 </pre>
-It is also common to invoke these with the '-p' option as they are often the only program invoked in a scriptlet:
-<pre>
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig
-</pre>
-If applicable, the latter way is recommended because doing so will automatically add appropriate dependencies on /sbin/ldconfig to the package (and FWIW, will prevent unnecessarily launching a shell process in the scriptlets).
+
+Using the <code>%ldconfig_scriptlets</code> macro will automatically generate a dependency on ldconfig where necessary.  The macro will do nothing at all on F28 and later releases.
+
+If the package or subpackage already has existing <code>%post</code> or <code>%postun</code> scriptlet, then use of <code>%ldconfig_scrfiptlets</code> will cause an error.  You can use <code>%ldconfig_post</code> or <code>%ldconfig_postun</code> individually to generate a scriptlet which doesn't already conflict.
+
+Within an existing <code>%post</code> or <code>%postun</code> scriptlet, use <code>%{?ldconfig}</code> on its own line to call ldconfig on those releases which need it.  This will do nothing when not needed.  When calling ldconfig in this way, you MUST also have the proper dependency on /sbin/ldconfig: <code>Requires(post): /sbin/ldconfig</code> and/or <code>Requires(postun): /sbin/ldconfig</code> as appropriate.  (This will generate an unnecessary dependency on releases which do not strictly need it, but this does no harm.)
 
 === Users and groups ===
 These are discussed on a [[Packaging/UsersAndGroups|  separate page]] 
