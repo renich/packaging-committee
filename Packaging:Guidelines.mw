@@ -654,22 +654,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 {{Anchor|SharedLibraries}}
 == Shared Libraries ==
-Whenever possible (and feasible), Fedora Packages containing libraries should build them as shared libraries. In addition, every binary RPM package which contains shared library files (not just symlinks) in any of the dynamic linker's default paths, must call ldconfig in <code>%post</code> and <code>%postun</code>. If the package has multiple subpackages with libraries, each subpackage should also have a <code>%post/%postun</code> section that calls <code>/sbin/ldconfig</code>. An example of the correct syntax for this is:
-<pre>
-%post -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
-</pre>
-Note that this specific syntax only works if <code>/sbin/ldconfig</code> is the only call in <code>%post</code> and <code>%postun</code>. If you have additional commands to run during the scriptlet, call <code>/sbin/ldconfig</code> at the beginning of the scriptlet, like this:
-<pre>
-%post
-/sbin/ldconfig
-/usr/bin/foo --add
-
-%postun
-/sbin/ldconfig
-/usr/bin/foo --remove
-</pre>
+Whenever possible (and feasible), Fedora packages containing libraries SHOULD build them as shared libraries.  See [[Packaging:Scriptlets#Shared_Libraries]] for information about whether scriptlets are required.
 
 === Downstream .so name versioning ===
 
