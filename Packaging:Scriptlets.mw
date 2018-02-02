@@ -114,6 +114,42 @@ If the package or subpackage already has existing <code>%post</code> or <code>%p
 
 Within an existing <code>%post</code> or <code>%postun</code> scriptlet, use <code>%{?ldconfig}</code> on its own line to call ldconfig on those releases which need it.  This will do nothing when not needed.  When calling ldconfig in this way, you MUST also have the proper dependency on /sbin/ldconfig: <code>Requires(post): /sbin/ldconfig</code> and/or <code>Requires(postun): /sbin/ldconfig</code> as appropriate.  (This will generate an unnecessary dependency on releases which do not strictly need it, but this does no harm.)
 
+=== Linker Configuration Files ===
+Packages which place linker configuration files in <code>/etc/ld.so.config.d</code> MUST call ldconfig in <code>%post</code> and <code>%postun</code> (on all Fedora releases) even if they install no actual libraries.  They MUST NOT use the <code>%ldconfig</code>, <code>%ldconfig_post</code>, <code>%ldconfig_postun</code> or <code>%ldconfig_scriptlets</code> macros to do this, since these macros do not have any effect on Fedora 28 and newer.  Instead simply call <code>/sbin/ldconfig</code> directly in both <code>%post</code> and <code>%postun</code> as well as adding the necessary dependencies when necessary:
+
+<pre>
+%post -p /sbin/ldconfig
+%postun -p /sbin/ldconfig
+</pre>
+
+or, as part of existing <code>%post</code> or <code>%postun</code> scriptlets:
+
+<pre>
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+[...]
+%post
+[...]
+/sbin/ldconfig
+[...]
+%postun
+[...]
+/sbin/ldconfig
+[...]
+</pre>
+
+In addition, in Fedora 28 or newer the following applies: If the configuration file added to <code>/etc/ld.so.conf.d</code> specifies a directory into which other other packages may install files, and that directory is not located in the directory hierarchy beneath one of <code>/lib</code>, <code>/usr/lib</code, <code>/lib64</code> or <code>/usr/lib64</code>, then the package adding the configuration file MUST also include the following file triggers which cause ldconfig to be run automatically when necessary:
+
+<pre>
+%transfiletriggerin -P 2000000 -- DIRECTORIES
+/sbin/ldconfig
+
+%transfiletriggerpostun -P 2000000 -- DIRECTORIES
+/sbin/ldconfig
+</pre>
+
+Replace <code>DIRECTORIES</code> with the space-separated list of directories which the package adds to to the library search path via the configuration files in <code>/etc/ld.so.conf.d</code>.
+
 === Users and groups ===
 These are discussed on a [[Packaging/UsersAndGroups|  separate page]] 
 
