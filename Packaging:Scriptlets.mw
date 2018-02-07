@@ -104,7 +104,7 @@ On Fedora 27 and older, ldconfig MUST be called properly in order to regenerate 
 %ldconfig_scriptlets -n libs
 
 %files -n libs
-license GPL
+%license GPL
 [,,,]
 </pre>
 
