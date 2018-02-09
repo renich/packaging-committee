@@ -1537,6 +1537,20 @@ When packaging script files, where the interpreter to be used is specified in th
 * Files which are not installed as executables SHOULD NOT have shebang lines.
 * Language-specific guidelines may have additional restrictions.
 
+== BRP (BuildRoot Policy) Scripts ==
+
+BRP scripts are injected at the end of <code>%install</code> (via the <code>%__os_install_post</code> macro) and perform some automatic sanity checks of, or adjustments to, files installed in the build root.
+
+All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. From Fedora 28, it is possible to disable any BRP script simply by undefining the corresponding variable. For example, to disable the brp-python-bytecompile script:
+
+<pre>
+# Turn off Python bytecode compilation because this is a Jython
+# package and we will generate JVM bytecode instead
+%undefine __brp_python_bytecompile
+</pre>
+
+Any package that disables a BRP script this way MUST also note the reason in an accompanying comment. For a list of the BRP scripts run by default, on F28 and newer invoke: <code>fgrep '%__brp_' /usr/lib/rpm/redhat/macros</code>
+
 == Packaging for EPEL ==
 For the most part, these guidelines and the application-specific guidelines below cover packaging for both Fedora and EPEL.  However, there are necessarily some differences.  When packaging for EPEL, please also consult [https://fedoraproject.org/wiki/EPEL:Packaging the EPEL packaging guidelines] for additional information.
 
