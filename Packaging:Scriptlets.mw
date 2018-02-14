@@ -105,7 +105,7 @@ On Fedora 27 and older, ldconfig MUST be called properly in order to regenerate 
 
 %files libs
 %license GPL
-[,,,]
+[...]
 </pre>
 
 Using the <code>%ldconfig_scriptlets</code> macro will automatically generate a dependency on ldconfig where necessary.  The macro will do nothing at all on F28 and later releases.
