@@ -101,9 +101,9 @@ On Fedora 27 and older, ldconfig MUST be called properly in order to regenerate 
 %install
 # Install the program
 
-%ldconfig_scriptlets -n libs
+%ldconfig_scriptlets libs
 
-%files -n libs
+%files libs
 %license GPL
 [,,,]
 </pre>
