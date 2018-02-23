@@ -411,11 +411,11 @@ RPM attempts to auto-generate Requires (and Provides) at build time, but in some
 
 == Build-Time Dependencies (BuildRequires) ==
 
-It is important that your package list all necessary build dependencies using the <code>BuildRequires:</code> tag. You may assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you should not assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system may change over time.
+It is important that your package list all necessary build dependencies using the <code>BuildRequires:</code> tag. You MAY assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you SHOULD NOT assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system can change over time.
 
 === BuildRequires and %{_isa} ===
 
-You '''MUST NOT''' use arched BuildRequires.  The arch ends up in the built SRPM but SRPMs need to be architecture independent.  For instance, if you did this:
+You MUST NOT use arched BuildRequires.  The arch ends up in the built SRPM but SRPMs need to be architecture independent.  For instance, if you did this:
 <pre>
 # Example of what *not* to do
 BuildRequires:	python%{?_isa} >= 2.7
@@ -430,8 +430,6 @@ python(x86-64) >= 2.7
 </pre>
 
 This would prevent yum-builddep or similar tools that use the SRPM's requirements from operating correctly.
-
-{{Anchor|ConditionalDependencies}}
 
 === BuildRequires based on pkg-config ===
 
