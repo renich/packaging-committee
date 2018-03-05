@@ -68,10 +68,10 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 
 == Python Packages (pypi) ==
 
-As Pypi has moved to storing files in directories which change depending on the file being stored, it is rather unpleasant to use in a Source: URL.  Instead, files.pythonhosted.org can be used as follows (where <code>%srcname</code> is defined in the sample python spec [[Packaging:Python#Example common spec file|here]]).
+As Pypi has moved to storing files in directories which change depending on the file being stored, it is rather unpleasant to use in a Source: URL.  Instead, files.pythonhosted.org can be used as follows (where <code>%srcname</code> is the project's name on pypi and <code><first_letter></code> is the first letter of that name.  (See also the sample python spec [[Packaging:Python#Example common spec file|here]]).
 
 <pre>
-Source0: https://files.pythonhosted.org/packages/source/e/%{srcname}/%{srcname}-%{version}.tar.gz
+Source0: https://files.pythonhosted.org/packages/source/e/<first_letter>/%{srcname}-%{version}.tar.gz
 </pre>
 
 == Sourceforge.net ==
