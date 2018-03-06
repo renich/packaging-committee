@@ -76,17 +76,13 @@ The following macros are defined for you:
 {| class="mw-collapsible mw-collapsed wikitable" style="width:100%"
 !Macro!!Normal Definition!!Notes
 |-
-|__python||<code>%{__python2}</code>||Default Python interpreter. Currently links to Python2 interpreter
+|__python||<code>%{__python2}</code>||Prohibited (see note below)
 |-
-|__python2||/usr/bin/python2||Python 2 interpreter.  Also the current default python interpreter
+|__python2||/usr/bin/python2||Python 2 interpreter.
 |-
 |__python3||/usr/bin/python3||Python 3 interpreter
 |-
 |python_provide|| (Lua script) ||Given a package name, evaluates to either <code>Provides: python-example</code> or nothing at all depending on the version of the system runtime.  See [[Packaging:Python#The_.25python_provide_macro|here]] for an example.
-|-
-|python_sitelib||<code>%{python2_sitelib}</code>||Where pure python modules are installed for the default Python implementation
-|-
-|python_sitearch||<code>%{python2_sitearch}</code>||Where python extension modules that are compiled C are installed for the default Python implementation
 |-
 |py2_dist|| (Lua script) ||Introduced in Fedora 25. Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format, and evaluates to <code>python2dist(CANONICAL_NAME)</code>, which is useful when listing dependencies. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
 |-
@@ -111,9 +107,9 @@ The following macros are defined for you:
 |}
 
 {{admon/note|The generic %{_python} macros|
-The unversioned macros, <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are generic macros that will always point to the default implementation.  You may only use them with applications that need to choose to use the system's default version of python.  (Currently this is the python2 interpreter.)
-This is future proofing for the time when things will be switched over to python3 by default instead of python2.
-You should use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter instead.
+The unversioned macros <code>%{__python}</code>, <code>%{python_sitelib}</code>, and <code>%{python_sitearch}</code> are generic macros that point to or use <code>/usr/bin/python</code>.  Since <code>/usr/bin/python</code> invocation is prohibited, you MUST NOT use these macros without manually setting <code>%{__python}</code> to either <code>%{__python2}</code> or <code>%{__python3}</code>.
+
+Instead, you SHOULD use <code>%{__python2}</code>, <code>%{python2_sitelib}</code>, and <code>%{python2_sitearch}</code> to explicitly reference the python2 interpreter.
 }}
 
 During <code>%install</code> or when listing <code>%files</code> you can use the <code>python2_sitearch</code> and <code>python2_sitelib</code> macros to specify where the installed modules are to be found.  For instance:
