@@ -72,7 +72,7 @@ Requires: %{py3_dist virtualenv pyPEG2}
 </pre>
 
 == Macros ==
-The following macros are defined for you:
+The following macros are defined for you in all supported Fedora and EPEL releases:
 {| class="mw-collapsible wikitable" style="width:100%"
 !Macro!!Normal Definition!!Notes
 |-
