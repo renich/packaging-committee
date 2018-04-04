@@ -43,7 +43,7 @@ Finally, if the macro called with an argument like <code>python-example</code> (
 
 == Automatic Provides with a standardized name ==
 
-Since Fedora 25, when building a Python package, RPM looks for <code>.dist-info</code> and <code>.egg-info</code> files or directories in the <code>%files</code> sections of all packages. If one or more are found, RPM parses them to find the '''standardized name''' (i.e. dist name, name on PyPI) of the packaged software, and then automatically creates two <code>Provides:</code> tags in the following format:
+When building a Python package, RPM looks for <code>.dist-info</code> and <code>.egg-info</code> files or directories in the <code>%files</code> sections of all packages. If one or more are found, RPM parses them to find the '''standardized name''' (i.e. dist name, name on PyPI) of the packaged software, and then automatically creates two <code>Provides:</code> tags in the following format:
 
 <pre>
 Provides: pythonX.Ydist(CANONICAL_STANDARDIZED_NAME)
@@ -73,7 +73,7 @@ Requires: %{py3_dist virtualenv pyPEG2}
 
 == Macros ==
 The following macros are defined for you:
-{| class="mw-collapsible mw-collapsed wikitable" style="width:100%"
+{| class="mw-collapsible wikitable" style="width:100%"
 !Macro!!Normal Definition!!Notes
 |-
 |__python||<code>%{__python2}</code>||Prohibited (see note below)
@@ -84,7 +84,7 @@ The following macros are defined for you:
 |-
 |python_provide|| (Lua script) ||Given a package name, evaluates to either <code>Provides: python-example</code> or nothing at all depending on the version of the system runtime.  See [[Packaging:Python#The_.25python_provide_macro|here]] for an example.
 |-
-|py2_dist|| (Lua script) ||Introduced in Fedora 25. Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format, and evaluates to <code>python2dist(CANONICAL_NAME)</code>, which is useful when listing dependencies. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
+|py2_dist|| (Lua script) ||Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format, and evaluates to <code>python2dist(CANONICAL_NAME)</code>, which is useful when listing dependencies. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
 |-
 |python2_sitelib||/usr/lib/python2.X/site-packages||Where pure python2 modules are installed
 |-
@@ -94,7 +94,7 @@ The following macros are defined for you:
 |-
 |python3_sitearch||/usr/lib64/python3.X/site-packages on x86_64<BR>/usr/lib/python3.X/site-packages on x86||Where python3 extension modules that are compiled C are installed
 |-
-|py3_dist|| (Lua script) ||Introduced in Fedora 25. Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format, and evaluates to <code>python3dist(CANONICAL_NAME)</code>, which is useful when listing dependencies. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
+|py3_dist|| (Lua script) ||Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format, and evaluates to <code>python3dist(CANONICAL_NAME)</code>, which is useful when listing dependencies. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
 |-
 |py_byte_compile|| (script) ||Defined in python3-devel.  See the [[Packaging:Python_Appendix#Manual_byte_compilation|byte compiling]] section for usage
 |-
@@ -102,7 +102,7 @@ The following macros are defined for you:
 |-
 |python3_version_nodots|| 3X ||Defined in python3-devel since Fedora 21 / Python 3.4.  Useful when listing files explicitly in %files section , such as %{python3_sitelib}/foo/*.cpython-%{python3_version_nodots}.pyo
 |-
-|py_dist_name|| (Lua script) ||Introduced in Fedora 25. Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
+|py_dist_name|| (Lua script) ||Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
 |-
 |}
 
