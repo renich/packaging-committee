@@ -78,3 +78,5 @@ Since the init script is run by root, before the daemon drops privileges, why no
 * This code would need to be implemented in every init script packaged.  Using tmpfiles.d we can cut down on the number of places we have to put code like this.
 * Having to add the mkdir to the systemd unit files when tmpfiles.d is already in place introduces the need to run shell code for that init script.  Systemd is no longer able to handle starting the daemon by itself which slows things down.  The shell code also introduces imperative constructs into the otherwise declarative structure which is nice to avoid.
 * Properly labelling the created directories is done automatically by the tmpfiles.d mechanism but would have to be manually done by the init script.
+
+[[Category:Packaging guidelines]]
