@@ -178,8 +178,8 @@ If a Fedora package does not successfully compile, build or work on an architect
 === Noarch with Unported Dependencies ===
 Sometimes you are working on a noarch package that can only run in locations that a different, arched package builds on.  This is common for packages written in a scripting language which depend on the language's interpreter package, for instance.  If the arched package that your package deps on isn't available on all architectures Fedora (or EPEL) targets you run into a situation where you may need to exclude your package from certain architectures' package repositories or prevent it from building on certain architectures in the buildsystem.
 
-==== Runtime Dependencies ====
-When your package needs the problematic dependency at runtime but not at build time then you only need to keep it from entering the package repositories for that architecture.  There is a relatively simple workaround for this:
+==== Arch-Specific Runtime and Build-Time Dependencies ====
+You can limit both the architectures used to build a noarch package, and the repositories to which the built noarch package will be added, by using either the <code>ExcludeArch:</code> or <code>ExclusiveArch:</code> tags:
 
 <pre>
 BuildArch: noarch
@@ -187,43 +187,7 @@ BuildArch: noarch
 ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 </pre>
 
-Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, <code>%{nodejs_arches}</code>.  If it does exist, then you can use something like <code>ExclusiveArch:%{nodejs_arches} noarch</code> in your spec file.  Take a look at the Guidelines for the language to see if such a macro exists.
-
-==== Arch-Specific Build-Time Dependencies ====
-Building a noarch package that has a dependency that isn't available on all arches is much more difficult to handle.  There is no way to specify to the build system that the package can only be built on certain architecture; it will attempt to use any available builder for a noarch package.
-
-In this case packagers '''MUST''' make their packages architecture specific.  Koji will then be able to use the package's <code>ExclusiveArch:</code> tag to tell what architectures cannot be used to build:
-
-<pre>
-# Cannot build as noarch until foo-lang is ported to arm.
-# Comment out BuildArch: noarch for now.
-# BuildArch: noarch
-ExclusiveArch: %{ix86} x86_64
-</pre>
-
-Packagers are sometimes tempted to continue to keep the package noarch and simply resubmit the package when it fails.  However this is a very kludgey and manual method.  A big drawback is that automated mass rebuilds will generate failed builds simply because the package hit a builder of the wrong architecture.
-
-==== Conditionalizing Builds for Architecture ====
-Packages '''MUST NOT''' have <code>SourceN:</code> or <code>PatchN:</code> tags which are conditionalized on architecture. For instance:
-
-<pre>
-# Incorrect
-%ifarch ppc64
-Patch0: build-fix-for-ppc64.patch
-%endif
-</pre>
-
-Conditionalizing Source and Patch tags by architecture makes it so the built SRPM may not contain everything needed to rebuild itself on a different architecture (If the example above was built into an SRPM on x86 then the SRPM would not contain Patch0. This would mean the SRPM would not contain all the files needed to be built on a ppc64 computer.)
-
-The best strategy for things like this is to write code that can be built on any architecture (using conditionals in the code to handle incompatibilities between architectures if necessary). The second best strategy is to use spec file conditionals only when utilizing the value of a Source or Patch tag like this:
-
-<pre>
-%prep
-[...]
-%ifarch ppc64
-%patch0 -p1
-%endif
-</pre>
+Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, <code>%{nodejs_arches}</code>. If it does exist, then you can use something like <code>ExclusiveArch: %{nodejs_arches} noarch</code> in your spec file. Take a look at the guidelines for the language to see if such a macro exists.
 
 == Filesystem Layout ==
 Fedora follows the [http://www.pathname.com/fhs/ Filesystem Hierarchy Standard] with regards to filesystem layout, with exceptions noted below. The FHS defines where files should be placed on the system.
