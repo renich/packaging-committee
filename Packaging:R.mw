@@ -131,7 +131,7 @@ rm -rf %{buildroot}%{_datadir}/R/library/R.css
 
 === R2spec ===
 R2spec is an excellent little tool to assist in creating Fedora-compliant packages for R libraries. Using it as a starting point is recommended (but certainly not mandated).
-More information here : https://fedorahosted.org/r2spec/
+More information here : https://pagure.io/r2spec/
 
 == R packaging tips ==
 
