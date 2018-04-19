@@ -167,9 +167,9 @@ or, if the python code installs directly into %{python3_sitelib}:
 
 === Optimization ===
 
-Fedora packages running with python < 3.5 (including any version of python 2) '''must not''' invoke python with the <code>-OO</code> option or set the environment variable <code>PYTHONOPTIMIZE</code> to 2 or greater.  (Using -O or <code>PYTHONOPTIMIZE</code> less than 2 is fine, though unnecessary.)
+Fedora packages running with 2 MUST NOT invoke python with the <code>-OO</code> option or set the environment variable <code>PYTHONOPTIMIZE</code> to 2 or greater.  (Using -O or <code>PYTHONOPTIMIZE</code> less than 2 is fine, though unnecessary.)
 
-Similarly, any <code>.pyo</code> shipped in a Fedora package for python < 3.5 '''must not''' have been byte compiled using optimization level 2 or higher.
+Similarly, any <code>.pyo</code> shipped in a Fedora package for Python 2 MUST NOT have been byte compiled using optimization level 2 or higher.
 
 === Manual byte compilation ===
 For more details on the internals of byte compilation, please see [[Packaging:Python_Appendix#Manual_byte_compilation|the appendix]].
