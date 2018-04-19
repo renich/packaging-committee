@@ -1,5 +1,5 @@
 == What is R? ==
-The definition from [http://www.r-project.org/ The R-Project website]  says that R is:
+The definition from [https://www.r-project.org/ The R-Project website]  says that R is:
 
 ''" R is a language and environment for statistical computing and graphics."''
 
@@ -9,14 +9,14 @@ This language is heavily used in research as it provides a lot of statistical an
 It is also a well developed language for data manipulation.
 
 If you are looking for more information on R, you can go to:
-* [http://www.r-project.org/ The R-Project website] 
-* [http://cran.r-project.org/doc/manuals/R-intro.html An introduction to R] 
+* [https://www.r-project.org/ The R-Project website] 
+* [https://cran.r-project.org/doc/manuals/R-intro.html An introduction to R] 
 
 If you are interested in packaging R modules, or if you are looking for R libraries, you should check here for upstream sources:
-* [http://www.bioconductor.org/ The bioconductor website] 
-* [http://cran.r-project.org/ The CRAN website] 
-* [http://r-forge.r-project.org/ The R-forge from the R-Project website]
-* [http://www.rforge.net/ The RForge website]
+* [https://www.bioconductor.org/ The bioconductor website] 
+* [https://cran.r-project.org/ The CRAN website] 
+* [https://r-forge.r-project.org/ The R-forge from the R-Project website]
+* [https://www.rforge.net/ The RForge website]
 
 == Spec Templates for R packages ==
 
@@ -33,7 +33,7 @@ Version:          1.6.6
 Release:          1%{?dist}
 Source0:          ftp://cran.r-project.org/pub/R/contrib/main/%{packname}_%{version}-%{packrel}.tar.gz
 License:          GPLv2+
-URL:              http://cran.r-project.org/src/contrib
+URL:              https://cran.r-project.org/src/contrib
 Group:            Applications/Engineering
 Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
@@ -90,7 +90,7 @@ Version:          1.6.6
 Release:          1%{?dist}
 Source0:          ftp://cran.r-project.org/pub/R/contrib/main/%{packname}_%{version}-%{packrel}.tar.gz
 License:          GPLv2+
-URL:              http://cran.r-project.org/src/contrib
+URL:              https://cran.r-project.org/src/contrib
 Group:            Applications/Engineering
 Summary:          Adds foo functionality for R
 BuildRequires:    R-devel, tex(latex)
