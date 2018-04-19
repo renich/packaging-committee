@@ -126,8 +126,9 @@ rm -rf %{buildroot}%{_datadir}/R/library/R.css
 
 === Summary of differences between arch-specific and noarch R packages ===
 
-* Noarch packages set <code>BuildArch: noarch</code>
-* Noarch packages install into <code>%{_datadir}/R/library/%{packname}</code>, arch-specific packages install into <code>%{_libdir}/R/library/%{packname}</code>
+* Noarch packages set <code>BuildArch: noarch</code>.
+* Noarch packages install into <code>%{_datadir}/R/library/%{packname}</code>; arch-specific packages install into <code>%{_libdir}/R/library/%{packname}</code>.
+* Noarch packages have <code>Requires: R-core</code>.  For arch-specific packages, RPM will automatically add an appropriate dependency on the needed shared libraries but noarch packages need this added manually.
 
 === R2spec ===
 R2spec is an excellent little tool to assist in creating Fedora-compliant packages for R libraries. Using it as a starting point is recommended (but certainly not mandated).
