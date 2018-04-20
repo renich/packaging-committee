@@ -104,7 +104,7 @@ These settings are enough to properly byte compile any package that builds pytho
 
 <pre>
 # Turn off the brp-python-bytecompile script
-%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')
+%undefine __brp_python_bytecompile
 # Buildrequire both python2 and python3
 BuildRequires: python2-devel python3-devel
 [...]
@@ -119,6 +119,9 @@ make install DESTDIR=%{buildroot}
 %py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
 </pre>
+
+In Fedora 27 or earlier, use <code>%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')</code>
+instead of the <code>%undefine</code> line above.
 
 The <code>%py_byte_compile</code> macro takes two arguments.  The first is the python interpreter to use for byte compiling.  The second is a file or directory to byte compile.  If the second argument is a directory, the macro will recursively byte compile any *.py file in the directory.
 
