@@ -1495,9 +1495,18 @@ Applications which make use the SSL or TLS cryptographic protocols MUST follow [
 
 When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following <code>#!</code>, the following rules apply:
 
-* <code>env</code>, <code>/bin/env</code> and <code>/usr/bin/env</code> MUST NOT be used.  Packaged applications cannot depend upon what the user has in their personal <code>$PATH</code>.
+* <code>env</code>, <code>/bin/env</code> and <code>/usr/bin/env</code> MUST NOT be used.  The interpreter used to run packaged applications cannot depend upon what the user has in their personal <code>$PATH</code>.
 * Files which are not installed as executables SHOULD NOT have shebang lines.
 * Language-specific guidelines may have additional restrictions.
+
+In Fedora 28 and later, shebang lines for executable scripts are automatically modified to convert calls to <code>env</code> into direct use of  the proper executable in <code>/usr/bin</code>.  Various checks are also applied to verify that the shebang lines are valid, and the build process can fail as a result of these.  Finally, other language-specific modifications may also be made. It is thus generally unnecessary, in Fedora 28 or later, to manually modify executable scripts to fix <code>env</code> usage as long as this functionality is enabled.
+
+If the automatic checks and modifications break a package, there are two primary options:
+
+* The packager can elect to fix the shebang lines manually, using patches, scripting via sed, or other similar methods.
+* The packager can remove the executable permission from the script so that the checks and modifications are not made.
+
+If (and only if) the the script needs to remain executable and cannot be modified to pass the checks, then the the maintainer MAY elect to disable the checks and modifications.  It is also possible to disable the functionality for specific paths or for specific shebang lines by setting <code>%__brp_mangle_shebangs_exclude_from</code> and <code>%__brp_mangle_shegangs_exclude</code>, respectively, using the same syntax as the settings described in [[Packaging:AutoProvidesAndRequiresFiltering]].  It is also possible to disable the functionality entirely by adding <code>%undefine __brp_mangle_shebangs</code> near the beginning of the specfile.
 
 == BRP (BuildRoot Policy) Scripts ==
 
