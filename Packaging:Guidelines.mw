@@ -433,6 +433,12 @@ Files located in <code>%_pkgdocdir</code> must not affect the runtime of the pac
 
 Although license files are documentation, they are treated specially (including using a different tag. Please see [[Packaging:LicensingGuidelines]] for how to handle them.
 
+=== Separate Documentation Packages ===
+
+If building documentation requires many additional dependencies then you MAY elect to not build it in the main package and instead create a separate *-doc source package which builds only the documentation. This separately packaged documentation MUST correspond to the version of the packaged software. In other words, if a new release of the software includes changes to the documentation, then the documentation package MUST also be updated. But if the new version of the software does not include documentation changes, then you MAY choose not to update the documentation package.
+
+A comment SHOULD be added near Version tag of the main package to remind maintainers to update the separate *-doc package when needed.
+
 == Changelogs ==
 ''Every time'' you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packagers, and QA people to easily spot the changes that you make.
 
