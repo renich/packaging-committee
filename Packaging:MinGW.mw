@@ -210,6 +210,10 @@ Generic macros:
 |-
 | mingw_make  || >= 95 || Call the 'make' command for all the configured targets
 |-
+| mingw_meson || >= 104 || Call the meson binary for all the configured targets
+|-
+| mingw_ninja || >= 104 || Call the ninja binary for all the configured targets
+|-
 | mingw_objcopy || >= 95 || cross compiler 'objcopy' binary (which supports both Win32 and Win64 binaries)
 |-
 | mingw_objdump || >= 95 || cross compiler 'objdump' binary (which supports both Win32 and Win64 binaries)
