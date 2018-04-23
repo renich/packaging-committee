@@ -76,7 +76,7 @@ You can use anything as the <code><id></code> but it needs to be unique and sens
 Although you can just include the .appdata.xml or .metainfo.xml files in the package, you MUST run  <code>appstream-util validate-relax</code> (in <code>%check</code> or <code>%install</code>) and have <code>BuildRequires: libappstream-glib</code>, to help ensure the validity and safety of the appdata files you're installing.  An example:
 
 <pre>
-appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.appdata.xml
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 </pre>
 
 [[Category:Packaging guidelines]]
