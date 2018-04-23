@@ -246,6 +246,10 @@ Win32 specific macros:
 |-
 | mingw32_host	|| >= 95 || i686-w64-mingw32  || Host platform for build
 |-
+| mingw32_meson || >= 104 ||  || Call the meson binary for the Win32 target
+|-
+| mingw32_ninja || >= 104 || || Call the ninja binary for the Win32 target
+|-
 | mingw32_objcopy || >= 95 ||   i686-w64-mingw32-objcopy || cross compiler 'objcopy' binary
 |-
 | mingw32_objdump || >= 95 ||	i686-w64-mingw32-objdump || cross compiler 'objdump' binary
@@ -283,6 +287,10 @@ Win64 specific macros:
 | mingw64_env  || >= 95 ||  || Set the correct environment variables for the Win64 target
 |-
 | mingw64_host	|| >= 95 || x86_64-w64-mingw32  || Host platform for build
+|-
+| mingw64_meson || >= 104 ||  || Call the meson binary for the Win64 target
+|-
+| mingw64_ninja || >= 104 || || Call the ninja binary for the Win64 target
 |-
 | mingw64_objcopy || >= 95 ||   x86_64-w64-mingw32-objcopy || cross compiler 'objcopy' binary
 |-
