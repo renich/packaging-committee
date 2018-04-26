@@ -21,12 +21,12 @@ But do check [[#Separators]] for additional restrictions on using the <code>-._+
 
 === General Naming ===
 
-Package names should be in lower case and use dashes in preference to 
+Package names SHOULD be in lower case and use dashes in preference to 
 underscores.  You can take some cues from the name of the upstream tarball, 
 the project name from which this software came, and the name which has been used for this 
 package by other distributions/packagers in the past.  You can also request 
 guidance from the upstream developers.  Do not just blindly follow those 
-examples, however, as package names should strive to be consistent within 
+examples, however, as package names SHOULD strive to be consistent within 
 Fedora more than consistent between distributions.
 
 Additionally, it is possible that the upstream name does not fall into the 
@@ -41,7 +41,7 @@ packages]] and the various sorts of
 for instance.
 
 === Separators ===
-When naming packages for Fedora, the maintainer must use the dash '-' as the delimiter for name parts. The maintainer must NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.  Version numbers used in compat libraries do not need to omit the dot '.' or change it into a dash '-' (see [[#MultiplePackages| Multiple packages with the same base name]] for more info on this case).
+When naming packages for Fedora, the maintainer MUST use the dash '-' as the delimiter for name parts. The maintainer MUST NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.  Version numbers used in compat libraries do not need to omit the dot '.' or change it into a dash '-' (see [[#MultiplePackages| Multiple packages with the same base name]] for more info on this case).
 
 There are a few exceptions to the no underscore '_' rule.
 * httpd, pam, and SDL addon packages are excluded, refer to "'''[[#AddonHttpdPamSDL|  Addon Packages (httpd, pam and SDL)]] '''".
@@ -65,20 +65,20 @@ tcp_wrappers
 If in doubt, ask on devel@lists.fedoraproject.org.
 
 === When Upstream Naming is outside of the specified character set ===
-Fedora recognizes that the task of converting text to the specified ASCII character set (aka transliteration) is difficult. Accordingly, when the upstream name is outside of the specified ASCII character set, the Fedora package maintainer should first contact the upstream for that software and ask them for a transliteration of the name for Fedora to use.
+Fedora recognizes that the task of converting text to the specified ASCII character set (aka transliteration) is difficult. Accordingly, when the upstream name is outside of the specified ASCII character set, the Fedora package maintainer SHOULD first contact the upstream for that software and ask them for a transliteration of the name for Fedora to use.
 
 If (and only if) the upstream is unable, unwilling, or unavailable to provide a transliterated name, the Fedora packager must choose to either perform their own transliteration, or withdraw the package from consideration in Fedora.
 
-When deciding how to transliterate a package name, the Fedora packager should look to see what (if any) other distributions have done for that package's name, and take that into account.
+When deciding how to transliterate a package name, the Fedora packager SHOULD look to see what (if any) other distributions have done for that package's name, and take that into account.
 
 === Extra Provides ===
-Transliterated packages may Provide: the original, non-transliterated name, but are not required to do so.
+Transliterated packages MAY Provide: the original, non-transliterated name, but are not required to do so.
 
 == Conflicting Package Names ==
 Conflicting package names, even if they differ by case alone, are not allowed.  Please see [[Packaging:Conflicts#Conflicting Package Names]] for more details.
 
 == Multiple packages with the same base name ==
-For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name MUST reflect this fact. One package should use the base name (with no version information).  All other packages derived from it MUST include the base name suffixed by either:
+For many reasons, it is sometimes advantageous to keep multiple versions of a package in Fedora to be installed simultaneously. When doing so, the package name MUST reflect this fact. One package SHOULD use the base name (with no version information).  All other packages derived from it MUST include the base name suffixed by either:
 
 * The package version, which SHOULD include the periods present in the original version.
 ** If the base package name ends with a digit, a single underscore ("_") MUST be appended to the name, and the version MUST be appended to that, in order to avoid confusion over where the name ends and the version begins.
@@ -95,24 +95,24 @@ Please also note that strings such as "-latest" can often become misleading over
 Documentation packages (as approved by the Fedora Documentation Project) can be named with the OS version number in the package name to allow parallel installation of multiple versions, in cases where the documentation is specific to a release of Fedora and there is value in having multiple versions simultaneously installed.
 
 == Case Sensitivity ==
-In Fedora packaging, the maintainer should use his/her best judgement when considering how to name the package. While case sensitivity is not a mandatory requirement, case should only be used where necessary. Keep in mind to respect the wishes of the upstream maintainers. If they refer to their application as "ORBit", you should use "ORBit" as the package name, and not "orbit". However, if they do not express any preference of case, you should default to lowercase naming.<BR>
+In Fedora packaging, the maintainer uses their best judgement when considering how to name the package. While case sensitivity is not a mandatory requirement, case SHOULD only be used where necessary. Keep in mind to respect the wishes of the upstream maintainers. If they refer to their application as "ORBit", you SHOULD use "ORBit" as the package name, and not "orbit". However, if they do not express any preference of case, you SHOULD default to lowercase naming.<BR>
 <BR>
-The exception to this is for perl module packaging. The CPAN Group and Type should be capitalized in the name, as if they were proper nouns . (Refer to '''[[#AddonPerl|  Addon Packages (perl modules)]] ''' for details.)
+The exception to this is for perl module packaging. The CPAN Group and Type SHOULD be capitalized in the name, as if they were proper nouns . (Refer to '''[[#AddonPerl|  Addon Packages (perl modules)]] ''' for details.)
 
 == Renaming/replacing existing packages ==
 See: [[Packaging:Guidelines#Renaming.2FReplacing_Existing_Packages]]
 
 == Documentation Subpackages ==
-Large documentation files should go in a subpackage. This subpackage must be named with the format: <code>%{name}-doc</code> .
-The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity.
+Large documentation files SHOULD go in a subpackage. This subpackage must be named with the format: <code>%{name}-doc</code> .
+The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity of files.
 
 == Font Packages ==
 Packages containing fonts must be named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase. For a full explanation, see [[Packaging/FontsPolicy#Naming]].
 
 == Addon Packages ==
-If a new package is considered an "addon" package that enhances or adds a new functionality to an existing Fedora package without being useful on its own, its name should reflect this fact.<BR>
+If a new package is considered an "addon" package that enhances or adds a new functionality to an existing Fedora package without being useful on its own, its name SHOULD reflect this fact.<BR>
 <BR>
-The new package ("child") should prepend the "parent" package in its name, in the format: <code>%{parent}-%{child}</code>.
+The new package ("child") SHOULD prepend the "parent" package in its name, in the format: <code>%{parent}-%{child}</code>.
 
 '''Examples:'''
 <pre>
@@ -146,15 +146,15 @@ Eclipse plugin packages MUST be named <code>eclipse-<projectname></code>. For ex
 === emacs components ===
 Packages of emacs add-on components (code that adds additional functionality to emacs compatible editors) have their own naming
 scheme. It is often the case that a component will add functionality to several different compatible editors, such as GNU
-Emacs and XEmacs (and possibly development versions of these editors). The package name should take into account the upstream name of the
+Emacs and XEmacs (and possibly development versions of these editors). The package name SHOULD take into account the upstream name of the
 emacs component.
 
-Where a component adds functionality to more than one emacs compatible editor, the package name should be of the form emacs-common-$NAME. In this
-case, the main package should contain only files common to all emacs compatible editors, and the code specific to each should be placed in a
+Where a component adds functionality to more than one emacs compatible editor, the package name SHOULD be of the form emacs-common-$NAME. In this
+case, the main package SHOULD contain only files common to all emacs compatible editors, and the code specific to each SHOULD be placed in a
 subpackage reflecting the specific editor $EDITOR-$NAME eg. xemacs-$NAME, emacs-$NAME (the latter being the package specific to GNU Emacs). An
 example of this scheme can be found in the package emacs-common-muse.
 
-Where a component is designed to add functionality to only a single emacs compatible editor, the main package name should reflect this by being
+Where a component is designed to add functionality to only a single emacs compatible editor, the main package name SHOULD reflect this by being
 called $EDITOR-$NAME. An example of this situation can be found in the package emacs-auctex, which is built only for GNU Emacs.
 
 
@@ -166,7 +166,7 @@ emacs-autex (autex component only for GNU Emacs)
 </pre>
 
 === erlang modules ===
-Packages of erlang modules (thus they rely on erlang as a parent) have their own naming scheme. They should take into account the upstream name of the erlang module. This makes a package name format of <code>erlang-$NAME</code>. When in doubt, use the name of the module that you use when importing it into a script.
+Packages of erlang modules (thus they rely on erlang as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the erlang module. This makes a package name format of <code>erlang-$NAME</code>. When in doubt, use the name of the module that you use when importing it into a script.
 
 '''Example: '''
 <pre>
@@ -177,10 +177,10 @@ erlang-esdl (erlang module named esdl)
 See the [[Packaging:GAP#Naming|GAP guidelines]] for the proper naming of GAP addon packages.
 
 === gnome shell extensions ===
-Packages that extend gnome shell should begin with the prefix <code>gnome-shell-extension-</code>.  In particular, this prefix should not be pluralized (ie: it should '''not''' be <code>gnome-shell-extensions</code>).
+Packages that extend gnome shell SHOULD begin with the prefix <code>gnome-shell-extension-</code>.  In particular, this prefix SHOULD NOT be pluralized (ie: it SHOULD NOT be <code>gnome-shell-extensions</code>).
 
 === OCaml modules ===
-OCaml modules, libraries and syntax extensions should be named ocaml-foo.  Examples include: ocaml-extlib, ocaml-ssl.
+OCaml modules, libraries and syntax extensions SHOULD be named ocaml-foo.  Examples include: ocaml-extlib, ocaml-ssl.
 
 This naming does not apply to applications written in OCaml, which can be given their normal name.  Examples include: mldonkey, virt-top, cduce.
 
@@ -189,7 +189,7 @@ Packages of LibreOffice extensions (thus they rely on LibreOffice as a parent) h
 
 
 === perl modules ===
-Packages of perl modules (thus they rely on perl as a parent) use a slightly different naming scheme. They should be named perl-CPANDIST where CPANDIST is the name of the packaged CPAN module distribution (which is almost always also the unit of perl module packaging).  In the rare cases when a CPAN module distribution needs to be split into smaller subpackages eg. due to dependencies, the extra subpackages should be named perl-CPANDIST-Something.<BR>
+Packages of perl modules (thus they rely on perl as a parent) use a slightly different naming scheme. They SHOULD be named perl-CPANDIST where CPANDIST is the name of the packaged CPAN module distribution (which is almost always also the unit of perl module packaging).  In the rare cases when a CPAN module distribution needs to be split into smaller subpackages eg. due to dependencies, the extra subpackages SHOULD be named perl-CPANDIST-Something.<BR>
 
 '''Examples: '''
 <pre>
@@ -207,15 +207,15 @@ common case is for one source package to produce a binary package for each
 Python version, and this results in a naming convention where the source package
 does not generally produce a binary package of the same name.
 
-The package name should reflect the upstream name of the Python module, and
-should generally take into account the name of the module used when importing
+The package name SHOULD reflect the upstream name of the Python module, and
+SHOULD generally take into account the name of the module used when importing
 it in Python scripts.  This name will be prefixed depending on the type of the package.
 
 Note that when a module that has a dot in its name, the [[#Separators| usual rule]]
 about changing "." to "-" applies.
 
 === Python source package naming ===
-Source packages for Python modules should be named using the <code>python-</code> prefix.
+Source packages for Python modules SHOULD be named using the <code>python-</code> prefix.
 
 '''Examples: '''
 <pre>
@@ -225,9 +225,9 @@ python-PyQt4 (python module named PyQt4)
 
 However, it does occur that two separately maintained modules have the same
 name but are targeted against different versions of Python.  In this case,
-source package for the software targeted at Python2 should take a
+source package for the software targeted at Python2 SHOULD take a
 <code>python2-</code> prefix, and the source package for the Python3 version
-should have a name beginning with <code>python3-</code>.
+SHOULD have a name beginning with <code>python3-</code>.
 
 ==== Python2 binary package naming ====
 Python2 binary packages MUST be named using a <code>python2-</code> prefix.
@@ -236,7 +236,7 @@ Python2 binary packages MUST be named using a <code>python2-</code> prefix.
 Python3 binary packages MUST be named with a prefix of <code>python3-</code>.
 
 === R modules ===
-Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of <code>R-$NAME</code>. When in doubt, use the name of the module that you type to import it in R.
+Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the R module. This makes a package name format of <code>R-$NAME</code>. When in doubt, use the name of the module that you type to import it in R.
 
 '''Examples: '''
 <pre>
@@ -261,8 +261,8 @@ ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
 </pre>
 
 === TeX ===
-As Fedora has switched TeX environments in the past, TeX packages should not
-be named after the TeX environment (TeX Live or teTeX) but instead should
+As Fedora has switched TeX environments in the past, TeX packages SHOULD not
+be named after the TeX environment (TeX Live or teTeX) but instead SHOULD
 carry the prefix "tex-".
 
 == Authorship ==
