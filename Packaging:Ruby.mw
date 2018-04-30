@@ -141,18 +141,15 @@ Since gems aren't a standard archive format that rpm knows about and they encaps
 A sample spec for building gems would look like this:
 <pre>
 %prep
-gem unpack %{SOURCE0}
-%setup -q -D -T -n  %{gem_name}-%{version}
+%setup -q -n  %{gem_name}-%{version}
 
-gem spec %{SOURCE0} -l --ruby > %{gem_name}.gemspec
-
-# Modify the gemspec if necessary with a patch or sed
+# Modify the gemspec if necessary
 # Also apply patches to code if necessary
 %patch0 -p1
 
 %build
 # Create the gem as gem install only works on a gem file
-gem build %{gem_name}.gemspec
+gem build ../%{gem_name}-%{version}.gemspec
 
 # %%gem_install compiles any C extensions and installs the gem into ./%%gem_dir
 # by default, so that we can move it into the buildroot in %%install
@@ -172,9 +169,24 @@ cp -a .%{gem_extdir_mri}/{gem.build_complete,*.so} %{buildroot}%{gem_extdir_mri}
 </pre>
 
 ===== %prep =====
-Since gems aren't an archive format that rpm recognizes, the first thing we have to do is explicitly use <code>gem unpack</code> to extract the source from the gem.  Then we call <code>%setup -n %{gem_name}-%{version}</code> to tell rpm what the directory the gem has unpacked into.  The [http://www.rpm.org/max-rpm/s1-rpm-inside-macros.html#S3-RPM-INSIDE-SETUP-T-OPTION <code>-T</code>] and [http://www.rpm.org/max-rpm/s1-rpm-inside-macros.html#S3-RPM-INSIDE-SETUP-D-OPTION <code>-D</code>] flags tell <code>%setup</code> that we've already unpacked the code
+RPM (as of 4.14) can directly unpack gem archives, so we can call <code>gem unpack</code> to extract the source from the gem.  Then we call <code>%setup -n %{gem_name}-%{version}</code> to tell rpm what the directory the gem has unpacked into.  At the same directory level, the %{gem_name}-%{version}.gemspec file is created automatically as well. This <code>.gemspec</code> file will be used to rebuild the gem later. If we need to modify the <code>.gemspec</code> (for instance, if the version of dependencies is wrong for Fedora or the <code>.gemspec</code> is using old, no longer supported fields) we would do it here.  Patches to the code itself can also be done here.
 
-We then run <code>gem spec</code> to output the metadata from the gem into a file.  This <code>.gemspec</code> file will be used to rebuild the gem later.  If we need to modify the <code>.gemspec</code> (for instance, if the version of dependencies is wrong for Fedora or the <code>.gemspec</code> is using old, no longer supported fields) we would do it here.  Patches to the code itself can also be done here.
+{{admon/warning|Different Guidelines for Fedora 26 and older| In Fedora 26 and older releases, the rubygem <code>%prep</code> section has to be slightly different, since the <code>%setup</code> macro cannot expand the gem yet. Please use the following snippet to mimic the RPM 4.14 %setup macro functionality:
+
+<pre>
+%prep
+gem unpack %{SOURCE0}
+gem spec %{SOURCE0} -l --ruby > %{gem_name}-%{version}.gemspec
+
+%setup -q -D -T -n  %{gem_name}-%{version}
+
+# Modify the gemspec if necessary
+# Also apply patches to code if necessary
+%patch0 -p1
+</pre>
+
+The rest of the package can stay the same for all Fedora versions.
+}}
 
 ===== %build =====
 Next we build the gem. Because <code>%gem_install</code> only operates on gem archives, we next recreate the gem with <code>gem build</code>. The gem file that is created is then used by <code>%gem_install</code> to build and install the code into the temporary directory, which is <code>./%{gem_dir}</code> by default. We do this because the <code>%gem_install</code> command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in <code>%install</code> section.
