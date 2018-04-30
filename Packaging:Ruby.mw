@@ -373,41 +373,27 @@ If your package is running unittests for ruby-mri and it is intended to run unde
 
 === Testing frameworks usage ===
 
-The Ruby community supports many testing frameworks. The following sections demonstrate how several to execute several of the more common test suites.
+The Ruby community supports many testing frameworks. The following sections demonstrate how several to execute test suites using the more common of them.
 
-==== MiniTest ====
+==== MiniTest / Test::UNIT ====
 
-MiniTest is the default testing framework shipped with Ruby.  It is unbundled in Fedora (you must use <code>BuildRequires: rubygem-minitest</code>). To run tests using MiniTest you can use something like:
+MiniTest as well as Test::UNIT are shipped with Ruby.  To use them, you need to use <code>BuildRequires: rubygem-minitest</code> or .<code>BuildRequires: rubygem-testunit</code> respectively. To execute the test suite you can use something like:
 
 <pre>
 %check
-ruby -Ilib -e 'Dir.glob "./test/test_*.rb", &method(:require)'
+ruby -Ilib -e 'Dir.glob "./test/**/*_test.rb", &method(:require)'
 </pre>
-
-The <code>testrb</code> utility is deprecated and is not present in newer Ruby versions. If a gem's tests support Minitest, the <code>testrb</code> utility should not be used during %check. Instead of <code>testrb</code>, users should call <code>ruby</code> directly in the %check section as shown above.
 
 You may need to adjust <code>-Ilib</code> to be <code>-Ilib:test</code>, or you may need to use a slightly different matching pattern for <code>test_*.rb</code>, etc. Packagers are expected to use the right pattern for each gem.
 
-==== Test::UNIT ====
-
-To run tests using Test::Unit you must <code>BuildRequires: rubygem-test-unit-</code> and use something like this:
-
-<pre>
-%check
-testrb2 -Ilib test
-</pre>
-
-{{admon/note|| Test suites which run using Test::UNIT can typically also be executed by MiniTest. In that case, please prefer MiniTest.}}
-
 ==== RSpec ====
 
-To run tests using RSpec >= 2 you must <code>BuildRequires: rubygem-rspec</code> and use something like:
+To run tests using RSpec >= 3 you must <code>BuildRequires: rubygem-rspec</code> and use something like:
 
 <pre>
 %check
 rspec -Ilib spec
 </pre>
-
 
 === Test suites not included in the package ===
 
@@ -421,17 +407,17 @@ Source1: %{name}-%{version}-specs.tgz
 
 # ...
 %prep
-%setup -q -D -T -n %{gem_name}-%{version}
-
-tar -xzf %{SOURCE1}
+%setup -q -n %{gem_name}-%{version} -b 1
 
 # ...
 
 %check
-cp -pr spec/ ./%{gem_instdir}
 pushd ./%{gem_instdir}
+# Link the test suite into the right place in source tree.
+ln -s %{_builddir}/spec .
+
 # Run tests
-rm -rf spec
+rspec spec
 popd
 
 # ...
