@@ -307,8 +307,7 @@ Requires:%{name} = %{version}-%{release}
 Documentation for %{name}
 
 %prep
-gem unpack -V %{SOURCE0}
-%setup -q -D -T -n %{name}-%{version}
+%setup -q -n %{name}-%{version}
 
 %build
 
