@@ -204,16 +204,16 @@ Next we build the gem. Because <code>%gem_install</code> only operates on gem ar
 Here we actually install into the <code>%{buildroot}</code>.  We create the directories that we need and then copy what was installed into the temporary directories into the <code>%{buildroot}</code> hierarchy.  Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific <code>%{gem_extdir_mri}</code> path.
 
 ==== Patching required gem versions ====
-One common patching need is to change overly strict version requirements in the upstream gemspec.  This may be because upstream's gemspec only mentions versions that they've explicitly tested against but we know that a different version will also work or because we know that the packages we ship have applied fixes for problematic behaviour without bumping the version number (for instance, backported fixes).  To fix these issues, find the <code>add_runtime_dependency</code> call in the gemspec and patch it with the corrected version similar to this:
+One common patching need is to change overly strict version requirements in the upstream <code>.gemspec</code>.  This may be because upstream's <code>.gemspec</code> only mentions versions that they've explicitly tested against but we know that a different version will also work or because we know that the packages we ship have applied fixes for problematic behavior without bumping the version number (for instance, backported fixes).  To adjust such dependencies, you can use the <code>%gemspec_add_dep</code> and <code>%gemspec_remove_dep</code> macros.
+
+For example, if you wanted to use any version of Aruba instead of the overly specific version requested by upstream, you could use in <code>%prep</code> section following two lines:
 
 <pre>
-Gem::Specification.new do |s|
-  # [...]
--  s.add_runtime_dependency(%q<mail>, ["~> 2.2.19"])
-+  s.add_runtime_dependency(%q<mail>, [">= 2.3.0"])
-  # [...]
-end
+%gemspec_remove_dep -g aruba "~> 0.14.2"
+%gemspec_add_dep -g aruba
 </pre>
+
+{{admon/warning|Use macros only on top of generated <code>.gemspec</code>|The <code>%gemspec_add_dep</code> and <code>%gemspec_remove_dep</code> macros work reliably only on <code>.gemspec</code> generated using the <code>ruby spec</code> command. Please don't use the macros on upstream <code>.gemspec</code> files.}}
 
 {{admon/warning|Be sure to test|Do not simply change versions without testing that the new version works.  There are times the upstream is overly strict but there are also times when the version requirement was specified because a specific bug was encountered or the API changed in a minor release.}}
 
