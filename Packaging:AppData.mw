@@ -1,9 +1,9 @@
 {{DISPLAYTITLE:Fedora Packaging Guidelines for AppData Files}}
 <div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-If a package contains a GUI application, then it SHOULD also install a <code>.appdata.xml</code> file into <code>%{_datadir}/metainfo/</code>. Installed <code>.appdata.xml</code> files MUST follow the [http://people.freedesktop.org/~hughsient/appdata/ AppData specification page].
+If a package contains a GUI application, then it SHOULD also install a <code>.appdata.xml</code> file into <code>%{_metainfodir}</code>. Installed <code>.appdata.xml</code> files MUST follow the [http://people.freedesktop.org/~hughsient/appdata/ AppData specification page].
 
-If a package contains an add-on for GUI application, then it SHOULD also install a <code>.metainfo.xml</code> file into <code>%{_datadir}/metainfo/</code>. Installed <code>.metainfo.xml</code> files MUST follow the [http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html AppStream add-ons specification page].
+If a package contains an add-on for GUI application, then it SHOULD also install a <code>.metainfo.xml</code> file into <code>%{_metainfodir}</code>. Installed <code>.metainfo.xml</code> files MUST follow the [http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html AppStream add-ons specification page].
 
 The AppData files MUST correctly validate using <code>appstream-util validate-relax</code>.
 
