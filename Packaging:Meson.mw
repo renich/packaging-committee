@@ -16,7 +16,7 @@ BuildRequires: meson
 You will generally make use of these in your specs:
 
 ;<code>%meson</code>
-: Defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (<tt>--libdir=%{_libdir}</tt> and such)
+: Defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (<tt>--libdir=%{_libdir}</tt> and such). You can pass <tt>-Doption=value</tt> to this macro in order to set options for the buildsystem.
 ;<code>%meson_build</code>
 : An alias for <code>%ninja_build -C %{_vpath_builddir}</code>
 ;<code>%meson_install</code>
