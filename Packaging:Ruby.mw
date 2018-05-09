@@ -361,9 +361,7 @@ install -m 0755 %{SOURCE1} %{buildroot}%{_bindir}/deltacloudd
 
 If there is test suite available for the package (even separately, for example not included in the gem but available in the upstream repository), it SHOULD be run in <code>%check</code>. The test suite is the only automated tool which can assure basic functionality of the package.  Running it is especially helpful when mass rebuilds are required. You MAY skip test suite execution when not all build dependencies are met but this MUST be documented in the specfile. The missing build dependencies to enable the test suite SHOULD be packaged for Fedora as soon as possible and the test suite re-enabled.
 
-The tests SHOULD NOT be run using Rake - Rake almost always draws in some unnecessary dependencies like hoe or gemcutter.
-
-{{admon/note|Do not ship tests|Normally tests are only run at package buildtime.  They SHOULD not be included in the binary rpms that users install on their systems.  You MAY make an exception for this if the package makes public use of the test suite at runtime (for instance, an application package that has a <code>--selftest</code> command line switch that runs its testsuite.)}}
+The tests SHOULD NOT be run using Rake, as Rake almost always draws in some unnecessary dependencies like hoe or gemcutter.  For similar reasons, a dependency on Bundler SHOULD be avoided. Also, code coverage frameworks such as SimpleCov and Coveralls SHOULD be avoided.
 
 === Testing With Different Ruby Implementations ===
 To run tests with different Ruby implementation such as JRuby, add <code>BuildRequires: jruby</code>. Then use Rubypick's interpreter switching:
@@ -380,7 +378,7 @@ The Ruby community supports many testing frameworks. The following sections demo
 
 ==== MiniTest / Test::UNIT ====
 
-MiniTest as well as Test::UNIT are shipped with Ruby.  To use them, you need to use <code>BuildRequires: rubygem-minitest</code> or .<code>BuildRequires: rubygem-testunit</code> respectively. To execute the test suite you can use something like:
+MiniTest as well as Test::UNIT are shipped with Ruby.  To use them, you need to use <code>BuildRequires: rubygem-minitest</code> or <code>BuildRequires: rubygem-testunit</code> respectively. To execute the test suite you can use something like:
 
 <pre>
 %check
