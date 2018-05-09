@@ -130,15 +130,28 @@ packager.
 === Mixed Use Packages ===
 
 Many packages, regardless of their primary purpose, include both
-applications and libraries.  The following options are available to the packager:
+applications and libraries. In this case one or both SHOULD
+be packaged in subpackages in order to allow other applications to depend
+on only the library and not the associated application(s). Installing an
+application that depends on a library or service should not automatically
+pull in other applications associated with that library or service.
 
-# Split out into one or more subpackages the executables or libraries, following the relevant guidelines.
-# Simply package as an application or a library and just include the libraries or executables in that package.
-# Do #2 but also add a Provides: for the name of an application or library according to the regular packaging guidelines.
+=== Application Independence ===
 
-If the executables have any dependencies which the libraries
-do not, then #1 MUST be followed.  Note that RPM itself may automatically
-add the necessary Provides: and these MUST NOT be duplicated in case #3.
+Applications SHOULD be installable independently whenever this is technically feasible.
+Packages that contain a visible .desktop file (a .desktop file that does not contain the line
+<code>NoDisplay=true</code>) SHOULD NOT have a Requires, Recommends, or Supplements
+on any other package containing a visible desktop file, directly or indirectly, unless the
+dependency is required for technical reasons or truly makes sense to have.
+For example, it would be reasonable for a video game level editor to
+require the associated video game in order to function, or for an application's plugin to
+require the associated application. But it would not be reasonable for an application that happens
+to use a database library to depend on a database management application associated
+with that library, or for an application that happens to use a particular programming language
+to depend on management tools associated with that programming language.
+
+If a source package provides multiple desktop applications, those
+applications SHOULD be packaged in separate subpackages when feasible.
 
 == Spec Files ==
 The spec file ("spec") is a fundamental element in the packaging workflow.  Any change that is made to the package will include a change to the spec.  Because packages in Fedora are maintained by a community of packagers as well as automated tooling, it is important for the specs to follow certain conventions. The bulk of these packaging guidelines involves what goes into a spec, but here are a few general items.
