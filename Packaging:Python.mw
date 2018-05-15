@@ -203,12 +203,11 @@ the version you expect.
 
 <pre>
 %global srcname example
-%global sum An example python module
 
 Name:           python-%{srcname}
 Version:        1.2.3
 Release:        1%{?dist}
-Summary:        %{sum}
+Summary:        An example python module
 
 License:        MIT
 URL:            https://pypi.python.org/pypi/%{srcname}
@@ -221,7 +220,7 @@ BuildRequires:  python2-devel python3-devel
 An python module which provides a convenient example.
 
 %package -n python2-%{srcname}
-Summary:        %{sum}
+Summary:        %{summary}
 %{?python_provide:%python_provide python2-%{srcname}}
 
 %description -n python2-%{srcname}
@@ -229,7 +228,7 @@ An python module which provides a convenient example.
 
 
 %package -n python3-%{srcname}
-Summary:        %{sum}
+Summary:        %{summary}
 %{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname}
