@@ -252,6 +252,8 @@ It is important to note that the software in a Fedora package, once installed an
 
 Currently, we have allocated <code>/opt/fedora/scls</code>, <code>/etc/opt/fedora/scls</code>, and <code>/var/opt/fedora/scls</code> for use by [[User:Toshio/SCL_Guidelines_(draft)| Software Collections]].
 
+Because the Google-supplied Chrome packaging has chosen a specific file location for extension-specific files which, if used, would conflicts with the above guidelines, the Packaging Committee has approved the following exception: A package MAY install files into the <code>/etc/opt/chrome/native-messaging-hosts</code> directory, and may create that directory hierarchy, as long as package as a whole also supports Chromium.  (The Chromium support MAY be in a different subpackage.)  If Chrome in the future allows a more standard directory to be used for this purpose, this exception will be removed.
+
 === Effect of the UsrMove Fedora Feature ===
 
 Fedora has merged several directories in <code>/</code> with their counterparts in <code>/usr/</code>.
