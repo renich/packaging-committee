@@ -120,10 +120,10 @@ If something is missing, it can be fixed either by using manual Provides: entrie
 
 == URL tag ==
 
-For CPAN-based packages the URL tag should use a non-versioned search.cpan.org URL.  E.g., if one were packaging the module <code>Net::XMPP</code>, the URL would be:
+For CPAN-based packages the URL tag should use a non-versioned metacpan.org URL.  E.g., if one were packaging the module <code>Net::XMPP</code>, the URL would be:
 
 <pre>
-URL: http://search.cpan.org/dist/Net-XMPP/
+URL: https://metacpan.org/release/Net-XMPP
 </pre>
 
 == Testing and Test Suites ==
