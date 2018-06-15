@@ -83,14 +83,46 @@ You should usually follow upstream's directions on how to run <code>2to3</code> 
 
 == Manual byte compilation ==
 
-When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python?_sitelib}</code> and <code>%{python?_sitearch}</code> must correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.4 runtime needs to be below <code>%{_usr}/lib/python3.4/site-packages</code>
+When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime.  Files in <code>%{python?_sitelib}</code> and <code>%{python?_sitearch}</code> MUST correspond to the runtime for which they were built.  For instance, a pure python module compiled for the 3.4 runtime MUST be below <code>%{_usr}/lib/python3.4/site-packages</code>
+
+{{admon/warning|Fedora 29+ only|The following guidelines have been changed in Fedora 29 and won't work in older Fedoras (or EPELs). See bellow for  previous version of the guideline  for older releases.}}
 
 The <code>brp-python-bytecompile</code> script tries to figure this out for you.  The script determines which interpreter to use when byte compiling the module by following these steps:
 
-<ol>
-<li>what directory is the module installed in?  If it's <code>/usr/lib{,64}/pythonX.Y</code>, then <code>pythonX.Y</code> is used to byte compile the module.  If <code>pythonX.Y</code> is not installed, then an error is returned and the rpm build process will exit on an error so remember to <code>BuildRequire</code> the proper python package.</li>
+# What directory is the module installed in?  If it's <code>/usr/lib{,64}/pythonX.Y</code>, then <code>pythonX.Y</code> is used to byte compile the module.  If <code>pythonX.Y</code> is not installed, then an error is returned and the rpm build process will exit on an error so remember to <code>BuildRequire</code> the proper python package.
+# By default the script interpreter defined in <code>%{__python}</code> is used to compile the modules outside of those directories.  This defaults to <code>/usr/bin/python</code> (that's Python 2.7 on Fedora). This only happens for backwards compatibility reasons.
 
-<li>the script interpreter defined in <code>%{__python}</code> is used to compile the modules.  This defaults to the latest python2 version on Fedora.  If you need to compile this module for python3, set it to <code>/usr/bin/python3</code> instead:
+If you have <code>*.py</code> files outside of the <code>/usr/lib(64)?/pythonX.Y/</code> directories, you '''MUST''' disable their automatic compilation. If you require those files to be byte compiled  (e.g. it's an importable Python module) you can then compile them explicitly using the <code>%py_byte_compile</code> macro.
+
+Example for package that has both Python versions:
+
+ # Disable automatic compilation of Python files in extra directories
+ %global _python_bytecompile_extra 0
+ 
+ # Buildrequire both python2 and python3
+ BuildRequires: python2-devel python3-devel
+ 
+ %install
+ # Installs a python2 private module into %{buildroot}%{_datadir}/mypackage/foo
+ # and installs a python3 private module into %{buildroot}%{_datadir}/mypackage/bar
+ make install DESTDIR=%{buildroot}
+ 
+ # Manually invoke the python byte compile macro for each path that needs byte
+ # compilation.
+ %py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
+ %py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
+
+Note that this '''does not''' disable the compilation of files in <code>/usr/lib(64)?/pythonX.Y/</code>.
+
+The <code>%py_byte_compile</code> macro takes two arguments.  The first is the python interpreter to use for byte compiling.  The second is a file or directory to byte compile.  If the second argument is a directory, the macro will recursively byte compile any *.py file in the directory.
+
+{{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python2}</code>}}
+
+
+== Manual byte compilation for Fedora 28 or earlier (including EPEL) ==
+
+
+The script interpreter defined in <code>%{__python}</code> is used to compile the modules outside of <code>/usr/lib(64)?/pythonX.Y/</code> directories.  This defaults to <code>/usr/bin/python</code> (that's Python 2.7 on Fedora). If you need to compile the modules for python3, set it to <code>/usr/bin/python3</code> instead:
 
 <pre>
 %global __python %{__python3}
@@ -120,12 +152,12 @@ make install DESTDIR=%{buildroot}
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
 </pre>
 
+Note that this '''does disable''' the compilation of files in <code>/usr/lib(64)?/pythonX.Y/</code>.
+
 In Fedora 27 or earlier, use <code>%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')</code>
 instead of the <code>%undefine</code> line above.
 
-The <code>%py_byte_compile</code> macro takes two arguments.  The first is the python interpreter to use for byte compiling.  The second is a file or directory to byte compile.  If the second argument is a directory, the macro will recursively byte compile any *.py file in the directory.
 
-{{admon/warning|No %{} for py_byte_compile|RPM macros can only take arguments when they do not have curly braces around them.  Therefore, py_byte_compile won't work correctly if you write: <code>%{py_byte_compile} %{__python2}</code>}}
 
 
 [[Category:Packaging guidelines]]
