@@ -9,7 +9,7 @@ Sometimes a package is intended to be [[How_to_remove_a_package_at_end_of_life|r
 
 If nothing in Fedora depends on a package, a maintainer may deprecate it at their leisure.  A maintainer (or collection of maintainers) may also deprecate a set of packages together if no package in that set is a dependency of any package outside of that set.
 
-If a package is a dependency of other packages in the distribution (which are not to be deprecated) then deprecation requires a [[Changes/Policy|FESCo approved Fedora change]].  A packager SHOULD communicate package deprecation to other maintainers, preferably through the [https://lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/ devel] or [ [https://lists.fedoraproject.org/archives/list/devel-announce@lists.fedoraproject.org/ devel-announce] mailing lists.
+If a package is a dependency of other packages in the distribution (which are not to be deprecated) then deprecation requires a [[Changes/Policy|FESCo approved Fedora change]].  A packager SHOULD communicate package deprecation to other maintainers, preferably via the [https://lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/ devel] or [https://lists.fedoraproject.org/archives/list/devel-announce@lists.fedoraproject.org/ devel-announce] mailing lists.
 
 == Marking a package deprecated ==
 
