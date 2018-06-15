@@ -239,8 +239,10 @@ repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 EPEL does not have macros.gconf2, so please follow the instructions found here: [[Packaging:EPEL#GConf]]
 
 === Texinfo ===
+{{admon/note|F27 only|This scriptlet SHOULD NOT be used in Fedora 28 or later.}}
+
 The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
-When installing or removing a package, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation.
+When installing or removing a package in Fedora 27, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation.  (In Fedora 28 and newer, this is done automatically and no scriptlets are required.)
 
 <pre>
 Requires(post): info
