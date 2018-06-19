@@ -80,7 +80,7 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 {| class="mw-collapsible wikitable" style="width:100%"
 !Macro!!Normal Definition!!Notes
 |-
-|__python||<code>%{__python2}</code>||Prohibited (see note below)
+|__python||/usr/bin/python||Prohibited (see note below)
 |-
 |__python2||/usr/bin/python2||Python 2 interpreter.
 |-
