@@ -41,9 +41,9 @@ The macros <code>%__requires_exclude_from</code> and <code>%__provides_exclude_f
 # Do not check any files in docdir for requires
 %global __requires_exclude_from ^%{_docdir}/.*$
 
-# Do not check .so files in the python2_sitearch directory
-# or any files in the application's directory for provides
-%global __provides_exclude_from ^(%{python2_sitearch}/.*\\.so|%{_datadir}/myapp/.*)$
+# Do not check .so files in an application-specific library directory
+# or any files in the application's data directory for provides
+%global __provides_exclude_from ^(.%{libdir}/%{name}/*\\.so|%{_datadir}/myapp/.*)$
 </pre>
 
 Note that this macro replaces the <code>%filter_provides_in</code> macro from the old filtering guidelines but it does not do the same thing.  In particular:
