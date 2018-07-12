@@ -136,12 +136,6 @@ e.g. to ensure an arch-specific perl-* package won't provide or require things t
 %{?perl_default_filter}
 </pre>
 
-A recipe for python:
-<pre>
-# we don't want to provide private python extension libs in either the python2 or python3 dirs
-%global __provides_exclude_from ^(%{python2_sitearch}|%{python3_sitearch})/.*\\.so$
-</pre>
-
 === %_docdir filtering ===
 
 By policy, nothing under <code>%_docdir</code> is allowed to either "provide" or "require" anything.  We can prevent this from happening by preventing anything under <code>%_docdir</code> from being scanned:
