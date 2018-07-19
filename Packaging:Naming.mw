@@ -110,7 +110,7 @@ The definition of large is left up to the packager's best judgement, but is not 
 Packages containing fonts must be named '''[foundryname-]projectname[-fontfamilyname]-fonts''', in lowercase. For a full explanation, see [[Packaging/FontsPolicy#Naming]].
 
 == Addon Packages ==
-If a new package is considered an "addon" package that enhances or adds functionality to an existing Fedora package without being useful on its own, its name SHOULD reflect this fact.<BR>
+If a package is considered an "addon" package that enhances or adds functionality to an existing Fedora package without being useful on its own, its name SHOULD reflect this fact.<BR>
 <BR>
 The new package ("child") SHOULD prepend the "parent" package in its name, in the format: <code>%{parent}-%{child}</code>.
 
