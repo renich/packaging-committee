@@ -14,16 +14,16 @@ Note that this includes processes which are not persistent.  If something starte
 Only services that meet all criteria below MAY be enabled by default on package installation.
 
 === Must not alter other services===
-Installation of the package providing the unit auto-started by this preset may not change the behavior of any other service running (or potentially running) on the system.
+Installation of the package providing the unit auto-started by this preset MUST NOT change the behavior of any other service running (or potentially running) on the system.
 
 === Must not require manual configuration to function ===
-The service must not require configuration before it starts properly.  If the end-user/administrator must make some specific configuration change before the service is able to start without error then it MUST NOT be enabled by default.
+The service MUST NOT require configuration before it starts properly.  If the end-user/administrator must make some specific configuration change before the service is able to start without error then it MUST NOT be enabled by default.
 
 === Must not fail under normal operating conditions ===
 The service MUST NOT, under normal operating conditions, exit with an error causing systemd to mark the unit as failed.  A service which is started by default is permitted to fail under exceptional conditions.  For example, a service could start when appropriate hardware is present, but would still be allowed to fail if that hardware is somehow malfunctioning.  Or a service could fail to start with an error if a configuration file has been locally modified to be syntactically incorrect.
 
 === Must not listen for outside connections ===
-The service must not listen on a network socket for connections originating on a separate physical or virtual machine.
+The service MUST NOT listen on a network socket for connections originating on a separate physical or virtual machine.
 
 D-BUS services and hardware-activated services generally meet this requirement.
 
