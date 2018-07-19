@@ -75,6 +75,15 @@ Requires: %{py3_dist virtualenv pyPEG2}
 # => 0-0
 </pre>
 
+== Source Files from PyPI ==
+When packaging software which is available from PyPI, you can make use of the <code>%pypi_source</code> macro.  This macro accepts from zero to three arguments and evaluates to an appropriate URL for the source file on PyPI.  The arguments are:
+
+1. The name of the PyPI project.  Defaults to <code>%srcname</code> if defined, or to <code>%pypi_name</code> if defined, or to <code>%name</code> (the package name).
+1. The version of the PyPI project.  Defaults to <code>%version</code> (the package version).
+1. The file extension to use.  Defaults to <code>tar.gz</code>.
+
+In most cases it is not necessary to specify any arguments.
+
 == Macros ==
 The following macros are defined for you in all supported Fedora and EPEL releases:
 {| class="mw-collapsible wikitable" style="width:100%"
@@ -115,6 +124,8 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |py3_install|| %{__python3} setup.py install --skip-build ... || 
 |-
 |py_dist_name|| (Lua script) ||Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format. See [[Packaging:Python#Automatic_Provides_with_a_standardized_name|above]] for more information.
+|-
+|pypi_source|| (Lua script) || Evaluates to the appropriate URL for the package.  See above for more information.
 |-
 |}
 
