@@ -78,9 +78,9 @@ Requires: %{py3_dist virtualenv pyPEG2}
 == Source Files from PyPI ==
 When packaging software which is available from PyPI, you can make use of the <code>%pypi_source</code> macro.  This macro accepts from zero to three arguments and evaluates to an appropriate URL for the source file on PyPI.  The arguments are:
 
-1. The name of the PyPI project.  Defaults to <code>%srcname</code> if defined, or to <code>%pypi_name</code> if defined, or to <code>%name</code> (the package name).
-1. The version of the PyPI project.  Defaults to <code>%version</code> (the package version).
-1. The file extension to use.  Defaults to <code>tar.gz</code>.
+# The name of the PyPI project.  Defaults to <code>%srcname</code> if defined, or to <code>%pypi_name</code> if defined, or to <code>%name</code> (the package name).
+# The version of the PyPI project.  Defaults to <code>%version</code> (the package version).
+# The file extension to use.  Defaults to <code>tar.gz</code>.
 
 In most cases it is not necessary to specify any arguments.
 
