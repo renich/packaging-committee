@@ -1521,7 +1521,7 @@ If (and only if) the the script needs to remain executable and cannot be modifie
 
 BRP scripts are injected at the end of <code>%install</code> (via the <code>%__os_install_post</code> macro) and perform some automatic sanity checks of, or adjustments to, files installed in the build root.
 
-All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. From Fedora 28, it is possible to disable any BRP script simply by undefining the corresponding variable. For example, to disable the brp-python-bytecompile script:
+All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. From Fedora 28, it is possible to disable any BRP script simply by defining the corresponding variable to <code>%{nil}</code>. For example, to disable the brp-python-bytecompile script:
 
 <pre>
 # Turn off Python bytecode compilation because this is a Jython
