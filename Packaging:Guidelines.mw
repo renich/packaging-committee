@@ -1526,7 +1526,7 @@ All packages SHOULD always be subject to all the BRP scripts, but sometimes it i
 <pre>
 # Turn off Python bytecode compilation because this is a Jython
 # package and we will generate JVM bytecode instead
-%undefine __brp_python_bytecompile
+%define __brp_python_bytecompile %{nil}
 </pre>
 
 Any package that disables a BRP script this way MUST also note the reason in an accompanying comment. For a list of the BRP scripts run by default, on F28 and newer invoke: <code>fgrep '%__brp_' /usr/lib/rpm/redhat/macros</code>
