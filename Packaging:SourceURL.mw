@@ -6,7 +6,7 @@ One of the design goals of rpm is to cleanly separate upstream source from vendo
 The most common case is where upstream distributes source as a tar.gz, tar.bz2 or zip archive that we can download from an upstream website.  In these cases you must use a full URL to the package in the SourceX: line.  For example:
 
 <pre>
-Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
+Source0: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 
 Source0: http://ftp.gnome.org/pub/GNOME/sources/gnome-common/2.12/gnome-common-2.12.0.tar.bz2
 </pre>
@@ -78,7 +78,7 @@ Source0: https://files.pythonhosted.org/packages/source/<first_letter>/%{srcname
 
 For packages hosted on sourceforge, use
 <pre>
-Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
+Source0: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 </pre>
 changing ".tar.gz" to whatever matches the upstream distribution.  Note that we are using downloads.sourceforge.net instead of an arbitrarily chosen mirror. You may use the package name/package version instead of the %{name} and %{version} macros, of course.
 
