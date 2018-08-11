@@ -97,6 +97,7 @@ The full 40-character hash and associated git tag may be obtained by issuing the
 <pre>
 HOSTING-SERVICE:  name of the service, i.e. "github.com", "bitbucket.org", "gitlab.com", etc.
 OWNER:            username for the repository owner
+PROJECT:          upstream project name (if it's identical to the package name, use %{name} instead)
 </pre>
 
 You may also obtain the 40-character hash and associated git tag via the web-interface of the HOSTING-SERVICE, or by cloning the repository and issuing the <span class="plainlinks">[//git-scm.com/docs/git-show-ref git show-ref]</span> command.
@@ -115,15 +116,15 @@ Once the commit hash and git tag are known, you can define them in your spec fil
 
 For the source tarball, you can use the following syntax:
 <pre>
-Source0:  https://github.com/OWNER/%{name}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-Source0:  https://bitbucket.org/OWNER/%{name}/get/%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz
-Source0:  https://gitlab.com/OWNER/%{name}/repository/archive.tar.gz?ref=%{commit}#/%{name}-%{shortcommit}.tar.gz
+Source0:  https://github.com/OWNER/PROJECT/archive/%{commit}/%{name}-%{shortcommit}.tar.gz         [GitHub]
+Source0:  https://bitbucket.org/OWNER/PROJECT/get/%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz  [BitBucket]
+Source0:  https://gitlab.com/OWNER/PROJECT/-/archive/%{commit}/%{name}-%{shortcommit}.tar.gz       [GitLab]
 ...
 
 %prep
-%autosetup -n %{name}-%{commit}              [GitHub]
-%autosetup -n OWNER-%{name}-%{shortcommit}   [BitBucket]
-%autosetup -n %{name}.git                    [GitLab]
+%autosetup -n PROJECT-%{commit}              [GitHub]
+%autosetup -n OWNER-PROJECT-%{shortcommit}   [BitBucket]
+%autosetup -n PROJECT-%{commit}              [GitLab]
 </pre>
 
 If the release corresponds to a git tag with a sane numeric version, you must use that version to populate the Version: tag in the spec file. If it does not, look at the source code to see if a version is indicated there, and use that value. If no numeric version is indicated in the code, you may set Version to 0, and treat the package as a "pre-release" package (and make use of the %{shortcommit} macro). See [[Packaging:Naming#Pre-Release_packages|Pre-Release packages]] for details.
@@ -138,15 +139,15 @@ Bitbucket uses the %{shortcommit} identifier as part of the archive directory st
 
 For the source tarball, you can use the following syntax:
 <pre>
-Source0:  https://github.com/OWNER/%{name}/archive/%{gittag}/%{name}-%{version}.tar.gz
-Source0:  https://bitbucket.org/OWNER/%{name}/get/%{gittag}.tar.gz#/%{name}-%{version}.tar.gz
-Source0:  https://gitlab.com/OWNER/%{name}/repository/archive.tar.gz?ref=GIT-TAG#/%{name}-%{version}.tar.gz
+Source0:  https://github.com/OWNER/PROJECT/archive/%{gittag}/%{name}-%{version}.tar.gz          [GitHub]
+Source0:  https://bitbucket.org/OWNER/PROJECT/get/%{gittag}.tar.gz#/%{name}-%{version}.tar.gz   [BitBucket]
+Source0:  https://gitlab.com/OWNER/PROJECT/-/archive/%{gittag}/%{name}-%{version}.tar.gz        [GitLab]
 ...
 
 %prep
-%autosetup -n %{name}-%{gittag}               [GitHub]
-%autosetup -n OWNER-%{name}-%{shortcommit}    [BitBucket]
-%autosetup -n %{name}.git                     [GitLab]
+%autosetup -n PROJECT-%{gittag}               [GitHub]
+%autosetup -n OWNER-PROJECT-%{shortcommit}    [BitBucket]
+%autosetup -n PROJECT-%{version}              [GitLab]
 </pre>
 
 === Git Submodules ===
