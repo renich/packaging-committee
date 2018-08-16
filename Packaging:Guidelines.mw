@@ -361,8 +361,10 @@ Weak dependencies (<code>Recommends:</code>, <code>Suggests:</code>, <code>Suppl
 Packages MAY make full use of the [http://rpm.org/user_doc/boolean_dependencies.html rich (or Boolean) dependency feature] supported in RPM.
 
 === File and Directory Dependencies ===
-
-RPM gives you the ability to depend on files or directories instead of packages.  Whenever possible you SHOULD avoid file and directory dependencies as they slow down dependency resolution and require the package manager to download file lists in addition to to regular dependency information.  There are, however, times when other technical considerations outweigh these considerations.  If the files or directories you need are prone to moving between packages of different names, it can be useful to depend on those files directly.
+RPM gives you the ability to depend on arbitrary files or directories instead of packages.  Packages SHOULD NOT include file dependencies outside of the following directories:
+* /usr/bin
+* /usr/sbin
+* /etc
 
 Please also note that it is not uncommon for multiple packages to provide the same directory.  Directory dependencies SHOULD ONLY be used to express the dependency on that directory existing, not on any other functionality of any other package that might provide that directory.
 
