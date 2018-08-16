@@ -150,33 +150,6 @@ Source0:  https://gitlab.com/OWNER/PROJECT/-/archive/%{gittag}/%{name}-%{version
 %autosetup -n PROJECT-%{version}              [GitLab]
 </pre>
 
-=== Git Submodules ===
-
-Some projects may use the <span class="plainlinks">[//git-scm.com/docs/git-submodule Git submodule]</span> capability.  If so, please note that the submodule will not be included in the tarball.  Instead, it will appear in the tarball as an empty directory.  In this situation, you will need to manually incorporate the submodule into the project.
-
-The simplest method is to incorporate the submodule within the %prep section of the spec file.  In this instance you will follow the preceding instructions to obtain the tarball for the submodule project.  Instead of Source0, %commit, %gittag and %shortcommit; you will use Source1, %commit1, %gittag1 and %shortcommit1.
-An example %prep section would be:
-
-<pre>
-%prep
-%autosetup -n %{name}-%{commit} -a 1               [GitHub]
-%autosetup -n OWNER-%{name}-%{shortcommit} -a 1    [BitBucket]
-%autosetup -n %{name}.git -a 1                     [GitLab]
-rmdir SUBMODULE                                    [Remove SUBMODULE]
-mv %{name}-%{commit1} SUBMODULE                    [Move SUBMODULE TO %{name}]
-</pre>  
- 
-If for some reason that isn't feasible, an alternative is to rebuild the tarball prior to its inclusion in the spec file.  This involves cloning the project, issuing the Git commands to incorporate the submodule, then building a tarball of the newly created project directory structure.  You will then need to comment as described in the [[#RevisionControl|Using Revision Control]] section.  The following is an example specific to Git submodules:
-
-<pre>
-# The source of this package was pulled from upstreams's vcs.
-# Use the following command to generate the tar ball:
-# git clone --recursive http://HOSTING-SERVICE/OWNER/%{name}.git
-# tar cvjf %{name}-%{version}.tar.gz %{name}/
-</pre>
-
-Keep in mind that the version specified reflects that of the project and '''NOT''' the submodule.
-
 == Using %{version} ==
 
 Using %{version} in the SourceX: makes it easier for you to bump the version of a package, because most of the time you do not need to edit SourceX: when editing the spec file for the new package.
