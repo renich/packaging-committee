@@ -43,7 +43,7 @@ This generates run time requires in the form of <code>pythonX.Ydist(foo)</code>.
 
 The packager MUST inspect the generated requires for correctness. All dependencies MUST be resolvable within the targeted Fedora version.
 
-As an example, the upstream notebook package has (as per 5.6.0):
+As an example, the upstream notebook package has (as of version 5.6.0):
 
  install_requires = [
      'jinja2',
