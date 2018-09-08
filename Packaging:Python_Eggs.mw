@@ -46,7 +46,8 @@ BuildRequires: python2-setuptools
 # Something like:
 # /usr/lib/python2.7/site-packages/sqlalchemy
 # /usr/lib/python2.7/site-packages/SQLAlchemy-0.3.10-py2.7.egg-info
-%{python2_sitelib}/*
+%{python2_sitelib}/sqlalchemy/
+%{python2_sitelib}/*egg-info/
 </pre>
 
 == Multiple Versions ==
