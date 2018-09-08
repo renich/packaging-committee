@@ -1,7 +1,7 @@
-{{DISPLAYTITLE:Allowed items in Fedora}}
+{{DISPLAYTITLE:Things which can and cannot be package in Fedora}}
 <div style="float: right; margin-left: 0.5em" class="toclimit-2">__TOC__</div>
 
-Not everything can be packaged in Fedora.  This is an overview of some specific items which MUST NOT be packaged in Fedora, but it may not be exhaustive.
+Not everything can be packaged in Fedora.   Most things considered to be "free software" or "open source software" are permitted, but definitions of these are not always consistent and Fedora has a few specific requirements and exceptions.  This is an overview of some specific requirements and exceptions, but it is not intended to be exhaustive.  If questions arise, the [[Packaging_Committee|Packaging Committee]] and the [[Legal:Main|Legal Team]] are the primary places to receive answers.
 
 == Legal Issues ==
 Some software (or in some cases, portions of that software) cannot be packaged for legal reasons.  This includes issues related to licensing, patents, trademark law, etc.
