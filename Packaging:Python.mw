@@ -329,12 +329,12 @@ An python module which provides a convenient example.
 %files -n python2-%{srcname}
 %license COPYING
 %doc README.rst
-%{python2_sitelib}/*
+%{python2_sitelib}/%{srcname}/
 
 %files -n python3-%{srcname}
 %license COPYING
 %doc README.rst
-%{python3_sitelib}/*
+%{python3_sitelib}/%{srcname}/
 %{_bindir}/sample-exec
 
 %changelog
