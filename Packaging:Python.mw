@@ -30,6 +30,57 @@ Packages building for for both will need build-time dependencies on both.
 
 Packages MUST NOT have dependencies (either build-time or runtime) on packages named with the unversioned <code>python-</code> prefix unless no properly versioned package exists.  Dependencies on Python packages instead MUST use names beginning with <code>python2-</code> or <code>python3-</code> as appropriate.
 
+=== Automatically generated dependencies ===
+
+Packages MAY use the automatic Python dependency generator. This generator uses upstream egg/dist metadata (such as [https://python-packaging.readthedocs.io/en/latest/dependencies.html setuptool's install_requires]) to determine what the package should depend on. The generator parses the installed metadata from <code>/usr/lib(64)?/pythonX.Y/site-packages/<module>-<version>-pyX.Y.(egg|dist)-info/requires.txt</code>, so it will not work with software that uses plain [https://docs.python.org/3/distutils/ distutils].
+
+To enable this feature, add:
+
+ %{?python_enable_dependency_generator}
+
+Although this statement can be used anywhere in the spec, we recommend putting it just before the main package's <code>%description</code> declaration.
+This generates run time requires in the form of <code>pythonX.Ydist(foo)</code>. If the generated dependencies are not accurate, additional ones can still be added manually.  To remove some, a packager MAY modify upstream-provided metadata (usually specified in the <code>setup.py</code> file) in the <code>%prep</code> section of the specfile or fall back to [[Packaging:AutoProvidesAndRequiresFiltering|filtering]] those dependencies.
+
+The packager MUST inspect the generated requires for correctness. All dependencies MUST be resolvable within the targeted Fedora version.
+
+As an example, the upstream notebook package has (as per 5.6.0):
+
+ install_requires = [
+     'jinja2',
+     'tornado>=4',
+     'pyzmq>=17',
+     'ipython_genutils',
+     'traitlets>=4.2.1',
+     'jupyter_core>=4.4.0',
+     'jupyter_client>=5.2.0',
+     'nbformat',
+     'nbconvert',
+     'ipykernel',
+     'Send2Trash',
+     'terminado>=0.8.1',
+     'prometheus_client'
+ ],
+
+And the resulting {{package|python3-notebook}} dependencies:
+
+ python3.7dist(ipykernel)
+ python3.7dist(ipython-genutils)
+ python3.7dist(jinja2)
+ python3.7dist(jupyter-client) >= 5.2.0
+ python3.7dist(jupyter-core) >= 4.4.0
+ python3.7dist(nbconvert)
+ python3.7dist(nbformat)
+ python3.7dist(prometheus-client)
+ python3.7dist(pyzmq) >= 17
+ python3.7dist(send2trash)
+ python3.7dist(terminado) >= 0.8.1
+ python3.7dist(tornado) >= 4
+ python3.7dist(traitlets) >= 4.2.1
+
+This generator will most likely be enabled by default in the future. If a packager wishes to explicitly opt out of the generator because the upstream metadata are not applicable, a packager MUST NOT assume that the generator won't be used simply because it is not enabled explicitly.  Rather, they SHOULD opt out explicitly by adding:
+
+ %{?python_disable_dependency_generator}
+
 == Provides ==
 Using a fictional module named "example", the subpackage containing the python2 version '''must''' provide <code>python2-example</code>.  This is of course always the case if the subpackage is named <code>python2-example</code> (as in the examples below).  If the subpackage has some other name then then <code>Provides: python2-example</code> must be added explicitly (but see the <code>%python_provide</code> macro below).
 
