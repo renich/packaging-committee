@@ -30,8 +30,7 @@ In some cases you may want to pull sources from upstream's revision control syst
 Source0: foo-20070221.tar.xz
 </pre>
 
-When pulling from revision control, please remember to use a Name-version-release compatible with the [[Packaging/NamingGuidelines#PackageVersion|Version]] and
-[[Packaging/NamingGuidelines#PackageRelease|Release]] Guidelines.  In particular, check the section on [[Packaging/NamingGuidelines#SnapshotPackages|Naming Snapshots]].
+When pulling from revision control, please remember to use a Name-version-release compatible with the [[Packaging:Versioning]] Guidelines. In particular, check the section on [[Packaging:Versioning#More_complex_versioning]].
 
 {{Anchor|ProhibitedCode}}
 
