@@ -2,7 +2,107 @@
 
 Here are some additional Python-related guidelines, moved here in order to keep the main page manageable.
 
-== Using separate build directories ==
+== Python 2 packages ==
+
+If your package needs to build for Python 2 only, follow the [[Packaging:Python|regular Python guidelines]], except substitute 3 for 2. For example instead of <code>%{python3_sitearch}</code>, use <code>%{python2_sitearch}</code>.
+
+Special emphasis on the rule that packages MUST NOT use <code>/usr/bin/python</code>.
+
+=== Naming ===
+
+The source package for a Python library MUST be named with the python- prefix except for a specific case bellow. A built package must include the Python major version in the name, using the python2- prefix. This is accomplished by adding a subpackage.
+
+If you need to package the python2 module as a separate source package (usually because upstream has dropped Python 2 support in newer versions but still supports the last version that works with Python 2), you MUST name the source package using the python2- prefix instead of creating a subpackage.
+
+=== Common spec files for python3 and python2 ===
+
+It is possible to create both python3 and python2 subpackage from one common spec file. 
+The following is a very simple spec file for a module building for both python2
+and python3.  It builds both versions in the same directory; this is possible
+because the build products for different versions of Python usually do not conflict.
+
+There are cases where it is not possible to build in a single directory.  Most
+commonly this happens when the sources are modified during the build process to
+convert them from python2 to python3 using the the <code>2to3</code> tool (see bellow).
+
+As you can see in the <code>%install</code> section below, the order in which
+you do the python2 versus python3 install can sometimes matter.  You need to be
+aware of when the install is writing to the same file in both packages (in this
+example, a script in <code>%{_bindir}</code>) and make sure that you're getting
+the version you expect.
+
+<pre>
+%global srcname example
+
+Name:           python-%{srcname}
+Version:        1.2.3
+Release:        1%{?dist}
+Summary:        An example python module
+
+License:        MIT
+URL:            https://pypi.python.org/pypi/%{srcname}
+Source0:        %pypi_source
+
+BuildArch:      noarch
+BuildRequires:  python2-devel python3-devel
+
+%description
+An python module which provides a convenient example.
+
+%package -n python2-%{srcname}
+Summary:        %{summary}
+%{?python_provide:%python_provide python2-%{srcname}}
+
+%description -n python2-%{srcname}
+An python module which provides a convenient example.
+
+
+%package -n python3-%{srcname}
+Summary:        %{summary}
+%{?python_provide:%python_provide python3-%{srcname}}
+
+%description -n python3-%{srcname}
+An python module which provides a convenient example.
+
+
+%prep
+%autosetup -n %{srcname}-%{version}
+
+%build
+%py2_build
+%py3_build
+
+%install
+# Must do the python2 install first because the scripts in /usr/bin are
+# overwritten with every setup.py install, and in general we want the
+# python3 version to be the default.
+# If, however, we're installing separate executables for python2 and python3,
+# the order needs to be reversed so the unversioned executable is the python2 one.
+%py2_install
+%py3_install
+
+%check
+%{__python2} setup.py test
+%{__python3} setup.py test
+
+# Note that there is no %%files section for the unversioned python module if we are building for several python runtimes
+%files -n python2-%{srcname}
+%license COPYING
+%doc README.rst
+%{python2_sitelib}/%{srcname}/
+%{python2_sitelib}/%{srcname}-*.egg-info/
+
+%files -n python3-%{srcname}
+%license COPYING
+%doc README.rst
+%{python3_sitelib}/%{srcname}/
+%{python3_sitelib}/%{srcname}-*.egg-info/
+%{_bindir}/sample-exec
+
+%changelog
+</pre>
+
+=== Using separate build directories ===
 
 Sometimes is it impossible to build both versions from the same source directory. Most often this happens when sources are "translated" to python3 in the source directory and made incompatible with python2 in the process. This used to be fairly common, but is fortunately much rarer now. Some things to look for are:
 
@@ -70,7 +170,61 @@ popd
 
 You'll notice that the <code>%build</code>, <code>%install</code>, and <code>%check</code> sections again follow a pattern similar to the previous example. They switch to the python2 directory and do the normal steps for building the python2 module, and then switch to the python3 directory and run the same steps for python3. The usage of <code>pushd/popd</code> commands will ensure that the directories are logged.
 
-== Running 2to3 from the spec file ==
+=== Avoiding collisions between the python 2 and python 3 stacks ===
+The python 2 and python 3 stacks are intended to be fully-installable in parallel. When generalizing the package for both python 2 and python 3, it is important to ensure that two different built packages do not attempt to place different payloads into the same path.
+
+==== Executables in <code>/usr/bin</code> ====
+Many existing python packages install executables into <code>/usr/bin</code>.
+
+For example if we have a <code>console_scripts</code> in a <code>setup.py</code> shared between
+python 2 and python 3 builds: these will spit out files in <code>/usr/bin/</code>,
+and these will collide.
+
+For example <code>python-coverage</code> has a <code>setup.py</code> that contains:
+<pre>
+    entry_points = {
+        'console_scripts': [
+            'coverage = coverage:main',
+            ]
+        },
+</pre>
+
+which thus generates a <code>/usr/bin/coverage</code> executable (this is a python
+script that runs another python script whilst generating code-coverage
+information on the latter).
+
+Similarly for the 'scripts' clause; see e.g. <code>python-pygments</code>:
+<code>Pygments-1.1.1/setup.py</code> has:
+<pre>
+    scripts = ['pygmentize'],
+</pre>
+which generates a <code>/usr/bin/pygmentize</code> (this is a python script that leverages the pygments syntax-highlighting module, giving a simple command-line interface for generating syntax-highlighted files)
+
+If the executables provide the same functionality independent of whether they are run on top of Python 2 or Python 3, then only the Python 3 version of the executable SHOULD be packaged, the python2 version MUST NOT be packaged.
+
+Examples of this:
+* <code>/usr/bin/pygmentize</code> ought to generate the same output regardless of whether it's implemented via Python 2 or Python 3, so only one version needs to be shipped.
+
+If the executables provide different functionality for Python 2 and Python 3, then Python 2 version MAY be packaged.
+
+Examples of this:
+* <code>/usr/bin/coverage</code> runs a python script, augmenting the interpreter with code-coverage information.  Given that the interpreter itself is the thing being worked with, it's reasonable to package both versions of the executable.
+* <code>/usr/bin/bpython</code> augments the interpreter with a "curses" interface.  Again, it's reasonable to package both versions of this.
+* <code>/usr/bin/easy_install</code> installs a module into one of the Python runtimes: we need a version for each runtime.
+
+==== Naming ====
+Many executables already contain a "-MAJOR.MINOR" suffix, for example <code>/usr/bin/easy_install-3.4</code>.  These obviously can be used as-is, as they won't conflict.
+
+For other executables, the general rule is:
+* If only one executable is to be shipped, then it owns its own slot and should use /usr/bin/python3.
+* If executables are to be shipped for both python 2 and python 3:
+** Both python 2 and python 3 variants must provide symlinks with a '-X' and '-X.Y' suffix (python runtime major version, or python runtime major.minor version), unless upstream already provides appropriately versioned executables without the dash.
+** The unversioned executable '''should''' be the python3 version, unless it would break users expectations, in that case it '''may''' be the python2 version.
+** For example, the python3 version of "twisted" '''must''' ship executables <code>/usr/bin/twistd-3</code> and <code>/usr/bin/twistd-3.7</code> (assuming python3 is currently version 3.7) and it '''should''' ship <code>/usr/bin/twistd</code>; while the python2 version '''must''' provide <code>/usr/bin/twistd-2</code> and <code>/usr/bin/coverage-2.7</code>.
+** As an example of the exception, users might except that the <code>ipython</code> command will run the same Python version as <code>python</code>.
+** For compatibility packages, the Python version is appended *after* the specific package version, for example <code>/usr/bin/coverage-v1.2-3</code> and <code>/usr/bin/coverage-v1.2-3.4</code> for python3-coverage1.2 compat package.
+
+=== Running 2to3 from the spec file ===
 Sometimes, upstream hasn't integrated running 2to3 on the code into their build scripts but they support making a python3 module from it if you manually run 2to3 on the source.  This is the case when it's documented on the upstream's website, in a file in the tarball, or even when email with the module's author has instructions for building a python3 module from the python2 source and the authors are willing to support the result.  In these cases it's usually just a matter of the upstream not having written the build script that can turn the python2 source into python3.  When this happens you can run <code>2to3</code> from the spec file.  Once you have it working, you can also help upstream integrate it into their build scripts which will benefit everyone in the long term.
 
 You should usually follow upstream's directions on how to run <code>2to3</code> and build the python3 module in these cases but there's a few things you should check to make sure upstream is doing it correctly.
