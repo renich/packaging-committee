@@ -1,1 +1,0 @@
-1.  REDIRECT link:Bundled_Libraries_Virtual_Provides[Bundled Libraries Virtual Provides]
