@@ -14,10 +14,10 @@ Unowned directories can cause the following problems.
 
 A restrictive superuser umask during package installation can create inaccessible directories when installed using the RPM Package Manager older than 4.4.2.3. Fedora 9 and RHEL 5.3 are the first to use RPM 4.4.2.3 which sets umask 0022 always. On platforms with older versions of RPM if the superuser does this:
 
-` umask 077` +
-` yum update` +
-` [or]` +
-` rpm -ivh PACKAGE`
+`+ umask 077+` +
+`+ yum update+` +
+`+ [or]+` +
+`+ rpm -ivh PACKAGE+`
 
 Unowned directories within the updated or installed packages will only be readable and executable by root. This prevents other users from using the files within those directories.
 
@@ -41,7 +41,7 @@ Upstream source tarball configuration can fail, because it detects the presence 
 
 == Tools to Help
 
-It's easy to find unowned directories with `rpmls` from rpmdevtools or `rpm -qlv`. Just a bit of carefulness is needed to not include core filesystem directories, such as %_bindir, %_libdir (and obvious others, e.g. from the "filesystem" pkg) which don't belong into your package.
+It's easy to find unowned directories with `+rpmls+` from rpmdevtools or `+rpm -qlv+`. Just a bit of carefulness is needed to not include core filesystem directories, such as %_bindir, %_libdir (and obvious others, e.g. from the "filesystem" pkg) which don't belong into your package.
 
 == Common Mistakes
 
@@ -51,50 +51,66 @@ Here are some examples of common packaging mistakes in spec %files lists to avoi
 
 ==== Unversioned
 
-` %{_datadir}/foo/*`
+----
+%{_datadir}/foo/*
+----
 
 This includes everything _in_ "foo", but not "foo" itself. "rpm -qlv pkgname" will show a missing drwxr-xr-x entry for "foo". Correct would be:
 
-` %{_datadir}/foo/`
+----
+%{_datadir}/foo/
+----
 
 to include the directory _and_ the entire tree below it.
 
 ==== Versioned
 
-` %{_docdir}/%{name}-%{version}/*` +
-` %{_includedir}/%{name}-%{version}/*.h`
+----
+%{_docdir}/%{name}-%{version}/*
+%{_includedir}/%{name}-%{version}/*.h
+----
 
 This is the same as the unversioned scenario with the addition that everytime the package is upgraded to a new version the old directory will remain on the filesystem. Correct would be:
 
-` %{_docdir}/%{name}-%{version}/` +
-` %dir %{_includedir}/%{name}-%{version}` +
-` %{_includedir}/%{name}-%{version}/*.h`
+----
+%{_docdir}/%{name}-%{version}/
+%dir %{_includedir}/%{name}-%{version}
+%{_includedir}/%{name}-%{version}/*.h
+----
 
 === Forgetting to Include a Toplevel Directory
 
-` %dir %{_libdir}/foo-2/fu` +
-` %dir %{_libdir}/foo-2/bar` +
-` %{_libdir}/foo-2/fu/*.so` +
-` %{_libdir}/foo-2/bar/config*`
+----
+%dir %{_libdir}/foo-2/fu
+%dir %{_libdir}/foo-2/bar
+%{_libdir}/foo-2/fu/*.so
+%{_libdir}/foo-2/bar/config*
+----
 
 Here it is an attempt at including the directories explicitly with the %dir macro. However, while "bar" is included, "foo-2" is not. Typically packagers run into that mistake if all installed files are stored only in subdirs of the parent "foo-2" directory. Correct would be:
 
-` %dir %{_libdir}/foo-2` +
-` %dir %{_libdir}/foo-2/fu` +
-` %dir %{_libdir}/foo-2/bar` +
-` %{_libdir}/foo-2/fu/*.so` +
-` %{_libdir}/foo-2/bar/config*`
+----
+%dir %{_libdir}/foo-2
+%dir %{_libdir}/foo-2/fu
+%dir %{_libdir}/foo-2/bar
+%{_libdir}/foo-2/fu/*.so
+%{_libdir}/foo-2/bar/config*
+----
 
 ==== Only Including Files
 
-` %{_datadir}/%{name}/db/raw/*.db` +
-` %{_datadir}/%{name}/pixmaps/*.png`
+----
+%{_datadir}/%{name}/db/raw/*.db
+%{_datadir}/%{name}/pixmaps/*.png
+----
 
 Here only specific data files are included, and all 4 directories below %_datadir are unowned. Correct would be:
 
-` %dir %{_datadir}/%{name}` +
-` %dir %{_datadir}/%{name}/db` +
-` %dir %{_datadir}/%{name}/db/raw` +
-` %dir %{_datadir}/%{name}/pixmaps` +
-` %{_datadir}/%{name}/db/raw/*.db` +
-` %{_datadir}/%{name}/pixmaps/*.png`
+----
+%dir %{_datadir}/%{name}
+%dir %{_datadir}/%{name}/db
+%dir %{_datadir}/%{name}/db/raw
+%dir %{_datadir}/%{name}/pixmaps
+%{_datadir}/%{name}/db/raw/*.db
+%{_datadir}/%{name}/pixmaps/*.png
+----

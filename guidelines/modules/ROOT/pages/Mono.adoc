@@ -14,7 +14,7 @@ In addition, because some architectures simply do not support mono, every mono p
 ExclusiveArch: %{mono_arches}
 ....
 
-The `%mono_arches` must be used instead of a list of architectures in order to facilitate changes to the architecture list.
+The `+%mono_arches+` must be used instead of a list of architectures in order to facilitate changes to the architecture list.
 
 == gacutil in a spec file
 

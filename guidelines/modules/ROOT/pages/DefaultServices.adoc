@@ -9,7 +9,7 @@ For the purposes of this document, a "service" is defined as one or more of:
 * A daemon or process that is invoked by hardware activation (i.e. started via a udev rule).
 * A http://www.freedesktop.org/software/systemd/man/systemd.timer.html[systemd timer unit] that runs periodically.
 
-Note that this includes processes which are not persistent. If something started by a systemd service unit runs for a short period of time and then exits, it is still a service. An example would be `iptables`.
+Note that this includes processes which are not persistent. If something started by a systemd service unit runs for a short period of time and then exits, it is still a service. An example would be `+iptables+`.
 
 == Enabling Services by Default
 

@@ -131,9 +131,9 @@ rm -rf %{buildroot}%{_datadir}/R/library/R.css
 
 === Summary of differences between arch-specific and noarch R packages
 
-* Noarch packages set `BuildArch: noarch`.
-* Noarch packages install into `%{_datadir}/R/library/%{packname}`; arch-specific packages install into `%{_libdir}/R/library/%{packname}`.
-* Noarch packages have `Requires: R-core`. For arch-specific packages, RPM will automatically add an appropriate dependency on the needed shared libraries but noarch packages need this added manually.
+* Noarch packages set `+BuildArch: noarch+`.
+* Noarch packages install into `+%{_datadir}/R/library/%{packname}+`; arch-specific packages install into `+%{_libdir}/R/library/%{packname}+`.
+* Noarch packages have `+Requires: R-core+`. For arch-specific packages, RPM will automatically add an appropriate dependency on the needed shared libraries but noarch packages need this added manually.
 
 === R2spec
 
@@ -144,7 +144,7 @@ More information here : https://pagure.io/r2spec/
 
 === Naming of R packages
 
-Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of `R-$NAME`. When in doubt, use the name of the module that you type to import it in R.
+Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of `+R-$NAME+`. When in doubt, use the name of the module that you type to import it in R.
 
 '''Examples: '''
 
@@ -169,19 +169,19 @@ Fedora Version: 0.5.8
 
 === Empty %build section
 
-Unlike normal Fedora packages, there is normally no separate `%build` actions (e.g. `%configure`)that need to be taken for an R package. However, it is important that all R module packages include an empty `%build` section, as shown in the spec templates.
+Unlike normal Fedora packages, there is normally no separate `+%build+` actions (e.g. `+%configure+`)that need to be taken for an R package. However, it is important that all R module packages include an empty `+%build+` section, as shown in the spec templates.
 
 === Installing the R addon bits
 
-Instead of calling make install, to install the R addon components, you need to run `R CMD INSTALL -l %{buildroot}%{_datadir}/R/library %{packname}` (noarch) or `R CMD INSTALL -l %{buildroot}%{_libdir}/R/library %{packname}` (arch-specific). Proper `%install` sections for Fedora R packages are demonstrated in the spec templates.
+Instead of calling make install, to install the R addon components, you need to run `+R CMD INSTALL -l %{buildroot}%{_datadir}/R/library %{packname}+` (noarch) or `+R CMD INSTALL -l %{buildroot}%{_libdir}/R/library %{packname}+` (arch-specific). Proper `+%install+` sections for Fedora R packages are demonstrated in the spec templates.
 
 === Deleting the R.css file
 
-Most R addon modules generate a new `R.css file`, but it would conflict with the master `R.css` file, included in the main R package. You must delete this file, and do not include it in your package.
+Most R addon modules generate a new `+R.css file+`, but it would conflict with the master `+R.css+` file, included in the main R package. You must delete this file, and do not include it in your package.
 
 === Cleaning the R directory of binaries
 
-It is important to clean the R directory of binary files (`*.o *.so`) before running `R CMD CHECK`. Otherwise, the CHECK command will throw a warning about finding binaries in the source dir. This is accomplished by running (in `%install`):
+It is important to clean the R directory of binary files (`+*.o *.so+`) before running `+R CMD CHECK+`. Otherwise, the CHECK command will throw a warning about finding binaries in the source dir. This is accomplished by running (in `+%install+`):
 
 ....
 test -d %{packname}/src && (cd %{packname}/src; rm -f *.o *.so)
@@ -191,19 +191,19 @@ This is demonstrated in the spec templates.
 
 === Running %check
 
-Most (if not all) R addon modules come with a built-in check. This can be triggered by running `R CMD check`. In Fedora, the check should be run in the `%check` section. Here is an example `%check` section for a Fedora R package:
+Most (if not all) R addon modules come with a built-in check. This can be triggered by running `+R CMD check+`. In Fedora, the check should be run in the `+%check+` section. Here is an example `+%check+` section for a Fedora R package:
 
 ....
 %check
 %{_bindir}/R CMD check %{packname}
 ....
 
-Note that frequently, R packages have circular dependency loops when running `R CMD check`. If you hit such a case, you can comment out the check to break the dependency loop, and leave a comment explaining the circular dependency problem.
+Note that frequently, R packages have circular dependency loops when running `+R CMD check+`. If you hit such a case, you can comment out the check to break the dependency loop, and leave a comment explaining the circular dependency problem.
 
 === Documentation files
 
-The `R CMD INSTALL` operation will install all of the files, including documentation files. The doc, html and NEWS files/directories need to be marked as `%doc`.
-Note that other files, such as DESCRIPTION, INDEX, NAMESPACE, and help/ are not `%doc`, since proper R functionality depends on their presence. Be careful not to duplicate `%doc` files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
+The `+R CMD INSTALL+` operation will install all of the files, including documentation files. The doc, html and NEWS files/directories need to be marked as `+%doc+`.
+Note that other files, such as DESCRIPTION, INDEX, NAMESPACE, and help/ are not `+%doc+`, since proper R functionality depends on their presence. Be careful not to duplicate `+%doc+` files in the package, the spec templates provide good examples on how to package the R addon files without duplications.
 
 ==== R documentation
 
@@ -211,11 +211,11 @@ R documentation is written in TeX. rpmlint sometimes complains that these TeX fi
 
 === Optimization flags
 
-R packages inherit their optimization flags from the main R package, which stores them in `%{_libdir}/R/etc/Makeconf`. The design of R is such that all R addon library modules use the same optimization flags that the main R package was built with. Accordingly, this is why R addon packages do not pass `%{optflags}`. Also, there is no simple way to pass special optimization flags to `R CMD INSTALL`.
+R packages inherit their optimization flags from the main R package, which stores them in `+%{_libdir}/R/etc/Makeconf+`. The design of R is such that all R addon library modules use the same optimization flags that the main R package was built with. Accordingly, this is why R addon packages do not pass `+%{optflags}+`. Also, there is no simple way to pass special optimization flags to `+R CMD INSTALL+`.
 
 === R headers
 
-R packages usually expect to find their header files in `%{_libdir}/R/library/*/`. rpmlint will complain that these files are misplaced, but this is safe to ignore.
+R packages usually expect to find their header files in `+%{_libdir}/R/library/*/+`. rpmlint will complain that these files are misplaced, but this is safe to ignore.
 
 You should still separate these header files into a -devel subpackage.
 

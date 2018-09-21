@@ -1,14 +1,14 @@
 __TOC__
 
-If a package contains a GUI application, then it SHOULD also install a `.appdata.xml` file into `%{_metainfodir}`. Installed `.appdata.xml` files MUST follow the http://people.freedesktop.org/~hughsient/appdata/[AppData specification page].
+If a package contains a GUI application, then it SHOULD also install a `+.appdata.xml+` file into `+%{_metainfodir}+`. Installed `+.appdata.xml+` files MUST follow the http://people.freedesktop.org/~hughsient/appdata/[AppData specification page].
 
-If a package contains an add-on for GUI application, then it SHOULD also install a `.metainfo.xml` file into `%{_metainfodir}`. Installed `.metainfo.xml` files MUST follow the http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification page].
+If a package contains an add-on for GUI application, then it SHOULD also install a `+.metainfo.xml+` file into `+%{_metainfodir}+`. Installed `+.metainfo.xml+` files MUST follow the http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification page].
 
-The AppData files MUST correctly validate using `appstream-util validate-relax`.
+The AppData files MUST correctly validate using `+appstream-util validate-relax+`.
 
 == .appdata.xml file creation
 
-If the package doesn't already include and install its own `.appdata.xml` file, you can make your own and sending it upstream. Benefits of sending the file upstream is that upstream can translate the file using the existing translation resources and can also modify the screenshots and descriptions as the application changes over time. You can do this by including a `.appdata.xml` file you create as a Source: (e.g. Source3: %\{name}.appdata.xml) or generating it in the spec file. Here is the contents of a sample `.appdata.xml` file (comical.appdata.xml):
+If the package doesn't already include and install its own `+.appdata.xml+` file, you can make your own and sending it upstream. Benefits of sending the file upstream is that upstream can translate the file using the existing translation resources and can also modify the screenshots and descriptions as the application changes over time. You can do this by including a `+.appdata.xml+` file you create as a Source: (e.g. Source3: %\{name}.appdata.xml) or generating it in the spec file. Here is the contents of a sample `+.appdata.xml+` file (comical.appdata.xml):
 
 ....
 <?xml version="1.0" encoding="UTF-8"?>
@@ -51,11 +51,11 @@ If the package doesn't already include and install its own `.appdata.xml` file, 
 </component>
 ....
 
-The AppData file MUST be named with the same root as the .desktop file, so if the .desktop file is named `org.gnome.SomeApp.desktop` then the AppData file MUST be called `org.gnome.SomeApp.appdata.xml`.
+The AppData file MUST be named with the same root as the .desktop file, so if the .desktop file is named `+org.gnome.SomeApp.desktop+` then the AppData file MUST be called `+org.gnome.SomeApp.appdata.xml+`.
 
 == .metainfo.xml file creation
 
-If the add-on package doesn't already include and install its own `.metainfo.xml` file, you can make your own and sending it upstream. You can do this by including a `.metainfo.xml` file you create as a Source: (e.g. Source4: %\{name}.metainfo.xml) or generating it in the spec file. Here is the contents of a sample `.metainfo.xml` file (gedit-bookmarks.metainfo.xml):
+If the add-on package doesn't already include and install its own `+.metainfo.xml+` file, you can make your own and sending it upstream. You can do this by including a `+.metainfo.xml+` file you create as a Source: (e.g. Source4: %\{name}.metainfo.xml) or generating it in the spec file. Here is the contents of a sample `+.metainfo.xml+` file (gedit-bookmarks.metainfo.xml):
 
 ....
 <?xml version="1.0" encoding="UTF-8"?>
@@ -71,11 +71,11 @@ If the add-on package doesn't already include and install its own `.metainfo.xml
 ​</component>
 ....
 
-You can use anything as the but it needs to be unique and sensible and also match the `.metainfo.xml` filename prefix.
+You can use anything as the but it needs to be unique and sensible and also match the `+.metainfo.xml+` filename prefix.
 
 == app-data-validate usage
 
-Although you can just include the .appdata.xml or .metainfo.xml files in the package, you MUST run `appstream-util validate-relax` (in `%check` or `%install`) and have `BuildRequires: libappstream-glib`, to help ensure the validity and safety of the appdata files you're installing. An example:
+Although you can just include the .appdata.xml or .metainfo.xml files in the package, you MUST run `+appstream-util validate-relax+` (in `+%check+` or `+%install+`) and have `+BuildRequires: libappstream-glib+`, to help ensure the validity and safety of the appdata files you're installing. An example:
 
 ....
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml

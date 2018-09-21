@@ -9,11 +9,11 @@
 
 Users should always be able to install the latest packages from Fedora's repos regardless of what other Fedora packages are installed. Therefore, whenever possible, the latest Fedora packages of a release should avoid conflicting with each other. Conflicts result in a transaction set where the user has to decipher the error message and make some sort of decision. The transaction set doesn't provide information to the user about why two packages conflict to help them make an informed decision.
 
-As Fedora packagers, we try to make it so that any subset of latest Fedora's packages will install and run. Unfortunately, this is not always possible but we can usually make it so that conflicting packages can be installed and the user can decide which package to enable afterwards. In the few remaining cases, we have to use `Conflicts:` tags. These guidelines illustrate how conflicts should be handled in Fedora, specifically concerning when and when not to use the `Conflicts:` field.
+As Fedora packagers, we try to make it so that any subset of latest Fedora's packages will install and run. Unfortunately, this is not always possible but we can usually make it so that conflicting packages can be installed and the user can decide which package to enable afterwards. In the few remaining cases, we have to use `+Conflicts:+` tags. These guidelines illustrate how conflicts should be handled in Fedora, specifically concerning when and when not to use the `+Conflicts:+` field.
 
 == Acceptable Uses of Conflicts:
 
-As a general rule, Fedora packages must NOT contain any usage of the `Conflicts:` field. This field is commonly misused, when a `Requires:` would usually be more appropriate. It confuses depsolvers and end-users for no good reason. However, there are some cases in which using the `Conflicts:` field is appropriate and acceptable.
+As a general rule, Fedora packages must NOT contain any usage of the `+Conflicts:+` field. This field is commonly misused, when a `+Requires:+` would usually be more appropriate. It confuses depsolvers and end-users for no good reason. However, there are some cases in which using the `+Conflicts:+` field is appropriate and acceptable.
 
 === Implicit Conflicts
 
@@ -21,7 +21,7 @@ Keep in mind that implicit conflicts are NEVER acceptable. If your package confl
 
 === Optional Functionality
 
-Some software can utilize other optional software applications if present, but do not require them to be installed. If they are not installed, the software will still function properly. However, if those other "optional applications" are too old, then the software won't work. This is an acceptable use of the `Conflicts:` field. The packager must document the reason in a comment above the `Conflicts:` field:
+Some software can utilize other optional software applications if present, but do not require them to be installed. If they are not installed, the software will still function properly. However, if those other "optional applications" are too old, then the software won't work. This is an acceptable use of the `+Conflicts:+` field. The packager must document the reason in a comment above the `+Conflicts:+` field:
 
 *Example:*
 
@@ -29,13 +29,13 @@ Some software can utilize other optional software applications if present, but d
 Conflicts: unrar < 2.0
 ....
 
-If the software links to the libraries of another package, it must use `Requires:` instead of `Conflicts:` to mark that dependency. Also, if the software does not function properly without another package being installed, it must use `Requires:` instead of `Conflicts:`.
+If the software links to the libraries of another package, it must use `+Requires:+` instead of `+Conflicts:+` to mark that dependency. Also, if the software does not function properly without another package being installed, it must use `+Requires:+` instead of `+Conflicts:+`.
 
 The packager should ask:
 
 _If the package (at the correct version) in Conflicts: is not present, will my package be functional?_
 
-If the answer is yes, then it is probably a valid use of `Conflicts:`. If the answer is no, then it is almost certainly a better case for `Requires:`.
+If the answer is yes, then it is probably a valid use of `+Conflicts:+`. If the answer is no, then it is almost certainly a better case for `+Requires:+`.
 
 For example, if foo-game needs libbar to run, but will not work with libbar that is older than 1.2.3:
 
@@ -63,7 +63,7 @@ In both of these cases, the new version of the original package should be update
 
 === Compat Package Conflicts
 
-It is acceptable to use `Conflicts:` in some cases involving compat packages. These are the cases where it is not feasible to patch applications to look in alternate locations for the -compat files, so the foo-devel and foo-compat-devel packages need to `Conflict:`. Whenever possible, this should be avoided.
+It is acceptable to use `+Conflicts:+` in some cases involving compat packages. These are the cases where it is not feasible to patch applications to look in alternate locations for the -compat files, so the foo-devel and foo-compat-devel packages need to `+Conflict:+`. Whenever possible, this should be avoided.
 
 === Incompatible Binary Files with Conflicting Naming (and stubborn upstreams)
 
@@ -73,7 +73,7 @@ Be aware, adding explicit Conflicts means that if any other packages depend on y
 
 == Common Conflicting Files Cases and Solutions
 
-There are many types of files which can conflict between multiple packages. Fedora strongly discourages using `Conflicts:` to resolve these cases. Here are some suggestions which can be used to resolve these conflicts (note that not all file conflict cases are listed, nor are all possible solutions):
+There are many types of files which can conflict between multiple packages. Fedora strongly discourages using `+Conflicts:+` to resolve these cases. Here are some suggestions which can be used to resolve these conflicts (note that not all file conflict cases are listed, nor are all possible solutions):
 
 === Man Page Name Conflicts
 
@@ -109,7 +109,7 @@ not always the one that should take on the name. There are several scenarios
 in which this could come into play:
 
 1.  There is a conflicting package that is not in Fedora yet (found by doing a web search, for instance)
-2.  There is no conflict yet but the filename is likely to be used by another project (something like `/usr/bin/parser`)
+2.  There is no conflict yet but the filename is likely to be used by another project (something like `+/usr/bin/parser+`)
 
 In the first case, where a conflicting package is known to exist but is not yet in Fedora, we should go through the process of determining which package has a more valid claim to the name and rename the files in the package we're including if it doesn't have the more valid claim. If you think your situation is unique, please send email to fedora-devel-list[at]redhat.com to make your case.
 
@@ -136,6 +136,6 @@ Renaming packages and replacing them with others can be difficult if it has to o
 
 == Other Uses of Conflicts:
 
-If you find yourself in a situation where you feel that your package has to conflict with another package (either explicitly or implicitly), but does not fit the documented accepted cases above, then you need to make your case to the link:Packaging/Committee[Fedora Packaging Committee]. If they agree, then, and only then can you use `Conflicts:` in a Fedora package. Remember, whenever you use `Conflicts:`, you are also required to include the reasoning in a comment next to the `Conflicts:` entry, so that it will be abundantly clear why it needed to exist.
+If you find yourself in a situation where you feel that your package has to conflict with another package (either explicitly or implicitly), but does not fit the documented accepted cases above, then you need to make your case to the link:Packaging/Committee[Fedora Packaging Committee]. If they agree, then, and only then can you use `+Conflicts:+` in a Fedora package. Remember, whenever you use `+Conflicts:+`, you are also required to include the reasoning in a comment next to the `+Conflicts:+` entry, so that it will be abundantly clear why it needed to exist.
 
 Category:_Packaging_guidelines[Category: Packaging guidelines]

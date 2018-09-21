@@ -2,11 +2,11 @@
 
 == Introduction
 
-Weak dependencies are basically variants of the `Requires:` tag and
-are matched against (virtual) `Provides:` and package names using
-`Epoch-Version-Release` range comparisons, just like regular
-`Requires:`. They come in two strengths: "weak" and "hint" and two
-directions "forward" (analogous to `Requires:`) and "backwards"
+Weak dependencies are basically variants of the `+Requires:+` tag and
+are matched against (virtual) `+Provides:+` and package names using
+`+Epoch-Version-Release+` range comparisons, just like regular
+`+Requires:+`. They come in two strengths: "weak" and "hint" and two
+directions "forward" (analogous to `+Requires:+`) and "backwards"
 (which has no analog in the previous dependency system).
 
 [cols=",,",]
@@ -24,7 +24,7 @@ example, preferring ruby vs jruby or community-mysql vs mariadb.
 == Weak dependencies
 
 Weak dependencies are by default treated similarly to regular
-`Requires:`. Matching packages are added to the dnf transaction. If
+`+Requires:+`. Matching packages are added to the dnf transaction. If
 adding the package would lead to an error dnf will by default ignore the
 dependency. This allows users to exclude packages that would be added by weak
 dependencies or remove them later. (Future versions of dnf might also allow to
@@ -69,7 +69,7 @@ dependencies cannot enforce a older version of a package to be chosen.
 
 If there are multiple (typically virtual) providers for a dependency the
 requiring package may add a Suggests: to provide a hint to the dependency
-resolver as to which poption is preferred. `Enhances:` should only
+resolver as to which poption is preferred. `+Enhances:+` should only
 be used for the rare occasion when the main package and other providers agree
 that adding the hint to the required package is for some reason the cleaner
 solution.
@@ -85,8 +85,8 @@ Provides: mysql
 Package community-mysql:
 Provides: mysql
 
-If you want to prefer mariadb over community-mysql -> add `Suggests:`
-`mariadb` to Package A.
+If you want to prefer mariadb over community-mysql -> add `+Suggests:+`
+`+mariadb+` to Package A.
 
 == Forward vs Backward Dependencies
 

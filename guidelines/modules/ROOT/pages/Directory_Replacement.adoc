@@ -10,13 +10,13 @@ While its obviously not possible to foresee all the cases where the need might a
 
 To work around this problem, you must include a Packaging:Guidelines#The_.25pretrans_scriptlet[%pretrans scriptlet] that manually performs the conversion prior to RPM attempting to install the package.
 
-%pretrans scriptlets must use `-p ` to survive initial system installation, but since there will never be transitions like these to perform on initial system installation, you can count on a shell being present when it actually performs the conversion. This means that you need to use `-p ` in order to test if the replacement needs to be made (by examining whether the path is a directory or symlink), but you can safely shell out using `os.execute()` to actually perform the replacement.
+%pretrans scriptlets must use `+-p +` to survive initial system installation, but since there will never be transitions like these to perform on initial system installation, you can count on a shell being present when it actually performs the conversion. This means that you need to use `+-p +` in order to test if the replacement needs to be made (by examining whether the path is a directory or symlink), but you can safely shell out using `+os.execute()+` to actually perform the replacement.
 
-Please use whichever of the two following snippets is necessary in packages that need this transition, replacing `/path/to/dir` with the path to the directory that is being converted.
+Please use whichever of the two following snippets is necessary in packages that need this transition, replacing `+/path/to/dir+` with the path to the directory that is being converted.
 
 ==== Scriptlet to replace a directory
 
-RPM cannot simply remove a directory when it is replaced by a file or symlink, since users may have added or modified files to the directory. To protect against accidental data loss, you must use the following scriptlet which renames the directory with a `.rpmmoved` suffix so that users can find the backed up directory if they need to after the package is upgraded. (It also will append an integer to the suffix in the rare event that directory also exists.)
+RPM cannot simply remove a directory when it is replaced by a file or symlink, since users may have added or modified files to the directory. To protect against accidental data loss, you must use the following scriptlet which renames the directory with a `+.rpmmoved+` suffix so that users can find the backed up directory if they need to after the package is upgraded. (It also will append an integer to the suffix in the rare event that directory also exists.)
 
 ....
 %pretrans -p <lua>
@@ -37,7 +37,7 @@ if st and st.type == "directory" then
 end
 ....
 
-Additionally, you should define the `/path/to/dir.rpmmoved` directory as a `%ghost` entry in the `%files` list in the package's spec file, so that the directory is not entirely orphaned and can be deleted if the package is ever uninstalled and the directory is empty.
+Additionally, you should define the `+/path/to/dir.rpmmoved+` directory as a `+%ghost+` entry in the `+%files+` list in the package's spec file, so that the directory is not entirely orphaned and can be deleted if the package is ever uninstalled and the directory is empty.
 
 ==== Scriptlet to replace a symlink to a directory with a directory
 

@@ -60,7 +60,7 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 
 == Python Packages (pypi)
 
-As Pypi has moved to storing files in directories which change depending on the file being stored, it is rather unpleasant to use in a Source: URL. Instead, files.pythonhosted.org can be used as follows, where `%srcname` is the project's name on pypi and is the first letter of that name. (See also the sample python spec Packaging:Python#Example_common_spec_file[here]).
+As Pypi has moved to storing files in directories which change depending on the file being stored, it is rather unpleasant to use in a Source: URL. Instead, files.pythonhosted.org can be used as follows, where `+%srcname+` is the project's name on pypi and is the first letter of that name. (See also the sample python spec Packaging:Python#Example_common_spec_file[here]).
 
 ....
 Source0: https://files.pythonhosted.org/packages/source/<first_letter>/%{srcname}/%{srcname}-%{version}.tar.gz
@@ -76,7 +76,7 @@ Source0: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 
 changing ".tar.gz" to whatever matches the upstream distribution. Note that we are using downloads.sourceforge.net instead of an arbitrarily chosen mirror. You may use the package name/package version instead of the %\{name} and %\{version} macros, of course.
 
-Please note that the correct url is `downloads.sourceforge.net`, and *NOT* `download.sourceforge.net`.
+Please note that the correct url is `+downloads.sourceforge.net+`, and *NOT* `+download.sourceforge.net+`.
 
 == Git Hosting Services
 
@@ -158,7 +158,7 @@ When upstream has URLs for the download that do not end with the tarball name rp
 Source0: http://example.com/foo/1.0/download.cgi#/%{name}-%{version}.tar.gz
 ....
 
-rpm will then use %\{name}-%\{version}.tar.gz as the tarball name. If you use `spectool -g foo.spec` to download the tarball, it will rename the tarball for you.
+rpm will then use %\{name}-%\{version}.tar.gz as the tarball name. If you use `+spectool -g foo.spec+` to download the tarball, it will rename the tarball for you.
 
 Sometimes this does not work because the upstream cgi tries to parse the fragment or because you need to login or fill in a form to access the tarball. In these cases, you have to put just the tarball's filename into the Source: tag. To make clear where you got the tarball, you should leave notes in comments above the Source: line to explain the situation to reviewers and future packagers. For example:
 

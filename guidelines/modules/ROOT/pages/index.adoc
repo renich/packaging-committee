@@ -71,7 +71,7 @@ pull in other applications associated with that library or service.
 
 Applications SHOULD be installable independently whenever this is technically feasible.
 Packages that contain a visible .desktop file (a .desktop file that does not contain the line
-`NoDisplay=true`) SHOULD NOT have a Requires, Recommends, or Supplements
+`+NoDisplay=true+`) SHOULD NOT have a Requires, Recommends, or Supplements
 on any other package containing a visible desktop file, directly or indirectly, unless the
 dependency is required for technical reasons or truly makes sense to have.
 For example, it would be reasonable for a video game level editor to
@@ -90,7 +90,7 @@ The spec file ("spec") is a fundamental element in the packaging workflow. Any c
 
 === Spec File Naming
 
-The spec file MUST be named `%{name}.spec`. That is, if your package is named `example`, the spec file must be named `example.spec`.
+The spec file MUST be named `+%{name}.spec+`. That is, if your package is named `+example+`, the spec file must be named `+example.spec+`.
 
 === Spec Legibility
 
@@ -108,7 +108,7 @@ Similarly, filenames that contain non-ASCII characters must be encoded as UTF-8.
 
 === Spec Maintenance and Canonicity
 
-Fedora's git repository is the canonical location for Fedora spec files. Maintainers MUST expect that other maintainers and automated tooling will make changes to their packages, potentially without communicating prior to doing so (though communication is always encouraged). If some maintainers are also attempting to keep copies of a spec in an outside repository, they MUST be prepared to merge changes made to the spec in Fedora's repository, and MUST NOT overwrite those changes with a copy from an external repository or using `fedpkg import`.
+Fedora's git repository is the canonical location for Fedora spec files. Maintainers MUST expect that other maintainers and automated tooling will make changes to their packages, potentially without communicating prior to doing so (though communication is always encouraged). If some maintainers are also attempting to keep copies of a spec in an outside repository, they MUST be prepared to merge changes made to the spec in Fedora's repository, and MUST NOT overwrite those changes with a copy from an external repository or using `+fedpkg import+`.
 
 == Architecture Support
 
@@ -118,7 +118,7 @@ Content, code which does not need to compile or build, and architecture independ
 
 === Architecture Build Failures
 
-If a Fedora package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in `ExcludeArch`. Each architecture listed in `ExcludeArch` needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding `ExcludeArch` line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number. The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues:
+If a Fedora package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in `+ExcludeArch+`. Each architecture listed in `+ExcludeArch+` needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding `+ExcludeArch+` line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number. The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues:
 
 * https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-x86[F-ExcludeArch-x86]
 * https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-x64[F-ExcludeArch-x64]
@@ -133,7 +133,7 @@ Sometimes you are working on a noarch package that can only run in locations tha
 
 ==== Arch-Specific Runtime and Build-Time Dependencies
 
-You can limit both the architectures used to build a noarch package, and the repositories to which the built noarch package will be added, by using either the `ExcludeArch:` or `ExclusiveArch:` tags:
+You can limit both the architectures used to build a noarch package, and the repositories to which the built noarch package will be added, by using either the `+ExcludeArch:+` or `+ExclusiveArch:+` tags:
 
 ....
 BuildArch: noarch
@@ -141,7 +141,7 @@ BuildArch: noarch
 ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 ....
 
-Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, `%{nodejs_arches}`. If it does exist, then you can use something like `ExclusiveArch: %{nodejs_arches} noarch` in your spec file. Take a look at the guidelines for the language to see if such a macro exists.
+Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, `+%{nodejs_arches}+`. If it does exist, then you can use something like `+ExclusiveArch: %{nodejs_arches} noarch+` in your spec file. Take a look at the guidelines for the language to see if such a macro exists.
 
 == Filesystem Layout
 
@@ -149,25 +149,25 @@ Fedora follows the http://www.pathname.com/fhs/[Filesystem Hierarchy Standard] w
 
 === Exceptions
 
-* Fedora allows cross-compilers to place files in `/usr/target`.
+* Fedora allows cross-compilers to place files in `+/usr/target+`.
 
-* Fedora does not allow new directories directly under `/` or `/usr` without FPC approval.
+* Fedora does not allow new directories directly under `+/+` or `+/usr+` without FPC approval.
 
 === Libexecdir
 
-The http://www.pathname.com/fhs/[Filesystem Hierarchy Standard] does not include any provision for libexecdir, but Fedora packages may store appropriate files there. Libexecdir (aka, `/usr/libexec` on Fedora systems) should only be used as the directory for executable programs that are designed primarily to be run by other programs rather than by users.
+The http://www.pathname.com/fhs/[Filesystem Hierarchy Standard] does not include any provision for libexecdir, but Fedora packages may store appropriate files there. Libexecdir (aka, `+/usr/libexec+` on Fedora systems) should only be used as the directory for executable programs that are designed primarily to be run by other programs rather than by users.
 
-Fedora's rpm includes a macro for libexecdir, `%{_libexecdir}`. Packagers are highly encouraged to store libexecdir files in a package-specific subdirectory of `%{_libexecdir}`, such as `%{_libexecdir}/%{name}`.
+Fedora's rpm includes a macro for libexecdir, `+%{_libexecdir}+`. Packagers are highly encouraged to store libexecdir files in a package-specific subdirectory of `+%{_libexecdir}+`, such as `+%{_libexecdir}/%{name}+`.
 
-If upstream's build scripts support the use of `%{_libexecdir}` then that is the most appropriate place to configure it (eg. passing `--libexecdir=%{_libexecdir}/%{name}` to autotools configure). If upstream's build scripts do not support that, `%{_libdir}/%{name}` is a valid second choice. If you have to patch support for using one of these directories in, then you should patch in LIBEXECDIR, preferably configurable at build time (so distributions that do not have `/usr/libexec` can set LIBEXECDIR to another directory more appropriate for their distro.
+If upstream's build scripts support the use of `+%{_libexecdir}+` then that is the most appropriate place to configure it (eg. passing `+--libexecdir=%{_libexecdir}/%{name}+` to autotools configure). If upstream's build scripts do not support that, `+%{_libdir}/%{name}+` is a valid second choice. If you have to patch support for using one of these directories in, then you should patch in LIBEXECDIR, preferably configurable at build time (so distributions that do not have `+/usr/libexec+` can set LIBEXECDIR to another directory more appropriate for their distro.
 
 === Multilib Exempt Locations
 
-If a package is exempt from multilib, it may use `%{_prefix}/lib` instead of `%{_libdir}`. Packages that contain architecture specific files that would ordinarily be installed into `%{_libexecdir}` are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption.
+If a package is exempt from multilib, it may use `+%{_prefix}/lib+` instead of `+%{_libdir}+`. Packages that contain architecture specific files that would ordinarily be installed into `+%{_libexecdir}+` are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption.
 
-=== `/run`
+=== `+/run+`
 
-System services should store small volatile run-time data in `/run`. This is a tmpfs backed directory that is mounted in very early boot, before any services are started (and before `/var` is available). `/var/run` is a legacy symlink to `/run`.
+System services should store small volatile run-time data in `+/run+`. This is a tmpfs backed directory that is mounted in very early boot, before any services are started (and before `+/var+` is available). `+/var/run+` is a legacy symlink to `+/run+`.
 
 === No Files or Directories under /srv, /usr/local, or /home/$USER
 
@@ -182,26 +182,26 @@ Distributions must take care not to remove locally placed files in these
 directories without administrator permission."
 ....
 
-The FHS is explicitly handing control of the directory structure under `/srv` to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under `/srv`, come preconfigured to use specific files or directories under `/srv`, to remove files there, or to modify the files there in any way.
+The FHS is explicitly handing control of the directory structure under `+/srv+` to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under `+/srv+`, come preconfigured to use specific files or directories under `+/srv+`, to remove files there, or to modify the files there in any way.
 
 In addition, no Fedora package can contain files or directories or modify files under:
 
-* `/usr/local` as these directories are not permitted to be used by Distributions in the FHS
-* `/home/$USER` as users can arbitrarily modify the files in their home directories and rpm packages that modify those files run the risk of destroying user data. Additionally, sites may be nfs mounting `/home` on many different types of systems or even network automounting them on demand. Modifying files in home directories that are thus configured will have negative effects in both of these situations.
+* `+/usr/local+` as these directories are not permitted to be used by Distributions in the FHS
+* `+/home/$USER+` as users can arbitrarily modify the files in their home directories and rpm packages that modify those files run the risk of destroying user data. Additionally, sites may be nfs mounting `+/home+` on many different types of systems or even network automounting them on demand. Modifying files in home directories that are thus configured will have negative effects in both of these situations.
 
-It is important to note that the software in a Fedora package, once installed and configured by a user, can use `/srv` as a location for data. The package simply must not do this out of the box
+It is important to note that the software in a Fedora package, once installed and configured by a user, can use `+/srv+` as a location for data. The package simply must not do this out of the box
 
 === Limited usage of /opt, /etc/opt, and /var/opt
 
-`/opt` and its related directories (`/etc/opt` and `/var/opt`) is reserved for the use of vendors in the FHS. We have reserved the `fedora` name with http://www.lanana.org/lsbreg/providers/providers.txt[LANANA] for our use. If a package installs files into `/opt` it may only use directories in the `/opt/fedora` hierarchy. Fedora attempts to organize this directory by allocating a subdirectory of our `/opt/fedora` directory for specific subsystems. If you think you need to use `/opt/fedora` please file an FPC ticket to decide whether it's a valid use of `/opt` and what subdirectory should be allocated for your use.
+`+/opt+` and its related directories (`+/etc/opt+` and `+/var/opt+`) is reserved for the use of vendors in the FHS. We have reserved the `+fedora+` name with http://www.lanana.org/lsbreg/providers/providers.txt[LANANA] for our use. If a package installs files into `+/opt+` it may only use directories in the `+/opt/fedora+` hierarchy. Fedora attempts to organize this directory by allocating a subdirectory of our `+/opt/fedora+` directory for specific subsystems. If you think you need to use `+/opt/fedora+` please file an FPC ticket to decide whether it's a valid use of `+/opt+` and what subdirectory should be allocated for your use.
 
-Currently, we have allocated `/opt/fedora/scls`, `/etc/opt/fedora/scls`, and `/var/opt/fedora/scls` for use by User:Toshio/SCL_Guidelines_(draft)[ Software Collections].
+Currently, we have allocated `+/opt/fedora/scls+`, `+/etc/opt/fedora/scls+`, and `+/var/opt/fedora/scls+` for use by User:Toshio/SCL_Guidelines_(draft)[ Software Collections].
 
-Because the Google-supplied Chrome packaging has chosen a specific file location for extension-specific files which, if used, would conflicts with the above guidelines, the Packaging Committee has approved the following exception: A package MAY install files into the `/etc/opt/chrome/native-messaging-hosts` directory, and may create that directory hierarchy, as long as package as a whole also supports Chromium. (The Chromium support MAY be in a different subpackage.) If Chrome in the future allows a more standard directory to be used for this purpose, this exception will be removed.
+Because the Google-supplied Chrome packaging has chosen a specific file location for extension-specific files which, if used, would conflicts with the above guidelines, the Packaging Committee has approved the following exception: A package MAY install files into the `+/etc/opt/chrome/native-messaging-hosts+` directory, and may create that directory hierarchy, as long as package as a whole also supports Chromium. (The Chromium support MAY be in a different subpackage.) If Chrome in the future allows a more standard directory to be used for this purpose, this exception will be removed.
 
 === Effect of the UsrMove Fedora Feature
 
-Fedora has merged several directories in `/` with their counterparts in `/usr/`.
+Fedora has merged several directories in `+/+` with their counterparts in `+/usr/+`.
 
 /bin
 
@@ -219,16 +219,16 @@ Fedora has merged several directories in `/` with their counterparts in `/usr/`.
 
 /usr/lib aka %\{_prefix}/lib
 
-For example, end users will find that `/bin/sh` is the same file as `/usr/bin/sh`.
+For example, end users will find that `+/bin/sh+` is the same file as `+/usr/bin/sh+`.
 
-However, rpm file dependencies don't work according to what's on the filesystem, they work according to the path specified in the rpm `%files` section. So an rpm which specified:
+However, rpm file dependencies don't work according to what's on the filesystem, they work according to the path specified in the rpm `+%files+` section. So an rpm which specified:
 
 ....
 %files
 /bin/sh
 ....
 
-would be able to satisfy a file dependency for `/bin/sh` but not for `/usr/bin/sh`. As a packager you may need to pay attention to where other packages expect to find your files. Things that history has placed into `/bin`, `/sbin`, `/lib`, or `/lib64` should be listed in the `%files` section as being in those directories. Things that history placed in `/usr/bin`, `/usr/sbin`, etc, should be listed in the `%files` section as being in `%{_bindir}`, `%{_sbindir}`, etc. If you feel that there is some historical confusion as to which directory a program is placed in, you can use a Virtual Provides to list the alternate path. For instance:
+would be able to satisfy a file dependency for `+/bin/sh+` but not for `+/usr/bin/sh+`. As a packager you may need to pay attention to where other packages expect to find your files. Things that history has placed into `+/bin+`, `+/sbin+`, `+/lib+`, or `+/lib64+` should be listed in the `+%files+` section as being in those directories. Things that history placed in `+/usr/bin+`, `+/usr/sbin+`, etc, should be listed in the `+%files+` section as being in `+%{_bindir}+`, `+%{_sbindir}+`, etc. If you feel that there is some historical confusion as to which directory a program is placed in, you can use a Virtual Provides to list the alternate path. For instance:
 
 ....
 Provides: %{_sbindir}/ifconfig
@@ -244,19 +244,19 @@ $ rpm -ql $(rpm -qf /usr/sbin/ifconfig)|grep sbin/ifconfig
 /sbin/ifconfig
 ....
 
-So you'd want to use `Requires: /sbin/ifconfig` in your spec file.
+So you'd want to use `+Requires: /sbin/ifconfig+` in your spec file.
 
 == Use rpmlint
 
-Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the `-i` switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, `dnf install foo-1.0-1.f20.x86_64.rpm; rpmlint foo` will perform a set of tests on the foo package that `rpmlint foo-1.0-1.f20.x86_64.rpm` cannot. A community-maintained page on rpmlint issues can be found link:Common_Rpmlint_issues[here].
+Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the `+-i+` switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, `+dnf install foo-1.0-1.f20.x86_64.rpm; rpmlint foo+` will perform a set of tests on the foo package that `+rpmlint foo-1.0-1.f20.x86_64.rpm+` cannot. A community-maintained page on rpmlint issues can be found link:Common_Rpmlint_issues[here].
 
 == Tags and Sections
 
-* The `Copyright:`, `Packager:`, `Vendor:` and `PreReq:` tags MUST NOT be used.
-* The `BuildRoot:` tag, `Group:` tag, and `%clean` section SHOULD NOT be used.
-* The contents of the buildroot SHOULD NOT be removed in the first line of `%install`.
-* The `Summary:` tag value SHOULD NOT end in a period.
-* The `Source:` tags document where to find the upstream sources for the package. In most cases this SHOULD be a complete URL to the upstream tarball. For special cases, please see the Packaging:SourceURL[SourceURL Guidelines].
+* The `+Copyright:+`, `+Packager:+`, `+Vendor:+` and `+PreReq:+` tags MUST NOT be used.
+* The `+BuildRoot:+` tag, `+Group:+` tag, and `+%clean+` section SHOULD NOT be used.
+* The contents of the buildroot SHOULD NOT be removed in the first line of `+%install+`.
+* The `+Summary:+` tag value SHOULD NOT end in a period.
+* The `+Source:+` tags document where to find the upstream sources for the package. In most cases this SHOULD be a complete URL to the upstream tarball. For special cases, please see the Packaging:SourceURL[SourceURL Guidelines].
 
 == Package Dependencies
 
@@ -295,11 +295,11 @@ $ gtk-config --libs
 
 This means that gtk+-devel should contain
 
-`Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}`
+`+Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}+`
 
 === Weak dependencies
 
-Weak dependencies (`Recommends:`, `Suggests:`, `Supplements:` and `Enhances:`) MAY be used to specify relationships between packages which are less strict than mandatory requirements. Please see Packaging:WeakDependencies for guidelines on using these tags.
+Weak dependencies (`+Recommends:+`, `+Suggests:+`, `+Supplements:+` and `+Enhances:+`) MAY be used to specify relationships between packages which are less strict than mandatory requirements. Please see Packaging:WeakDependencies for guidelines on using these tags.
 
 === Rich/Boolean dependencies
 
@@ -339,7 +339,7 @@ RPM attempts to auto-generate Requires (and Provides) at build time, but in some
 
 == Build-Time Dependencies (BuildRequires)
 
-It is important that your package list all necessary build dependencies using the `BuildRequires:` tag. You MAY assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you SHOULD NOT assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system can change over time.
+It is important that your package list all necessary build dependencies using the `+BuildRequires:+` tag. You MAY assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you SHOULD NOT assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system can change over time.
 
 === BuildRequires and %\{_isa}
 
@@ -362,11 +362,11 @@ This would prevent yum-builddep or similar tools that use the SRPM's requirement
 
 === BuildRequires based on pkg-config
 
-Fedora packages which use `pkg-config` to build against a library (e.g. 'foo') on which they depend, *SHOULD* express their build dependency correctly as `pkgconfig(foo)`. For more information, see Packaging:PkgConfigBuildRequires.
+Fedora packages which use `+pkg-config+` to build against a library (e.g. 'foo') on which they depend, *SHOULD* express their build dependency correctly as `+pkgconfig(foo)+`. For more information, see Packaging:PkgConfigBuildRequires.
 
 == Conditional build-time dependencies
 
-If the spec file contains conditional dependencies selected based on presence of optional `--with(out) foo` arguments to `rpmbuild`, build the source RPM to be submitted with the default options, ie. so that none of these arguments are present in the `rpmbuild` command line. The reason is that those requirements get "serialized" into the resulting source RPM, ie. the conditionals no longer apply.
+If the spec file contains conditional dependencies selected based on presence of optional `+--with(out) foo+` arguments to `+rpmbuild+`, build the source RPM to be submitted with the default options, ie. so that none of these arguments are present in the `+rpmbuild+` command line. The reason is that those requirements get "serialized" into the resulting source RPM, ie. the conditionals no longer apply.
 
 == Summary and description
 
@@ -391,13 +391,13 @@ If you're not sure, ask yourself, is there any chance someone may get confused a
 
 == Documentation
 
-Any relevant documentation included in the source distribution should be included in the package in the proper documentation directory. Irrelevant documentation includes build instructions, the omnipresent _INSTALL_ file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. _README.MSDOS_. Also pay attention about which subpackage you include documentation in. For example API documentation belongs in the `-devel` subpackage, not the main one. Or if there's a lot of documentation, consider putting it into a subpackage. In this case, it is recommended to use `*-doc` as the subpackage name.
+Any relevant documentation included in the source distribution should be included in the package in the proper documentation directory. Irrelevant documentation includes build instructions, the omnipresent _INSTALL_ file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. _README.MSDOS_. Also pay attention about which subpackage you include documentation in. For example API documentation belongs in the `+-devel+` subpackage, not the main one. Or if there's a lot of documentation, consider putting it into a subpackage. In this case, it is recommended to use `+*-doc+` as the subpackage name.
 
-Marking a _relative_ path with `%doc` in the `%files` section will cause RPM to copy the referenced file or directory from `%_builddir` to the proper location for documentation. Files can also be placed in `%_pkgdocdir`, and the build scripts of the software being packaged may do this automatically when called in `%install`. However, mixing these methods is problematic and may result in duplicated or conflicting files, so use of `%doc` with _relative_ paths and installation of files directly into `%_pkgdocdir` in the same source package is forbidden.
+Marking a _relative_ path with `+%doc+` in the `+%files+` section will cause RPM to copy the referenced file or directory from `+%_builddir+` to the proper location for documentation. Files can also be placed in `+%_pkgdocdir+`, and the build scripts of the software being packaged may do this automatically when called in `+%install+`. However, mixing these methods is problematic and may result in duplicated or conflicting files, so use of `+%doc+` with _relative_ paths and installation of files directly into `+%_pkgdocdir+` in the same source package is forbidden.
 
-Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this in most cases is to remove all executable permissions from files in `%_pkgdocdir`.
+Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this in most cases is to remove all executable permissions from files in `+%_pkgdocdir+`.
 
-Files located in `%_pkgdocdir` must not affect the runtime of the packaged software. The software must function properly and with unchanged functionality if those files are modified, removed or not installed at all.
+Files located in `+%_pkgdocdir+` must not affect the runtime of the packaged software. The software must function properly and with unchanged functionality if those files are modified, removed or not installed at all.
 
 Although license files are documentation, they are treated specially (including using a different tag. Please see Packaging:LicensingGuidelines for how to handle them.
 
@@ -521,7 +521,7 @@ To use this in your spec, add:
 %global _hardened_build 1
 ....
 
-This adds `-fPIC` (if `-fPIE` is not already present) to the compiler flags, and adds `-z now` to the linker flags.
+This adds `+-fPIC+` (if `+-fPIE+` is not already present) to the compiler flags, and adds `+-z now+` to the linker flags.
 
 If your package meets any of the following criteria you MUST enable the PIE compiler flags:
 
@@ -545,7 +545,7 @@ There are some notable disadvantages to enabling PIE that should be considered i
 
 == Debuginfo packages
 
-Packages should produce useful `-debuginfo` packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway. Whenever a `-debuginfo` package is explicitly disabled, an explanation why it was done is required in the specfile. Debuginfo packages are discussed in more detail in a separate document, Packaging:Debuginfo .
+Packages should produce useful `+-debuginfo+` packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway. Whenever a `+-debuginfo+` package is explicitly disabled, an explanation why it was done is required in the specfile. Debuginfo packages are discussed in more detail in a separate document, Packaging:Debuginfo .
 
 == Devel Packages
 
@@ -623,7 +623,7 @@ correct object.
 Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these. ldconfig uses the SONAME as the value for a symlink to the actual filename. The dynamic linker then uses that symlink to find the library, disregarding the actual filename. The dynamic linker merely does a simple equality check on the field and does not check for ABI incompatibilities or similar problems. This is the main reason for using an link:How_to_check_for_ABI_changes_in_a_package[ABI comparison tool] and incrementing the the SONAME.
 
 The SONAME field is written to the shared object by linker, using (at least in
-case of `ld`) the `-soname SONAME` flags. This can be
+case of `+ld+`) the `+-soname SONAME+` flags. This can be
 passed as an option to like this:
 
 ....
@@ -631,7 +631,7 @@ $ gcc $CFLAGS -Wl,-soname,libfoo.so.0.n -o libfoo.so.0.n
 ....
 
 If you want to check if the SONAME field is set and what value it has, use the
-`objdump` command (from ):
+`+objdump+` command (from ):
 
 ....
 $ objdump -p /path/to/libfoo.so.0.n | grep 'SONAME'
@@ -649,7 +649,7 @@ Libtool archives, _foo.la_ files, SHOULD NOT be included. Packages using libtool
 
 * We want to be able to track which packages are using static libraries (so we can find which packages need to be rebuilt if a security flaw in a static library is fixed, for instance). There are two scenarios in which static libraries are packaged:
 
-1.  *Static libraries and shared libraries.* In this case, the static libraries MUST be placed in a _*-static_ subpackage. Separating the static libraries from the other development files in _*-devel_ allow us to track this usage by checking which packages `BuildRequire` the _*-static_ package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries. If the _*-static_ subpackage requires headers or other files from _*-devel_ in order to be useful it MUST require the _*-devel_ subpackage.
+1.  *Static libraries and shared libraries.* In this case, the static libraries MUST be placed in a _*-static_ subpackage. Separating the static libraries from the other development files in _*-devel_ allow us to track this usage by checking which packages `+BuildRequire+` the _*-static_ package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries. If the _*-static_ subpackage requires headers or other files from _*-devel_ in order to be useful it MUST require the _*-devel_ subpackage.
 2.  *Static libraries only.* When a package only provides static libraries you MAY place all the static library files in the _*-devel_ subpackage. When doing this you also MUST have a virtual Provide for the _*-static_ package:
 
 ....
@@ -657,9 +657,9 @@ Libtool archives, _foo.la_ files, SHOULD NOT be included. Packages using libtool
 Provides: foo-static = %{version}-%{release}
 ....
 
-Packages which explicitly need to link against the static version MUST `BuildRequire: foo-static`, so that the usage can be tracked.
+Packages which explicitly need to link against the static version MUST `+BuildRequire: foo-static+`, so that the usage can be tracked.
 
-* If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the _*-devel_ subpackage. The devel subpackage must have a virtual Provide for the _*-static_ package, and packages dependent on it must `BuildRequire` the _*-static_ package.
+* If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the _*-devel_ subpackage. The devel subpackage must have a virtual Provide for the _*-static_ package, and packages dependent on it must `+BuildRequire+` the _*-static_ package.
 
 === Packaging Header Only Libraries
 
@@ -672,7 +672,7 @@ Place all of the header files in the _*-devel_ subpackage and then you must have
 Provides: foo-static = %{version}-%{release}
 ....
 
-Packages which use the header library must `BuildRequire: foo-static`, so that the usage can be tracked.
+Packages which use the header library must `+BuildRequire: foo-static+`, so that the usage can be tracked.
 
 ==== Do not use noarch
 
@@ -680,9 +680,9 @@ It may be tempting to make the header library package noarch, since the header f
 
 === Statically Linking Executables
 
-Executables and libraries SHOULD NOT be linked statically against libraries which come from other packages. (It is of course acceptable for files generated during a package's build process to be linked statically against `.a` files generated as part of that build process.)
+Executables and libraries SHOULD NOT be linked statically against libraries which come from other packages. (It is of course acceptable for files generated during a package's build process to be linked statically against `+.a+` files generated as part of that build process.)
 
-If it is necessary to link against `.a` files from a different package, a build dependency on the `-static` package (not just the `-devel` package) which provides those files MUST be present so that the usage can be tracked.
+If it is necessary to link against `+.a+` files from a different package, a build dependency on the `+-static+` package (not just the `+-devel+` package) which provides those files MUST be present so that the usage can be tracked.
 
 == Bundling and Duplication of system libraries
 
@@ -698,9 +698,9 @@ To indicate an instance of bundling, first determine the name and version of the
 
 * Use the Packaging:Versioning[versioning guidelines] to determine an appropriate version for the library, if possible. If the library has been forked from an upstream, use the upstream version that was most recently merged in or rebased onto, or the version the original library carried at the time of the fork.
 
-Then at an appropriate place in your spec, add `Provides: bundled(``) = ` where and are the name and version you determined above. If it was not possible to determine a version, use `Provides: bundled(``)` instead.
+Then at an appropriate place in your spec, add `+Provides: bundled(+``+) = +` where and are the name and version you determined above. If it was not possible to determine a version, use `+Provides: bundled(+``+)+` instead.
 
-In addition to indicating bundling in this manner, packages whose upstreams have no mechanism to build against system libraries must be contacted publicly about a path to supporting system libraries. If upstream refuses, this must be recorded in the spec file, either in comments placed adjacent to the Provides: above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the `Provides:` above.
+In addition to indicating bundling in this manner, packages whose upstreams have no mechanism to build against system libraries must be contacted publicly about a path to supporting system libraries. If upstream refuses, this must be recorded in the spec file, either in comments placed adjacent to the Provides: above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the `+Provides:+` above.
 
 === Avoid bundling of fonts in other packages
 
@@ -711,7 +711,7 @@ For more information, see: Packaging:FontsPolicy#Package_layout_for_fonts.
 
 Sometimes, code will hardcode specific library paths when linking binaries (using the -rpath or -R flag). This is commonly referred to as an rpath. Normally, the dynamic linker and loader (ld.so) resolve the executable's dependencies on shared libraries and load what is required. However, when -rpath or -R is used, the location information is then hardcoded into the binary and is examined by ld.so in the beginning of the execution. Since the Linux dynamic linker is usually smarter than a hardcoded path, we usually do not permit the use of rpath in Fedora.
 
-There is a tool called _check-rpaths_ which is included in the _rpmdevtools_ package. It is a good idea to add it to the _`%__arch_install_post`_ macro in your _`~/.rpmmacros`_ config file:
+There is a tool called _check-rpaths_ which is included in the _rpmdevtools_ package. It is a good idea to add it to the _`+%__arch_install_post+`_ macro in your _`+~/.rpmmacros+`_ config file:
 
 ....
 %__arch_install_post            \
@@ -768,7 +768,7 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 ....
 
 * Sometimes, the code/Makefiles can be patched to remove the _-rpath_ or _-R_ flag from being called. This is not always easy or sane to do, however.
-* As a last resort, Fedora has a package called _chrpath_. When this package is installed, you can run `chrpath --delete` on the files which contain rpaths. So, in our earlier example, we'd run:
+* As a last resort, Fedora has a package called _chrpath_. When this package is installed, you can run `+chrpath --delete+` on the files which contain rpaths. So, in our earlier example, we'd run:
 
 ....
 chrpath --delete $RPM_BUILD_ROOT%{_bindir}/xapian-tcpsrv
@@ -780,13 +780,13 @@ Make sure that you remember to add a *BuildRequires: chrpath* if you end up usin
 
 Configuration files must be marked as such in packages.
 
-As a rule of thumb, use `%config(noreplace)` instead of plain `%config` unless your best, educated guess is that doing so will break things. In other words, think hard before overwriting local changes in configuration files on package upgrades. An example case when /not/ to use `noreplace` is when a package's configuration file changes so that the new package revision wouldn't work with the config file from the previous package revision. Whenever plain `%config` is used, add a brief comment to the specfile explaining why.
+As a rule of thumb, use `+%config(noreplace)+` instead of plain `+%config+` unless your best, educated guess is that doing so will break things. In other words, think hard before overwriting local changes in configuration files on package upgrades. An example case when /not/ to use `+noreplace+` is when a package's configuration file changes so that the new package revision wouldn't work with the config file from the previous package revision. Whenever plain `+%config+` is used, add a brief comment to the specfile explaining why.
 
 Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contain configuration files in Fedora.
 
 === Configuration of Package Managers
 
-Packages MUST NOT install repository configuration files which violate the https://fedoraproject.org/wiki/Third_Party_Repository_Policy[Third Party Repository Policy], unless those files are installed under `%{_docdir}`.
+Packages MUST NOT install repository configuration files which violate the https://fedoraproject.org/wiki/Third_Party_Repository_Policy[Third Party Repository Policy], unless those files are installed under `+%{_docdir}+`.
 
 == Per-product Configuration
 
@@ -812,11 +812,11 @@ The icon tag can be specified in two ways:
 
 * Full path to specific icon file:
 
-`Icon=/usr/share/pixmaps/comical.png`
+`+Icon=/usr/share/pixmaps/comical.png+`
 
 * Short name without file extension:
 
-`Icon=comical`
+`+Icon=comical+`
 
 The short name without file extension is preferred, because it allows for icon theming (it assumes .png by default, then tries .svg and finally .xpm), but either method is acceptable.
 
@@ -838,7 +838,7 @@ Categories=Graphics;
 
 === desktop-file-install usage
 
-It is not simply enough to just include the .desktop file in the package, one MUST run `desktop-file-install` (in `%install`) OR `desktop-file-validate` (in `%check` or `%install`) and have `BuildRequires: desktop-file-utils`, to help ensure .desktop file safety and spec-compliance. `desktop-file-install` MUST be used if the package does not install the file or there are changes desired to the .desktop file (such as add/removing categories, etc). `desktop-file-validate` MAY be used instead if the .desktop file's content/location does not need modification. Here are some examples of
+It is not simply enough to just include the .desktop file in the package, one MUST run `+desktop-file-install+` (in `+%install+`) OR `+desktop-file-validate+` (in `+%check+` or `+%install+`) and have `+BuildRequires: desktop-file-utils+`, to help ensure .desktop file safety and spec-compliance. `+desktop-file-install+` MUST be used if the package does not install the file or there are changes desired to the .desktop file (such as add/removing categories, etc). `+desktop-file-validate+` MAY be used instead if the .desktop file's content/location does not need modification. Here are some examples of
 usage:
 
 ....
@@ -872,7 +872,7 @@ Packagers are strongly encouraged to use macros instead of hard-coded directory 
 * The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two.
 * %\{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path.
 
-Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, `rm` should be used in preference to `%{__rm}`, but `%{__python}` is acceptable.
+Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, `+rm+` should be used in preference to `+%{__rm}+`, but `+%{__python}+` is acceptable.
 
 Having macros in a Source: or Patch: line is a matter of style. Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used. In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid. spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
@@ -882,9 +882,9 @@ If you need to determine the actual string when it contains macros, you can use 
 rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 ....
 
-=== `%autosetup`
+=== `+%autosetup+`
 
-As an alternative to the usual `%setup` macro, the `%autosetup` can be used. In addition to the normal %setup tasks, it will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, it is not recommended that you specify a VCS with `%autosetup`. For more details on proper use of `%autosetup`, refer to the ​http://rpm.org/user_doc/autosetup.html[RPM documentation].
+As an alternative to the usual `+%setup+` macro, the `+%autosetup+` can be used. In addition to the normal %setup tasks, it will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, it is not recommended that you specify a VCS with `+%autosetup+`. For more details on proper use of `+%autosetup+`, refer to the ​http://rpm.org/user_doc/autosetup.html[RPM documentation].
 
 === Using %\{buildroot} and %\{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS
 
@@ -903,18 +903,18 @@ Mixing the two styles, while valid, is bad from a QA and usability point of view
 
 === Why the %makeinstall macro should not be used
 
-Fedora's RPM includes a `%makeinstall` macro but it must *NOT* be used when make install DESTDIR=%\{buildroot} works. %makeinstall is a kludge that can work with Makefiles that don't make use of the DESTDIR variable but it has the following potential issues:
+Fedora's RPM includes a `+%makeinstall+` macro but it must *NOT* be used when make install DESTDIR=%\{buildroot} works. %makeinstall is a kludge that can work with Makefiles that don't make use of the DESTDIR variable but it has the following potential issues:
 
-* `%makeinstall` overrides a set of Make variables during "make install" and prepends the %\{buildroot} path. I.e. it performs make prefix="%\{buildroot}%\{_prefix}" libdir="%\{buildroot}%\{_libdir} ...".
+* `+%makeinstall+` overrides a set of Make variables during "make install" and prepends the %\{buildroot} path. I.e. it performs make prefix="%\{buildroot}%\{_prefix}" libdir="%\{buildroot}%\{_libdir} ...".
 * It is error-prone and can have unexpected effects when run against less than perfect Makefiles, e.g. the buildroot path may be included in installed files where variables are substituted at install-time.
 * It can trigger unnecessary and wrong rebuilds when executing "make install", since the Make variables have different values compared with the %build section.
 * If a package contains libtool archives, it can cause broken *.la files to be installed.
 
-Instead, Fedora packages should use: `%make_install` (Note the "_" !), `make DESTDIR=%{buildroot} install` or `make DESTDIR=$RPM_BUILD_ROOT install`. Those all do the same thing.
+Instead, Fedora packages should use: `+%make_install+` (Note the "_" !), `+make DESTDIR=%{buildroot} install+` or `+make DESTDIR=$RPM_BUILD_ROOT install+`. Those all do the same thing.
 
 === Source RPM Buildtime Macros
 
-All macros in `Summary:` and `%description` need to be expandable at srpm buildtime. Because SRPMs are built without the package's BuildRequires installed, depending on macros defined outside of the spec file can easily lead to the unexpanded macros showing up in the built SRPM. One way to check is to create a minimal chroot and build the srpm:
+All macros in `+Summary:+` and `+%description+` need to be expandable at srpm buildtime. Because SRPMs are built without the package's BuildRequires installed, depending on macros defined outside of the spec file can easily lead to the unexpanded macros showing up in the built SRPM. One way to check is to create a minimal chroot and build the srpm:
 
 ....
 mock --init
@@ -926,11 +926,11 @@ rpmbuild -bs --nodeps [SRPM]
 rpm -qpiv /builddir/build/SRPMS/[SRPM]
 ....
 
-Check the `rpm` output for unexpanded macros (`%{foo}`) or missing information (when`%{?foo}` is expanded to the empty string). Even easier is to simply avoid macros in `Summary:` and `%description` unless they are defined in the current spec file.
+Check the `+rpm+` output for unexpanded macros (`+%{foo}+`) or missing information (when`+%{?foo}+` is expanded to the empty string). Even easier is to simply avoid macros in `+Summary:+` and `+%description+` unless they are defined in the current spec file.
 
 === Improper use of %_sourcedir
 
-Packages which use files itemized as Source# files, must refer to those files by their `Source#` macro name, and must not use `$RPM_SOURCE_DIR` or `%{sourcedir}` to refer to those files. See Packaging:RPM_Source_Dir for full details.
+Packages which use files itemized as Source# files, must refer to those files by their `+Source#+` macro name, and must not use `+$RPM_SOURCE_DIR+` or `+%{sourcedir}+` to refer to those files. See Packaging:RPM_Source_Dir for full details.
 
 === Software Collection Macros
 
@@ -942,16 +942,16 @@ In the past, SCL macros were allowed to be present inside of mainstream packages
 
 Additional RPM macros must be stored in %\{_rpmmacrodir}. They must be named using the syntax "macros.$PACKAGE" (e.g. macros.perl).
 
-Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files. RPM macro files MUST NOT be marked as `%config`.
+Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files. RPM macro files MUST NOT be marked as `+%config+`.
 
 == Scripting inside of spec files
 
 Sometimes it is necessary to write a short script (perhaps a one-liner) that is executed in the %prep, %build, or %install sections of a spec file to get some information about the build environment. In order to simplify the dependency graph, spec files should only use the following languages for this purpose:
 
-`   1. Python` +
-`   2. Perl` +
-`   3. Standard programs used in shell programing, for instance gawk or sed` +
-`   4. Lua (as supported by the native lua interpreter in rpm)`
+`+   1. Python+` +
+`+   2. Perl+` +
+`+   3. Standard programs used in shell programing, for instance gawk or sed+` +
+`+   4. Lua (as supported by the native lua interpreter in rpm)+`
 
 Additionally, if your package cannot build without a specific scripting language (such as Ruby, or Tcl), and therefore already has a BuildRequires on that language, it may also be called from the spec file.
 
@@ -959,11 +959,11 @@ Note: If you call perl or python in your spec file (and it is not already a Buil
 
 == %global preferred over %define
 
-Use `%global` instead of `%define`, unless you really need only locally defined submacros within other macro definitions (a very rare case).
+Use `+%global+` instead of `+%define+`, unless you really need only locally defined submacros within other macro definitions (a very rare case).
 
 Rationale: The two macro defining statements behave the same when they are a the top level of rpm's nesting level.
 
-But when they are used in nested macro expansions (like in `%{!?foo: ... }` constructs, `%define` theoretically only lasts until the end brace (local scope), while `%global` definitions have global scope.
+But when they are used in nested macro expansions (like in `+%{!?foo: ... }+` constructs, `+%define+` theoretically only lasts until the end brace (local scope), while `+%global+` definitions have global scope.
 
 Note that %define and %global differ in more ways than just scope: the body of a %define'd macro is lazily expanded (ie when used), but the body of %global is expanded at definition time. It's possible to use %%-escaping to force lazy expansion of %global.
 
@@ -983,14 +983,14 @@ For Qt-based packages that use the Linguist tool chain, for the localization uti
 BuildRequires: qt-devel
 ....
 
-If you have few enough locale files that they can all go into one package, you can use the `%find_lang` macro. (If you need to split your package into separate language packs, please see Packaging:Langpacks[the langpack guidelines].) This macro will locate all of the them belonging to your package (by name), and put this list in a file. You can then use that file to include all of the locales. `%find_lang` should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for `%find_lang` is usually:
+If you have few enough locale files that they can all go into one package, you can use the `+%find_lang+` macro. (If you need to split your package into separate language packs, please see Packaging:Langpacks[the langpack guidelines].) This macro will locate all of the them belonging to your package (by name), and put this list in a file. You can then use that file to include all of the locales. `+%find_lang+` should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for `+%find_lang+` is usually:
 
 ....
 %find_lang %{name}
 ....
 
-In some cases, the application may use a different "name" for its locales. You may have to look at the locale files and see what they are named. If they are named `myapp.mo`, then you will need to pass `myapp` to `%find_lang` instead of `%{name}`.
-After `%find_lang` is run, it will generate a file in the active directory (by default, the top level of the source dir). This file will be named based on what you passed as the option to the `%find_lang` macro. Usually, it will be named `%{name}.lang`. You should then use this file in the `%files` list to include the locales detected by `%find_lang`. To do this, you should include it with the -f parameter to `%files`.
+In some cases, the application may use a different "name" for its locales. You may have to look at the locale files and see what they are named. If they are named `+myapp.mo+`, then you will need to pass `+myapp+` to `+%find_lang+` instead of `+%{name}+`.
+After `+%find_lang+` is run, it will generate a file in the active directory (by default, the top level of the source dir). This file will be named based on what you passed as the option to the `+%find_lang+` macro. Usually, it will be named `+%{name}.lang+`. You should then use this file in the `+%files+` list to include the locales detected by `+%find_lang+`. To do this, you should include it with the -f parameter to `+%files+`.
 
 ....
 %files -f %{name}.lang
@@ -998,21 +998,21 @@ After `%find_lang` is run, it will generate a file in the active directory (by d
 ...
 ....
 
-Note that `%find_lang` by default searches for gettext locales, but it can also handle Qt translations, localised manpages and help files.
+Note that `+%find_lang+` by default searches for gettext locales, but it can also handle Qt translations, localised manpages and help files.
 
-To process GNOME help files put into `/usr/share/gnome/help/` use
+To process GNOME help files put into `+/usr/share/gnome/help/+` use
 
 ....
 %find_lang %{name} --with-gnome
 ....
 
-To process KDE help files put into `/usr/share/doc/HTML/` use
+To process KDE help files put into `+/usr/share/doc/HTML/+` use
 
 ....
 %find_lang %{name} --with-kde
 ....
 
-To process Qt's `.qm` binary translation files use
+To process Qt's `+.qm+` binary translation files use
 
 ....
 %find_lang %{name} --with-qt
@@ -1024,11 +1024,11 @@ To process localised manpages (doesn't include the default, non-localised one), 
 %find_lang %{name} --with-man
 ....
 
-To see all the options, run `/usr/lib/rpm/find-lang.sh` in the terminal.
+To see all the options, run `+/usr/lib/rpm/find-lang.sh+` in the terminal.
 
-Names different from `%{name}` (e.g. multiple manpages) must be handled via separate calls to `%find_lang`.
+Names different from `+%{name}+` (e.g. multiple manpages) must be handled via separate calls to `+%find_lang+`.
 
-Here is an example of proper usage of `%find_lang`, in `foo.spec` with the "foo" application localised using gettext and man pages named "bar" instead of "foo":
+Here is an example of proper usage of `+%find_lang+`, in `+foo.spec+` with the "foo" application localised using gettext and man pages named "bar" instead of "foo":
 
 ....
 Name: foo
@@ -1061,10 +1061,10 @@ make DESTDIR=%{buildroot} install
 
 === Why do we need to use %find_lang?
 
-Using `%find_lang` helps keep the spec file simple, and helps avoid several other packaging mistakes.
+Using `+%find_lang+` helps keep the spec file simple, and helps avoid several other packaging mistakes.
 
-* Packages that use `%{_datadir}/*` to grab all the locale files in one line also grab ownership of the locale directories, which is not permitted.
-* Most packages that have locales have lots of locales. Using `%find_lang` is much easier in the spec file than having to do:
+* Packages that use `+%{_datadir}/*+` to grab all the locale files in one line also grab ownership of the locale directories, which is not permitted.
+* Most packages that have locales have lots of locales. Using `+%find_lang+` is much easier in the spec file than having to do:
 
 ....
 %{_datadir}/locale/ar/LC_MESSAGES/%{name}.mo
@@ -1075,9 +1075,9 @@ Using `%find_lang` helps keep the spec file simple, and helps avoid several othe
 ...
 ....
 
-* As new locale files appear in later package revisions, `%find_lang` will automatically include them when it is run, preventing you from having to update the spec any more than is necessary.
+* As new locale files appear in later package revisions, `+%find_lang+` will automatically include them when it is run, preventing you from having to update the spec any more than is necessary.
 
-Keep in mind that usage of `%find_lang` in packages containing locales is a MUST unless the locale files are broken out into langpacks. In which case, you should follow Packaging:Langpacks[the langpack guidelines].
+Keep in mind that usage of `+%find_lang+` in packages containing locales is a MUST unless the locale files are broken out into langpacks. In which case, you should follow Packaging:Langpacks[the langpack guidelines].
 
 == Log Files
 
@@ -1102,13 +1102,13 @@ Since these are config files, they must be marked as %config(noreplace) in the %
 
 == Timestamps
 
-When adding file copying commands in the spec file, consider using a command that preserves the files' timestamps, eg. `cp -p` or `install -p`.
+When adding file copying commands in the spec file, consider using a command that preserves the files' timestamps, eg. `+cp -p+` or `+install -p+`.
 
-When downloading sources, patches etc, consider using a client that preserves the upstream timestamps. For example `wget -N` or `curl -R`. To make the change global for wget, add this to your `~/.wgetrc`: `timestamping = on`, and for curl, add to your `~/.curlrc`: `-R`.
+When downloading sources, patches etc, consider using a client that preserves the upstream timestamps. For example `+wget -N+` or `+curl -R+`. To make the change global for wget, add this to your `+~/.wgetrc+`: `+timestamping = on+`, and for curl, add to your `+~/.curlrc+`: `+-R+`.
 
 == Parallel make
 
-Whenever possible, invocations of `make` should be done as
+Whenever possible, invocations of `+make+` should be done as
 
 ....
 %make_build
@@ -1122,7 +1122,7 @@ Do make sure, however, that the package builds cleanly this way as some make fil
 %_smp_mflags -j3
 ....
 
-to your `~/.rpmmacros` file -- even on UP machines -- as this will expose most of these errors.
+to your `+~/.rpmmacros+` file -- even on UP machines -- as this will expose most of these errors.
 
 == Scriptlets
 
@@ -1170,7 +1170,7 @@ In addition, identical files are defined as files which are always identical in 
 
 Directory ownership is a little more complex than file ownership. Packages must own all directories they put files in, except for:
 
-* any directories owned by the `filesystem`, `man`, or other explicitly created `-filesystem` packages
+* any directories owned by the `+filesystem+`, `+man+`, or other explicitly created `+-filesystem+` packages
 * any directories owned by other packages in your package's natural dependency chain
 
 In this context, a package's "natural dependency chain" is defined as the set of packages necessary for that package to function normally. To be specific, you do not need to require a package for the sole fact that it happens to own a directory that your package places files in. If your package already requires that package for other reasons, then your package should not also own that directory.
@@ -1187,7 +1187,7 @@ An example:
 gnucash places many files under the /usr/share/gnucash directory
 ....
 
-Solution: the `gnucash` package should own the `/usr/share/gnucash` directory
+Solution: the `+gnucash+` package should own the `+/usr/share/gnucash+` directory
 
 === The directory is also owned by a package implementing required functionality of your package
 
@@ -1199,7 +1199,7 @@ gdm places files into /etc/pam.d
 gdm depends on pam to function normally, and would Require: pam (either implicitly or explicitly) separate from the directory ownership.
 ....
 
-Solution: the `pam` package should own the `/etc/pam.d` directory, and `gdm` should `Require:` the `pam` package.
+Solution: the `+pam+` package should own the `+/etc/pam.d+` directory, and `+gdm+` should `+Require:+` the `+pam+` package.
 
 === The directory is owned by a package which is not required for your package to function
 
@@ -1214,16 +1214,16 @@ evolution does not need gtk-doc in order to function properly.
 Nothing in evolution's dependency chain owns /usr/share/gtk-doc/
 ....
 
-Solution: the `evolution` package should own the `/usr/share/gtk-doc` directory. There is no need to add an explicit Requires on gtk-doc solely for the directory ownership.
+Solution: the `+evolution+` package should own the `+/usr/share/gtk-doc+` directory. There is no need to add an explicit Requires on gtk-doc solely for the directory ownership.
 
-Sometimes, it may be preferable for such directories to be owned by an "artificial filesystem" package, such as `mozilla-filesystem`. These packages are designed to be explicitly required when other packages store files in their directories, thus, in such situations, these packages should explicitly Require the artificial filesystem package and not multiply own those directories. Packagers should consider the number of affected directories and packages when determining whether to create artificial filesystem packages, and use their own best judgement to determine if this is necessary or not.
+Sometimes, it may be preferable for such directories to be owned by an "artificial filesystem" package, such as `+mozilla-filesystem+`. These packages are designed to be explicitly required when other packages store files in their directories, thus, in such situations, these packages should explicitly Require the artificial filesystem package and not multiply own those directories. Packagers should consider the number of affected directories and packages when determining whether to create artificial filesystem packages, and use their own best judgement to determine if this is necessary or not.
 
 === The package you depend on to provide a directory may choose to own a different directory in a later version and your package will run unmodified with that later version
 
 An example involving Perl modules:
 
-Assume `perl-A-B` depends on `perl-A` and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.
-The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the `perl-A` package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A. So the `perl-A-B` package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
+Assume `+perl-A-B+` depends on `+perl-A+` and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.
+The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the `+perl-A+` package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A. So the `+perl-A-B+` package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
 
 === Duplicate Files
 
@@ -1243,7 +1243,7 @@ The %defattr directive in the %files list SHOULD ONLY be used when setting a non
 
 Some packages require or benefit from dedicated runtime user and/or group accounts. Guidelines for handling these cases are in a separate Packaging:UsersAndGroups document.
 
-Note that system services packaged for Fedora MUST NOT run as the `nobody` user, but MUST instead allocate their own system user.
+Note that system services packaged for Fedora MUST NOT run as the `+nobody+` user, but MUST instead allocate their own system user.
 
 == Web Applications
 
@@ -1313,11 +1313,11 @@ Patch0: jna-jni-path.patch
 
 === Applying patches
 
-Normally, patches to a package SHOULD be listed in `PatchN:` tags in the RPM spec file and applied using the %patch or %autosetup macros. The files MUST then be checked into the Fedora Package revision control system (currently the git repos on pkgs.fedoraproject.org and commonly accessed via fedpkg). Storing the files in this way allows people to use standard tools to visualize the changes between revisions of the files and track additions and removals without a layer of indirection (as putting them into lookaside would do).
+Normally, patches to a package SHOULD be listed in `+PatchN:+` tags in the RPM spec file and applied using the %patch or %autosetup macros. The files MUST then be checked into the Fedora Package revision control system (currently the git repos on pkgs.fedoraproject.org and commonly accessed via fedpkg). Storing the files in this way allows people to use standard tools to visualize the changes between revisions of the files and track additions and removals without a layer of indirection (as putting them into lookaside would do).
 
 Applying patches directly from RPM_SOURCE_DIR IS NOT ALLOWED. Please see Packaging:RPM_Source_Dir for the complete rationale.
 
-The maintainer MAY deviate from this rule when the upstream of the package provides an extremely large patch or a tarball of patches against a base release. In this case the tarball of patches MAY be listed as a `SourceN:` line and the patches would be applied by untarring the archive and then applying the distributed patch(es) using the regular /usr/bin/patch command. Additional patches to the package (for instance, generated by the Fedora maintainer to fix bugs) MUST still be listed in `PatchN:` lines and be applied by %patch macros after the patches from the tarball were applied. Maintainers and reviewers should be cautious when exercising this exception as shipping an update as a patchset may be a sign that the patchset is not from the actual upstream or that the patches should be reviewed for correctness rather than simply accepted as the upstream code base.
+The maintainer MAY deviate from this rule when the upstream of the package provides an extremely large patch or a tarball of patches against a base release. In this case the tarball of patches MAY be listed as a `+SourceN:+` line and the patches would be applied by untarring the archive and then applying the distributed patch(es) using the regular /usr/bin/patch command. Additional patches to the package (for instance, generated by the Fedora maintainer to fix bugs) MUST still be listed in `+PatchN:+` lines and be applied by %patch macros after the patches from the tarball were applied. Maintainers and reviewers should be cautious when exercising this exception as shipping an update as a patchset may be a sign that the patchset is not from the actual upstream or that the patches should be reviewed for correctness rather than simply accepted as the upstream code base.
 
 == Use of Epochs
 
@@ -1333,7 +1333,7 @@ Epoch: 1
 
 A package with those definitions would be considered greater than a package with a higher version or a higher release. Since Epoch is confusing to humans (and can never be removed from a package once used), it should only be used in Fedora *as a last resort* to resolve upgrade ordering of a package, and should be avoided wherever possible.
 
-Also, Epoch complicates normal packaging guidelines. If a package uses an Epoch, it must be referred to in any place where `%{version}-%{release}` is used. For example, if a package being depended upon has an Epoch, this must be listed when adding a versioned dependency:
+Also, Epoch complicates normal packaging guidelines. If a package uses an Epoch, it must be referred to in any place where `+%{version}-%{release}+` is used. For example, if a package being depended upon has an Epoch, this must be listed when adding a versioned dependency:
 
 ....
 Requires: foo = %{epoch}:%{version}-%{release}
@@ -1392,7 +1392,7 @@ See Packaging:Directory_Replacement for information about doing this.
 
 == Test Suites
 
-If the source code of the package provides a test suite, it should be executed in the `%check` section, whenever it is practical to do so.
+If the source code of the package provides a test suite, it should be executed in the `+%check+` section, whenever it is practical to do so.
 
 == binfmt.d, sysctl.d and tmpfiles.d
 
@@ -1425,20 +1425,20 @@ Obsoletes: oldpackagename < $obsEVR
 
 $provEVR refers to an (Epoch-)Version-Release tuple the original unchanged package would have had if it had been version or release bumped. You usually use macros here because the provides EVR should continue to go up as the renamed package advances in version and release. $obsEVR is an (Epoch-)Version-Release tuple arranged so that there is a clean upgrade path but without gratuitously polluting the version space upwards. You usually do not use macros for this as you're simply trying to advance beyond the last known release under the old name.
 
-If a package supersedes/replaces an existing package without being a sufficiently compatible replacement as defined above, use only the `Obsoletes:` line from the above example.
+If a package supersedes/replaces an existing package without being a sufficiently compatible replacement as defined above, use only the `+Obsoletes:+` line from the above example.
 
-If retired packages need to be removed from end user machines because they cause dependency issues which interfere with upgrades or are otherwise harmful, a packager MAY request that `Obsoletes:` be added to `fedora-obsolete-packages`. Simply file a bugzilla ticket https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&version=rawhide&component=fedora-obsolete-packages[here]. Please include information on which packages need to be obsoleted, the exact versions which need to be obsoleted, and the reasons why they cannot be allowed to remain installed.
+If retired packages need to be removed from end user machines because they cause dependency issues which interfere with upgrades or are otherwise harmful, a packager MAY request that `+Obsoletes:+` be added to `+fedora-obsolete-packages+`. Simply file a bugzilla ticket https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&version=rawhide&component=fedora-obsolete-packages[here]. Please include information on which packages need to be obsoleted, the exact versions which need to be obsoleted, and the reasons why they cannot be allowed to remain installed.
 
-If the obsoleted package had an Epoch set, it must be preserved in both the `Provides:` and `Obsoletes:`. For example, assume foo being renamed to bar, bar is compatible with foo, and the last foo package release being foo-1.0-3%\{?dist} with Epoch: 2. The following should be added to bar (and similarly for all subpackages as applicable):
+If the obsoleted package had an Epoch set, it must be preserved in both the `+Provides:+` and `+Obsoletes:+`. For example, assume foo being renamed to bar, bar is compatible with foo, and the last foo package release being foo-1.0-3%\{?dist} with Epoch: 2. The following should be added to bar (and similarly for all subpackages as applicable):
 
 ....
 Provides: foo = 2:%{version}-%{release}
 Obsoletes: foo <= 2:1.0-4   # Important: We set the Obsoletes release to 4 to be higher than the previous Release: 3%{?dist}
 ....
 
-Explicit `Provides:` need to be aware of whether the package is supplying things that can be used in an arch-independent or arch-specific fashion. For packages that are not noarch, `Provides:` should be made arch-specific by applying the `%{?_isa}` macro to the end of the text string in Provides (e.g. `Provides: foo%{?_isa} = 2:%{version}-%{release}`). Packages that explicitly provide things that can be used in an arch-independent way (for example, those whose dependents don't need to be of the same arch—need not apply this macro. In some cases, a package will supply multiple elements, some of which may be consumed only by dependents of an identical arch and some which may be consumed by dependents of any arch. In such cases, both arch-specific and arch-independent Provides: are warranted.
+Explicit `+Provides:+` need to be aware of whether the package is supplying things that can be used in an arch-independent or arch-specific fashion. For packages that are not noarch, `+Provides:+` should be made arch-specific by applying the `+%{?_isa}+` macro to the end of the text string in Provides (e.g. `+Provides: foo%{?_isa} = 2:%{version}-%{release}+`). Packages that explicitly provide things that can be used in an arch-independent way (for example, those whose dependents don't need to be of the same arch—need not apply this macro. In some cases, a package will supply multiple elements, some of which may be consumed only by dependents of an identical arch and some which may be consumed by dependents of any arch. In such cases, both arch-specific and arch-independent Provides: are warranted.
 
-Examples of packages that should explicitly provide only arch-specific `Provides:` include native code libraries or plug-ins and their associated -devel packages. Packages that should explicitly provide only arch-independent `Provides:` include most stand-alone programs (in addition to all noarch packages). Even though these programs may themselves be arch-specific, clients that run them should not care about their arch in most cases. A package that explicitly provides, for example, both a native code library as well as an interpreted language interface to that library should have both arch-specific (for clients of the native code library) and arch-independent (for clients of the interpreted language interface) Provides:.
+Examples of packages that should explicitly provide only arch-specific `+Provides:+` include native code libraries or plug-ins and their associated -devel packages. Packages that should explicitly provide only arch-independent `+Provides:+` include most stand-alone programs (in addition to all noarch packages). Even though these programs may themselves be arch-specific, clients that run them should not care about their arch in most cases. A package that explicitly provides, for example, both a native code library as well as an interpreted language interface to that library should have both arch-specific (for clients of the native code library) and arch-independent (for clients of the interpreted language interface) Provides:.
 
 If there is no standard naming for a package or other long term naming compatibility requirements involved with the rename, the Provides should be assumed to be deprecated and short lived and removed in the distro release after the next one (ie. if introduced in FC-X, keep in all subsequent package revisions for distros FC-X and FC-(X+1), drop in FC-(X+2)), and the distro version where it is planned to be dropped documented in a comment in the specfile. Maintainers of affected packages should be notified and encouraged to switch to use the new name. Forward compatibility Provides: in older distro branches can be considered in order to make it possible for package maintainers to keep same simple specfiles between branches but still switch to the newer name.
 
@@ -1487,7 +1487,7 @@ make check
 %endif
 ....
 
-If your package explicitly `Provides:` some functionality that is missing when bootstrapped, then that `Provides:` should look like:
+If your package explicitly `+Provides:+` some functionality that is missing when bootstrapped, then that `+Provides:+` should look like:
 
 ....
 %if ! 0%{?bootstrap}
@@ -1503,26 +1503,26 @@ Applications which make use the SSL or TLS cryptographic protocols MUST follow P
 
 == Shebang lines
 
-When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following `#!`, the following rules apply:
+When packaging script files, where the interpreter to be used is specified in the first line of the script (the shebang line) following `+#!+`, the following rules apply:
 
-* `env`, `/bin/env` and `/usr/bin/env` MUST NOT be used. The interpreter used to run packaged applications cannot depend upon what the user has in their personal `$PATH`.
+* `+env+`, `+/bin/env+` and `+/usr/bin/env+` MUST NOT be used. The interpreter used to run packaged applications cannot depend upon what the user has in their personal `+$PATH+`.
 * Files which are not installed as executables SHOULD NOT have shebang lines.
 * Language-specific guidelines may have additional restrictions.
 
-In Fedora 28 and later, shebang lines for executable scripts are automatically modified to convert calls to `env` into direct use of the proper executable in `/usr/bin`. Various checks are also applied to verify that the shebang lines are valid, and the build process can fail as a result of these. Finally, other language-specific modifications may also be made. It is thus generally unnecessary, in Fedora 28 or later, to manually modify executable scripts to fix `env` usage as long as this functionality is enabled.
+In Fedora 28 and later, shebang lines for executable scripts are automatically modified to convert calls to `+env+` into direct use of the proper executable in `+/usr/bin+`. Various checks are also applied to verify that the shebang lines are valid, and the build process can fail as a result of these. Finally, other language-specific modifications may also be made. It is thus generally unnecessary, in Fedora 28 or later, to manually modify executable scripts to fix `+env+` usage as long as this functionality is enabled.
 
 If the automatic checks and modifications break a package, there are two primary options:
 
 * The packager can elect to fix the shebang lines manually, using patches, scripting via sed, or other similar methods.
 * The packager can remove the executable permission from the script so that the checks and modifications are not made.
 
-If (and only if) the the script needs to remain executable and cannot be modified to pass the checks, then the the maintainer MAY elect to disable the checks and modifications. It is also possible to disable the functionality for specific paths or for specific shebang lines by setting `%__brp_mangle_shebangs_exclude_from` and `%__brp_mangle_shegangs_exclude`, respectively, using the same syntax as the settings described in Packaging:AutoProvidesAndRequiresFiltering. It is also possible to disable the functionality entirely by adding `%undefine __brp_mangle_shebangs` near the beginning of the specfile.
+If (and only if) the the script needs to remain executable and cannot be modified to pass the checks, then the the maintainer MAY elect to disable the checks and modifications. It is also possible to disable the functionality for specific paths or for specific shebang lines by setting `+%__brp_mangle_shebangs_exclude_from+` and `+%__brp_mangle_shegangs_exclude+`, respectively, using the same syntax as the settings described in Packaging:AutoProvidesAndRequiresFiltering. It is also possible to disable the functionality entirely by adding `+%undefine __brp_mangle_shebangs+` near the beginning of the specfile.
 
 == BRP (BuildRoot Policy) Scripts
 
-BRP scripts are injected at the end of `%install` (via the `%__os_install_post` macro) and perform some automatic sanity checks of, or adjustments to, files installed in the build root.
+BRP scripts are injected at the end of `+%install+` (via the `+%__os_install_post+` macro) and perform some automatic sanity checks of, or adjustments to, files installed in the build root.
 
-All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. From Fedora 28, it is possible to disable any BRP script simply by defining the corresponding variable to `%{nil}`. For example, to disable the brp-python-bytecompile script:
+All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. From Fedora 28, it is possible to disable any BRP script simply by defining the corresponding variable to `+%{nil}+`. For example, to disable the brp-python-bytecompile script:
 
 ....
 # Turn off Python bytecode compilation because this is a Jython
@@ -1530,7 +1530,7 @@ All packages SHOULD always be subject to all the BRP scripts, but sometimes it i
 %define __brp_python_bytecompile %{nil}
 ....
 
-Any package that disables a BRP script this way MUST also note the reason in an accompanying comment. For a list of the BRP scripts run by default, on F28 and newer invoke: `fgrep '%__brp_' /usr/lib/rpm/redhat/macros`
+Any package that disables a BRP script this way MUST also note the reason in an accompanying comment. For a list of the BRP scripts run by default, on F28 and newer invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
 
 == Packaging for EPEL
 

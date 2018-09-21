@@ -40,49 +40,49 @@ The compiled elisp source and the elisp source files should be packaged as part 
 == File locations
 
 1.  File locations for GNU Emacs add-on (sub-)packages:
-* All elisp and related files for the package should be installed in the directory `%{_emacs_sitelispdir}/foo`.
-* If the package requires a startup file this should be called foo-init.el and be placed in `%{_emacs_sitestartdir}`.
+* All elisp and related files for the package should be installed in the directory `+%{_emacs_sitelispdir}/foo+`.
+* If the package requires a startup file this should be called foo-init.el and be placed in `+%{_emacs_sitestartdir}+`.
 2.  File locations for XEmacs add-on (sub-)packages:
-* All elisp files for package should be installed in the directory `%{_xemacs_sitelispdir}/foo` (`%{_xemacs_sitelispdir}` translates to `/usr/share/xemacs/site-packages/lisp/`)
-* All other files for the add-on package should be installed under the relevant sub-directories in `%{_xemacs_sitepkgdir}` eg. `%{_xemacs_sitepkgdir}/etc/foo` (`%{_xemacs_sitepkgdir}` translates to `/usr/share/xemacs/site-packages`).
-* If the package requires a startup file this should be called `foo-init.el` and be placed in `%{_xemacs_sitestartdir}`.
+* All elisp files for package should be installed in the directory `+%{_xemacs_sitelispdir}/foo+` (`+%{_xemacs_sitelispdir}+` translates to `+/usr/share/xemacs/site-packages/lisp/+`)
+* All other files for the add-on package should be installed under the relevant sub-directories in `+%{_xemacs_sitepkgdir}+` eg. `+%{_xemacs_sitepkgdir}/etc/foo+` (`+%{_xemacs_sitepkgdir}+` translates to `+/usr/share/xemacs/site-packages+`).
+* If the package requires a startup file this should be called `+foo-init.el+` and be placed in `+%{_xemacs_sitestartdir}+`.
 
 == Package Requires
 
 === Case I
 
 1.  Package Requires for GNU Emacs add-on (sub-)packages
-* Where relevant emacs-foo must have `Requires: emacs-common-foo = %{version}-%{release}`
-* emacs-foo must have `Requires: emacs(bin) >= %{_emacs_version}`
+* Where relevant emacs-foo must have `+Requires: emacs-common-foo = %{version}-%{release}+`
+* emacs-foo must have `+Requires: emacs(bin) >= %{_emacs_version}+`
 2.  Package Requires for XEmacs add-on (sub-)packages
-* Where relevant xemacs-foo must have `Requires: emacs-common-foo = %{version}-%{release}`
-* xemacs-foo must have `Requires: xemacs(bin) >= %{_xemacs_version}`
+* Where relevant xemacs-foo must have `+Requires: emacs-common-foo = %{version}-%{release}+`
+* xemacs-foo must have `+Requires: xemacs(bin) >= %{_xemacs_version}+`
 
 === Case II
 
-1.  If the package has auxillary files for use with GNU Emacs, the package must have `Requires: emacs-filesystem >= %{_emacs_version}`
-2.  If the package has auxillary files for use with XEmacs, the package must have `Requires: xemacs-filesystem >= %{_xemacs_version}`
+1.  If the package has auxillary files for use with GNU Emacs, the package must have `+Requires: emacs-filesystem >= %{_emacs_version}+`
+2.  If the package has auxillary files for use with XEmacs, the package must have `+Requires: xemacs-filesystem >= %{_xemacs_version}+`
 
 == Package BuildRequires
 
 1.  Package BuildRequires for GNU Emacs add-on packages:
-* In general it should suffice to have `BuildRequires: emacs`
+* In general it should suffice to have `+BuildRequires: emacs+`
 2.  Package BuildRequires for XEmacs add-on packages:
-* In general it should suffice to have `BuildRequires: xemacs`
-* It may be necessary to also add `BuildRequires: xemacs-devel` in rare circumstances
+* In general it should suffice to have `+BuildRequires: xemacs+`
+* It may be necessary to also add `+BuildRequires: xemacs-devel+` in rare circumstances
 
 == Manual byte compilation
 
 Usually package Elisp compilation is handled via a make file shipped with the package, but on some occasions it may be necessary to add commands to the %build section of the spec file to byte compile files. The following macros are provided to help with this:
 
-* For GNU Emacs byte compilation, use `%{_emacs_bytecompile} file.el`
-* For XEmacs byte compilation, use `%{_xemacs_bytecompile} file.el`
+* For GNU Emacs byte compilation, use `+%{_emacs_bytecompile} file.el+`
+* For XEmacs byte compilation, use `+%{_xemacs_bytecompile} file.el+`
 
 It is a requirement that all Elisp files are byte compiled and packaged, unless there is a good reason not to, in which case this should be documented with a comment in the spec file. If you are packaging for both GNU Emacs and XEmacs, be sure to byte compile for both.
 
 == Use of BuildArch: noarch
 
-If an add-on package requires only byte compilation of elisp then `BuildArch: noarch` should be used. This is highly unlikely to ever apply to Case II.
+If an add-on package requires only byte compilation of elisp then `+BuildArch: noarch+` should be used. This is highly unlikely to ever apply to Case II.
 
 == Example spec file templates
 

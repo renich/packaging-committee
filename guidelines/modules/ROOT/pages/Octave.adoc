@@ -46,7 +46,7 @@ The following macros are defined in /etc/rpm/macros.octave in the octave 3.4.0 (
 
 === Naming of Octave packages
 
-Packages of Octave packages have their own naming scheme. They should take into account the upstream name of the package. This makes a package name format of `octave-$NAME`. When in doubt, use the name of the module that you type to import it in octave.
+Packages of Octave packages have their own naming scheme. They should take into account the upstream name of the package. This makes a package name format of `+octave-$NAME+`. When in doubt, use the name of the module that you type to import it in octave.
 
 '''Examples: '''
 
@@ -201,7 +201,7 @@ Actuarial functions for Casualty and Property lines.
 
 === Summary of differences between arch-specific and noarch octave packages
 
-* Noarch packages set `BuildArch: noarch`
+* Noarch packages set `+BuildArch: noarch+`
 * Don't require a specific api version
 * Noarch packages don't install anything into %\{octpkglibdir}
 

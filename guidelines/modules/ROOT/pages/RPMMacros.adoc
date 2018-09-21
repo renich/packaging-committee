@@ -1,6 +1,6 @@
 == Valid RPM Macros
 
-Here are the definitions for some common specfile macros as they are defined on Fedora 13 (rpm-4.8.0-14.fc13). For definitions of more macros, examine the output of "`rpm --showrc`". To see the expanded definition of a macro use the command `rpm --eval "%{macro}"`. Note that neither command will take into account macros defined inside specfiles, but both will take into account macros defined in your `~/.rpmmacros` file and macros defined on the command line.
+Here are the definitions for some common specfile macros as they are defined on Fedora 13 (rpm-4.8.0-14.fc13). For definitions of more macros, examine the output of "`+rpm --showrc+`". To see the expanded definition of a macro use the command `+rpm --eval "%{macro}"+`. Note that neither command will take into account macros defined inside specfiles, but both will take into account macros defined in your `+~/.rpmmacros+` file and macros defined on the command line.
 
 Keep in mind that some of these macros may evaluate differently on older Fedora or EPEL releases.
 
@@ -26,7 +26,7 @@ Keep in mind that some of these macros may evaluate differently on older Fedora 
 
 === Other macros and variables for paths
 
-These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The `%{buildroot}` macro or the `$RPM_BUILD_ROOT` variable is the directory that should be assumed to be the root file system when installing files. It is used as the value for the `DESTDIR` variable.
+These macros should be used for paths that are not covered by the macros mimicking autoconf variables. The `+%{buildroot}+` macro or the `+$RPM_BUILD_ROOT+` variable is the directory that should be assumed to be the root file system when installing files. It is used as the value for the `+DESTDIR+` variable.
 
 ....
 %{_var}               /var
@@ -51,7 +51,7 @@ $RPM_OPT_FLAGS       %{optflags}
 
 === RPM directory macros
 
-The macros are usually used with `rpmbuild --define` to specify which directories rpmbuild should use, it is unusual to use them within SPEC files.
+The macros are usually used with `+rpmbuild --define+` to specify which directories rpmbuild should use, it is unusual to use them within SPEC files.
 
 ....
 %{_topdir}            %{getenv:HOME}/rpmbuild

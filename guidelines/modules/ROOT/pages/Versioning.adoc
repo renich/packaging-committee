@@ -1,6 +1,6 @@
 __TOC__
 
-In Fedora, the package versioning scheme (which encompasses both the `Version:` and `Release:` tags, as well as `Epoch:`) balances two separate goals:
+In Fedora, the package versioning scheme (which encompasses both the `+Version:+` and `+Release:+` tags, as well as `+Epoch:+`) balances two separate goals:
 
 * To provide information about the version of the packaged software to users. When a package version does not correspond directly to the upstream version of the software, some useful information is conveyed such as the date a snapshot was taken or whether a pre- or post-release version has been packaged.
 
@@ -8,9 +8,9 @@ In Fedora, the package versioning scheme (which encompasses both the `Version:` 
 
 Fedora's versioning scheme must adapt to whatever scheme any upstream developer may choose for versioning their software, while at the same time preserving the two goals above.
 
-The `Epoch:` tag, which provides the most significant input to RPM's version comparison function, SHOULD ONLY be used or incremented when necessary to avoid ordering issues. If present, it MUST contain a positive integer. `Epoch:` MUST NOT ever be decreased in any way.
+The `+Epoch:+` tag, which provides the most significant input to RPM's version comparison function, SHOULD ONLY be used or incremented when necessary to avoid ordering issues. If present, it MUST contain a positive integer. `+Epoch:+` MUST NOT ever be decreased in any way.
 
-The tilde (`~`) notation which alters the way RPM does version comparisons MUST NOT be used.
+The tilde (`+~+`) notation which alters the way RPM does version comparisons MUST NOT be used.
 
 == Some definitions
 
@@ -43,8 +43,8 @@ This is a very common versioning scheme, and the vast majority of software proje
 
 To package *release versions* of software using this versioning scheme:
 
-* Use the upstream verbatim in the `Version:` tag. Don't trim leading zeroes.
-* Use a `Release:` tag starting with 1 (never 0). Append the Packaging:DistTag[Dist tag]. Increment the release (by 1) for each update you make. Reset to 1 whenever you change `Version:`.
+* Use the upstream verbatim in the `+Version:+` tag. Don't trim leading zeroes.
+* Use a `+Release:+` tag starting with 1 (never 0). Append the Packaging:DistTag[Dist tag]. Increment the release (by 1) for each update you make. Reset to 1 whenever you change `+Version:+`.
 
 == More complex versioning
 
@@ -58,7 +58,7 @@ There are several ways in which the simple scheme might not work in a particular
 * You need to apply a small fix to a release branch of Fedora without updating the newer branches.
 * More than one of the above may apply (lucky you). Follow all of the relevant recommendations below together.
 
-The methods for dealing with most of these issues involves potentially removing some information from the `Version:` tag while imposing additional structure onto the `Release:` tag. There are potentially three fields which comprise the structured `Release:` tag:
+The methods for dealing with most of these issues involves potentially removing some information from the `+Version:+` tag while imposing additional structure onto the `+Release:+` tag. There are potentially three fields which comprise the structured `+Release:+` tag:
 
 * package release number ()
 * extra version information ()
@@ -67,15 +67,15 @@ The methods for dealing with most of these issues involves potentially removing 
 
 The package release number MUST always be present while the others may or may not be depending on the situation.
 
-Those items which are present are combined (with periods to separate them) to construct the final `Release:` tag. In the usual notation where square brackets indicate that an item is optional:
+Those items which are present are combined (with periods to separate them) to construct the final `+Release:+` tag. In the usual notation where square brackets indicate that an item is optional:
 
-* `[.``][.``]%{?dist}[.``]`
+* `+[.+``+][.+``+]%{?dist}[.+``+]+`
 
 The actual values to be used for those three fields are situational and are referenced in the sections below. Note that your particular situation might not result in the use of or , and in most situations won't be used at all. Simply do not include those which you don't have.
 
 === Upstream has never chosen a version
 
-When upstream has never chosen a version, you MUST use `Version: 0`. "`0`" sorts lower than any other possible value that upstream might choose. And if upstream does choose to release "version 0" then you can immediately move to using `Release: 1%{?dist}` with no ordering issues.
+When upstream has never chosen a version, you MUST use `+Version: 0+`. "`+0+`" sorts lower than any other possible value that upstream might choose. And if upstream does choose to release "version 0" then you can immediately move to using `+Release: 1%{?dist}+` with no ordering issues.
 
 === Upstream uses invalid characters in the version
 
@@ -91,24 +91,24 @@ If this is not possible, use Version: 0 and move the _entire_ version string int
 
 === Snapshots
 
-All snapshots MUST contain a snapshot information field () in the `Release:` tag. That field must at minimum consist of the date in eight-digit "YYYYMMDD" format. The packager MAY include up to 17 characters of additional information after the date. The following formats are suggested:
+All snapshots MUST contain a snapshot information field () in the `+Release:+` tag. That field must at minimum consist of the date in eight-digit "YYYYMMDD" format. The packager MAY include up to 17 characters of additional information after the date. The following formats are suggested:
 
-* `YYYYMMDD.`
-* `YYYYMMDD`
+* `+YYYYMMDD.+`
+* `+YYYYMMDD+`
 
 Where is a short string identifying the source code control system upstream uses (e.g. "git", "svn", "hg") or the string "snap". is either a short git commit hash, a subversion revision number, or something else useful in identifying the precise revision in upstream's source code control system. Obviously if CVS is used, no such revision information exists, so it would be omitted, but otherwise it SHOULD be included.
 
 === Prerelease versions
 
-In the `Version:` tag, use the version that upstream has determined the next release will be. For the field of the `Release:` tag, use a number of the form "0.N" where N is an integer beginning with 1 and increasing for each revision of the package. Prerelease versions MUST use a `Release:` tag strictly less than 1, as this is the sole indicator that a prerelease has been packaged.
+In the `+Version:+` tag, use the version that upstream has determined the next release will be. For the field of the `+Release:+` tag, use a number of the form "0.N" where N is an integer beginning with 1 and increasing for each revision of the package. Prerelease versions MUST use a `+Release:+` tag strictly less than 1, as this is the sole indicator that a prerelease has been packaged.
 
 === Release and post-release versions
 
-For the field of the `Release:` tag, use an integer beginning with 1 and increasing for each revision of the package. Release and post-release versions MUST use a `Release:` tag greater than or equal to 1.
+For the field of the `+Release:+` tag, use an integer beginning with 1 and increasing for each revision of the package. Release and post-release versions MUST use a `+Release:+` tag greater than or equal to 1.
 
 === Upstream makes unsortable changes
 
-It is possible that upstream simply adopts a different versioning scheme, fails to follow an expected pattern, or even simply resets their version to some lower value. If none of the above operations can help with giving a version which sorts properly, or give you a version which simply sorts lower than the packages already in Fedora, then you have little recourse but to increment the `Epoch:` tag, or to begin using it by adding `Epoch: 1`. At the same time, try to work with upstream to hopefully minimize the need to involve `Epoch:` in the future.
+It is possible that upstream simply adopts a different versioning scheme, fails to follow an expected pattern, or even simply resets their version to some lower value. If none of the above operations can help with giving a version which sorts properly, or give you a version which simply sorts lower than the packages already in Fedora, then you have little recourse but to increment the `+Epoch:+` tag, or to begin using it by adding `+Epoch: 1+`. At the same time, try to work with upstream to hopefully minimize the need to involve `+Epoch:+` in the future.
 
 === You need to change an old branch without rebuilding the others
 

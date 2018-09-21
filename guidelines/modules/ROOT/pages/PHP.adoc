@@ -16,9 +16,9 @@ While upstream used the same package and distribution format for PECL and PEAR, 
 
 3 channels are defined on installation of php-pear
 
-* `pear.php.net` (alias pear) : the default channel for PHP Extension and Application Repository
-* `pecl.php.net` (alias pecl) : the default channel for PHP Extension Community Library
-* `__uri` : Pseudo-channel for static packages
+* `+pear.php.net+` (alias pear) : the default channel for PHP Extension and Application Repository
+* `+pecl.php.net+` (alias pecl) : the default channel for PHP Extension Community Library
+* `+__uri+` : Pseudo-channel for static packages
 
 Other channels must be configured at RPM build time and at at RPM installation time.
 

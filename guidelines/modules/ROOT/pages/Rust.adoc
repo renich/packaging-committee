@@ -1,26 +1,26 @@
 __TOC__
 
-This document details best practices for packaging Rust crates. Note that the rust2rpm tool, available as a Fedora package or at https://pagure.io/fedora-rust/rust2rpm, automates many of these steps. It is advisable to try `rust2rpm $crate` first before attempting to write a specfile by hand.
+This document details best practices for packaging Rust crates. Note that the rust2rpm tool, available as a Fedora package or at https://pagure.io/fedora-rust/rust2rpm, automates many of these steps. It is advisable to try `+rust2rpm $crate+` first before attempting to write a specfile by hand.
 
 == Naming
 
-Rust crates should be named `rust-`. Crates are expected to be from crates.io. Rust applications that aren't from crates.io SHOULD follow the main guidelines for package names.
+Rust crates should be named `+rust-+`. Crates are expected to be from crates.io. Rust applications that aren't from crates.io SHOULD follow the main guidelines for package names.
 
 At this time, Rust libraries MUST be from crates.io, as this enforces a certain standard in how they are packaged and built.
 
 == Dependencies
 
-Packages MUST have `BuildRequires: rust-packaging`.
+Packages MUST have `+BuildRequires: rust-packaging+`.
 
 === Automatic Dependency Generation
 
-`rust-packaging` automatically creates Requires/Provides based on `%cargo_registry/*/Cargo.toml` files.
+`+rust-packaging+` automatically creates Requires/Provides based on `+%cargo_registry/*/Cargo.toml+` files.
 
-The Provides generator creates `crate($name) = $version` and `crate($name/$feature) = $version` for each "feature" the crate provides.
+The Provides generator creates `+crate($name) = $version+` and `+crate($name/$feature) = $version+` for each "feature" the crate provides.
 
 The automatic requirement generator takes this into account and creates the appropriate rich dependency to ensure that the code works.
 
-For example, `syn = { version = "0.11", features = ["visit"] }` becomes `Requires: ((crate(syn) >= 0.11.0 with crate(syn) < 0.12.0) with crate(syn/visit))`.
+For example, `+syn = { version = "0.11", features = ["visit"] }+` becomes `+Requires: ((crate(syn) >= 0.11.0 with crate(syn) < 0.12.0) with crate(syn/visit))+`.
 
 === BuildRequires
 
@@ -52,11 +52,11 @@ When doing so, packagers SHOULD forward these upstream so that the upstream soft
 
 == ExclusiveArch
 
-All rust packages MUST have `ExclusiveArch: %{rust_arches}`.
+All rust packages MUST have `+ExclusiveArch: %{rust_arches}+`.
 
 == Others
 
-Packagers MUST run `%cargo_prep` to prepare configuration for further cargo invocations (sets up RUSTFLAGS and all other stuff).
+Packagers MUST run `+%cargo_prep+` to prepare configuration for further cargo invocations (sets up RUSTFLAGS and all other stuff).
 
 === Nightly, Other Platforms, etc. crates
 

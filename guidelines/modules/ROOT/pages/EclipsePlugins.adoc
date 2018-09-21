@@ -5,15 +5,15 @@
 * *Bundle*: An http://en.wikipedia.org/wiki/OSGi#Bundles["OSGi bundle"].
 * *Plugin*: A functional unit of Eclipse functionality. Post-Eclipse 3.0, the term "plugin" can almost always be interchanged with the term "bundle". Colloquially, among non-Eclipse developers, the term is used to refer to a set of functional Eclipse plugins ex. "CDT".
 * *Feature*: A collection of plugins.
-* *Fragment*: A bundle with native elements ex. `org.eclipse.core.filesystem.linux.${arch}`
+* *Fragment*: A bundle with native elements ex. `+org.eclipse.core.filesystem.linux.${arch}+`
 
 == Introduction
 
-Eclipse is a modular platform that can be used for building everything from server-side applications to full-blown graphical applications like the Eclipse IDE and Lotus Notes. Each of the modular blobs is referred to as a plugin or a bundle. In a nutshell, the system itself is a small runtime (Equinox) based on the OSGi specifications [see http://www.eclipse.org/equinox/ for more information] which loads and runs a given list of bundles. Most people think of Eclipse as a programming integrated development environment (IDE). This document details best practices for packaging Eclipse IDE plugins. Examples include adding Subversion functionality (`eclipse-subclipse`) and tools for tracking your tasks (`eclipse-mylyn`).
+Eclipse is a modular platform that can be used for building everything from server-side applications to full-blown graphical applications like the Eclipse IDE and Lotus Notes. Each of the modular blobs is referred to as a plugin or a bundle. In a nutshell, the system itself is a small runtime (Equinox) based on the OSGi specifications [see http://www.eclipse.org/equinox/ for more information] which loads and runs a given list of bundles. Most people think of Eclipse as a programming integrated development environment (IDE). This document details best practices for packaging Eclipse IDE plugins. Examples include adding Subversion functionality (`+eclipse-subclipse+`) and tools for tracking your tasks (`+eclipse-mylyn+`).
 
 == Naming
 
-Eclipse plugin packages *MUST* be named `eclipse-`. For example, a package of the anyedit plugin for Eclipse would by named `eclipse-anyedit`.
+Eclipse plugin packages *MUST* be named `+eclipse-+`. For example, a package of the anyedit plugin for Eclipse would by named `+eclipse-anyedit+`.
 
 === Binary RPM naming
 
@@ -27,11 +27,11 @@ Remember that Eclipse plugin packages, like all Fedora software packages, must b
 
 == Building
 
-Eclipse plugins *SHOULD* be built with the Eclipse Plugin Development Environment (PDE; PDE Build specifically) because these builds are generally easier to maintain. `ant` builds are acceptable, but are generally more difficult to maintain. Following what upstream does is the best practice.
+Eclipse plugins *SHOULD* be built with the Eclipse Plugin Development Environment (PDE; PDE Build specifically) because these builds are generally easier to maintain. `+ant+` builds are acceptable, but are generally more difficult to maintain. Following what upstream does is the best practice.
 
 === pdebuild
 
-There is a script that makes invoking PDE Build easy: `/usr/lib{,64}/eclipse/buildscripts/pdebuild`:
+There is a script that makes invoking PDE Build easy: `+/usr/lib{,64}/eclipse/buildscripts/pdebuild+`:
 
 ....
 usage: /usr/lib{,64}/eclipse/buildscripts/pdebuild [<options>] 
@@ -52,7 +52,7 @@ Optional arguments:
 
 == File Locations
 
-All platform-independent plugins/features should go into `%{_datadir}/eclipse/dropins/`. JARs should therefore go into `%{_datadir}/eclipse/dropins/``/plugins` and features should go into `%{_datadir}/eclipse/dropins/``/features`. Architecture-specific plugins/features should go into `%{_libdir}/eclipse/dropins/`. JARs should therefore go into `%{_libdir}/eclipse/dropins/``/plugins` and features should go into `%{_datadir}/eclipse/dropins/``/features`. Example:
+All platform-independent plugins/features should go into `+%{_datadir}/eclipse/dropins/+`. JARs should therefore go into `+%{_datadir}/eclipse/dropins/+``+/plugins+` and features should go into `+%{_datadir}/eclipse/dropins/+``+/features+`. Architecture-specific plugins/features should go into `+%{_libdir}/eclipse/dropins/+`. JARs should therefore go into `+%{_libdir}/eclipse/dropins/+``+/plugins+` and features should go into `+%{_datadir}/eclipse/dropins/+``+/features+`. Example:
 
 ....
 %install
@@ -72,7 +72,7 @@ While many Eclipse plugins will be architecture-independent, there will be some 
 
 If Eclipse plugins depend upon third party libraries (and licensing permits it), developers often include these libraries directly in their source control system. In this case, the libraries must exist as other packages in Fedora and their contents (such as their JARs) be symlinked from within the source and build trees of the Eclipse plugin being packaged. While it may make source archives smaller in size if they are cleansed of these pre-built files, it is not necessary to do so unless the libraries themselves are not redistributable. Binary RPMs *MUST NOT* include pre-built files.
 
-A simple check which may be run at the end of `%prep` (courtesy David Walluck (I think that's who gave it to Ben Konrath)):
+A simple check which may be run at the end of `+%prep+` (courtesy David Walluck (I think that's who gave it to Ben Konrath)):
 
 ....
 JARS=""
@@ -163,11 +163,11 @@ build/rpmBuild/org.eclipse.plugin.b_feature.zip
 
 === Requires
 
-Until `rpmstubby` (see below) is released and/or more widespread, `Requires` on bits provided by the Eclipse SDK (RCP, SWT, Platform, JDT, PDE, CVS, etc.) should only be on the binary package providing the required functionality (ex. `eclipse-cvs-client` or `eclipse-rcp`). For IDE features, the most common requirement will be `eclipse-platform`.
+Until `+rpmstubby+` (see below) is released and/or more widespread, `+Requires+` on bits provided by the Eclipse SDK (RCP, SWT, Platform, JDT, PDE, CVS, etc.) should only be on the binary package providing the required functionality (ex. `+eclipse-cvs-client+` or `+eclipse-rcp+`). For IDE features, the most common requirement will be `+eclipse-platform+`.
 
 === Features vs. Plugins
 
-Eclipse features are groups of plugins. They are preferred, but not required since they provide nice demarcation lines for binary RPMs. We generally try to make binary RPMs mirror upstream features. Eclipse features also work nicely with `rpmstubby` (see below), but not all plugins have features.
+Eclipse features are groups of plugins. They are preferred, but not required since they provide nice demarcation lines for binary RPMs. We generally try to make binary RPMs mirror upstream features. Eclipse features also work nicely with `+rpmstubby+` (see below), but not all plugins have features.
 
 === JAR Expansion
 
@@ -199,10 +199,10 @@ about.html  lib-httpclient  lib-rome  lib-xmlrpc  META-INF  org
 $ <do symlinking here>
 ....
 
-However, we end up with the plugin classes themselves being expanded in the `org` directory. https://bugzilla.redhat.com/273881[Bug #273881] causes build failures when building debuginfo packages in this case. The acceptable workaround is to modify the build.properties file in the plugin to JAR the plugin code separately (ex. `mylyn-webcore.jar`) and include it within this expanded plugin directory. An example of this work-around can be seen in http://cvs.fedoraproject.org/viewcvs/devel/eclipse-mylyn/[eclipse-mylyn] (specifically the patches related to `org.eclipse.mylyn.webcore`).
+However, we end up with the plugin classes themselves being expanded in the `+org+` directory. https://bugzilla.redhat.com/273881[Bug #273881] causes build failures when building debuginfo packages in this case. The acceptable workaround is to modify the build.properties file in the plugin to JAR the plugin code separately (ex. `+mylyn-webcore.jar+`) and include it within this expanded plugin directory. An example of this work-around can be seen in http://cvs.fedoraproject.org/viewcvs/devel/eclipse-mylyn/[eclipse-mylyn] (specifically the patches related to `+org.eclipse.mylyn.webcore+`).
 
 === rpmstubby
 
-`rpmstubby` is a small project that is part of the http://eclipse.org/linuxtools[linuxdistros project] at eclipse.org. Its aim is to make packaging Eclipse plugins as RPMs extremely simple. Specfiles for packages like `eclipse-mylyn` were originally stubbed out using it. Available as eclipse-rpmstubby package.
+`+rpmstubby+` is a small project that is part of the http://eclipse.org/linuxtools[linuxdistros project] at eclipse.org. Its aim is to make packaging Eclipse plugins as RPMs extremely simple. Specfiles for packages like `+eclipse-mylyn+` were originally stubbed out using it. Available as eclipse-rpmstubby package.
 
 Category:Packaging_guidelines[Category:Packaging guidelines]

@@ -19,26 +19,26 @@ Cross compiled MinGW packages must follow Fedora policy, except where noted in t
 
 == Package naming
 
-MinGW packages require special naming to denote the appropriate CPU architecture the binaries have been built for. There should *never* be a package prefixed with `mingw-` output during a build. The `mingw-` prefix is exclusive for RPM spec file names and the source RPM file name. The CPU architecture specific packages are created by sections with `%files -n mingw32-foo` or `%files -n mingw64-foo`.
+MinGW packages require special naming to denote the appropriate CPU architecture the binaries have been built for. There should *never* be a package prefixed with `+mingw-+` output during a build. The `+mingw-+` prefix is exclusive for RPM spec file names and the source RPM file name. The CPU architecture specific packages are created by sections with `+%files -n mingw32-foo+` or `+%files -n mingw64-foo+`.
 
 [cols=",",]
 |=======================================================
-|`mingw-` |Used for source package and RPM spec name
-|`mingw32-` |Used for packages which are built for Win32
-|`mingw64-` |Used for packages which are built for Win64
+|`+mingw-+` |Used for source package and RPM spec name
+|`+mingw32-+` |Used for packages which are built for Win32
+|`+mingw64-+` |Used for packages which are built for Win64
 |=======================================================
 
 == Base packages
 
-The base packages provide a root filesystem, base libraries, binutils (basic programs like 'strip', 'ld' etc), the compiler (gcc) and the Win32/Win64 API. Packages may need to depend on one or more of these. In particular, almost all packages should BuildRequire `mingw32-filesystem`, `mingw64-filesystem`, `mingw32-gcc` and `mingw64-gcc`. The correct Requires flags will get added automatically when the `%{?mingw_package_header}` macro is mentioned in the spec file (as will be described later on in these guidelines)
+The base packages provide a root filesystem, base libraries, binutils (basic programs like 'strip', 'ld' etc), the compiler (gcc) and the Win32/Win64 API. Packages may need to depend on one or more of these. In particular, almost all packages should BuildRequire `+mingw32-filesystem+`, `+mingw64-filesystem+`, `+mingw32-gcc+` and `+mingw64-gcc+`. The correct Requires flags will get added automatically when the `+%{?mingw_package_header}+` macro is mentioned in the spec file (as will be described later on in these guidelines)
 
 [cols=",",]
 |=================================================================================================================================================================================================================================
-|`mingw32-filesystem` / `mingw64-filesystem` |Core filesystem directory layout, and RPM macros for spec files. Equivalent to 'filesystem' RPM
-|`mingw32-binutils` / `mingw64-binutils` |Cross-compiled binutils (utilities like 'strip', 'as', 'ld') which understand Windows executables and DLLs. Equivalent to 'binutils' RPM
-|`mingw32-gcc` / `mingw64-gcc` |GNU compiler collection. Compilers for C and C++ which cross-compile to a Windows target. Equivalent to gcc RPM
-|`mingw32-crt` / `mingw64-crt` |Base libraries for core MinGW runtime & development environment. Equivalent to 'glibc' RPM
-|`mingw32-headers` / `mingw64-headers` |Win32 and Win64 API. A free (public domain) reimplementation of the header files required to link to the Win32 and Win64 API. No direct equivalent in base Fedora - glibc-devel is closest
+|`+mingw32-filesystem+` / `+mingw64-filesystem+` |Core filesystem directory layout, and RPM macros for spec files. Equivalent to 'filesystem' RPM
+|`+mingw32-binutils+` / `+mingw64-binutils+` |Cross-compiled binutils (utilities like 'strip', 'as', 'ld') which understand Windows executables and DLLs. Equivalent to 'binutils' RPM
+|`+mingw32-gcc+` / `+mingw64-gcc+` |GNU compiler collection. Compilers for C and C++ which cross-compile to a Windows target. Equivalent to gcc RPM
+|`+mingw32-crt+` / `+mingw64-crt+` |Base libraries for core MinGW runtime & development environment. Equivalent to 'glibc' RPM
+|`+mingw32-headers+` / `+mingw64-headers+` |Win32 and Win64 API. A free (public domain) reimplementation of the header files required to link to the Win32 and Win64 API. No direct equivalent in base Fedora - glibc-devel is closest
 |=================================================================================================================================================================================================================================
 
 == Build for multiple targets
@@ -52,17 +52,17 @@ When a package can only be built for either one of these targets this can be ind
 
 [cols=",",]
 |===============================================================
-|`%global mingw_build_win32 0` |Don't build for the Win32 target
-|`%global mingw_build_win64 0` |Don't build for the Win64 target
+|`+%global mingw_build_win32 0+` |Don't build for the Win32 target
+|`+%global mingw_build_win64 0+` |Don't build for the Win64 target
 |===============================================================
 
 == One source RPM, separate binary RPMs per-target
 
-Each cross compiled MinGW package which builds binaries for a specific target should put the binaries for that target in a separate subpackage. So if a package `foo` builds binaries for the Win32 and Win64 targets, then the source RPM should provide two subpackages named `mingw32-foo` and `mingw64-foo`.
+Each cross compiled MinGW package which builds binaries for a specific target should put the binaries for that target in a separate subpackage. So if a package `+foo+` builds binaries for the Win32 and Win64 targets, then the source RPM should provide two subpackages named `+mingw32-foo+` and `+mingw64-foo+`.
 
 This means that a spec file must contains %package and %files sections for all the targets.
 
-If a package contains translations then all calls to the `%find_lang` must be replaced by `%mingw_find_lang`.
+If a package contains translations then all calls to the `+%find_lang+` must be replaced by `+%mingw_find_lang+`.
 This causes all translation filelists to be split in per-target filelists.
 For example: when a spec file contains something like this:
 
@@ -72,7 +72,7 @@ For example: when a spec file contains something like this:
  %mingw_find_lang foo
 ....
 
-then two files will get created named `mingw32-foo.lang` and `mingw64-foo.lang`.
+then two files will get created named `+mingw32-foo.lang+` and `+mingw64-foo.lang+`.
 These file lists can be included in the %files section for the targets:
 
 ....
@@ -83,71 +83,71 @@ These file lists can be included in the %files section for the targets:
 
 == Filesystem layout
 
-`[root]` +
-`  |` +
-`  +- etc` +
-`  |   |` +
-`  |   +- rpm` +
-`  |       |` +
-`  |       +- macros.mingw` +
-`  |       +- macros.mingw32` +
-`  |       +- macros.mingw64` +
-`  |` +
-`  +- usr` +
-`      |` +
-`      +- bin   - Links to MinGW cross compiler toolchain` +
-`      |   |` +
-`      |   +- i686-w64-mingw32-cpp` +
-`      |   +- i686-w64-mingw32-gcc` +
-`      |   +- i686-w64-mingw32-g++` +
-`      |   +- x86_64-w64-mingw32-cpp` +
-`      |   +- x86_64-w64-mingw32-gcc` +
-`      |   +- x86_64-w64-mingw32-g++` +
-`      |   +- ... etc..` +
-`      |` +
-`      +- lib` +
-`      |   |` +
-`      |   +- rpm` +
-`      |       |` +
-`      |       +- mingw-find-debuginfo.sh - extract debug information from Win32 and Win64 binaries` +
-`      |       +- mingw-find-lang.sh - generates per-target file lists containing translations` +
-`      |       +- mingw-find-provides.sh - extra DLL names` +
-`      |       +- mingw-find-requires.sh - discover required DLL names` +
-`      |` +
-`      +- i686-w64-mingw32  - root of mingw toolchain and binaries for the Win32 target - see next diagram` +
-`      +- x86_64-w64-mingw32  - root of mingw toolchain and binaries for the Win64 target - see next diagram`
+`+[root]+` +
+`+  |+` +
+`+  +- etc+` +
+`+  |   |+` +
+`+  |   +- rpm+` +
+`+  |       |+` +
+`+  |       +- macros.mingw+` +
+`+  |       +- macros.mingw32+` +
+`+  |       +- macros.mingw64+` +
+`+  |+` +
+`+  +- usr+` +
+`+      |+` +
+`+      +- bin   - Links to MinGW cross compiler toolchain+` +
+`+      |   |+` +
+`+      |   +- i686-w64-mingw32-cpp+` +
+`+      |   +- i686-w64-mingw32-gcc+` +
+`+      |   +- i686-w64-mingw32-g+++` +
+`+      |   +- x86_64-w64-mingw32-cpp+` +
+`+      |   +- x86_64-w64-mingw32-gcc+` +
+`+      |   +- x86_64-w64-mingw32-g+++` +
+`+      |   +- ... etc..+` +
+`+      |+` +
+`+      +- lib+` +
+`+      |   |+` +
+`+      |   +- rpm+` +
+`+      |       |+` +
+`+      |       +- mingw-find-debuginfo.sh - extract debug information from Win32 and Win64 binaries+` +
+`+      |       +- mingw-find-lang.sh - generates per-target file lists containing translations+` +
+`+      |       +- mingw-find-provides.sh - extra DLL names+` +
+`+      |       +- mingw-find-requires.sh - discover required DLL names+` +
+`+      |+` +
+`+      +- i686-w64-mingw32  - root of mingw toolchain and binaries for the Win32 target - see next diagram+` +
+`+      +- x86_64-w64-mingw32  - root of mingw toolchain and binaries for the Win64 target - see next diagram+`
 
-`/usr/i686-w64-mingw32` +
-`/usr/x86_64-w64-mingw32` +
-`  |` +
-`  +- bin  - Binutils toolchain binaries for the target` +
-`  |   |` +
-`  |   +- ar` +
-`  |   +- as` +
-`  |   +- dlltool` +
-`  |   +- ld` +
-`  |   +- ... etc ...` +
-`  |` +
-`  +- lib  - Binutils toolchain support libraries / files for the target` +
-`  |` +
-`  +- sys-root  - root for cross compiled MinGW binaries` +
-`      |` +
-`      +- mingw` +
-`          |` +
-`          +- bin     - cross-compiled MinGW binaries & runtime DLL parts` +
-`          +- etc     - configuration files` +
-`          +- include - include files for cross compiled MinGW libs` +
-`          +- lib     - cross-compiled static MinGW libraries & linktime DLL parts` +
-`          |   |` +
-`          |   +- pkgconfig  - pkg-config definitions for libraries` +
-`          |` +
-`          +- share` +
-`              |` +
-`              +- man`
+`+/usr/i686-w64-mingw32+` +
+`+/usr/x86_64-w64-mingw32+` +
+`+  |+` +
+`+  +- bin  - Binutils toolchain binaries for the target+` +
+`+  |   |+` +
+`+  |   +- ar+` +
+`+  |   +- as+` +
+`+  |   +- dlltool+` +
+`+  |   +- ld+` +
+`+  |   +- ... etc ...+` +
+`+  |+` +
+`+  +- lib  - Binutils toolchain support libraries / files for the target+` +
+`+  |+` +
+`+  +- sys-root  - root for cross compiled MinGW binaries+` +
+`+      |+` +
+`+      +- mingw+` +
+`+          |+` +
+`+          +- bin     - cross-compiled MinGW binaries & runtime DLL parts+` +
+`+          +- etc     - configuration files+` +
+`+          +- include - include files for cross compiled MinGW libs+` +
+`+          +- lib     - cross-compiled static MinGW libraries & linktime DLL parts+` +
+`+          |   |+` +
+`+          |   +- pkgconfig  - pkg-config definitions for libraries+` +
+`+          |+` +
+`+          +- share+` +
+`+              |+` +
+`+              +- man+`
 
 == Filenames of the cross-compilers and binutils
 
-The MinGW cross-compilers and binutils are Fedora binaries and are therefore placed in `%{_bindir}` (ie. `/usr/bin`) according to the FHS and Fedora guidelines.
+The MinGW cross-compilers and binutils are Fedora binaries and are therefore placed in `+%{_bindir}+` (ie. `+/usr/bin+`) according to the FHS and Fedora guidelines.
 
 The MinGW cross-compilers and binutils which generate i686 binaries for Windows are named:
 
@@ -161,7 +161,7 @@ The MinGW cross-compilers and binutils which generate i686 binaries for Windows 
 ....
 
 The same binaries are present in
-`%{_prefix}/i686-w64-mingw32/bin` without any prefix in the
+`+%{_prefix}/i686-w64-mingw32/bin+` without any prefix in the
 name, ie:
 
 ....
@@ -193,7 +193,7 @@ And the Win64 target is provided by the macro:
 
 == Standard mingw RPM macros
 
-The `mingw-filesystem` package provides a number of convenience macros for the cross compiled sysroot directories, and
+The `+mingw-filesystem+` package provides a number of convenience macros for the cross compiled sysroot directories, and
 toolchain. It is mandatory to use these macros in all MinGW cross compiled packages submitted to Fedora.
 
 === Toolchain macros
@@ -313,10 +313,10 @@ For the Win64 target:
 
 == Compilation of binaries
 
-In order to build binaries for multiple targets we have to call commands like `./configure` and `make` multiple times (once for each target).
+In order to build binaries for multiple targets we have to call commands like `+./configure+` and `+make+` multiple times (once for each target).
 If one has to write this all out in a spec file then it will lead to duplicate code.
 To reduce the amount of duplication, several RPM macros have been introduced to help with the compilation.
-These macros are `%mingw_configure`, `%mingw_cmake`, `%mingw_cmake_kde4`, `%mingw_qmake_qt4`, `%mingw_qmake_qt5` and `%mingw_make`
+These macros are `+%mingw_configure+`, `+%mingw_cmake+`, `+%mingw_cmake_kde4+`, `+%mingw_qmake_qt4+`, `+%mingw_qmake_qt5+` and `+%mingw_make+`
 
 These macros use out of source compilation to build binaries for all the targets.
 Almost all packages support out of source compilation or require slight patching. The only known exceptions to date are zlib and openssl.
@@ -345,12 +345,12 @@ This can be rewritten to something like this:
  MINGW_BUILDDIR_SUFFIX=static %mingw_configure --enable-static
 ....
 
-Most packages used the command `make %{?_smp_mflags}` to build the package.
-In the MinGW cross compiler framework you have to use `%mingw_make %{?_smp_mflags}` to build the package for all configured targets.
-As with the `%mingw_configure` macro you can also use the MINGW_BUILDDIR_SUFFIX environment variable to indicate a custom suffix to the build directory used
+Most packages used the command `+make %{?_smp_mflags}+` to build the package.
+In the MinGW cross compiler framework you have to use `+%mingw_make %{?_smp_mflags}+` to build the package for all configured targets.
+As with the `+%mingw_configure+` macro you can also use the MINGW_BUILDDIR_SUFFIX environment variable to indicate a custom suffix to the build directory used
 
-To install the package the command `make install DESTDIR=$RPM_BUILD_ROOT` was used in almost all cases.
-This can be rewritten to `%mingw_make install DESTDIR=$RPM_BUILD_ROOT` to install the package for all configured targets
+To install the package the command `+make install DESTDIR=$RPM_BUILD_ROOT+` was used in almost all cases.
+This can be rewritten to `+%mingw_make install DESTDIR=$RPM_BUILD_ROOT+` to install the package for all configured targets
 The environment variable MINGW_BUILDDIR_SUFFIX can also be used here
 
 Some packages require some custom instructions before the files are ready to be packaged. Such code can remain as is. However, you may need to duplicate these instructions multiple times (for all configured targets).
@@ -363,7 +363,7 @@ If a package contains binaries which depend on a DLL provided by another package
  mingw32(foo.dll)
 ....
 
-where `foo.dll` is the name of the DLL. The name must be converted to lowercase because Windows binaries contain case
+where `+foo.dll+` is the name of the DLL. The name must be converted to lowercase because Windows binaries contain case
 insensitive dependencies. The form 'mingw32(foo.dll)' should be used for Win32 binaries and the form 'mingw64(foo.dll)' for Win64 binaries.
 
 Correct dependency generation is done automatically. Packagers should start their spec files with this line:
@@ -372,22 +372,22 @@ Correct dependency generation is done automatically. Packagers should start thei
  %{?mingw_package_header}
 ....
 
-All binary packages should depend on `mingw32-filesystem` or `mingw64-filesystem` (depending on the files in the package). If the line mentioned above is used then it will be added automatically, so you don't have to add it yourself
+All binary packages should depend on `+mingw32-filesystem+` or `+mingw64-filesystem+` (depending on the files in the package). If the line mentioned above is used then it will be added automatically, so you don't have to add it yourself
 
 All specfiles should BuildRequire at least one of these (depending on the targets for which you want to build):
 
-`BuildRequires:  mingw32-filesystem >= minimum-version` +
-`BuildRequires:  mingw64-filesystem >= minimum-version`
+`+BuildRequires:  mingw32-filesystem >= minimum-version+` +
+`+BuildRequires:  mingw64-filesystem >= minimum-version+`
 
 and any other BuildRequires that they need.
 
-The `minimum-version` must be at least 95 or any later version which provides the functionality you need
+The `+minimum-version+` must be at least 95 or any later version which provides the functionality you need
 
 == Build architecture
 
 All packages should have:
 
-`BuildArch: noarch`
+`+BuildArch: noarch+`
 
 unless they contain Fedora native executables.
 
@@ -395,22 +395,22 @@ unless they contain Fedora native executables.
 
 All libraries must be built as DLLs.
 
-Because of the peculiarity of Windows, DLLs are stored in the `%{mingw32_bindir}` directory, along with a control file in
-the `%{mingw32_libdir}` directory. For example, for a library called `foo` there would be:
+Because of the peculiarity of Windows, DLLs are stored in the `+%{mingw32_bindir}+` directory, along with a control file in
+the `+%{mingw32_libdir}+` directory. For example, for a library called `+foo+` there would be:
 
 ....
  %{mingw32_bindir}/foo.dll
  %{mingw32_libdir}/foo.dll.a
 ....
 
-The `foo.dll` file is the main library, `foo.dll.a` is a stub linked to applications so they can find the library at runtime. All of these files are required in those locations in order to link successfully. The `.dll` may contain a version number although not always (eg. `foo-0.dll`).
+The `+foo.dll+` file is the main library, `+foo.dll.a+` is a stub linked to applications so they can find the library at runtime. All of these files are required in those locations in order to link successfully. The `+.dll+` may contain a version number although not always (eg. `+foo-0.dll+`).
 
 === Do not use %\{mingw32_bindir}/* or %\{mingw32_libdir}/* in %files section
 
-The `%files` section must list DLLs and import libraries separately. Packages must NOT use `%{mingw32_bindir}/*` or
-`%{mingw32_libdir}/*`
+The `+%files+` section must list DLLs and import libraries separately. Packages must NOT use `+%{mingw32_bindir}/*+` or
+`+%{mingw32_libdir}/*+`
 
-The reason for this is that libtool is very fragile and will give up on building a DLL very easily. Therefore we force the name of the DLL to be listed explicitly in the `%files` section in order to catch this during RPM builds.
+The reason for this is that libtool is very fragile and will give up on building a DLL very easily. Therefore we force the name of the DLL to be listed explicitly in the `+%files+` section in order to catch this during RPM builds.
 
 === Stripping
 
@@ -430,7 +430,7 @@ Most binaries contain debugging symbols when the package gets built. To split th
  %{?mingw_debug_package}
 ....
 
-The `%{?mingw_debug_package}` line must be placed after the `%description tag`. Otherwise spectool and other RPM tools may fail to function
+The `+%{?mingw_debug_package}+` line must be placed after the `+%description tag+`. Otherwise spectool and other RPM tools may fail to function
 
 == Executables (EXEs)
 
@@ -444,11 +444,11 @@ Executables which are required for proper functionality of the libraries must be
 There are various types of files which are simply duplicates of equivalent files found in Fedora native packages. These files should not be packaged in the MinGW package.
 The following files don't need to be packaged in the MinGW package when their native counterpart already contains them:
 
-* Man pages (`%{mingw32_mandir}` / `%{mingw64_mandir}`)
-* Info files (`%{mingw32_infodir}` / `%{mingw64_infodir}`)
-* Generic documentation (`%{mingw32_docdir}` / `%{mingw64_docdir}`)
-* Autoconf files (`%{mingw32_datadir}/aclocal` / `%{mingw64_datadir}/aclocal`)
-* gtk-doc files (`%{mingw32_datadir}/gtk-doc` / `%{mingw64_datadir}/gtk-doc`)
+* Man pages (`+%{mingw32_mandir}+` / `+%{mingw64_mandir}+`)
+* Info files (`+%{mingw32_infodir}+` / `+%{mingw64_infodir}+`)
+* Generic documentation (`+%{mingw32_docdir}+` / `+%{mingw64_docdir}+`)
+* Autoconf files (`+%{mingw32_datadir}/aclocal+` / `+%{mingw64_datadir}/aclocal+`)
+* gtk-doc files (`+%{mingw32_datadir}/gtk-doc+` / `+%{mingw64_datadir}/gtk-doc+`)
 
 == Example Specfile
 

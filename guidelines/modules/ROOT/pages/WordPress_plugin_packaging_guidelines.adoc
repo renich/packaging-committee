@@ -3,9 +3,9 @@ http://wordpress.org/extend/plugins/[WordPress plugins] are packaged for Fedora 
 == Requirements for packaging
 
 * Use the link:#Specfile_template[specfile template]
-* Set `plugin_name` and `plugin_human_name` by appending the first two lines appropriately
-** `plugin_name` is the short name used in the URL for the plugin's page on wordpress.org
-** `plugin_human_name` is the full name of the plugin as displayed on the plugin's page on wordpress.org
+* Set `+plugin_name+` and `+plugin_human_name+` by appending the first two lines appropriately
+** `+plugin_name+` is the short name used in the URL for the plugin's page on wordpress.org
+** `+plugin_human_name+` is the full name of the plugin as displayed on the plugin's page on wordpress.org
 * Fill in the version of the package as it is displayed in the .zip filename
 * Fill in a package description in both places where it says "Your plugin's description goes here."
 
@@ -20,7 +20,7 @@ http://wordpress.org/extend/plugins/stats/
 
 == Notes
 
-* The spec must be named `wordpress-plugin-%{plugin_name}.spec` as per the Packaging:NamingGuidelines[naming guidelines]
+* The spec must be named `+wordpress-plugin-%{plugin_name}.spec+` as per the Packaging:NamingGuidelines[naming guidelines]
 * Remember to enter a changelog entry
 
 == Specfile template

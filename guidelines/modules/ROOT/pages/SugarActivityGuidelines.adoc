@@ -28,11 +28,11 @@ BuildRequires: sugar-toolkit
 
 == Naming
 
-All activities *MUST* be named `sugar-`.
+All activities *MUST* be named `+sugar-+`.
 
 == Architecture-specific Activities
 
-All activities containing compiled code (thus, architecture-specific) must be built in the %build section. Any architecture-specific bits must either go in `%{_bindir}` `%{_libdir}` or `%{sugarlibdir}` as appropriate.
+All activities containing compiled code (thus, architecture-specific) must be built in the %build section. Any architecture-specific bits must either go in `+%{_bindir}+` `+%{_libdir}+` or `+%{sugarlibdir}+` as appropriate.
 
 == Runtime Dependencies
 

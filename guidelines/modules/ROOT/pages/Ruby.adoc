@@ -18,12 +18,12 @@ Requires: ruby(release) >= 1.9.1
 
 === Different Interpreters Compatibility
 
-Most of the pure Ruby packages will work on all Ruby interpreters. There are however cases, when the packages use interpreter-specific functions (like `fork()`) and won't run on other interpreters (JRuby). In this case, the package SHOULD require that interpreter. For example, a package that uses `fork` SHOULD explicitly specify `Requires: ruby`.
+Most of the pure Ruby packages will work on all Ruby interpreters. There are however cases, when the packages use interpreter-specific functions (like `+fork()+`) and won't run on other interpreters (JRuby). In this case, the package SHOULD require that interpreter. For example, a package that uses `+fork+` SHOULD explicitly specify `+Requires: ruby+`.
 In case of such package, packager SHOULD file a bug to ask upstream to provide support for other interpreter(s). This SHOULD be documented in specfile.
 
 === Shebang lines
 
-On Fedora, `/usr/bin/ruby` is implemented via https://github.com/bkabrda/rubypick[Rubypick]. Rubypick is a tool similar to RVM or rbenv. It allows choosing interpreter to execute Ruby script. Rubypick routes anything executed via `/usr/bin/ruby` to `/usr/bin/ruby-mri` or `/usr/bin/jruby`. By default, it runs MRI (Matz's Ruby Implementation), but user can explicitly specify the interpreter by using `_mri_` or `_jruby_` as a first parameter. For example:
+On Fedora, `+/usr/bin/ruby+` is implemented via https://github.com/bkabrda/rubypick[Rubypick]. Rubypick is a tool similar to RVM or rbenv. It allows choosing interpreter to execute Ruby script. Rubypick routes anything executed via `+/usr/bin/ruby+` to `+/usr/bin/ruby-mri+` or `+/usr/bin/jruby+`. By default, it runs MRI (Matz's Ruby Implementation), but user can explicitly specify the interpreter by using `+_mri_+` or `+_jruby_+` as a first parameter. For example:
 
 ....
 ruby _jruby_ jruby_script.rb
@@ -31,7 +31,7 @@ gem _mri_ install foo
 rails _jruby_ s
 ....
 
-Using the `RUBYPICK` environment variable can achieve the same results. The environment variable can be used to set one interpreter as the global default:
+Using the `+RUBYPICK+` environment variable can achieve the same results. The environment variable can be used to set one interpreter as the global default:
 
 ....
 export RUBYPICK=_jruby_
@@ -39,43 +39,43 @@ ruby jruby_script.rb  # Will use jruby
 gem install foo        # Will also use jruby
 ....
 
-Ruby executables that are known to only run on one Ruby implementation SHOULD use that specific implementation in their shebang - `#!/usr/bin/ruby-mri` or `#!/usr/bin/jruby` to ensure that they run using that implementation. All other code SHOULD use `#!/usr/bin/ruby`.
+Ruby executables that are known to only run on one Ruby implementation SHOULD use that specific implementation in their shebang - `+#!/usr/bin/ruby-mri+` or `+#!/usr/bin/jruby+` to ensure that they run using that implementation. All other code SHOULD use `+#!/usr/bin/ruby+`.
 
 == Naming Guidelines
 
-* Packages that contain Ruby Gems MUST be called `rubygem-%{gem_name}`.
+* Packages that contain Ruby Gems MUST be called `+rubygem-%{gem_name}+`.
 
-* The name of a ruby extension/library package MUST start with the interpreter it is built for (ruby, jruby, etc) and then the `UPSTREAM` name. For example: `ruby-UPSTREAM`. If the upstream name `UPSTREAM` contains `ruby`, that SHOULD be dropped from the name. For example, the SQLite database driver for ruby is called `sqlite3-ruby`. The corresponding Fedora package SHOULD be called `ruby-sqlite3`, and not `ruby-sqlite3-ruby`.
+* The name of a ruby extension/library package MUST start with the interpreter it is built for (ruby, jruby, etc) and then the `+UPSTREAM+` name. For example: `+ruby-UPSTREAM+`. If the upstream name `+UPSTREAM+` contains `+ruby+`, that SHOULD be dropped from the name. For example, the SQLite database driver for ruby is called `+sqlite3-ruby+`. The corresponding Fedora package SHOULD be called `+ruby-sqlite3+`, and not `+ruby-sqlite3-ruby+`.
 
 * Application packages that mainly provide user-level tools that happen to be written in Ruby MUST follow the general link:Packaging/NamingGuidelines[ NamingGuidelines] instead.
 
 == Macros
 
-Non-gem ruby packages and ruby gem packages install to certain standard locations. The `ruby-devel` and `rubygems-devel` packages contain macros useful for the respective package types. Alternate ruby interpreters will have equivalent locations (To be added to this table later)
+Non-gem ruby packages and ruby gem packages install to certain standard locations. The `+ruby-devel+` and `+rubygems-devel+` packages contain macros useful for the respective package types. Alternate ruby interpreters will have equivalent locations (To be added to this table later)
 
 [cols=",,",options="header",]
 |===================================================================================================================
 |Macro |Expanded path |Usage
 |From ruby-devel; intended for non-gem packages.
-|`%{ruby_vendorarchdir}` |/usr/lib\{64}/ruby/vendor_ruby |Place for architecture specific (e.g. *.so) files.
-|`%{ruby_vendorlibdir}` |/usr/share/ruby/vendor_ruby |Place for architecture independent (e.g. *.rb) files.
-|`%{ruby_sitearchdir}` |/usr/local/lib\{64}/ruby/site_ruby |Place for local architecture specific (e.g. *.so) files.
-|`%{ruby_sitelibdir}` |/usr/local/share/ruby/site_ruby |Place for local architecture independent (e.g. *.rb) files.
+|`+%{ruby_vendorarchdir}+` |/usr/lib\{64}/ruby/vendor_ruby |Place for architecture specific (e.g. *.so) files.
+|`+%{ruby_vendorlibdir}+` |/usr/share/ruby/vendor_ruby |Place for architecture independent (e.g. *.rb) files.
+|`+%{ruby_sitearchdir}+` |/usr/local/lib\{64}/ruby/site_ruby |Place for local architecture specific (e.g. *.so) files.
+|`+%{ruby_sitelibdir}+` |/usr/local/share/ruby/site_ruby |Place for local architecture independent (e.g. *.rb) files.
 |From rubygems-devel; intended for gem packages
-|`%{gem_dir}` |/usr/share/gems |Top directory for the Gem structure.
-|`%{gem_instdir}` |%\{gem_dir}/gems/%\{gem_name}-%\{version} |Directory with the actual content of the Gem.
-|`%{gem_libdir}` |%\{gem_instdir}/lib |The `lib` folder of the Gem.
-|`%{gem_cache}` |%\{gem_dir}/cache/%\{gem_name}-%\{version}.gem |The cached Gem.
-|`%{gem_spec}` |%\{gem_dir}/specifications/%\{gem_name}-%\{version}.gemspec |The Gem specification file.
-|`%{gem_docdir}` |%\{gem_dir}/doc/%\{gem_name}-%\{version} |The rdoc documentation of the Gem.
-|`%{gem_extdir_mri}` |%\{_libdir}/gems/ruby/%\{gem_name}-%\{version} |The directory for MRI Ruby Gem extensions.
+|`+%{gem_dir}+` |/usr/share/gems |Top directory for the Gem structure.
+|`+%{gem_instdir}+` |%\{gem_dir}/gems/%\{gem_name}-%\{version} |Directory with the actual content of the Gem.
+|`+%{gem_libdir}+` |%\{gem_instdir}/lib |The `+lib+` folder of the Gem.
+|`+%{gem_cache}+` |%\{gem_dir}/cache/%\{gem_name}-%\{version}.gem |The cached Gem.
+|`+%{gem_spec}+` |%\{gem_dir}/specifications/%\{gem_name}-%\{version}.gemspec |The Gem specification file.
+|`+%{gem_docdir}+` |%\{gem_dir}/doc/%\{gem_name}-%\{version} |The rdoc documentation of the Gem.
+|`+%{gem_extdir_mri}+` |%\{_libdir}/gems/ruby/%\{gem_name}-%\{version} |The directory for MRI Ruby Gem extensions.
 |===================================================================================================================
 
 === Interpreter independence and directory macros
 
 You might have noticed that the table above has different directories for non-gem libraries on different ruby interpreters but only a single set of directories for rubygem libraries. This is because code written for one ruby interpreter will often run on all ruby interpreters that Fedora ships (ruby, jruby, etc). However, some code uses methods that are not available on all interpreters (see link:#interpreter_compatibility[Different Interpreters Compatibility]). Rubygems have a facility to ship different versions of the code in the same gem so that the gem can run on all versions of the interpreter so we only need to have one common directory for rubygems that all the interpreters can use.
 
-The standard ruby `%{vendorlib}` directories lack this facility. For this reason, non-gem libraries need to be placed in per-interpreter directories and MUST have a separate subpackage (or package depending on upstream) for each interpreter that they support.
+The standard ruby `+%{vendorlib}+` directories lack this facility. For this reason, non-gem libraries need to be placed in per-interpreter directories and MUST have a separate subpackage (or package depending on upstream) for each interpreter that they support.
 
 == Libraries
 
@@ -87,11 +87,11 @@ http://www.rubygems.org/[RubyGems] are Ruby's own packaging format. Gems contain
 
 Both RPM's and Gems use similar terminology --- there are specfiles, package names, dependencies etc. for both. To keep confusion to a minimum, terms relating to Gem concepts will be explicitly refereed to with the word 'Gem' prefixed, eg 'Gem specification' (.gemspec). An unqualified 'package' in the following always means an RPM.
 
-* Spec files MUST contain a definition of `%{gem_name}` which is the name from the Gem's specification.
-* The `Source` of the package MUST be the full URL to the released Gem archive; the version of the package MUST be the Gem's version.
-* The package MUST `BuildRequires: rubygems-devel` to pull in the macros needed to build.
-* There SHOULD NOT be any rubygem `Requires` nor `Provides` listed, since those are autogenerated.
-* There SHOULD NOT be `Requires: ruby(release)`, unless you want to explicitly specify Ruby version compatibility. Automatically generated dependency on RubyGems (`Requires: ruby(rubygems)`) is enough.
+* Spec files MUST contain a definition of `+%{gem_name}+` which is the name from the Gem's specification.
+* The `+Source+` of the package MUST be the full URL to the released Gem archive; the version of the package MUST be the Gem's version.
+* The package MUST `+BuildRequires: rubygems-devel+` to pull in the macros needed to build.
+* There SHOULD NOT be any rubygem `+Requires+` nor `+Provides+` listed, since those are autogenerated.
+* There SHOULD NOT be `+Requires: ruby(release)+`, unless you want to explicitly specify Ruby version compatibility. Automatically generated dependency on RubyGems (`+Requires: ruby(rubygems)+`) is enough.
 
 ==== Filtering Requires and Provides
 
@@ -134,28 +134,28 @@ cp -a .%{gem_extdir_mri}/{gem.build_complete,*.so} %{buildroot}%{gem_extdir_mri}
 
 ===== %prep
 
-RPM (as of 4.14) can directly unpack gem archives, so we can call `gem unpack` to extract the source from the gem. Then we call `%setup -n %{gem_name}-%{version}` to tell rpm what the directory the gem has unpacked into. At the same directory level, the %\{gem_name}-%\{version}.gemspec file is created automatically as well. This `.gemspec` file will be used to rebuild the gem later. If we need to modify the `.gemspec` (for instance, if the version of dependencies is wrong for Fedora or the `.gemspec` is using old, no longer supported fields) we would do it here. Patches to the code itself can also be done here.
+RPM (as of 4.14) can directly unpack gem archives, so we can call `+gem unpack+` to extract the source from the gem. Then we call `+%setup -n %{gem_name}-%{version}+` to tell rpm what the directory the gem has unpacked into. At the same directory level, the %\{gem_name}-%\{version}.gemspec file is created automatically as well. This `+.gemspec+` file will be used to rebuild the gem later. If we need to modify the `+.gemspec+` (for instance, if the version of dependencies is wrong for Fedora or the `+.gemspec+` is using old, no longer supported fields) we would do it here. Patches to the code itself can also be done here.
 
 ===== %build
 
-Next we build the gem. Because `%gem_install` only operates on gem archives, we next recreate the gem with `gem build`. The gem file that is created is then used by `%gem_install` to build and install the code into the temporary directory, which is `./%{gem_dir}` by default. We do this because the `%gem_install` command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in `%install` section.
+Next we build the gem. Because `+%gem_install+` only operates on gem archives, we next recreate the gem with `+gem build+`. The gem file that is created is then used by `+%gem_install+` to build and install the code into the temporary directory, which is `+./%{gem_dir}+` by default. We do this because the `+%gem_install+` command both builds and installs the code in one step so we need to have a temporary directory to place the built sources before installing them in `+%install+` section.
 
-`%gem_install` macro accepts two additional options:
+`+%gem_install+` macro accepts two additional options:
 
-`-n `::
+`+-n +`::
   Allows to override gem used for installation. This might get useful for converting legacy spec, so you might specify %\{SOURCE0} as a gem for installation.
-`-d `::
+`+-d +`::
   Might override the gem installation destination. However we do not suggest to use this option.
 
 ===== %install
 
-Here we actually install into the `%{buildroot}`. We create the directories that we need and then copy what was installed into the temporary directories into the `%{buildroot}` hierarchy. Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific `%{gem_extdir_mri}` path.
+Here we actually install into the `+%{buildroot}+`. We create the directories that we need and then copy what was installed into the temporary directories into the `+%{buildroot}+` hierarchy. Finally, if this ruby gem creates shared objects the shared objects are moved into the arch specific `+%{gem_extdir_mri}+` path.
 
 ==== Patching required gem versions
 
-One common patching need is to change overly strict version requirements in the upstream `.gemspec`. This could be because upstream's `.gemspec` only mentions versions that they've explicitly tested against but we know that a different version will also work or because we know that the packages we ship have applied fixes for problematic behavior without bumping the version number (for instance, backported fixes). To adjust such dependencies, you can use the `%gemspec_add_dep` and `%gemspec_remove_dep` macros.
+One common patching need is to change overly strict version requirements in the upstream `+.gemspec+`. This could be because upstream's `+.gemspec+` only mentions versions that they've explicitly tested against but we know that a different version will also work or because we know that the packages we ship have applied fixes for problematic behavior without bumping the version number (for instance, backported fixes). To adjust such dependencies, you can use the `+%gemspec_add_dep+` and `+%gemspec_remove_dep+` macros.
 
-For example, if you wanted to use any version of Aruba instead of the overly specific version requested by upstream, you could use in `%prep` section following two lines:
+For example, if you wanted to use any version of Aruba instead of the overly specific version requested by upstream, you could use in `+%prep+` section following two lines:
 
 ....
 %gemspec_remove_dep -g aruba "~> 0.14.2"
@@ -166,31 +166,31 @@ For example, if you wanted to use any version of Aruba instead of the overly spe
 
 === Non-Gem Packages
 
-Non-Gem Ruby packages MUST require ruby-devel package at build time with a `BuildRequires: ruby-devel`, and MAY indicate the minimal ruby version they need for building.
+Non-Gem Ruby packages MUST require ruby-devel package at build time with a `+BuildRequires: ruby-devel+`, and MAY indicate the minimal ruby version they need for building.
 
 ==== Build Architecture and File Placement
 
-The following only affects the files that the package installs into `%{ruby_vendorarchdir}` and `%{ruby_vendorlibdir}` (the actual Ruby library files). All other files in a Ruby package MUST adhere to the general Fedora packaging conventions.
+The following only affects the files that the package installs into `+%{ruby_vendorarchdir}+` and `+%{ruby_vendorlibdir}+` (the actual Ruby library files). All other files in a Ruby package MUST adhere to the general Fedora packaging conventions.
 
 ==== Pure Ruby packages
 
 Pure Ruby packages MUST be built as noarch packages.
 
-The Ruby library files in a pure Ruby package MUST be placed into `%{ruby_vendorlibdir}` (or its proper subdirectory). The specfile MUST use this macro.
+The Ruby library files in a pure Ruby package MUST be placed into `+%{ruby_vendorlibdir}+` (or its proper subdirectory). The specfile MUST use this macro.
 
 ==== Ruby packages with binary content/shared libraries
 
 For packages with binary content, e.g., database drivers or any other Ruby bindings to C libraries, the package MUST be architecture specific.
 
-The binary files in a Ruby package with binary content MUST be placed into `%{ruby_vendorarchdir}` (or its proper subdirectory). The Ruby files in such a package SHOULD be placed into %\{ruby_vendorlibdir}. The specfile MUST use these macros.
+The binary files in a Ruby package with binary content MUST be placed into `+%{ruby_vendorarchdir}+` (or its proper subdirectory). The Ruby files in such a package SHOULD be placed into %\{ruby_vendorlibdir}. The specfile MUST use these macros.
 
-For packages which create C shared libraries using `extconf.rb`
+For packages which create C shared libraries using `+extconf.rb+`
 
 ....
 export CONFIGURE_ARGS="--with-cflags='%{optflags}'"
 ....
 
-SHOULD be used to pass `CFLAGS` to `Makefile` correctly. Also, to place the files into the correct folders during build, pass `--vendor` to `extconf.rb` like this:
+SHOULD be used to pass `+CFLAGS+` to `+Makefile+` correctly. Also, to place the files into the correct folders during build, pass `+--vendor+` to `+extconf.rb+` like this:
 
 ....
 extconf.rb --vendor
@@ -203,13 +203,13 @@ Applications are
 * programs that provide user-level tools or
 * web applications, typically built using Rails, Sinatra or similar frameworks.
 
-The RPM packages MUST obey FHS rules. They SHOULD be installed into `%{_datadir}`. The following macro can help you:
+The RPM packages MUST obey FHS rules. They SHOULD be installed into `+%{_datadir}+`. The following macro can help you:
 
 ....
 %global app_root %{_datadir}/%{name}
 ....
 
-These packages typically have no `Provides` section, since no other libraries or applications depend on them.
+These packages typically have no `+Provides+` section, since no other libraries or applications depend on them.
 
 Here's an abbreviated example:
 
@@ -284,15 +284,15 @@ rdoc --op %{buildroot}%{_defaultdocdir}/%{name}
 #...
 ....
 
-Note, that although the source is a RubyGem, we have to install the files manually under %\{_datadir}/%\{name}, %\{_bindir}, etc. to follow FHS and general packaging guidelines. If additional Fedora specific files (systemd `.service` files, configurations) are required, they SHOULD be
+Note, that although the source is a RubyGem, we have to install the files manually under %\{_datadir}/%\{name}, %\{_bindir}, etc. to follow FHS and general packaging guidelines. If additional Fedora specific files (systemd `+.service+` files, configurations) are required, they SHOULD be
 
-* added via another `%SOURCE` tags
+* added via another `+%SOURCE+` tags
 
 ....
 Source1: deltacloudd-fedora
 ....
 
-* placed into appropriate locations during `%install` stage
+* placed into appropriate locations during `+%install+` stage
 
 ....
 install -m 0755 %{SOURCE1} %{buildroot}%{_bindir}/deltacloudd
@@ -300,13 +300,13 @@ install -m 0755 %{SOURCE1} %{buildroot}%{_bindir}/deltacloudd
 
 == Running test suites
 
-If there is test suite available for the package (even separately, for example not included in the gem but available in the upstream repository), it SHOULD be run in `%check`. The test suite is the only automated tool which can assure basic functionality of the package. Running it is especially helpful when mass rebuilds are required. You MAY skip test suite execution when not all build dependencies are met but this MUST be documented in the specfile. The missing build dependencies to enable the test suite SHOULD be packaged for Fedora as soon as possible and the test suite re-enabled.
+If there is test suite available for the package (even separately, for example not included in the gem but available in the upstream repository), it SHOULD be run in `+%check+`. The test suite is the only automated tool which can assure basic functionality of the package. Running it is especially helpful when mass rebuilds are required. You MAY skip test suite execution when not all build dependencies are met but this MUST be documented in the specfile. The missing build dependencies to enable the test suite SHOULD be packaged for Fedora as soon as possible and the test suite re-enabled.
 
 The tests SHOULD NOT be run using Rake, as Rake almost always draws in some unnecessary dependencies like hoe or gemcutter. For similar reasons, a dependency on Bundler SHOULD be avoided. Also, code coverage frameworks such as SimpleCov and Coveralls SHOULD be avoided.
 
 === Testing With Different Ruby Implementations
 
-To run tests with different Ruby implementation such as JRuby, add `BuildRequires: jruby`. Then use Rubypick's interpreter switching:
+To run tests with different Ruby implementation such as JRuby, add `+BuildRequires: jruby+`. Then use Rubypick's interpreter switching:
 
 ....
 ruby _jruby_ -Ilib -e 'Dir.glob "./test/test_*.rb", &method(:require)'
@@ -320,18 +320,18 @@ The Ruby community supports many testing frameworks. The following sections demo
 
 ==== MiniTest / Test::UNIT
 
-MiniTest as well as Test::UNIT are shipped with Ruby. To use them, you need to use `BuildRequires: rubygem-minitest` or `BuildRequires: rubygem-testunit` respectively. To execute the test suite you can use something like:
+MiniTest as well as Test::UNIT are shipped with Ruby. To use them, you need to use `+BuildRequires: rubygem-minitest+` or `+BuildRequires: rubygem-testunit+` respectively. To execute the test suite you can use something like:
 
 ....
 %check
 ruby -Ilib -e 'Dir.glob "./test/**/*_test.rb", &method(:require)'
 ....
 
-You might need to adjust `-Ilib` to be `-Ilib:test`, or you could need to use a slightly different matching pattern for `test_*.rb`, etc. Packagers are expected to use the right pattern for each gem.
+You might need to adjust `+-Ilib+` to be `+-Ilib:test+`, or you could need to use a slightly different matching pattern for `+test_*.rb+`, etc. Packagers are expected to use the right pattern for each gem.
 
 ==== RSpec
 
-To run tests using RSpec >= 3 you add `BuildRequires: rubygem-rspec` and use something like:
+To run tests using RSpec >= 3 you add `+BuildRequires: rubygem-rspec+` and use something like:
 
 ....
 %check
@@ -340,7 +340,7 @@ rspec -Ilib spec
 
 === Test suites not included in the package
 
-Sometimes you have to get the tests separately from upstream's gem package. As an example lets suppose you're packaging `rubygem-delorean`, version 1.2.0, which is hosted on Github. Tests are not included in the Gem itself, so you need to get them and adjust the specfile accordingly:
+Sometimes you have to get the tests separately from upstream's gem package. As an example lets suppose you're packaging `+rubygem-delorean+`, version 1.2.0, which is hosted on Github. Tests are not included in the Gem itself, so you need to get them and adjust the specfile accordingly:
 
 ....
 # git clone https://github.com/bebanjo/delorean.git && cd delorean
@@ -366,7 +366,7 @@ popd
 # ...
 ....
 
-* Make sure to include the version of the tests in the source name, so that when updating to new version, rpmbuild will fail because it won't find the proper `%{SOURCE1}` (and this will remind you to update the tests, too).
+* Make sure to include the version of the tests in the source name, so that when updating to new version, rpmbuild will fail because it won't find the proper `+%{SOURCE1}+` (and this will remind you to update the tests, too).
 * Add the commands you used to get the tests into the specfile as comments. This will make it a lot easier the next time you will need to get them.
 * Run the tests as you normally would.
 

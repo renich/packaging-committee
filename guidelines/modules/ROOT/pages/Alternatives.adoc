@@ -1,8 +1,8 @@
 __TOC__
 
 Alternatives provide means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks (one per package) pointing to alternativized files like this:
-`/path/original-file -> /etc/alternatives/packagename-original-file -> /path/original-file.suffix`
-For more information, see `update-alternatives(8)` manpage.
+`+/path/original-file -> /etc/alternatives/packagename-original-file -> /path/original-file.suffix+`
+For more information, see `+update-alternatives(8)+` manpage.
 
 == Usage within Fedora
 
@@ -22,7 +22,7 @@ Inversely, alternatives *MUST NOT* be used when:
 
 * End users will care which variant they are using. If a non-root user would gain value by switching between the variants then alternatives *MUST NOT* be used.
 
-A good example of using alternatives are the various MTAs which all provide `/usr/sbin/sendmail` with similar command line arguments.
+A good example of using alternatives are the various MTAs which all provide `+/usr/sbin/sendmail+` with similar command line arguments.
 
 Bad examples of using alternatives include:
 
@@ -33,7 +33,7 @@ Cases where parallel installation is desirable but alternatives is unsuitable ma
 
 == How to use alternatives
 
-If a package is using alternatives, the files which would otherwise conflict MUST be installed with an appropriate suffix (for example: `%{_sbindir}/sendmail.postfix` instead of `%{_sbindir}/sendmail`), the original locations MUST be touched (for example: `touch %{_sbindir}/sendmail`), the links set up by alternatives MUST be listed as %ghost in the file list and proper Requires: MUST be added, like in the examples below.
+If a package is using alternatives, the files which would otherwise conflict MUST be installed with an appropriate suffix (for example: `+%{_sbindir}/sendmail.postfix+` instead of `+%{_sbindir}/sendmail+`), the original locations MUST be touched (for example: `+touch %{_sbindir}/sendmail+`), the links set up by alternatives MUST be listed as %ghost in the file list and proper Requires: MUST be added, like in the examples below.
 
 Putting the alternativized files in the file list ensures that they are owned by respective packages, which means that commands like:
 
@@ -97,7 +97,7 @@ touch %{buildroot}%{_mandir}/man8/sendmail.8
 
 %postun
 if [ "$1" -ge "1" ]; then
-    if [ "`readlink %{_sysconfdir}/alternatives/mta`" == "%{_sbindir}/sendmail.sendmail" ]; then
+    if [ "`+readlink %{_sysconfdir}/alternatives/mta+`" == "%{_sbindir}/sendmail.sendmail" ]; then
         %{_sbindir}/alternatives --set mta %{_sbindir}/sendmail.sendmail
     fi
 fi

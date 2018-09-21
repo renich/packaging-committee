@@ -16,7 +16,7 @@ ABCDEFGHIJKLMNOPQRSTUVWXYZ
 0123456789-._+
 ....
 
-But do check #Separators for additional restrictions on using the `-._+` characters.
+But do check #Separators for additional restrictions on using the `+-._++` characters.
 
 === General Naming
 
@@ -93,8 +93,8 @@ For many reasons, it is sometimes advantageous to keep multiple versions of a pa
 
 *Examples:*
 
-* The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility. The most current version of python-sqlalchemy is named `python-sqlalchemy` and an older supported version is `python-sqlalchemy0.5`. No delimiter is used in this situation.
-* The most current version of the v8 package is named `v8`. In order to package version "3.13", the package MUST be named `v8_3.13`.
+* The python-sqlalchemy package occasionally has multiple versions in Fedora for backwards compatibility. The most current version of python-sqlalchemy is named `+python-sqlalchemy+` and an older supported version is `+python-sqlalchemy0.5+`. No delimiter is used in this situation.
+* The most current version of the v8 package is named `+v8+`. In order to package version "3.13", the package MUST be named `+v8_3.13+`.
 
 Please also note that strings such as "-latest" can often become misleading over time if the package (in *all* active Fedora releases) is not kept updated with the latest upstream version.
 
@@ -114,7 +114,7 @@ See: Packaging:Guidelines#Renaming.2FReplacing_Existing_Packages
 
 == Documentation Subpackages
 
-Large documentation files SHOULD go in a subpackage. This subpackage must be named with the format: `%{name}-doc` .
+Large documentation files SHOULD go in a subpackage. This subpackage must be named with the format: `+%{name}-doc+` .
 The definition of large is left up to the packager's best judgement, but is not restricted to size. Large can refer to either size or quantity of files.
 
 == Font Packages
@@ -125,7 +125,7 @@ Packages containing fonts must be named *[foundryname-]projectname[-fontfamilyna
 
 If a package is considered an "addon" package that enhances or adds functionality to an existing Fedora package without being useful on its own, its name SHOULD reflect this fact. +
  +
-The new package ("child") SHOULD prepend the "parent" package in its name, in the format: `%{parent}-%{child}`.
+The new package ("child") SHOULD prepend the "parent" package in its name, in the format: `+%{parent}-%{child}+`.
 
 *Examples:*
 
@@ -136,15 +136,15 @@ python3-twisted (the twisted module for python3, relies on python3)
 xmms-cdread (direct cd read functionality for xmms, relies on xmms)
 ....
 
-When the addon package is a language binding, note that the language itself is always the parent. Thus, a lua binding for the "randomdb" database would be `lua-randomdb`, not `randomdb-lua`. Also note that some packages may have grandfathered names using the opposite ordering.
+When the addon package is a language binding, note that the language itself is always the parent. Thus, a lua binding for the "randomdb" database would be `+lua-randomdb+`, not `+randomdb-lua+`. Also note that some packages may have grandfathered names using the opposite ordering.
 
 There are some exceptions to this general addon package naming policy, and they are noted below. +
 
 === httpd, pam, and SDL
 
 Packages that rely on Apache httpd, pam, or SDL as a parent use a slightly different naming scheme.
-pam and SDL addons use the format: `%{parent}_%{child}`, with an underscore "_" as a delimiter.
-Apache httpd addons use the format: `mod_%{child}`, with an underscore "_" as a delimiter.
+pam and SDL addons use the format: `+%{parent}_%{child}+`, with an underscore "_" as a delimiter.
+Apache httpd addons use the format: `+mod_%{child}+`, with an underscore "_" as a delimiter.
 This naming scheme is usually the same as used for the source tarball name. +
 *Examples:*
 
@@ -157,7 +157,7 @@ SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
 
 === Eclipse plugins
 
-Eclipse plugin packages MUST be named `eclipse-`. For example, a package of the AnyEdit plugin for Eclipse would be named `eclipse-anyedit`.
+Eclipse plugin packages MUST be named `+eclipse-+`. For example, a package of the AnyEdit plugin for Eclipse would be named `+eclipse-anyedit+`.
 
 === emacs components
 
@@ -184,7 +184,7 @@ emacs-autex (autex component only for GNU Emacs)
 
 === erlang modules
 
-Packages of erlang modules (thus they rely on erlang as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the erlang module. This makes a package name format of `erlang-$NAME`. When in doubt, use the name of the module that you use when importing it into a script.
+Packages of erlang modules (thus they rely on erlang as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the erlang module. This makes a package name format of `+erlang-$NAME+`. When in doubt, use the name of the module that you use when importing it into a script.
 
 '''Example: '''
 
@@ -198,7 +198,7 @@ See the Packaging:GAP#Naming[GAP guidelines] for the proper naming of GAP addon 
 
 === gnome shell extensions
 
-Packages that extend gnome shell SHOULD begin with the prefix `gnome-shell-extension-`. In particular, this prefix SHOULD NOT be pluralized (ie: it SHOULD NOT be `gnome-shell-extensions`).
+Packages that extend gnome shell SHOULD begin with the prefix `+gnome-shell-extension-+`. In particular, this prefix SHOULD NOT be pluralized (ie: it SHOULD NOT be `+gnome-shell-extensions+`).
 
 === OCaml modules
 
@@ -208,7 +208,7 @@ This naming does not apply to applications written in OCaml, which can be given 
 
 === LibreOffice extensions
 
-Packages of LibreOffice extensions (thus they rely on LibreOffice as a parent) have their own naming scheme. They must take into account the upstream name of the LibreOffice extension. This makes a package name format of `libreoffice-$NAME`.
+Packages of LibreOffice extensions (thus they rely on LibreOffice as a parent) have their own naming scheme. They must take into account the upstream name of the LibreOffice extension. This makes a package name format of `+libreoffice-$NAME+`.
 
 === perl modules
 
@@ -241,7 +241,7 @@ about changing "." to "-" applies.
 
 === Python source package naming
 
-Source packages for Python modules SHOULD be named using the `python-` prefix.
+Source packages for Python modules SHOULD be named using the `+python-+` prefix.
 
 '''Examples: '''
 
@@ -253,20 +253,20 @@ python-PyQt4 (python module named PyQt4)
 However, it does occur that two separately maintained modules have the same
 name but are targeted against different versions of Python. In this case,
 source package for the software targeted at Python2 SHOULD take a
-`python2-` prefix, and the source package for the Python3 version
-SHOULD have a name beginning with `python3-`.
+`+python2-+` prefix, and the source package for the Python3 version
+SHOULD have a name beginning with `+python3-+`.
 
 ==== Python2 binary package naming
 
-Python2 binary packages MUST be named using a `python2-` prefix.
+Python2 binary packages MUST be named using a `+python2-+` prefix.
 
 ==== Python3 binary package naming
 
-Python3 binary packages MUST be named with a prefix of `python3-`.
+Python3 binary packages MUST be named with a prefix of `+python3-+`.
 
 === R modules
 
-Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the R module. This makes a package name format of `R-$NAME`. When in doubt, use the name of the module that you type to import it in R.
+Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They SHOULD take into account the upstream name of the R module. This makes a package name format of `+R-$NAME+`. When in doubt, use the name of the module that you type to import it in R.
 
 '''Examples: '''
 

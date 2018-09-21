@@ -53,7 +53,7 @@ Cron job file(s) in packages must be marked as %config(noreplace), and their fil
 
 Helper files used by cron job files should be placed in appropriate system locations (e.g. %\{_bindir} or %\{_libexecdir}) and do not need to be marked as %config.
 
-Packages with cron job files must have an explicit `Requires: crontabs`. Since `crontabs` requires `/etc/cron.d` and all cron daemon packages create (and own) that directory, `crontabs` serves as a virtual requires for cron daemon functionality.
+Packages with cron job files must have an explicit `+Requires: crontabs+`. Since `+crontabs+` requires `+/etc/cron.d+` and all cron daemon packages create (and own) that directory, `+crontabs+` serves as a virtual requires for cron daemon functionality.
 
 === Example of cron job packaging
 
