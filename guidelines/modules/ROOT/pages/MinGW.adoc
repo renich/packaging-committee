@@ -1,23 +1,23 @@
-= Packaging Guidelines for MinGW Cross Compilers
+== Packaging Guidelines for MinGW Cross Compilers
 
-= Introduction
+== Introduction
 
 The Fedora MinGW project's mission is to provide an excellent development environment for Fedora users who wish to cross-compile their programs to run on Windows, minimizing the need to use Windows at all. In the past developers have had to port and compile all of the libraries and tools they have needed, and this huge effort has happened independently many times over. We aim to eliminate duplication of work for application developers by providing a range of libraries and development tools which have already been ported to the MinGW cross-compiler environment. This means that developers will not need to recompile the application stack themselves, but can concentrate just on the changes needed to their own application.
 
 As of Fedora 17 a set of RPM macros and packages have been introduced which help packagers compile binaries for multiple targets. The targets Win32 and Win64 are supported.
 
-= Track Fedora native package versions
+== Track Fedora native package versions
 
 In general terms, cross-compiled MinGW versions of packages which are already natively available in Fedora, should follow the native Fedora package as closely as possible. This means they should stay at the same version, include all the same patches as the native
 Fedora package, and be built with the same configuration options.
 
 The MinGW SIG have written an RPM comparison tool which makes it possible to compare cross compiled MinGW packages with the Fedora native packages, in order to determine whether versions, patches and configuration are aligned.
 
-= Follow Fedora policy
+== Follow Fedora policy
 
 Cross compiled MinGW packages must follow Fedora policy, except where noted in this document. Cross compiled packages go through the same review process, GIT admin process etc as other Fedora packages.
 
-= Package naming
+== Package naming
 
 MinGW packages require special naming to denote the appropriate CPU architecture the binaries have been built for. There should *never* be a package prefixed with `mingw-` output during a build. The `mingw-` prefix is exclusive for RPM spec file names and the source RPM file name. The CPU architecture specific packages are created by sections with `%files -n mingw32-foo` or `%files -n mingw64-foo`.
 
@@ -28,7 +28,7 @@ MinGW packages require special naming to denote the appropriate CPU architecture
 |`mingw64-` |Used for packages which are built for Win64
 |=======================================================
 
-= Base packages
+== Base packages
 
 The base packages provide a root filesystem, base libraries, binutils (basic programs like 'strip', 'ld' etc), the compiler (gcc) and the Win32/Win64 API. Packages may need to depend on one or more of these. In particular, almost all packages should BuildRequire `mingw32-filesystem`, `mingw64-filesystem`, `mingw32-gcc` and `mingw64-gcc`. The correct Requires flags will get added automatically when the `%{?mingw_package_header}` macro is mentioned in the spec file (as will be described later on in these guidelines)
 
@@ -41,7 +41,7 @@ The base packages provide a root filesystem, base libraries, binutils (basic pro
 |`mingw32-headers` / `mingw64-headers` |Win32 and Win64 API. A free (public domain) reimplementation of the header files required to link to the Win32 and Win64 API. No direct equivalent in base Fedora - glibc-devel is closest
 |=================================================================================================================================================================================================================================
 
-= Build for multiple targets
+== Build for multiple targets
 
 The goal of the MinGW framework is to provide an easy way for package maintainers to build their packages for multiple targets using one .spec file. To aid developers in this several RPM macros have been developed which are part of the mingw-filesystem package.
 These RPM macros will be explained later on in these guidelines.
@@ -56,7 +56,7 @@ When a package can only be built for either one of these targets this can be ind
 |`%global mingw_build_win64 0` |Don't build for the Win64 target
 |===============================================================
 
-= One source RPM, separate binary RPMs per-target
+== One source RPM, separate binary RPMs per-target
 
 Each cross compiled MinGW package which builds binaries for a specific target should put the binaries for that target in a separate subpackage. So if a package `foo` builds binaries for the Win32 and Win64 targets, then the source RPM should provide two subpackages named `mingw32-foo` and `mingw64-foo`.
 
@@ -81,7 +81,7 @@ These file lists can be included in the %files section for the targets:
  %files -n mingw64-foo -f mingw64-foo.lang
 ....
 
-= Filesystem layout
+== Filesystem layout
 
 `[root]` +
 `  |` +
@@ -145,7 +145,7 @@ These file lists can be included in the %files section for the targets:
 `              |` +
 `              +- man`
 
-= Filenames of the cross-compilers and binutils
+== Filenames of the cross-compilers and binutils
 
 The MinGW cross-compilers and binutils are Fedora binaries and are therefore placed in `%{_bindir}` (ie. `/usr/bin`) according to the FHS and Fedora guidelines.
 
@@ -175,7 +175,7 @@ name, ie:
 
 The same also applies for the x86_64 target. This target uses 'x86_64-w64-mingw32' as prefix instead of 'i686-w64-mingw32'
 
-= Naming of the root filesystem
+== Naming of the root filesystem
 
 The root filesystem contains Windows executables and DLLs and any other Windows-only files. It is necessary both because we need to store Windows libraries in order to link further libraries which depend on them, and also because MinGW requires a root filesystem location.
 
@@ -191,12 +191,12 @@ And the Win64 target is provided by the macro:
  %{mingw64_sysroot}   %{_prefix}/x86_64-w64-mingw32/sys-root
 ....
 
-= Standard mingw RPM macros
+== Standard mingw RPM macros
 
 The `mingw-filesystem` package provides a number of convenience macros for the cross compiled sysroot directories, and
 toolchain. It is mandatory to use these macros in all MinGW cross compiled packages submitted to Fedora.
 
-== Toolchain macros
+=== Toolchain macros
 
 The following macros are for the %build and %install section of the spec
 
@@ -271,7 +271,7 @@ mingw64-filesystem | Value |Explanation
 |mingw64_target |>= 95 |x86_64-w64-mingw32 |Target platform for build
 |===================================================================================================================================================
 
-== Filesystem location macros
+=== Filesystem location macros
 
 The following macros are for use in %build, %install and %files sections of the RPM spec
 
@@ -311,7 +311,7 @@ For the Win64 target:
 |mingw64_sysroot |%\{_prefix}/x86_64-w64-mingw32/sys-root |Windows system root.
 |===================================================================================================
 
-= Compilation of binaries
+== Compilation of binaries
 
 In order to build binaries for multiple targets we have to call commands like `./configure` and `make` multiple times (once for each target).
 If one has to write this all out in a spec file then it will lead to duplicate code.
@@ -355,7 +355,7 @@ The environment variable MINGW_BUILDDIR_SUFFIX can also be used here
 
 Some packages require some custom instructions before the files are ready to be packaged. Such code can remain as is. However, you may need to duplicate these instructions multiple times (for all configured targets).
 
-= Dependencies
+== Dependencies
 
 If a package contains binaries which depend on a DLL provided by another package, these dependencies should be expressed in the form:
 
@@ -383,7 +383,7 @@ and any other BuildRequires that they need.
 
 The `minimum-version` must be at least 95 or any later version which provides the functionality you need
 
-= Build architecture
+== Build architecture
 
 All packages should have:
 
@@ -391,7 +391,7 @@ All packages should have:
 
 unless they contain Fedora native executables.
 
-= Libraries (DLLs)
+== Libraries (DLLs)
 
 All libraries must be built as DLLs.
 
@@ -405,14 +405,14 @@ the `%{mingw32_libdir}` directory. For example, for a library called `foo` there
 
 The `foo.dll` file is the main library, `foo.dll.a` is a stub linked to applications so they can find the library at runtime. All of these files are required in those locations in order to link successfully. The `.dll` may contain a version number although not always (eg. `foo-0.dll`).
 
-== Do not use %\{mingw32_bindir}/* or %\{mingw32_libdir}/* in %files section
+=== Do not use %\{mingw32_bindir}/* or %\{mingw32_libdir}/* in %files section
 
 The `%files` section must list DLLs and import libraries separately. Packages must NOT use `%{mingw32_bindir}/*` or
 `%{mingw32_libdir}/*`
 
 The reason for this is that libtool is very fragile and will give up on building a DLL very easily. Therefore we force the name of the DLL to be listed explicitly in the `%files` section in order to catch this during RPM builds.
 
-== Stripping
+=== Stripping
 
 Libraries and executables should be stripped. This is done correctly and automatically if the spec file starts with this line:
 
@@ -420,7 +420,7 @@ Libraries and executables should be stripped. This is done correctly and automat
  %{?mingw_package_header}
 ....
 
-== Debuginfo subpackage
+=== Debuginfo subpackage
 
 Most binaries contain debugging symbols when the package gets built. To split the debugging symbols to a separate debuginfo package (as is done with native Fedora packages) the spec file must include these lines:
 
@@ -432,14 +432,14 @@ Most binaries contain debugging symbols when the package gets built. To split th
 
 The `%{?mingw_debug_package}` line must be placed after the `%description tag`. Otherwise spectool and other RPM tools may fail to function
 
-= Executables (EXEs)
+== Executables (EXEs)
 
 Most libraries also provide executables. These can include executables which can be used to test or showcase the library in question (for example gtk3-demo.exe in mingw-gtk3).
 Other examples are helper executables which are used by the library itself internally (for example gspawn-win32-helper.exe in mingw-glib2).
 
 Executables which are required for proper functionality of the libraries must be packaged in the matching mingw32/mingw64 subpackage. All other executables are discouraged, but may be packaged in optional (dependent) subpackages at a packager's discretion.
 
-= Files which are already part of native packages
+== Files which are already part of native packages
 
 There are various types of files which are simply duplicates of equivalent files found in Fedora native packages. These files should not be packaged in the MinGW package.
 The following files don't need to be packaged in the MinGW package when their native counterpart already contains them:
@@ -450,7 +450,7 @@ The following files don't need to be packaged in the MinGW package when their na
 * Autoconf files (`%{mingw32_datadir}/aclocal` / `%{mingw64_datadir}/aclocal`)
 * gtk-doc files (`%{mingw32_datadir}/gtk-doc` / `%{mingw64_datadir}/gtk-doc`)
 
-= Example Specfile
+== Example Specfile
 
 ....
 %{?mingw_package_header}

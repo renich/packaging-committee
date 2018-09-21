@@ -1,6 +1,6 @@
 This document seeks to document the conventions and customs surrounding the proper packaging of ocaml modules in Fedora. It does not intend to cover all situations, but to codify those practices which have served the Fedora ocaml community well.
 
-= Naming
+== Naming
 
 The base OCaml compiler is called ocaml.
 
@@ -10,11 +10,11 @@ This naming does not apply to applications written in OCaml, which can be given 
 
 Rationale: this is how they are named in other distros (Debian, PLD) and this is consistent with perl / php / python naming.
 
-= Packaging libraries
+== Packaging libraries
 
 image:Packaging_OCaml_ocaml-foolib.spec[Packaging_OCaml_ocaml-foolib.spec,title="fig:Packaging_OCaml_ocaml-foolib.spec"] - An example specfile for an imaginary OCaml library called _foolib_.
 
-== Main package
+=== Main package
 
 In order to allow OCaml scripts and the toplevel to use a library, the main package should contain only files matching:
 
@@ -35,7 +35,7 @@ The packager should check the META file[[FootNote(http://www.ocaml-programming.d
 
 Rationale: OCaml does not support dynamic linking of binaries, and even if it did with the current module hash system for expressing strict typing requirements almost any conceivable change to a library would require the binary to be recompiled. OCaml scripts are the closest we come to dynamic linking, in as much as they do not usually depend on a specific version of a library (albeit this only works because the scripts are recompiled each time they run).
 
-== -devel subpackage
+=== -devel subpackage
 
 The -devel subpackage of a library should contain all other files required to allow development with the library. Normally these would be:
 
@@ -56,17 +56,17 @@ The -devel subpackage should require the exact name-version-release of the main 
 
 Rationale for inclusion of all cmx files: [*.cmx files] are needed even for module included in .cmxa libraries in order to enable cross-module optimizations (inlining, constant propagation and direct function calls). The .o files are not needed. [From a private email from Alain Frisch]
 
-== -doc subpackage
+=== -doc subpackage
 
 If the documentation files are very large they may be placed in a
 separate -doc subpackage, as per normal Fedora guidelines.
 
-== -data subpackage
+=== -data subpackage
 
 If the package contains excessively large data files, they may
 be placed in a separate -data subpackage, as per normal Fedora guidelines.
 
-== Requires and provides
+=== Requires and provides
 
 For each module that library A uses from another library B, library A must have a Requires of the form:
 ocaml(Modulename) = MD5hash
@@ -85,13 +85,13 @@ There are two scripts in the base ocaml package which automatically calculate th
 
 Rationale: OCaml does not offer binary compatibility between releases of the compiler (even between bugfixes). Furthermore the module system uses a hash over the interface and some internals of a module which basically means a library or program must be linked against the identical modules it was compiled with. The Requires and Provides lines express the module name and hash so that RPM enforces the same requirements as the OCaml linker itself. Please see the further reading at the end of this page for more details.
 
-= Packaging binaries
+== Packaging binaries
 
 The rules for packaging OCaml binaries are not significantly different from packaging ordinary programs (see ["Packaging/Guidelines"] ).
 
 However if the OCaml package also contains a library, then you should follow the rules above for packaging libraries as well.
 
-== Stripping binaries
+=== Stripping binaries
 
 Binaries should be stripped, as per ordinary Fedora packaging guidelines.
 
@@ -99,11 +99,11 @@ There is one exception where a binary should not be stripped. If the package was
 
 Rationale: http://bugs.debian.org/256900
 
-== Providing best possible binaries
+=== Providing best possible binaries
 
 The packager should attempt to ship native code compiled binaries in preference to bytecode compiled binaries, where this is possible.
 
-= Bytecode-only architectures
+== Bytecode-only architectures
 
 The OCaml native code compiler (ocamlopt) contains code generators for popular architectures, but not for every architecture that Fedora might support. On such architectures, the spec file should still build bytecode libraries and binaries.
 
@@ -127,7 +127,7 @@ To test that your spec file will work on such an architecture, temporarily remov
 
 Rationale: Debian packaging policy section 2.3 does the same thing.
 
-= Unnecessary files
+== Unnecessary files
 
 The following files should not normally be distributed:
 
@@ -135,13 +135,13 @@ The following files should not normally be distributed:
 * *.o for corresponding *.cmx. Exception: see above.
 * *.ml sources. Exception: see above.
 
-= Security issues in OCaml libraries
+== Security issues in OCaml libraries
 
 If a security issue arises in an OCaml library, then all libraries and binaries which depend on it must be recompiled.
 
 OCaml scripts do not need to be changed (unless resolving the security issue requires changing the public interface to the library and the script is broken by the change). This is because OCaml scripts are recompiled each time they run.
 
-= Further reading
+== Further reading
 
 * http://pkg-ocaml-maint.alioth.debian.org/ocaml_packaging_policy.txt - Debian packaging policy document.
 * http://docs.pld-linux.org/ocaml.html

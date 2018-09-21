@@ -54,7 +54,7 @@ Requires: tcl(abi) = 8.6
 
 to indicate which Tcl version (8.5 in F19 and F20, 8.6 in F21+) they were built against. This is necessary because the guidelines below require extensions to be installed into tcl-versioned directories, which are only used by a single verison of Tcl. This does impose an inconvenience that all arch-specific and noarch extensions will need to be rebuilt for a new minor version of Tcl, but since new Tcl minor versions only appear once every few years, this should not be such a problematic inconvenience.
 
-==== noarch packages
+=== noarch packages
 
 The following macros *must* be used at the top of the spec file to determine the correct installation paths:
 
@@ -83,7 +83,7 @@ mv $RPM_BUILD_ROOT%{_datadir}/foobar%{version} $RPM_BUILD_ROOT%{tcl_sitelib}/foo
 
 It may also be acceptible to patch upstream's `configure` script and `Makefile` to add additional flexibility for the install directory, but the packager is not required to do this.
 
-==== arch-specific packages
+=== arch-specific packages
 
 The following macros *must* be used at the top of the spec file to determine the correct installation paths:
 

@@ -1,6 +1,6 @@
-= Background
+== Background
 
-== X.509 / SSL certificates
+=== X.509 / SSL certificates
 
 X.509 certificates are used for authentication in TLS and other protocols. It's an X.509 certificate which lets you trust, when you connect to https://fedoraproject.org/, that you really are talking to the Fedora server and not an imposter.
 
@@ -18,7 +18,7 @@ If a key is stored in a file on the file system, it's common to use a _passphras
 
 A much more secure option is to keep the key in a separate hardware 'crypto token'. This will never just _give up_ the key; instead it will perform (sign, encrypt, etc.) operations _using_ the key. So you know the key can never really be stolen.
 
-== PKCS#11
+=== PKCS#11
 
 PKCS#11 is the API standard for cryptographic tokens. It covers hardware crypto devices as mentioned above, and there are also implementations of PKCS#11 "providers" in pure software — for example the NSS (Firefox) certificate store, GNOME keyring, and SoftHSM.
 
@@ -26,7 +26,7 @@ For our purposes, PKCS#11 mostly just provides an object store for keys and cert
 
 For security reasons as described above, it's very useful to be able to import keys into a PKCS#11 token and use them from there — even if it's just a software token like the one provided by gnome-keyring — instead of just having them stored in a file in a user's home directory. That's exactly what you're doing when you import a certificate into something like Firefox, Thunderbird or Evolution. There are plans to make NetworkManager always behave this way too: https://wiki.gnome.org/Projects/NetworkManager/PKCS11
 
-= Problem statement
+== Problem statement
 
 Although the use of PKCS#11 is very desirable, it can be very hard to use because each application does things differently. There has historically been no consistent way to specify which certificate to use, from which PKCS#11 provider.
 
@@ -38,9 +38,9 @@ With wpa_supplicant it's different again, as shown at http://w1.fi/cgit/hostap/p
 
 There are two parts to the problem — there's the question of which PKCS#11 provider module(s) should be loaded, and the question of how to identify the certificate you want to use from it. And there are two parts to the solution...
 
-= Solution
+== Solution
 
-== Which provider to load?
+=== Which provider to load?
 
 In Fedora _(as with most other modern Linux and *NIX systems)_ this question is answered by http://p11-glue.freedesktop.org/[p11-kit]. A Fedora package containing a PKCS#11 provider module, such as the https://github.com/OpenSC/OpenSC/wiki[OpenSC] one which supports most major hardware smart cards, will automatically drop a config file into the appropriate place and then its module will automatically appear in well-behaved software which is integrated with the platform and uses p11-kit properly.
 
@@ -48,15 +48,15 @@ Applications can either link against `libp11-kit` and use its functionality for 
 
 If you have an application which is already capable of using PKCS#11 but which doesn't know about p11-kit, it will mostly _need_ a PKCS#11 provider module to be explicitly specified. All you need to do is make it use `p11-kit-proxy.so` if the user didn't specify anything else, and it should Do The Right Thing.
 
-== How to specify a certificate?
+=== How to specify a certificate?
 
 In April 2015, https://tools.ietf.org/html/rfc7512[RFC7512] defined a 'PKCS#11 URI' as a standard way to identify such objects.
 
 This form is already accepted by some programs such as the OpenConnect VPN client. The certificate used in the above examples can be simply used as a client authentication certificate by adding the command-line option `-c '`pkcs11:manufacturer=piv_II;id=%01[`pkcs11:manufacturer=piv_II;id=%01`]`'`.
 
-= Proposal
+== Proposal
 
-== Client and server applications
+=== Client and server applications
 
 * Packages which use SSL certificates/keys from a file or elsewhere SHOULD also support using certs/keys from PKCS#11 tokens.
 
@@ -64,31 +64,31 @@ This form is already accepted by some programs such as the OpenConnect VPN clien
 
 * Packages which can use PKCS#11 tokens SHOULD automatically use the tokens which are present in the system's p11-kit configuration, rather than needing to have a PKCS#11 provider explicitly specified.
 
-== PKCS#11 Providers
+=== PKCS#11 Providers
 
 * Packages providing a PKCS#11 module DSO file SHOULD also provide a corresponding http://p11-glue.freedesktop.org/doc/p11-kit/pkcs11-conf.html#config-module[module configuration file] in the directory specified by `pkg-config p11-kit-1 --variable p11_module_configs` _(currently `/usr/share/p11-kit/modules`)_ so that the new module is automatically visible in well-behaved applications.
 
 `Packages providing PKCS#11 module DSO file SHOULD also provide a corresponding module configuration file`
 
-= Rationale
+== Rationale
 
 By consistently using p11-kit for token configuration, and PKCS#11 URIs for specifying objects, we make things a lot simpler for Fedora users. If I want to use a certain certificate from my Yubikey, I should be able to use the URI pkcs11:manufacturer=piv_II;id=%01[`pkcs11:manufacturer=piv_II;id=%01`] consistently in *all* applications within Fedora and expect it to work.
 
-= Examples
+== Examples
 
-== OpenVPN
+=== OpenVPN
 
 To fix OpenVPN, we first https://community.openvpn.net/openvpn/ticket/490[fixed it] to load `p11-kit-proxy.so` by default _(thus making the correct tokens visible)_, And then we fixed its "serialisation" format for how it identifies objects. This was actually in the pkcs11-helper library, and is fixed https://github.com/OpenSC/pkcs11-helper/pull/4[here].
 
-== OpenSSL engine_pkcs11
+=== OpenSSL engine_pkcs11
 
 Similar https://github.com/OpenSC/engine_pkcs11/pull/9[fixes] were submitted to engine_pkcs11 (now in F22+) to make it load `p11-kit-proxy.so` as its default provider if none is specified, and to make it accept the RFC7512 standard object URIs in place of its own legacy format.
 
-== wpa_supplicant
+=== wpa_supplicant
 
 Since wpa_supplicant uses engine_pkcs11, much of the work was already done. All that remained was to make it automatically use the PKCS#11 engine when it detected a "filename" starting with '`pkcs11:`'. (http://w1.fi/cgit/hostap/commit/?id=01b0d1d5c1d5598fc92580f2804507d61faf0453[sample commit])
 
-= Expectations
+== Expectations
 
 Obviously, packagers are not always expected to be proficient coders in the language their packages are written in. We don't necessarily expect packagers to fix software for themselves, although it's great when they can.
 
@@ -110,7 +110,7 @@ With that in mind, what we ask of packagers is this:
 
 If there are things which need to be fixed, it's helpful also to file a bug in Fedora bugzilla and make it block the https://bugzilla.redhat.com/showdependencytree.cgi?id=1173546&hide_resolved=1[PKCS#11 Sanity Tracker bug]. Do include a reference to the upstream bug.
 
-= Help
+== Help
 
 There's a lot of confusing terminology here, but really what we're asking for is quite simple: If your application can use a certificate from a file, then we would _also_ like it to be able to use a certificate from PKCS#11.
 

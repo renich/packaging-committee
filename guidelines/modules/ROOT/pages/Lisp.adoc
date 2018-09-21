@@ -1,9 +1,9 @@
-= Lisp Packaging Guidelines
+== Lisp Packaging Guidelines
 
 This document seeks to document the conventions and customs surrounding the proper packaging of Common Lisp implementations and libraries in Fedora.
 This document does _not_ describe conventions and customs for application programs that are written in Common Lisp.
 
-= Introduction
+== Introduction
 
 Most Common Lisp implementations provide a compiler to generate their own binary representation of source. These binary files typically end in .fasl (for Fast Load). These .fasl files are not compatible across Common Lisp implementations, or even between different versions of the same implementation. This unique property calls for special support on the packaging front.
 
@@ -13,23 +13,23 @@ The Debian Lisp community have developed tools and guidelines for packaging and 
 
 The rest of this packaging guideline aims to describe how to package Common Lisp implementations, libraries and programs to take advantage of asdf and the common-lisp-controller.
 
-= Guidelines for Libraries and Programs written in Common Lisp
+== Guidelines for Libraries and Programs written in Common Lisp
 
-== Naming
+=== Naming
 
 Lisp libraries should have their package names prefixed with "cl-", except in the case where the library name already starts with "cl-".
 
 Rationale: There is some overlap between Lisp library names and existing Fedora packages. Creating a special name space for Lisp libraries should simplify life for everybody.
 
-== -devel sub-package
+=== -devel sub-package
 
 Pure lisp libraries do not require -devel sub-packages, as they install source code by default.
 
-== Use of asdf
+=== Use of asdf
 
 Libraries should be managed by asdf, a packaging format for Common Lisp libraries (see the cl-asdf package for details). Most modern Lisp libraries already ship with asdf system definition files (with names typically ending in ".asd"). If none exist, then one will have to be written. The contents of these files is not all that different from an RPM .spec file, so this should not be too difficult for a Lisp-savvy packager. The ASDF manual describing how to write .asd files is available here: http://constantly.at/lisp/asdf/ .
 
-== Install location and hooking into the common-lisp-controller
+=== Install location and hooking into the common-lisp-controller
 
 Libraries should depend on the common-lisp-controller package.
 Lisp source should be installed in %\{_datadir}/common-lisp/source/.
@@ -39,7 +39,7 @@ The %post section should call "%\{_sbindir}/register-common-lisp-source ".
 The %preun section should call "%\{_sbindir}/unregister-common-lisp-source "
 These scripts are provided by common-lisp-controller.
 
-== Spec file template
+=== Spec file template
 
 ....
 Name:           # see normal package guidelines
@@ -101,21 +101,21 @@ done
 %changelog
 ....
 
-= Guidelines for Common Lisp implementations
+== Guidelines for Common Lisp implementations
 
-== Naming
+=== Naming
 
 There are no special requirements here. Common Lisp implementations should be packaged using their normal project name.
 
-== -devel sub-package
+=== -devel sub-package
 
 Common Lisp implementations do not require -devel sub-packages, and they necessarily include all development tools by default.
 
-== Use of asdf
+=== Use of asdf
 
 Common Lisp implementations should be able to load asdf by simply entering "(require 'asdf)" at the Lisp Read-Eval-Print loop (REPL). This may involve modifying search paths or related changes at build time.
 
-== Install location and hooking into the common-lisp-controller
+=== Install location and hooking into the common-lisp-controller
 
 Common Lisp implementations should depend on the common-lisp-controller package.
 
@@ -128,7 +128,7 @@ These scripts, and the %\{_libdir}/common-lisp/bin directory are provided and ow
 
 All implementations should be modified to load common-lisp-controller's %\{_sysconfdir}/lisp-config.lisp on startup.
 
-= Further reading
+== Further reading
 
 See http://www.cliki.net/common-lisp-controller and http://common-lisp.net/project/asdf/ for more details on common-lisp-controller and asdf.
 

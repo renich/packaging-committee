@@ -1,23 +1,23 @@
-== Legal considerations
+=== Legal considerations
 
 The FLOSS font scene is still too young to have evolved common licensing conventions. As a result packaging fonts will often require more legal work than packaging your average FLOSS app. Before you continue, check our link:Legal_considerations_for_fonts[ legal page].
 
  +
  +
 
-== Package layout for fonts
+=== Package layout for fonts
 
-1.  Fonts released upstream in separate archives *MUST* be packaged in separate source packages (_src.rpm_), unless they belong to the same font family.
-2.  Packagers *SHOULD* ask upstream to release each font family in a separate versioned archive, when it bundles in a common release archive:
-1.  fonts with other material such as application code, or
-2.  different font families.
+.  Fonts released upstream in separate archives *MUST* be packaged in separate source packages (_src.rpm_), unless they belong to the same font family.
+.  Packagers *SHOULD* ask upstream to release each font family in a separate versioned archive, when it bundles in a common release archive:
+..  fonts with other material such as application code, or
+..  different font families.
 * As an exception, when a project is the upstream of several font families, which are all licensed the same way, and released on the same date, with the same version, the use of a common release archive is tolerated.
-3.  Packagers *MUST* package each font family in a separate (_noarch.rpm_) (sub)package, notwithstanding on how they applied the previous source package (_src.rpm_) rules. The only admitted exceptions are:
-1.  source packages that only include one font family and no other code or content (font documentation excepted), in which case a simple package is fine,
-2.  font families which are designed to extend other font families with larger Unicode coverage (for example _Arial Unicode_, _Droid Sans Fallback_), in which case grouping the font family and its extension in a single (sub)package is acceptable.
+.  Packagers *MUST* package each font family in a separate (_noarch.rpm_) (sub)package, notwithstanding on how they applied the previous source package (_src.rpm_) rules. The only admitted exceptions are:
+..  source packages that only include one font family and no other code or content (font documentation excepted), in which case a simple package is fine,
+..  font families which are designed to extend other font families with larger Unicode coverage (for example _Arial Unicode_, _Droid Sans Fallback_), in which case grouping the font family and its extension in a single (sub)package is acceptable.
 * such cases should be notified to the fontconfig maintainer and the Fedora link:Fonts_SIG_mailing_lists[fonts list], so the font family split can be eventually hidden from users.
-3.  fonts that use a format that bundles different font families in a single file.
-4.  On the other hand, the different faces of a font family *MUST* be packaged together in a common (_noarch.rpm_) (sub)package, and not spread over different (sub)packages
+..  fonts that use a format that bundles different font families in a single file.
+.  On the other hand, the different faces of a font family *MUST* be packaged together in a common (_noarch.rpm_) (sub)package, and not spread over different (sub)packages
 
 *Rationale:*
 
@@ -29,11 +29,11 @@ The functional font unit for users is the font family. Users don't understand pa
 
 Lastly, multi-font packages unnecessarily complexify font auto-installation..
 
-== Naming
+=== Naming
 
 Fedora font packages are named *[foundryname-]projectname[-fontfamilyname]-fonts*, in lowercase.
 
-=== Clarifications
+==== Clarifications
 
 1.  For Fedora purposes a “foundry” is an entity that publishes a set of fonts with consistent font QA rules. Thus a generic hosting service such as http://www.sf.net[Sourceforge] is not a foundry, but the http://openfontlibrary.org/[Open Font Library] is.
 2.  It is good practice to contract _foundryname-_ in a short prefix.
@@ -48,7 +48,7 @@ Fedora font packages are named *[foundryname-]projectname[-fontfamilyname]-fonts
 
 When in doubt, ask the link:Fonts_SIG_mailing_lists[mailing list] for clarification.
 
-=== Examples
+==== Examples
 
 .Font package naming examples
 [cols=",,",options="header",]
@@ -96,11 +96,11 @@ When in doubt, ask the link:Fonts_SIG_mailing_lists[mailing list] for clarificat
 (cooked up example, this page is not a TEX naming guideline)
 |========================================================================================================================
 
-== Building from sources
+=== Building from sources
 
 Fonts *SHOULD* be built from source whenever upstream provides them in a source formatfootnote:[As documented in our general link:Packaging/Guidelines#SourceRequirementExceptions[packaging guidelines].]. Automating the build ensures we'll be able to fix the fonts when problems are reported and upstream is not responsive. Sometimes that means working with upstream to sanitize its build processes.
 
-== Technical implementation
+=== Technical implementation
 
 Creating font packages or subpackages in Fedora is done using the _fontpackages-devel_ packagefootnote:[Built from the pkgdb:fontpackages[fontpackages] srpm.]. Its sources are published on http://pagure.io/[Pagure] in https://pagure.io/fontpackages[archive] and git (https://pagure.io/fontpackages.git) formats.
 
@@ -113,7 +113,7 @@ While this package has been created by Fedora for Fedora, its content should be 
 
 _fontpackages_ evolutions can be discussed on the Fonts SIG link:Fonts_SIG_mailing_lists[mailing list].
 
-== Install-time dependencies
+=== Install-time dependencies
 
 Font packages in a generic format (TTF, OTF) are resources and *MUST NOT* force the installation of a particular font handler through direct or indirect _Requires_. Fonts can be used by many different software stacks, including outside an X11 context, you should not choose one of them in the stead of users.
 
@@ -121,15 +121,15 @@ Execution of stack-specific helpers in scriptlets is allowed, as long as it's co
 
 Likewise, installation of stack-specific configuration files is allowed, if they have no effect in the absence of this software stack, and are auto-discovered on installation of the software stack package.
 
-== Grouping
+=== Grouping
 
-== Licensing Information in Metadata
+=== Licensing Information in Metadata
 
 The "copyright notice" field (tag #0) of the "name" table of TTF and OTF files *MUST* be populated and contain accurate information. Additionally, if information is provided in the "license description" (#13) or "license info URL" (#14) fields are populated, the information contained therein must also be accurate. You can use User:Patches/ttname[`ttname`] to review the metadata included with the font to check it for accuracy.
 
 If the metadata is incorrect, packagers should work with upstream to ensure the metadata is properly populated there, so all users of the font can benefit from the corrections. If upstream is non-responsive or you are waiting on a new release for the corrections, you can also use `ttname` in `%prep` to correct the metadata for the Fedora package.
 
-=== Checking the metadata with ttname
+==== Checking the metadata with ttname
 
 To view the contents of the entire name table of a font, just run:
 
@@ -137,7 +137,7 @@ To view the contents of the entire name table of a font, just run:
 ttname -a font.ttf
 ....
 
-=== Correcting the metadata with ttname
+==== Correcting the metadata with ttname
 
 You can also use ttname to set the fields if upstream is nonresponsive to your requests to correct it.
 
@@ -147,7 +147,7 @@ For example, you could run this in `%prep` to populate all the relevant fields w
 ttname -a --copyright="$(head -n1 LICENSE)" --license="$(cat LICENSE)" --license-url="http://scripts.sil.org/OFL" font.ttf
 ....
 
-== Core fonts
+=== Core fonts
 
 Once upon a time every Linux GUI application used the so-called _Core fonts_ server-side X11 backendfootnote:[Fonts accessed through the original _core_ X protocol, using tools like _mkfontdir_, _xfs_, _/etc/X11/fontpath.d/_, _XLFD_ strings, etc. See also this http://keithp.com/~keithp/talks/xtc2001/paper/[paper] written shortly before projects massively migrated to client-side fonts.]. It was riddled with problems. The FLOSS developers finally gave up on it, declared it legacy and broken by design, and moved to client-side font handling (_fontconfig_). Nowadays almost no modern Linux GUI application uses the _Core fonts_ backend. Few (if any) people are willing to fix its remaining bugs.
 
@@ -155,6 +155,6 @@ Therefore, unless your font has previously been registered in _Core fonts_, and 
 
 The users of this legacy backend won't thank you for destabilizing it with new fonts. They value stability. Otherwise they'd have moved to _fontconfig_ like everyone else a long time ago.
 
-== Notes
+=== Notes
 
 Category:Fonts_packaging[Packaging policy] Category:Packaging_guidelines[Category:Packaging guidelines]
