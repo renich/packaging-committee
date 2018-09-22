@@ -39,6 +39,7 @@ These macros should be used for paths that are not covered by the macros mimicki
 $RPM_BUILD_ROOT       %{buildroot}
 ....
 
+[#build-flags-macros-and-variables]
 === Build flags macros and variables
 
 These macros should be used as flags for the compiler or linker. Note that the values for the macros below reflect the settings on Fedora 13 (i686) with redhat-rpm-config installed.

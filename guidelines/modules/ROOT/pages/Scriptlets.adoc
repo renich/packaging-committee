@@ -90,6 +90,7 @@ Of course, in the above situation it is better to use RPM file triggers if at al
 
 == Snippets
 
+[#shared-libraries]
 === Shared Libraries
 
 On Fedora 28 and newer, no scriptlets are required when shared libraries are installed. However, the following scriptlets MAY be used, as they will simply evaluate to nothing on newer Fedora releases.

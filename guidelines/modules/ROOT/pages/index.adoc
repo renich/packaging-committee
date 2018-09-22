@@ -1,20 +1,20 @@
-Last revised -- by .
+:abi-comparison-tool: https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package[ABI comparison tool]
+:packaging-committee: https://pagure.io/packaging-committee[Fedora Packaging Committee]
+:scl-guidelines: https://fedoraproject.org/wiki/User:Toshio/SCL_Guidelines_(draft)[Software Collections]
 
-The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the link:Packaging_Committee[Fedora Packaging Committee].
+The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the {packaging-committee}.
 
-It is the package reviewer's responsibility to point out specific problems with a package and a packager's responsibility to deal with those issues. The reviewer and packager work together to determine the severity of the issues (whether they block a package or can be worked on after the package is in the repository.) Please remember that any package that you submit must also conform to the Packaging:ReviewGuidelines[Review Guidelines] .
+It is the package reviewer's responsibility to point out specific problems with a package and a packager's responsibility to deal with those issues. The reviewer and packager work together to determine the severity of the issues (whether they block a package or can be worked on after the package is in the repository.) Please remember that any package that you submit must also conform to the xref:ReviewGuidelines.adoc[Review Guidelines].
 
-The original author of these documents is link:TomCallaway[ Tom 'spot' Callaway], though they were originally based on many other documents. They have been significantly modified over the years by many members of the Packaging Committee.
+The original author of these documents is https://fedoraproject.org/wiki/TomCallaway[Tom 'spot' Callaway], though they were originally based on many other documents. They have been significantly modified over the years by many members of the Packaging Committee.
 
 Report issues with these guidelines, including typos, https://pagure.io/packaging-committee[here]. The wiki discussion pages are not read by the Committee.
-
-__TOC__
 
 == Applicability
 
 In general, these guidelines apply to the currently released, non-end-of-life versions of Fedora, as well as the development version of Fedora (Rawhide). If a particular portion of these guidelines is relevant only to a subset of those releases, this will be specifically noted. However, please note that Rawhide can change rapidly, and there will be times when changes are visible there which are not yet reflected here.
 
-The guidelines also to some degree cover packages for EPEL, but only when combined with the EPEL:Packaging[ EPEL packaging guidelines]. Fedora packaging changes far more rapidly than EPEL packaging, so over time these guidelines will drift further away from any particular EPEL release and for the older supported EPEL release the differences can be quite significant. Portions of these guidelines which do not apply to EPEL will not generally be indicated.
+The guidelines also to some degree cover packages for EPEL, but only when combined with the https://fedoraproject.org/wiki/EPEL:Packaging[EPEL packaging guidelines]. Fedora packaging changes far more rapidly than EPEL packaging, so over time these guidelines will drift further away from any particular EPEL release and for the older supported EPEL release the differences can be quite significant. Portions of these guidelines which do not apply to EPEL will not generally be indicated.
 
 == General Exception Policy
 
@@ -22,23 +22,23 @@ As these guidelines can never cover all possible contingencies, there will alway
 
 If, in a guideline, the language "should" or "is suggested" is used and it is not feasible for the package to conform to that guideline, the packager may deviate from the it. The nature of the deviation and the reasoning behind it MUST be documented in the specfile.
 
-Where the language "must", "is required to" or "needs to" is used, the packager may deviate from the guideline only with approval from the packaging committee. Please follow the procedure at ​the link:Packaging_Committee#Bringing_Issues_to_the_Committee[Packaging Committee] page for making these requests.
+Where the language "must", "is required to" or "needs to" is used, the packager may deviate from the guideline only with approval from the packaging committee. Please follow the procedure at the https://fedoraproject.org/wiki/Packaging_Committee#Bringing_Issues_to_the_Committee[Packaging Committee] page for making these requests.
 
 == Allowed Packages
 
-Please review Packaging:What_Can_Be_Packaged to ensure that what is to be packaged is allowed in Fedora.
+Please review xref:What_Can_Be_Packaged.adoc[What Can Be Packaged] to ensure that what is to be packaged is allowed in Fedora.
 
 == Naming
 
-You should go through the Packaging:NamingGuidelines to ensure that your package is named appropriately.
+You should go through the xref:Naming.adoc[Naming Guidelines] to ensure that your package is named appropriately.
 
 == Version and Release
 
-Documentation covering the proper way to use the Version and Release fields can be found here: Packaging:Versioning
+Documentation covering the proper way to use the Version and Release fields can be found xref:Versioning.adoc[here].
 
 == Licensing
 
-You should review Licensing:Main and the Packaging:LicensingGuidelines to ensure that your package is licensed appropriately and that the license is properly indicated.
+You should review https://fedoraproject.org/wiki/Licensing:Main and the xref:LicensingGuidelines.adoc[Licensing Guidelines] to ensure that your package is licensed appropriately and that the license is properly indicated.
 
 == Libraries and Applications
 
@@ -50,8 +50,8 @@ may include applications, so the distinction is not always clear.
 
 === Library or Application?
 
-* If the primary purpose of a package is to provide executables to be run by users, it SHOULD be packaged as an application. If it also includes libraries which may be imported or linked to by other code, see link:#Mixed_Use_Packages[#Mixed Use Packages] below.
-* If the primary purpose of a package is to provide libraries intended to be imported or loaded into other code, it is considered a library and MUST be packaged as such. If it contains utility programs that can be run by users as well, see link:#Mixed_Use_Packages[#Mixed Use Packages] below.
+* If the primary purpose of a package is to provide executables to be run by users, it SHOULD be packaged as an application. If it also includes libraries which may be imported or linked to by other code, see <<Mixed Use Packages>> below.
+* If the primary purpose of a package is to provide libraries intended to be imported or loaded into other code, it is considered a library and MUST be packaged as such. If it contains utility programs that can be run by users as well, see <<Mixed Use Packages>> below.
 
 It is left to the packager to determine the primary purpose of a
 package. Often times upstream will already have done this with their
@@ -100,7 +100,7 @@ To help facilitate legibility, only macros and conditionals for Fedora and EPEL 
 
 === Spec file Encoding
 
-Unless you need to use characters outside the http://commons.wikimedia.org/wiki/Image:Ascii_full.png[ASCII repertoire] , you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8. If you're in doubt as to what characters are ASCII, please refer to http://commons.wikimedia.org/wiki/Image:Ascii_full.png[this chart] .
+Unless you need to use characters outside the https://commons.wikimedia.org/wiki/File:Ascii_full.png[ASCII repertoire], you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8. If you're in doubt as to what characters are ASCII, please refer to https://commons.wikimedia.org/wiki/File:Ascii_full.png[this chart].
 
 ==== Non-ASCII Filenames
 
@@ -112,7 +112,7 @@ Fedora's git repository is the canonical location for Fedora spec files. Maintai
 
 == Architecture Support
 
-All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture, except where the package is useful only on a secondary architecture (such as an architecture-specific boot utility, microcode loader, or hardware configuration tool). Fedora packagers should make every effort to support all link:Architectures#Primary_Architectures[primary architectures].
+All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture, except where the package is useful only on a secondary architecture (such as an architecture-specific boot utility, microcode loader, or hardware configuration tool). Fedora packagers should make every effort to support all https://fedoraproject.org/wiki/Architectures#Primary_Architectures[primary architectures].
 
 Content, code which does not need to compile or build, and architecture independent code (noarch) are notable exceptions.
 
@@ -120,12 +120,12 @@ Content, code which does not need to compile or build, and architecture independ
 
 If a Fedora package does not successfully compile, build or work on an architecture, then those architectures should be listed in the spec in `+ExcludeArch+`. Each architecture listed in `+ExcludeArch+` needs to have a bug filed in bugzilla, describing the reason that the package does not compile/build/work on that architecture. The bug number should then be placed in a comment, next to the corresponding `+ExcludeArch+` line. New packages will not have bugzilla entries during the review process, so they should put this description in the comment until the package is approved, then file the bugzilla entry, and replace the long explanation with the bug number. The bug should be marked as blocking one (or more) of the following bugs to simplify tracking such issues:
 
-* https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-x86[F-ExcludeArch-x86]
-* https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-x64[F-ExcludeArch-x64]
-* https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-ARM[F-ExcludeArch-ARM]
-* https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-aarch64[F-ExcludeArch-aarch64]
+* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-x86[F-ExcludeArch-x86]
+* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-x64[F-ExcludeArch-x64]
+* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-ARM[F-ExcludeArch-ARM]
+* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-aarch64[F-ExcludeArch-aarch64]
 * https://bugzilla.redhat.com/show_bug.cgi?id=PPCTracker[PPCTracker]
-* https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=F-ExcludeArch-s390x[F-ExcludeArch-s390x]
+* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-s390x[F-ExcludeArch-s390x]
 
 === Noarch with Unported Dependencies
 
@@ -171,7 +171,7 @@ System services should store small volatile run-time data in `+/run+`. This is a
 
 === No Files or Directories under /srv, /usr/local, or /home/$USER
 
-The http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM[FHS says] :
+The http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM[FHS says]:
 
 ....
 "...no program should rely on a specific subdirectory structure of /srv existing
@@ -195,7 +195,7 @@ It is important to note that the software in a Fedora package, once installed an
 
 `+/opt+` and its related directories (`+/etc/opt+` and `+/var/opt+`) is reserved for the use of vendors in the FHS. We have reserved the `+fedora+` name with http://www.lanana.org/lsbreg/providers/providers.txt[LANANA] for our use. If a package installs files into `+/opt+` it may only use directories in the `+/opt/fedora+` hierarchy. Fedora attempts to organize this directory by allocating a subdirectory of our `+/opt/fedora+` directory for specific subsystems. If you think you need to use `+/opt/fedora+` please file an FPC ticket to decide whether it's a valid use of `+/opt+` and what subdirectory should be allocated for your use.
 
-Currently, we have allocated `+/opt/fedora/scls+`, `+/etc/opt/fedora/scls+`, and `+/var/opt/fedora/scls+` for use by User:Toshio/SCL_Guidelines_(draft)[ Software Collections].
+Currently, we have allocated `+/opt/fedora/scls+`, `+/etc/opt/fedora/scls+`, and `+/var/opt/fedora/scls+` for use by {scl-guidelines}.
 
 Because the Google-supplied Chrome packaging has chosen a specific file location for extension-specific files which, if used, would conflicts with the above guidelines, the Packaging Committee has approved the following exception: A package MAY install files into the `+/etc/opt/chrome/native-messaging-hosts+` directory, and may create that directory hierarchy, as long as package as a whole also supports Chromium. (The Chromium support MAY be in a different subpackage.) If Chrome in the future allows a more standard directory to be used for this purpose, this exception will be removed.
 
@@ -248,7 +248,7 @@ So you'd want to use `+Requires: /sbin/ifconfig+` in your spec file.
 
 == Use rpmlint
 
-Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the `+-i+` switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, `+dnf install foo-1.0-1.f20.x86_64.rpm; rpmlint foo+` will perform a set of tests on the foo package that `+rpmlint foo-1.0-1.f20.x86_64.rpm+` cannot. A community-maintained page on rpmlint issues can be found link:Common_Rpmlint_issues[here].
+Run rpmlint on binary and source rpms to examine them for common errors, and fix them (unless rpmlint is wrong, which can happen, too). If you find rpmlint's output cryptic, the `+-i+` switch to it can be used to get more verbose descriptions of most errors and warnings. Note that rpmlint will perform additional checks if given the name of an installed package. For example, `+dnf install foo-1.0-1.f20.x86_64.rpm; rpmlint foo+` will perform a set of tests on the foo package that `+rpmlint foo-1.0-1.f20.x86_64.rpm+` cannot. A community-maintained page on rpmlint issues can be found https://fedoraproject.org/wiki/Common_Rpmlint_issues[here].
 
 == Tags and Sections
 
@@ -256,7 +256,7 @@ Run rpmlint on binary and source rpms to examine them for common errors, and fix
 * The `+BuildRoot:+` tag, `+Group:+` tag, and `+%clean+` section SHOULD NOT be used.
 * The contents of the buildroot SHOULD NOT be removed in the first line of `+%install+`.
 * The `+Summary:+` tag value SHOULD NOT end in a period.
-* The `+Source:+` tags document where to find the upstream sources for the package. In most cases this SHOULD be a complete URL to the upstream tarball. For special cases, please see the Packaging:SourceURL[SourceURL Guidelines].
+* The `+Source:+` tags document where to find the upstream sources for the package. In most cases this SHOULD be a complete URL to the upstream tarball. For special cases, please see the xref:SourceURL.adoc[SourceURL Guidelines].
 
 == Package Dependencies
 
@@ -264,7 +264,7 @@ All package dependencies (build-time or runtime, regular, weak or otherwise) MUS
 
 RPM can automatically determine dependencies for most compiled libraries and for some scripting languages such as Perl. Automatically determined dependencies MUST NOT be duplicated by manual dependencies.
 
-Build dependencies, however, cannot be automatically determined and MUST be explicitly listed. Refer to the link:#BuildRequires[ BuildRequires section].
+Build dependencies, however, cannot be automatically determined and MUST be explicitly listed. Refer to the <<buildrequires>>.
 
 Versioned dependencies (build-time or runtime) SHOULD ONLY be used when actually necessary to guarantee that the proper version of a package is present. If a versioned dependency would be satisfied by a version present in three previous Fedora releases then the then a versioned dependency is not needed and a regular unversioned dependency SHOULD be used instead.
 
@@ -272,7 +272,7 @@ A versioned dependency on a package with a defined Epoch MUST be included in tha
 
 === Architecture-specific Dependencies
 
-A dependency is made arch-specific by appending the macro %\{?_isa} to the package name. For example:
+A dependency is made arch-specific by appending the macro `+%{?_isa}+` to the package name. For example:
 
 ....
 Requires: foo
@@ -337,6 +337,7 @@ Packagers should revisit an explicit dependency as appropriate to avoid it becom
 
 RPM attempts to auto-generate Requires (and Provides) at build time, but in some situations, the auto-generated Requires/Provides are not correct or not wanted. For more details on how to filter out auto-generated Requires or Provides, please see: Packaging:AutoProvidesAndRequiresFiltering
 
+[#buildrequires]
 == Build-Time Dependencies (BuildRequires)
 
 It is important that your package list all necessary build dependencies using the `+BuildRequires:+` tag. You MAY assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you SHOULD NOT assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system can change over time.
@@ -407,6 +408,7 @@ If building documentation requires many additional dependencies then you MAY ele
 
 A comment SHOULD be added near Version tag of the main package to remind maintainers to update the separate *-doc package when needed.
 
+[#changelogs]
 == Changelogs
 
 _Every time_ you make changes, that is, whenever you increment the E-V-R of a package, add a changelog entry. This is important not only to have an idea about the history of a package, but also to enable users, fellow packagers, and QA people to easily spot the changes that you make.
@@ -462,7 +464,7 @@ The next day, you make additional changes to the spec, and need to add a new cha
 
 Please remember that this is only acceptable if 1.0-1 has not yet been built.
 
-You can do this any number of times, until you actually build 1.0-1 in the buildsystem. Once you've done that, you must change the E-V-R and any new entries should be added as described in Packaging:Guidelines#Changelogs[Changelogs].
+You can do this any number of times, until you actually build 1.0-1 in the buildsystem. Once you've done that, you must change the E-V-R and any new entries should be added as described in <<changelogs>>.
 
 ==== Repeat the old version release with a new entry
 
@@ -485,7 +487,7 @@ The next day, you make additional changes to the spec, and need to add a new cha
 
 Please remember that this is only acceptable if 1.0-1 has not yet been built.
 
-You can do this any number of times, until you actually build 1.0-1 in the buildsystem. Once you've done that, you must change the E-V-R and any new entries should be added as described in Packaging:Guidelines#Changelogs[Changelogs].
+You can do this any number of times, until you actually build 1.0-1 in the buildsystem. Once you've done that, you must change the E-V-R and any new entries should be added as described in <<changelogs>>.
 
 == Manpages
 
@@ -504,10 +506,8 @@ Fedora uses gcc as the compiler (for all languages that gcc supports). Packages 
 
 Compilers used to build packages must honor the applicable compiler flags set in the system rpm configuration. Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.
 
-For C, C++, and Fortran code, the Packaging:RPMMacros#Build_flags_macros_and_variables[ %\{optflags} macro] contains these flags.
-Overriding these flags for performance optimizations (for instance, -O3 instead of -O2) is generally discouraged. If you can present benchmarks that show a
-significant speedup for this particular code, this could be revisited on a case-by-case basis. Adding to and overriding or filtering parts of
-these flags is permitted if there's a good reason to do so; the rationale for doing so must be documented in the specfile.
+For C, C++, and Fortran code, the xref:RPMMacros.adoc#build-flags-macros-and-variables[%\{optflags} macro] contains these flags.
+Overriding these flags for performance optimizations (for instance, -O3 instead of -O2) is generally discouraged. If you can present benchmarks that show a significant speedup for this particular code, this could be revisited on a case-by-case basis. Adding to and overriding or filtering parts of these flags is permitted if there's a good reason to do so; the rationale for doing so must be documented in the specfile.
 
 There are certain, security related flags that are commonly allowed. These flags may degrade performance slightly but the increased security can be worthwhile for some programs.
 
@@ -535,7 +535,7 @@ If your package meets the following criteria you should consider enabling the PI
 
 * Your package accepts/processes untrusted input.
 
-FESCo maintains a link:Hardened_Packages[list of packages] that MUST have PIE turned on. Other packages may enable the flags at the maintainer's discretion.
+FESCo maintains a https://fedoraproject.org/wiki/Hardened_Packages[list of packages] that MUST have PIE turned on. Other packages may enable the flags at the maintainer's discretion.
 
 There are some notable disadvantages to enabling PIE that should be considered in making the decision:
 
@@ -572,7 +572,7 @@ There are some notable exceptions to this packaging model, specifically:
 
 When in doubt as to whether a file belongs in the base package or in -devel, packagers should consider whether the file is necessary to be present for a user to use or execute the functionality in the base package properly, or if it is only necessary for development. If it is only necessary for development, it must go into a -devel package.
 
-As with all Fedora Packaging Guidelines, it is recognized that there are unique situations that fall outside of the boundaries of this model. Should you come across such a case, please open a ticket with the https://fedorahosted.org/fpc/[Fedora Packaging Committee] and explain it to us so that we can extend the Guidelines to address it.
+As with all Fedora Packaging Guidelines, it is recognized that there are unique situations that fall outside of the boundaries of this model. Should you come across such a case, please open a ticket with the {packaging-committee} and explain it to us so that we can extend the Guidelines to address it.
 
 === Pkgconfig Files (foo.pc)
 
@@ -592,7 +592,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 == Shared Libraries
 
-Whenever possible (and feasible), Fedora packages containing libraries SHOULD build them as shared libraries. See Packaging:Scriptlets#Shared_Libraries for information about whether scriptlets are required.
+Whenever possible (and feasible), Fedora packages containing libraries SHOULD build them as shared libraries. See xref:Scriptlets.adoc#shared-libraries[Scriptlets/Shared Libraries] for information about whether scriptlets are required.
 
 === Downstream .so name versioning
 
@@ -608,9 +608,7 @@ libfoobar.so.0.n
 
 The _n_ should initially be a small integer (for instance, "1"). we use two digits here ("0.n") because the common practice with upstreams is to use only a single digit here. Using multiple digits helps us avoid potential future conflicts. Do not forget to add the SONAME field (see below) to the library.
 
-When new versions of the library are released, you should use an
-link:How_to_check_for_ABI_changes_in_a_package[ABI comparison tool] to check for ABI differences in the built shared
-libraries. If it detects any incompatibilities, bump the _n_ number by one.
+When new versions of the library are released, you should use an {abi-comparison-tool} to check for ABI differences in the built shared libraries. If it detects any incompatibilities, bump the _n_ number by one.
 
 ==== SONAME handling
 
@@ -620,18 +618,15 @@ object with which it should link. This allows developers to simply link against 
 unversioned library symlink and the dynamic linker will link against the
 correct object.
 
-Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these. ldconfig uses the SONAME as the value for a symlink to the actual filename. The dynamic linker then uses that symlink to find the library, disregarding the actual filename. The dynamic linker merely does a simple equality check on the field and does not check for ABI incompatibilities or similar problems. This is the main reason for using an link:How_to_check_for_ABI_changes_in_a_package[ABI comparison tool] and incrementing the the SONAME.
+Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these. ldconfig uses the SONAME as the value for a symlink to the actual filename. The dynamic linker then uses that symlink to find the library, disregarding the actual filename. The dynamic linker merely does a simple equality check on the field and does not check for ABI incompatibilities or similar problems. This is the main reason for using an {abi-comparison-tool} and incrementing the the SONAME.
 
-The SONAME field is written to the shared object by linker, using (at least in
-case of `+ld+`) the `+-soname SONAME+` flags. This can be
-passed as an option to like this:
+The SONAME field is written to the shared object by linker, using (at least in case of `+ld+`) the `+-soname SONAME+` flags. This can be passed as an option to `+gcc+` like this:
 
 ....
 $ gcc $CFLAGS -Wl,-soname,libfoo.so.0.n -o libfoo.so.0.n
 ....
 
-If you want to check if the SONAME field is set and what value it has, use the
-`+objdump+` command (from ):
+If you want to check if the SONAME field is set and what value it has, use the `+objdump+` command (from `+binutils+`):
 
 ....
 $ objdump -p /path/to/libfoo.so.0.n | grep 'SONAME'
@@ -694,11 +689,11 @@ All packages whose upstreams have no mechanism to build against system libraries
 
 To indicate an instance of bundling, first determine the name and version of the bundled library:
 
-* If the bundled package also exists separately in the distribution, use the name of that package. Otherwise consult the Packaging:Naming[naming guidelines] to determine an appropriate name for the library as if it were entering the distribution as a separate package.
+* If the bundled package also exists separately in the distribution, use the name of that package. Otherwise consult the xref:Naming.adoc[Naming Guidelines] to determine an appropriate name for the library as if it were entering the distribution as a separate package.
 
-* Use the Packaging:Versioning[versioning guidelines] to determine an appropriate version for the library, if possible. If the library has been forked from an upstream, use the upstream version that was most recently merged in or rebased onto, or the version the original library carried at the time of the fork.
+* Use the xref:Versioning.adoc[Versioning Guidelines] to determine an appropriate version for the library, if possible. If the library has been forked from an upstream, use the upstream version that was most recently merged in or rebased onto, or the version the original library carried at the time of the fork.
 
-Then at an appropriate place in your spec, add `+Provides: bundled(+``+) = +` where and are the name and version you determined above. If it was not possible to determine a version, use `+Provides: bundled(+``+)+` instead.
+Then at an appropriate place in your spec, add `+Provides: bundled(<libname>) = <version>` where and are the name and version you determined above. If it was not possible to determine a version, use `+Provides: bundled(<libname>)+` instead.
 
 In addition to indicating bundling in this manner, packages whose upstreams have no mechanism to build against system libraries must be contacted publicly about a path to supporting system libraries. If upstream refuses, this must be recorded in the spec file, either in comments placed adjacent to the Provides: above, or in an additional file checked into the SCM and referenced by a comment placed adjacent to the `+Provides:+` above.
 
@@ -790,7 +785,7 @@ Packages MUST NOT install repository configuration files which violate the https
 
 == Per-product Configuration
 
-In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the Packaging:Per-Product_Configuration[ Per-Product Configuration Guidelines] for instructions on how to create packages that need to behave differently between Fedora.next Products.
+In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the xref:Per-Product_Configuration.adoc[Per-Product Configuration Guidelines] for instructions on how to create packages that need to behave differently between Fedora.next Products.
 
 == Initscripts
 
@@ -798,13 +793,11 @@ SystemV-style initscripts are forbidden in Fedora. Systemd units must be used in
 
 == Systemd units
 
-Detailed guidelines for packaging systemd units and systemd-managed services are Packaging:Systemd[here].
+Detailed guidelines for packaging systemd units and systemd-managed services are xref:Systemd.adoc[here].
 
 == Desktop files
 
-If a package contains a GUI application, then it needs to also include a properly installed .desktop file. For the purposes of these guidelines, a GUI application is defined as any application which draws an X window and runs from within that window. Installed .desktop files MUST follow the http://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html[desktop-entry-spec] , paying particular attention to validating correct usage of Name, GenericName, http://standards.freedesktop.org/menu-spec/latest/apa.html[Categories] ,
-http://www.freedesktop.org/Standards/startup-notification-spec[StartupNotify]
-entries.
+If a package contains a GUI application, then it needs to also include a properly installed .desktop file. For the purposes of these guidelines, a GUI application is defined as any application which draws an X window and runs from within that window. Installed .desktop files MUST follow the https://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html[desktop-entry-spec], paying particular attention to validating correct usage of Name, GenericName, https://standards.freedesktop.org/menu-spec/latest/apa.html[Categories], https://standards.freedesktop.org/startup-notification-spec/startup-notification-latest.txt[StartupNotify] entries.
 
 === Icon tag in Desktop Files
 
@@ -867,7 +860,7 @@ Packages containing graphical applications should include AppData files. See Pac
 
 == Macros
 
-Packagers are strongly encouraged to use macros instead of hard-coded directory names (see Packaging:RPMMacros ). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach:
+Packagers are strongly encouraged to use macros instead of hard-coded directory names (see xref:RPMMacros.adoc[RPMMacros]). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach:
 
 * The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two.
 * %\{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path.
@@ -884,17 +877,16 @@ rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 
 === `+%autosetup+`
 
-As an alternative to the usual `+%setup+` macro, the `+%autosetup+` can be used. In addition to the normal %setup tasks, it will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, it is not recommended that you specify a VCS with `+%autosetup+`. For more details on proper use of `+%autosetup+`, refer to the ​http://rpm.org/user_doc/autosetup.html[RPM documentation].
+As an alternative to the usual `+%setup+` macro, the `+%autosetup+` can be used. In addition to the normal %setup tasks, it will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, it is not recommended that you specify a VCS with `+%autosetup+`. For more details on proper use of `+%autosetup+`, refer to the http://rpm.org/user_doc/autosetup.html[RPM documentation].
 
 === Using %\{buildroot} and %\{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS
 
 There are two styles of defining the rpm Build Root and Optimization Flags in a spec file:
 
-[cols=",,",]
 |==========================================
-| |macro style |variable style
+|           |macro style   |variable style
 |Build Root |%\{buildroot} |$RPM_BUILD_ROOT
-|Opt. Flags |%\{optflags} |$RPM_OPT_FLAGS
+|Opt. Flags |%\{optflags}  |$RPM_OPT_FLAGS
 |==========================================
 
 There is very little value in choosing one style over the other, since they will resolve to the same values in all scenarios. You should pick a style and use it consistently throughout your packaging.
@@ -934,7 +926,7 @@ Packages which use files itemized as Source# files, must refer to those files by
 
 === Software Collection Macros
 
-User:Toshio/SCL_Guidelines_(draft)[ Software Collections] are to be kept to separate packages from mainstream packages similar to how Packaging:MinGW[ MingW packages] are managed.
+{scl-guidelines} are to be kept to separate packages from mainstream packages similar to how xref:MinGW.adoc[MingW packages] are managed.
 
 In the past, SCL macros were allowed to be present inside of mainstream packages if they were not used. Since we're now building SCLs, we are now enforcing a strict separation. Packages *MUST* be updated to restrict SCL macros to only those packages particularly approved as part of an SCL.
 
@@ -948,10 +940,10 @@ Normally, these files are packaged in the -devel subpackage, since they are usua
 
 Sometimes it is necessary to write a short script (perhaps a one-liner) that is executed in the %prep, %build, or %install sections of a spec file to get some information about the build environment. In order to simplify the dependency graph, spec files should only use the following languages for this purpose:
 
-`+   1. Python+` +
-`+   2. Perl+` +
-`+   3. Standard programs used in shell programing, for instance gawk or sed+` +
-`+   4. Lua (as supported by the native lua interpreter in rpm)+`
+. Python
+. Perl
+. Standard programs used in shell programing, for instance gawk or sed
+. Lua (as supported by the native lua interpreter in rpm)
 
 Additionally, if your package cannot build without a specific scripting language (such as Ruby, or Tcl), and therefore already has a BuildRequires on that language, it may also be called from the spec file.
 
@@ -983,7 +975,7 @@ For Qt-based packages that use the Linguist tool chain, for the localization uti
 BuildRequires: qt-devel
 ....
 
-If you have few enough locale files that they can all go into one package, you can use the `+%find_lang+` macro. (If you need to split your package into separate language packs, please see Packaging:Langpacks[the langpack guidelines].) This macro will locate all of the them belonging to your package (by name), and put this list in a file. You can then use that file to include all of the locales. `+%find_lang+` should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for `+%find_lang+` is usually:
+If you have few enough locale files that they can all go into one package, you can use the `+%find_lang+` macro. (If you need to split your package into separate language packs, please see xref:Langpacks.adoc[the langpack guidelines].) This macro will locate all of the them belonging to your package (by name), and put this list in a file. You can then use that file to include all of the locales. `+%find_lang+` should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for `+%find_lang+` is usually:
 
 ....
 %find_lang %{name}
@@ -1077,7 +1069,7 @@ Using `+%find_lang+` helps keep the spec file simple, and helps avoid several ot
 
 * As new locale files appear in later package revisions, `+%find_lang+` will automatically include them when it is run, preventing you from having to update the spec any more than is necessary.
 
-Keep in mind that usage of `+%find_lang+` in packages containing locales is a MUST unless the locale files are broken out into langpacks. In which case, you should follow Packaging:Langpacks[the langpack guidelines].
+Keep in mind that usage of `+%find_lang+` in packages containing locales is a MUST unless the locale files are broken out into langpacks. In which case, you should follow xref:Langpacks.adoc[the langpack guidelines].
 
 == Log Files
 
@@ -1126,21 +1118,21 @@ to your `+~/.rpmmacros+` file -- even on UP machines -- as this will expose most
 
 == Scriptlets
 
-Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented here: Packaging:Scriptlets.
+Great care should be taken when using scriptlets in Fedora packages. If scriptlets are used, those scriptlets must be sane. Some common scriptlets are documented xref:Scriptlets.adoc[here].
 
 === Scriplets are only allowed to write in certain directories
 
 Build scripts of packages (%prep, %build, %install, %check and %clean) may only alter files (create, modify, delete) under %\{buildroot}, %\{_builddir} and valid temporary locations like /tmp, /var/tmp (or $TMPDIR or %\{_tmppath} as set by the rpmbuild process) according to the following matrix
 
 [cols=",,,",]
-|=====================================================================
-| |/tmp, /var/tmp, $TMPDIR, %\{_tmppath} |%\{_builddir} |%\{buildroot}
-|%prep |yes |yes |no
-|%build |yes |yes |no
-|%install |yes |yes |yes
-|%check |yes |yes |no
-|%clean |yes |yes |yes
-|=====================================================================
+|=============================================================================
+|         |/tmp, /var/tmp, $TMPDIR, %\{_tmppath} |%\{_builddir} |%\{buildroot}
+|%prep    |yes                                   |yes           |no
+|%build   |yes                                   |yes           |no
+|%install |yes                                   |yes           |yes
+|%check   |yes                                   |yes           |no
+|%clean   |yes                                   |yes           |yes
+|=============================================================================
 
 Further clarification: That should hold true irrespective of the builder's uid.
 
@@ -1241,7 +1233,7 @@ The %defattr directive in the %files list SHOULD ONLY be used when setting a non
 
 == Users and Groups
 
-Some packages require or benefit from dedicated runtime user and/or group accounts. Guidelines for handling these cases are in a separate Packaging:UsersAndGroups document.
+Some packages require or benefit from dedicated runtime user and/or group accounts. Guidelines for handling these cases are in a xref:UsersAndGroups.adoc[separate document].
 
 Note that system services packaged for Fedora MUST NOT run as the `+nobody+` user, but MUST instead allocate their own system user.
 
@@ -1255,17 +1247,17 @@ Web applications packaged in Fedora should put their content into /usr/share/%\{
 
 == Conflicts
 
-Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: Packaging:Conflicts .
+Whenever possible, Fedora packages should avoid conflicting with each other. Unfortunately, this is not always possible. For full details on Fedora's Conflicts policy, see: xref:Conflicts.adoc[Conflicts].
 
 Tools such as Alternatives and Environment Modules can also help prevent package conflicts.
 
 === Alternatives
 
-The "alternatives" tool provides a means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks. For full details on how to properly use alternatives, see Packaging:Alternatives.
+The "alternatives" tool provides a means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks. For full details on how to properly use alternatives, see xref:Alternatives.adoc[Alternatives].
 
 === Environment Modules
 
-When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see Packaging:EnvironmentModules.
+When there are multiple variants that each serve the needs of some user and thus must be available simultaneously by users, the alternatives system simply isn't enough since it is system-wide. In such situations, use of Environment Modules can avoid conflicts. For full details on how to properly use Environment Modules, see xref:EnvironmentModules.adoc[Environment Modules].
 
 == Patch Guidelines
 
@@ -1286,7 +1278,7 @@ The above is perfectly acceptable; but if you prefer, a brief comment about what
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
-Sending patches upstream and adding this comment will help ensure that Fedora is acting as a good FLOSS citizen (see link:PackageMaintainers/WhyUpstream[ Why Upstream?] ). It will help others (and even you) down the line in package maintenance by knowing what patches are likely to appear in a new upstream release.
+Sending patches upstream and adding this comment will help ensure that Fedora is acting as a good FLOSS citizen (see https://fedoraproject.org/wiki/PackageMaintainers/WhyUpstream[Why Upstream?]). It will help others (and even you) down the line in package maintenance by knowing what patches are likely to appear in a new upstream release.
 
 ==== If upstream doesn't have a bug tracker
 
@@ -1410,7 +1402,7 @@ If you install a binfmt configuration snippet waldo.conf into %\{_binfmtdir} (/u
 
 These have the effect of making the appropriate changes immediately upon package installation instead of requiring a reboot or manual activation.
 
-There are specific guidelines for handling tmpfiles.d configurations and directories (in /run and /run/lock): Packaging:Tmpfiles.d
+There are specific guidelines for handling tmpfiles.d configurations and directories (in /run and /run/lock): xref:Tmpfiles.d.adoc[Tmpfiles.d].
 
 == Renaming/Replacing Existing Packages
 
@@ -1446,7 +1438,7 @@ For packages that are not usually pulled in by using the package name as the dep
 
 == Deprecating Packages
 
-A procedure exists for indicating that a package is deprecated and may leave the distribution in the future. See Packaging:Deprecating_Packages.
+A procedure exists for indicating that a package is deprecated and may leave the distribution in the future. See xref:Deprecating_Packages.adoc[Deprecating Packages].
 
 == Networking Support
 
@@ -1454,7 +1446,7 @@ If an application contains native and stable support for both IPv4 and IPv6, and
 
 == Cron Files
 
-For details on how to package cron files, refer to: Packaging:CronFiles
+For details on how to package cron files, refer to: xref:CronFiles.adoc[CronFiles].
 
 == Security Updates To Resolve Known CVE Issues
 
@@ -1499,7 +1491,7 @@ Please note that usage of pre-built binaries in bootstrap still needs an excepti
 
 == System cryptographic policies
 
-Applications which make use the SSL or TLS cryptographic protocols MUST follow Packaging:CryptoPolicies.
+Applications which make use the SSL or TLS cryptographic protocols MUST follow xref:CryptoPolicies[Crypto Policies].
 
 == Shebang lines
 
@@ -1538,40 +1530,41 @@ For the most part, these guidelines and the application-specific guidelines belo
 
 == Domain Specific Guidelines
 
-Some applications, languages and build systems have specific guidelines written for them, located on their own pages in the Packaging: Namespace.
+Some applications, languages and build systems have specific guidelines written for them, located on their own pages:
 
-* Packaging:Ada[Ada]
-* Packaging:C_and_C++[C and C++]
-* Packaging:Cmake[Cmake]
-* Packaging:D[D]
-* Packaging:DevAssistant[DevAssistant/DAP]
-* Packaging:Drupal7[Drupal 7]
-* Packaging:EclipsePlugins[Eclipse plugins]
-* Packaging:Emacs[Emacs/XEmacs]
-* Packaging:FontsPolicy[Fonts]
-* Packaging:Fortran[Fortran]
-* Packaging:GAP[GAP]
-* Packaging:Globus[Globus Toolkit]
-* Packaging:Haskell[Haskell]
-* Packaging:Java[Java]
-* Packaging:JavaScript[JavaScript]
-* Packaging:Langpacks[Language packs]
-* Packaging:LibreOfficeExtensions[LibreOffice Extensions]
-* Packaging:Lisp[Lisp]
-* Packaging:Meson[The Meson buildsystem]
-* Packaging:Mono[Mono]
-* Packaging:MPI[MPI]
-* Packaging:Node.js[Node.js]
-* Packaging:OCaml[OCaml]
-* Packaging:Octave[Octave]
-* Packaging:Perl[Perl]
-* Packaging:PHP[PHP]
-* Packaging:PreupgradeAssistant[Preupgrade Assistant]
-* Packaging:Python[Python]
-* Packaging:R[R modules]
-* Packaging:Ruby[Ruby]
-* Packaging:Rust[Rust]
-* Packaging:SugarActivityGuidelines[Sugar activities]
-* Packaging:Tcl[Tcl/Tk extensions]
-* Packaging:Web_Assets[Shared web assets]
-* Packaging:WordPress_plugin_packaging_guidelines[Wordpress extensions]
+* xref:Ada.adoc[Ada]
+* xref:C_and_C+\+.adoc[C_and_C++]
+* xref:Cmake.adoc[Cmake]
+* xref:D.adoc[D]
+* xref:DevAssistant.adoc[DevAssistant]
+* xref:Drupal7.adoc[Drupal7]
+* xref:EclipsePlugins.adoc[Eclipse plugins]
+* xref:Emacs.adoc[Emacs]
+* xref:FontsPolicy.adoc[Fonts]
+* xref:Fortran.adoc[Fortran]
+* xref:GAP.adoc[GAP]
+* xref:Globus.adoc[Globus Toolkit]
+* xref:Haskell.adoc[Haskell]
+* xref:Java.adoc[Java]
+* xref:JavaScript.adoc[JavaScript]
+* xref:Langpacks.adoc[Language packs]
+* xref:LibreOfficeExtensions.adoc[LibreOffice Extensions]
+* xref:Lisp.adoc[Lisp]
+* xref:Meson.adoc[Meson]
+* xref:MinGW.adoc[MinGW]
+* xref:Mono.adoc[Mono]
+* xref:MPI.adoc[MPI]
+* xref:Node.js.adoc[Node.js]
+* xref:OCaml.adoc[OCaml]
+* xref:Octave.adoc[Octave]
+* xref:Perl.adoc[Perl]
+* xref:PHP.adoc[PHP]
+* xref:PreupgradeAssistant.adoc[Preupgrade Assistant]
+* xref:Python.adoc[Python]
+* xref:R.adoc[R]
+* xref:Ruby.adoc[Ruby]
+* xref:Rust.adoc[Rust]
+* xref:SugarActivityGuidelines.adoc[Sugar activities]
+* xref:Tcl.adoc[Tcl/Tk extensions]
+* xref:Web_Assets.adoc[Web Assets]
+* xref:WordPress_plugin_packaging_guidelines.adoc[WordPress extensions]
