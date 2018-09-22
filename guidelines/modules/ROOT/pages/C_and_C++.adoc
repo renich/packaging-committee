@@ -35,5 +35,3 @@ Libraries should version all of their symbols using a version script. Versioning
 == Applications
 
 No additional suggestions are provided for applications at this time.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

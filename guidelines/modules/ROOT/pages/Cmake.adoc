@@ -33,5 +33,3 @@ Nevertheless, RPATH issues might arise when cmake was used improperly. E.g. inst
 
 * http://www.cmake.org/documentation/
 * http://www.cmake.org/Wiki/CMake
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

@@ -103,5 +103,3 @@ rm -rf %{buildroot}
 
 %changelog
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

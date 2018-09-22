@@ -143,5 +143,3 @@ A: Actually, we do. The Fedora buildsystem defines the values for dist when you 
 
 Q: Why is use of %\{?dist} mandatory?
 A: There are very few packages which didn't use it, the primary very old reason for not using it (sharing large data packages across Fedora releases) is no longer relevant because all Fedora releases are signed with a different key, and having consistent Release: tags simplifies the automated tools which may need to increment them.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

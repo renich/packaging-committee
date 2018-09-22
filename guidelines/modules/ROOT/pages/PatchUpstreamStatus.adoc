@@ -43,5 +43,3 @@ Patch0: jna-jni-path.patch
 == Why upstream?
 
 Refer link:PackageMaintainers/WhyUpstream[ Why Upstream?]
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

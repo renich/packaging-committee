@@ -104,5 +104,3 @@ rm -rf %{buildroot}
 * Wed Aug 25 2010 John Doe <jdoe@anywhere.com> 1.2.3-1
 - initial package
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

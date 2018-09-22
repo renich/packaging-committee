@@ -46,5 +46,3 @@ done
 ....
 
 where Source1000: subdirs-kde-l10n is a list provided by upstream of all the languages supported, and there are ~50 SourceN: tags, which can vary from version from version, but match the languages listed in Source1000, for the tarballs provided by upstream.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

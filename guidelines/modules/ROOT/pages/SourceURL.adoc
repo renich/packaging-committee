@@ -168,7 +168,3 @@ Sometimes this does not work because the upstream cgi tries to parse the fragmen
  # http://dev.mysql.com/downloads/mysql/5.1.html
  Source0: mysql-5.1.31.tar.gz
 ....
-
-'''''
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

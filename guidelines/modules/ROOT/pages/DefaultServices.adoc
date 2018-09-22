@@ -62,5 +62,3 @@ If the service should be enabled by default, it must be added to one of the dist
 
 For services which meet one of the conditions listed above, a ticket should be filed in
 https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&format=fedora-systemd-request[bugzilla]. If the preset should be changed for versions other than rawhide, indicate that in the ticket.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

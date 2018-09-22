@@ -62,5 +62,3 @@ The macros are usually used with `+rpmbuild --define+` to specify which director
 %{_srcrpmdir}         %{_topdir}/SRPMS
 %{_buildrootdir}      %{_topdir}/BUILDROOT
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

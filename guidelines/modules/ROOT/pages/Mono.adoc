@@ -125,5 +125,3 @@ Was done for a brief period when we attempted to package mono apps as noarch. It
 * *CIL*: CIL stands for Common Intermediate Language. It is roughly equivalent to java bytecode and is generally portable across architectures. Some programming practices (calling out to native system libraries) can lead to CIL code that will not run on all architectures.
 * *GAC*: GAC stands for Global Assembly Cache. It is a machine-wide .NET assemblies cache.
 * *Glue Libraries*: Libraries which bridge a system library written in C or C++ with Mono. These wrappers are separate different than AOTs.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

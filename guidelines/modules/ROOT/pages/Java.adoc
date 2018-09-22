@@ -105,5 +105,3 @@ Note that GCJ packages contain `+.so+`s in `+%{_libdir}/gcj/%{name}+` but they a
 * JNI packages MUST follow guidelines of ordinary Java packages with exceptions listed here
 * JAR files using JNI or containing JNI shared objects themselves MUST be placed in `+%{_jnidir}+` and MAY be symlinked to `+%{_libdir}/%{name}+`.
 * JNI shared objects MUST be placed in `+%{_libdir}/%{name}+`
-
-Category:Java Category:Packaging_guidelines[Category:Packaging guidelines]

@@ -108,5 +108,3 @@ the targeted package.
 
 Note, that EPEL or other third party repositories may have (and are encouraged
 to have) a different policy.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

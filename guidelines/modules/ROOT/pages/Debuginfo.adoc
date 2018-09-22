@@ -41,5 +41,3 @@ It is normal for noarch package builds to not produce a debuginfo package. If it
 ** http://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/x86_64/debug/a/?C=S;O=A
 * StackTraces
 * rpmlint >= 0.77
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

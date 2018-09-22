@@ -154,7 +154,3 @@ Once upon a time every Linux GUI application used the so-called _Core fonts_ ser
 Therefore, unless your font has previously been registered in _Core fonts_, and the problems triggered by this font hopefully fixed, you *SHOULD NOT* declare it there. This is especially true of fonts in modern (TTF or OTF) formats.
 
 The users of this legacy backend won't thank you for destabilizing it with new fonts. They value stability. Otherwise they'd have moved to _fontconfig_ like everyone else a long time ago.
-
-=== Notes
-
-Category:Fonts_packaging[Packaging policy] Category:Packaging_guidelines[Category:Packaging guidelines]

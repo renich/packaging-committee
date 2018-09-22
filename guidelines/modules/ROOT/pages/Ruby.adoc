@@ -369,5 +369,3 @@ popd
 * Make sure to include the version of the tests in the source name, so that when updating to new version, rpmbuild will fail because it won't find the proper `+%{SOURCE1}+` (and this will remind you to update the tests, too).
 * Add the commands you used to get the tests into the specfile as comments. This will make it a lot easier the next time you will need to get them.
 * Run the tests as you normally would.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

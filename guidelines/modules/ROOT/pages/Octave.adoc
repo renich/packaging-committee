@@ -208,5 +208,3 @@ Actuarial functions for Casualty and Property lines.
 === Obsoletes notes
 
 Packages that used to be in the octave-forge package need to have the Obsoletes line above. Packages that were not do not.
-
-Category:Packaging_guidelines_drafts[Category:Packaging guidelines drafts]

@@ -312,5 +312,3 @@ Note that this *does disable* the compilation of files in `+/usr/lib(64)?/python
 
 In Fedora 27 or earlier, use `+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile+`:space:[`+:space:+`]`+.*$!!g')+`
 instead of the `+%undefine+` line above.
-
-Category:Packaging_guidelines[Category:Packaging guidelines] Category:Python

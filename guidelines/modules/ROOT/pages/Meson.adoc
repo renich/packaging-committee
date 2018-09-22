@@ -79,5 +79,3 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %{_libdir}/lib%{name}.so
 %{_includedir}/%{name}.h
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

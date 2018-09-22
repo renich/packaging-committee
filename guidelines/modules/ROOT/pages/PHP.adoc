@@ -369,7 +369,3 @@ Or you can generate one; make sure you have the php-pear-PEAR-Command-Packaging 
 ....
 pear make-rpm-spec Foo.tgz
 ....
-
-== References to the Fedora PHP Packaging Guidelines
-
-Category:PHP Category:Packaging_guidelines[Category:Packaging guidelines]

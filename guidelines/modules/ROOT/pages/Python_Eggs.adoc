@@ -102,5 +102,3 @@ Egg metadata provide some features that are to be avoided as part of the packagi
 * http://peak.telecommunity.com/DevCenter/setuptools
 * http://lists.debian.org/debian-python/2007/09/msg00004.html -- Discussion of eggs in Debian
 * http://mail.python.org/pipermail/distutils-sig/2007-September/008181.html -- Discussion of these guidelines on the distutils list
-
-Category:Packaging_guidelines[Category:Packaging guidelines] Category:Python

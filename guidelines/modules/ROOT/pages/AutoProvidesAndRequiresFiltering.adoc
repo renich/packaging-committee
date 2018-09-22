@@ -151,5 +151,3 @@ By policy, nothing under `+%_docdir+` is allowed to either "provide" or "require
 == Additional Information
 
 Additional information about RPM's dependency generator can be found here: http://rpm.org/user_doc/dependency_generators.html
-
-Category:Packaging_guidelines

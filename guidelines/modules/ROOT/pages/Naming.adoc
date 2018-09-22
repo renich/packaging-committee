@@ -304,5 +304,3 @@ carry the prefix "tex-".
 == Authorship
 
 The original author of these guidelines was link:TomCallaway[Tom 'spot' Callaway]. They are now maintained by the link:Packaging_Committee[Packaging Committee] with input from the Fedora community.
-
-Category:Packaging_guidelines

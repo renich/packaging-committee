@@ -149,5 +149,3 @@ fi
 
 %attr(0755,root,root) %{_initrddir}/sendmail
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

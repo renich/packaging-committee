@@ -374,5 +374,3 @@ Packages compiling Haskell code without Cabal, ie directly with `+ghc+` or `+ghc
 * http://pkg-haskell.alioth.debian.org/haskell-policy/ - Debian Haskell packaging policy
 * link:Packaging/OCaml[Fedora OCaml Packaging Guidelines]
 * link:SIGs/Haskell[Fedora Haskell SIG]
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

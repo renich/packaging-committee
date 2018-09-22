@@ -73,5 +73,3 @@ BuildArch:      noarch
 ....
 
 Note that the path has been stripped and `+.*+` has been appended.
-
-Category:_Packaging_guidelines[Category: Packaging guidelines]

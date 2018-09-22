@@ -242,5 +242,3 @@ cp -pr * %{buildroot}%{drupal7_themes}/%{theme}/
 * ddd MMM DD YYYY __NAME__ <__EMAIL__> __VERSION__-1
 - Initial package
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

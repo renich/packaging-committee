@@ -103,5 +103,3 @@ Some Node.js modules include parts that can be used in the browser or by other s
 * One `+js-foo+` package that contains the pure JavaScript portion, following these guidelines.
 
 * One `+nodejs-foo+` package that contains the Node.js module portion, following the Packaging:Node.js[Node.js guidelines]. This may symlink to the necessary files or directories of the `+js-foo+` package.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

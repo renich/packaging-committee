@@ -429,5 +429,3 @@ rm -rf $RPM_BUILD_ROOT
 
 %changelog
 ....
-
-Category:Packaging_guidelines_obsolete[Category:Packaging guidelines obsolete]

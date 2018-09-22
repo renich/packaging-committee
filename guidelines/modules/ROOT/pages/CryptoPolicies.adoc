@@ -28,5 +28,3 @@ Applications utilizing other cryptographic libraries do not adhere to the system
 
 * *LWP::UserAgent Perl applications*:
 ** Check the source code for passing *SSL_cipher_list* argument to *ssl_opts()* method call on a *LWP::UserAgent* object. If such a call presents, follow instructions described in the OpenSSL section.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

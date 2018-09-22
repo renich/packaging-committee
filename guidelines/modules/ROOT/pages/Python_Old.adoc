@@ -497,5 +497,3 @@ The following are a summary of the guidelines for reviewers to go over when a py
 == Filtering Requires: and Provides:
 
 RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. See Packaging:AutoProvidesAndRequiresFiltering for details.
-
-Category:Packaging_guidelines[Category:Packaging guidelines] Category:Python

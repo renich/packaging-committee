@@ -64,5 +64,3 @@ end Example;
 == Rpmlint and Ada packages
 
 Rpmlint is a program that checks packages for common problems. For Ada packages, some of the rpmlint messages, such as "executable-stack", can be disregarded, because GNAT uses trampolines for pointers to nested functions. (See for example http://gcc.gnu.org/bugzilla/show_bug.cgi?id=24355[this entry in the GCC Bugzilla].)
-
-Category:_Packaging_guidelines[Category: Packaging guidelines]

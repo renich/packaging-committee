@@ -137,5 +137,3 @@ Renaming packages and replacing them with others can be difficult if it has to o
 == Other Uses of Conflicts:
 
 If you find yourself in a situation where you feel that your package has to conflict with another package (either explicitly or implicitly), but does not fit the documented accepted cases above, then you need to make your case to the link:Packaging/Committee[Fedora Packaging Committee]. If they agree, then, and only then can you use `+Conflicts:+` in a Fedora package. Remember, whenever you use `+Conflicts:+`, you are also required to include the reasoning in a comment next to the `+Conflicts:+` entry, so that it will be abundantly clear why it needed to exist.
-
-Category:_Packaging_guidelines[Category: Packaging guidelines]

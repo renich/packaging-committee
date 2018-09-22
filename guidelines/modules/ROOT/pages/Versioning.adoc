@@ -119,5 +119,3 @@ In this case, you MAY set to an in integer beginning with '1' and increasing by 
 == Rawhide is allowed to lag temporarily
 
 A package MAY temporarily have a lower EVR in Rawhide when compared to a release branch of Fedora ONLY in the case where the package fails to build in Rawhide. This permits important updates to be pushed to existing Fedora releases regardless of the current state of Rawhide.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

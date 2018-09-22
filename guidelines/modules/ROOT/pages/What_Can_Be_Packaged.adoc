@@ -97,5 +97,3 @@ It is required that the original source files from which the code was generated 
 It is preferred, but not required, that the tools used to generate such code be free software and included in Fedora.
 
 It is suggested, but not required, that such code be regenerated as part of the build process. The means for doing this are entirely specific to the individual package being built, but it may happen automatically if the necessary dependencies are present at build time.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

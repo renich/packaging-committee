@@ -39,5 +39,3 @@ fi
 %postun
 unopkg list --shared > /dev/null 2>&1 || :
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

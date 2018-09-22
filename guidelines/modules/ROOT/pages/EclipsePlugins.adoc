@@ -204,5 +204,3 @@ However, we end up with the plugin classes themselves being expanded in the `+or
 === rpmstubby
 
 `+rpmstubby+` is a small project that is part of the http://eclipse.org/linuxtools[linuxdistros project] at eclipse.org. Its aim is to make packaging Eclipse plugins as RPMs extremely simple. Specfiles for packages like `+eclipse-mylyn+` were originally stubbed out using it. Available as eclipse-rpmstubby package.
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

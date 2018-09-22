@@ -52,5 +52,3 @@ if st and st.type == "link" then
   os.remove(path)
 end
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

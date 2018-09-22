@@ -115,5 +115,3 @@ fi
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.desktop.policy
 %{_datadir}/polkit-1/actions/org.fedoraproject.FirewallD1.server.policy
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

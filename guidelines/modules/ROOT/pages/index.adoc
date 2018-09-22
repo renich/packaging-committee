@@ -1575,5 +1575,3 @@ Some applications, languages and build systems have specific guidelines written 
 * Packaging:Tcl[Tcl/Tk extensions]
 * Packaging:Web_Assets[Shared web assets]
 * Packaging:WordPress_plugin_packaging_guidelines[Wordpress extensions]
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

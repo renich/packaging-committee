@@ -332,5 +332,3 @@ which use %{crate} from crates.io.
 %license LICENSE-APACHE LICENSE-MIT
 %{cargo_registry}/%{crate}-%{version}/
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

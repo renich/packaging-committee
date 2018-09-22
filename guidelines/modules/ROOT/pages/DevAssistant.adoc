@@ -140,5 +140,3 @@ Observe the generated `+Makefile+` to see all available options.
 %{assistant_path}/icons/crt/%{shortname}*
 %{assistant_path}/meta/%{shortname}.yaml
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

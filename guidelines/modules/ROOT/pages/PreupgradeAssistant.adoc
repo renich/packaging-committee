@@ -238,5 +238,3 @@ install -p -m 644 %{preupgrade_name}-%{preupg_results}/%{name}/group.xml %{build
 %{preupgrade_dir}/%{name}/*.{py,sh}
 %{preupgrade_dir}/%{name}/*.xml
 ....
-
-Category:Packaging_guidelines[Category:Packaging guidelines]

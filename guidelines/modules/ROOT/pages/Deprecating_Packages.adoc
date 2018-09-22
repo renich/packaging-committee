@@ -45,5 +45,3 @@ The special `+deprecated()+` provide MUST NOT be added in any released branch of
 == Consequences of a package being deprecated
 
 Technically, nothing changes; a deprecated package works and behaves as before. However, other packages in Fedora MUST NOT add a dependency on a deprecated package (that includes Requires, BuildRequires, Recommends, Suggests, etc.). This applies both for updates of existing packages and new packages added to Fedora. Those submitting new packages, along with package reviewers, MUST check to see if any dependencies of the package they are submitting or reviewing have been deprecated. (It is, however, acceptable for a deprecated package to be renamed.)
-
-Category:Packaging_guidelines[Category:Packaging guidelines]
