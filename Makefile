@@ -1,12 +1,13 @@
-ANTORA_DIR := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
+mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
+mkfile_dir := $(patsubst %/,%,$(dir $(mkfile_path)))
 
-doc: .FORCE
-	podman run --rm -it -v "$(ANTORA_DIR):/antora:z" \
+doc:
+	podman run --rm -it -v "$(mkfile_dir):/antora:z" \
 		antora/antora --html-url-extension-style=indexify site.yml
 
-serve: .FORCE
-	python3 -m http.server --directory "$(ANTORA_DIR)public"
+serve:
+	$(info *** Make sure to refresh pages without cache ***)
+	python3 -m http.server --directory "$(mkfile_dir)/public"
 
-.FORCE:
 .DEFAULT_GOAL := doc
 .PHONY: doc serve
