@@ -10,7 +10,7 @@ It is the package reviewer's responsibility to point out specific problems with 
 
 The original author of these documents is https://fedoraproject.org/wiki/TomCallaway[Tom 'spot' Callaway], though they were originally based on many other documents. They have been significantly modified over the years by many members of the Packaging Committee.
 
-Report issues with these guidelines, including typos, https://pagure.io/packaging-committee[here]. The wiki discussion pages are not read by the Committee.
+Report issues with these guidelines, including typos, https://pagure.io/packaging-committee[here].
 
 == Applicability
 
