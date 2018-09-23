@@ -500,6 +500,7 @@ As man pages are the traditional method of getting help on a Unix system, packag
 %{_mandir}/man1/foo.1*
 ....
 
+[#compiler]
 == Compiler
 
 Fedora uses gcc as the compiler (for all languages that gcc supports). Packages may only build with an alternative compiler to gcc if upstream does not support gcc.
