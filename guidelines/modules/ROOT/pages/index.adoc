@@ -1416,6 +1416,7 @@ These have the effect of making the appropriate changes immediately upon package
 
 There are specific guidelines for handling tmpfiles.d configurations and directories (in /run and /run/lock): xref:Tmpfiles.d.adoc[Tmpfiles.d].
 
+[#renaming-or-replacing-existing-packages]
 == Renaming/Replacing Existing Packages
 
 NOTE: FESCo has a https://fedoraproject.org/wiki/Package_Renaming_Process#Re-review_required[package renaming policy] that should be followed when renaming an existing package.
