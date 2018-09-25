@@ -4,7 +4,7 @@ This document details best practices for packaging Rust crates. Note that the ru
 
 == Naming
 
-Rust crates should be named `+rust-+`. Crates are expected to be from https://crates.io[crates.io]. Rust applications that aren't from crates.io SHOULD follow the main guidelines for package names.
+Rust crates MUST be named `rust-$crate`. The crates are expected to be from https://crates.io[crates.io]. Rust applications that aren't from crates.io MUST follow the main guidelines for package names.
 
 At this time, Rust libraries MUST be from crates.io, as this enforces a certain standard in how they are packaged and built.
 
