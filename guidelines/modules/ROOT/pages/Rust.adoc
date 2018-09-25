@@ -58,6 +58,28 @@ All rust packages MUST have `+ExclusiveArch: %{rust_arches}+`.
 
 Packagers MUST run `+%cargo_prep+` to prepare configuration for further cargo invocations (sets up RUSTFLAGS and all other stuff).
 
+=== Exclude unnecessary files
+
+* Packagers SHOULD exclude files which are not used by anything (things like `appveyor.yml` and CI scripts).
+* Packagers SHOULD use https://doc.rust-lang.org/cargo/reference/manifest.html#the-exclude-and-include-fields-optional[exclude field in Cargo.toml] instead of using `+%exclude+`
+* Packagers SHOULD forward such patches to upstream
+
+Example:
+
+[source,diff]
+----
+--- csv-1.0.1/Cargo.toml	1970-01-01T01:00:00+01:00
++++ csv-1.0.1/Cargo.toml	2018-09-25T07:14:47.639840+02:00
+@@ -22,6 +22,7 @@
+ categories = ["encoding", "parser-implementations"]
+ license = "Unlicense/MIT"
+ repository = "https://github.com/BurntSushi/rust-csv"
++exclude = ["/.travis.yml", "/appveyor.yml", "/ci/*", "/scripts/*"]
+ [profile.bench]
+ debug = true
+ 
+----
+
 === Nightly, Other Platforms, etc. crates
 
 Packagers MUST NOT package crates which do not work with the distribution. That is, if the crate depends on nightly-only features or works only for non-Linux platforms, the crate is not suitable for inclusion in Fedora.
