@@ -33,7 +33,7 @@ and integrating it into the rest of Fedora Documentation.
 You can find useful links below.
 
 * [AsciiDoc Syntax Quick Reference](https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/)
-* [AsciiDoc Writer’s Guide](https://asciidoctor.org/docs/asciidoc-writers-guide/)
+* [AsciiDoc Writer's Guide](https://asciidoctor.org/docs/asciidoc-writers-guide/)
 
 #### Rules
 
