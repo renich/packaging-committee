@@ -7,11 +7,15 @@ track related issues
 and accept changes via pull requests.
 
 For more information on the committee and its processes,
-see the page in the main Fedora wiki [here](https://fedoraproject.org/wiki/Packaging_Committee).
+see the page in the main Fedora wiki
+[here](https://fedoraproject.org/wiki/Packaging_Committee).
 
-## Packaging Guidelines
+You can view the actual packaging guidelines
+[here](https://docs.fedoraproject.org/en-US/packaging-guidelines/).
 
-### Building and viewing
+## Packaging Guideline Development
+
+### Building and viewing the guidelines locally
 
 Prerequisites:
 
@@ -28,15 +32,22 @@ $ make serve
 
 ### Writing
 
-[Antora](https://antora.org/) is used for managing guidelines
-and integrating it into the rest of Fedora Documentation.
-You can find useful links below.
+[Antora](https://antora.org/) is used for
+managing the various documents which comprise the guideliens
+and integrating them into the rest of Fedora Documentation.
+
+The guidelines themselves are written in
+[AsciiDoc](https://asciidoc.org).
+Some useful information about AsciiDoc can be found below:
 
 * [AsciiDoc Syntax Quick Reference](https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/)
 * [AsciiDoc Writer's Guide](https://asciidoctor.org/docs/asciidoc-writers-guide/)
 
-#### Rules
+### Conventions and Preferences
 
-* Use [Semantic Line Breaks](http://sembr.org/)
+The Packaging Committee tries to follow the following,
+and it is preferred that pull requests do the same.
+
+* Use [Semantic Line Breaks](http://sembr.org/) to make diffing simpler.
 * Prefer `https://example.com[here]` over `link:https://example.com[here]`
 * Prefer `[#some-ref]` over `[[some-ref]]`
