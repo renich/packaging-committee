@@ -1,6 +1,7 @@
 :abi-comparison-tool: https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package[ABI comparison tool]
 :packaging-committee: https://pagure.io/packaging-committee[Fedora Packaging Committee]
 :scl-guidelines: https://fedoraproject.org/wiki/User:Toshio/SCL_Guidelines_(draft)[Software Collections]
+:updates-policy: https://fedoraproject.org/wiki/Updates_Policy[Updates Policy]
 
 = Fedora Packaging Guidelines
 
@@ -597,6 +598,22 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 == Shared Libraries
 
 Whenever possible (and feasible), Fedora packages containing libraries SHOULD build them as shared libraries. See xref:Scriptlets.adoc#shared-libraries[Scriptlets#Shared Libraries] for information about whether scriptlets are required.
+
+=== Listing shared library files
+
+Shared libraries installed directly into `+%{_libdir}+` *SHOULD NOT* be listed
+in the `%files` section of the spec by using a glob in a way
+that conceals important parts of the file name (e.g. `libfoo.so*`),
+since changes to the `SONAME` also result in a changed file name in most cases.
+
+Otherwise, when the library bumps its `SONAME` as part of an update,
+this change might remain unnoticed and cause problems like broken dependencies
+(see the relevant {updates-policy} section for further information).
+
+However, if the use of globs is deemed useful by the packager - for example,
+if the `Y` and `Z` parts of a library named `libfoo.so.X.Y.Z` change frequently,
+using something like `libfoo.so.X*` is recommended instead,
+since dependent packages usually don't have to be rebuilt for changes of this kind.
 
 === Downstream .so name versioning
 
