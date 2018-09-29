@@ -1,4 +1,4 @@
-= C and C++
+= C and C++ Packaging Guidelines
 // https://github.com/asciidoctor/asciidoctor/commit/426d8389aa1706a589b66c96801542f587ae6b61
 :pp: ++
 

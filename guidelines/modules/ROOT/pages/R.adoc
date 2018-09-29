@@ -1,3 +1,5 @@
+= R Packaging Guidelines
+
 __TOC__
 
 == What is R?

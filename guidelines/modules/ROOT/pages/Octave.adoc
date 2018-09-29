@@ -1,4 +1,4 @@
-= How to package Octave packages
+= Octave Packaging Guidelines
 
 == What is Octave?
 

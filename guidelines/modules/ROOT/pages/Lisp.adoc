@@ -1,4 +1,4 @@
-== Lisp Packaging Guidelines
+= Lisp Packaging Guidelines
 
 This document seeks to document the conventions and customs surrounding the proper packaging of Common Lisp implementations and libraries in Fedora.
 This document does _not_ describe conventions and customs for application programs that are written in Common Lisp.

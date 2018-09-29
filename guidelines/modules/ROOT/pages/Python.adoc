@@ -1,3 +1,5 @@
+= Python Packaging Guidelines
+
 __TOC__
 
 == Python Version Support

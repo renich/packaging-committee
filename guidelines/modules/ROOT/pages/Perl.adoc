@@ -1,3 +1,5 @@
+= Perl Packaging Guidelines
+
 __TOC__
 
 == License tag

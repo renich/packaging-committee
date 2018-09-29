@@ -1,3 +1,5 @@
+= D Packaging Guidelines
+
 == ldc
 
 All D packages depend on ldc to build, so every package must have ldc as BuildRequires. In addition, the ldc package includes some useful macros for D packages.
