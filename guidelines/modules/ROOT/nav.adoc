@@ -3,7 +3,7 @@
 * xref:AppData.adoc[AppData]
 * xref:AutoProvidesAndRequiresFiltering.adoc[AutoProvidesAndRequiresFiltering]
 * xref:C_and_C++.adoc[C and {cpp}]
-* xref:Cmake.adoc[Cmake]
+* xref:CMake.adoc[CMake]
 * xref:Conflicts.adoc[Conflicts]
 * xref:CronFiles.adoc[CronFiles]
 * xref:CryptoPolicies.adoc[CryptoPolicies]

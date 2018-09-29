@@ -206,8 +206,8 @@ Generic macros:
 |==================================================================================================================================================
 |Macro |Available in +
 mingw-filesystem |Explanation
-|mingw_cmake |>= 95 |Call the cmake binary for all the configured targets
-|mingw_cmake_kde4 |>= 95 |Call the cmake binary for all the configured targets with KDE4 specific parameters set
+|mingw_cmake |>= 95 |Call the 'cmake' binary for all the configured targets
+|mingw_cmake_kde4 |>= 95 |Call the 'cmake' binary for all the configured targets with KDE4 specific parameters set
 |mingw_configure |>= 95 |Call the configure command for all the configured targets
 |mingw_make |>= 95 |Call the 'make' command for all the configured targets
 |mingw_meson |>= 104 |Call the meson binary for all the configured targets
@@ -228,7 +228,7 @@ mingw32-filesystem | Value |Explanation
 |mingw32_ar |>= 95 |i686-w64-mingw32-ar |cross compiler 'ar' binary
 |mingw32_cc |>= 95 |i686-w64-mingw32-gcc |cross compiler 'gcc' binary
 |mingw32_cflags |>= 95 |-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 |Default compiler flags for C/C++ binaries
-|mingw32_cmake |>= 95 | |Call the cmake binary for the Win32 target
+|mingw32_cmake |>= 95 | |Call the 'cmake' binary for the Win32 target
 |mingw32_configure |>= 95 | |standard invocation for autotools 'configure' scripts
 |mingw32_cpp |>= 95 |i686-w64-mingw32-gcc -E |cross compiler 'cpp' binary
 |mingw32_env |>= 95 | |Set the correct environment variables for the Win32 target
@@ -254,7 +254,7 @@ mingw64-filesystem | Value |Explanation
 |mingw64_ar |>= 95 |x86_64-w64-mingw32-ar |cross compiler 'ar' binary
 |mingw64_cc |>= 95 |x86_64-w64-mingw32-gcc |cross compiler 'gcc' binary
 |mingw64_cflags |>= 95 |-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 |Default compiler flags for C/C++ binaries
-|mingw64_cmake |>= 95 | |Call the cmake binary for the Win64 target
+|mingw64_cmake |>= 95 | |Call the 'cmake' binary for the Win64 target
 |mingw64_configure |>= 95 | |standard invocation for autotools 'configure' scripts
 |mingw64_cpp |>= 95 |x86_64-w64-mingw32-gcc -E |cross compiler 'cpp' binary
 |mingw64_env |>= 95 | |Set the correct environment variables for the Win64 target

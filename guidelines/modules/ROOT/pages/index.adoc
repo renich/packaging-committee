@@ -1550,7 +1550,7 @@ Some applications, languages and build systems have specific guidelines written 
 
 * xref:Ada.adoc[Ada]
 * xref:C_and_C++.adoc[C and {cpp}]
-* xref:Cmake.adoc[Cmake]
+* xref:CMake.adoc[CMake]
 * xref:D.adoc[D]
 * xref:DevAssistant.adoc[DevAssistant]
 * xref:Drupal7.adoc[Drupal7]
