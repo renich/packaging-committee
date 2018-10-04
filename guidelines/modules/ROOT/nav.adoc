@@ -10,7 +10,7 @@
 * xref:D.adoc[D]
 * xref:Debuginfo.adoc[Debuginfo]
 * xref:DefaultServices.adoc[DefaultServices]
-* xref:Deprecating_Packages.adoc[Deprecating_Packages]
+* xref:deprecating-packages.adoc[Deprecating Packages]
 * xref:DevAssistant.adoc[DevAssistant]
 * xref:Directory_Replacement.adoc[Directory_Replacement]
 * xref:DistTag.adoc[DistTag]

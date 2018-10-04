@@ -60,6 +60,7 @@ Fedora allows only a single kernel package; packages containing alternate kernel
 
 Fedora does not allow kernel modules to be packaged outside of the main kernel package. You should communicate with the link:Kernel[kernel team] regarding enabling additional kernel modules.
 
+[#prebuilt-binaries-or-libraries]
 == No inclusion of pre-built binaries or libraries
 
 All program binaries and program libraries included in Fedora packages must be built from the source code that is included in the source package. This is a requirement for the following reasons:

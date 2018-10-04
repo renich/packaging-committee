@@ -1472,7 +1472,7 @@ For packages that are not usually pulled in by using the package name as the dep
 
 == Deprecating Packages
 
-A procedure exists for indicating that a package is deprecated and may leave the distribution in the future. See xref:Deprecating_Packages.adoc[Deprecating Packages].
+A procedure exists for indicating that a package is deprecated and may leave the distribution in the future. See xref:deprecating-packages.adoc[Deprecating Packages].
 
 == Networking Support
 
