@@ -1,6 +1,5 @@
 = PHP Packaging Guidelines
-
-__TOC__
+:toc:
 
 Fedora Packaging Guidelines for PHP addon modules
 

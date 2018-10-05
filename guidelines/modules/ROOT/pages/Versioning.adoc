@@ -1,4 +1,5 @@
-__TOC__
+= Versioning Guidelines
+:toc:
 
 In Fedora, the package versioning scheme (which encompasses both the `+Version:+` and `+Release:+` tags, as well as `+Epoch:+`) balances two separate goals:
 

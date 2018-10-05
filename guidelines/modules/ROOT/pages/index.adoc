@@ -1,10 +1,9 @@
+= Fedora Packaging Guidelines
 :abi-comparison-tool: https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package[ABI comparison tool]
 :packaging-committee: https://pagure.io/packaging-committee[Fedora Packaging Committee]
 :scl-guidelines: https://fedoraproject.org/wiki/User:Toshio/SCL_Guidelines_(draft)[Software Collections]
 :updates-policy: https://fedoraproject.org/wiki/Updates_Policy[Updates Policy]
 :toc: macro
-
-= Fedora Packaging Guidelines
 
 The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the {packaging-committee}.
 

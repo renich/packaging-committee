@@ -1,4 +1,5 @@
 = Ruby Packaging Guidelines
+:toc:
 
 NOTE: *JRuby Gems*: Although Fedora has fully functioning JRuby integrated with system RubyGems, we have decided to not include the JRuby specific packaging guidelines here, as they need some more work. They will appear here as soon as we feel that we've got everything covered properly. You can contact us on https://lists.fedoraproject.org/archives/list/ruby-sig@lists.fedoraproject.org/[Ruby-SIG mailing list] in case of any questions about the prepared JRuby packaging guidelines.
 

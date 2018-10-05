@@ -1,4 +1,4 @@
-__TOC__
+:toc:
 
 == What is a Service?
 

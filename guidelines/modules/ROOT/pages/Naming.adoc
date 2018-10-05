@@ -1,4 +1,5 @@
-__TOC__
+= Naming Guidelines
+:toc:
 
 == Versioning guidelines have moved
 

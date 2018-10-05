@@ -1,4 +1,4 @@
-__TOC__
+:toc:
 
 Alternatives provide means for parallel installation of packages which provide the same functionality by maintaining sets of symlinks (one per package) pointing to alternativized files like this:
 `+/path/original-file -> /etc/alternatives/packagename-original-file -> /path/original-file.suffix+`

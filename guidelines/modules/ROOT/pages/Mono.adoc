@@ -1,6 +1,5 @@
 = Mono Packaging Guidelines
-
-__TOC__
+:toc:
 
 == File Locations and Architectures
 
