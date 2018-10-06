@@ -1,7 +1,10 @@
 = What can be packaged
+:packaging-committee: https://fedoraproject.org/wiki/Packaging_Committee[Packaging Committee]
+:legal-team: https://fedoraproject.org/wiki/Legal:Main[Legal Team]
+:kernel-team: https://fedoraproject.org/wiki/Kernel[Kernel Team]
 :toc:
 
-Not everything can be packaged in Fedora. Most things considered to be "free software" or "open source software" are permitted, but definitions of these are not always consistent and Fedora has a few specific requirements and exceptions. This is an overview of some specific requirements and exceptions, but it is not intended to be exhaustive. If questions arise, the link:Packaging_Committee[Packaging Committee] and the Legal:Main[Legal Team] are the primary places to receive answers.
+Not everything can be packaged in Fedora. Most things considered to be "free software" or "open source software" are permitted, but definitions of these are not always consistent and Fedora has a few specific requirements and exceptions. This is an overview of some specific requirements and exceptions, but it is not intended to be exhaustive. If questions arise, the {packaging-committee} and the {legal-team} are the primary places to receive answers.
 
 == Legal Issues
 
@@ -9,9 +12,9 @@ Some software (or in some cases, portions of that software) cannot be packaged f
 
 See the following pages for various examples.
 
-* Legal:Main
-* Legal:Licenses
-* Forbidden_items
+* https://fedoraproject.org/wiki/Legal:Main
+* https://fedoraproject.org/wiki/Legal:Licenses
+* https://fedoraproject.org/wiki/Forbidden_items
 
 == Impermissible Content
 
@@ -30,10 +33,10 @@ Content still has to be reviewed for inclusion. It must have an open source comp
 
 Some examples of content which is permissible:
 
-* Package documentation or help files
-* Clipart for use in office suites
-* Background images (non-offensive, discriminatory, with permission to freely redistribute)
-* Fonts (under an open source license, with no ownership/legal concerns)
+* Package documentation or help files.
+* Clipart for use in office suites.
+* Background images (non-offensive, discriminatory, with permission to freely redistribute).
+* Fonts (under an open source license, with no ownership/legal concerns).
 * Game levels are not considered content, since games without levels would be non functional.
 * Sound or graphics included with the source tarball that the program or theme uses (or the documentation uses) are acceptable.
 * Game music or audio content is permissible, as long as the content is freely distributable without restriction, and the format is not patent encumbered.
@@ -45,7 +48,7 @@ Some examples of content which are not permissible:
 * Religious texts
 * Files in patent-encumbered media formats
 
-If you are unsure if something is considered approved content, ask the link:Packaging_Committee[Packaging Committee] or, if your question is of a legal nature, Legal:Main[Legal].
+If you are unsure if something is considered approved content, ask the {packaging-committee} or, if your question is of a legal nature, {legal-team}.
 
 == Packages which are not useful without external code
 
@@ -55,11 +58,11 @@ This also means that packages which are not functional or useful without code or
 
 == Only one kernel package
 
-Fedora allows only a single kernel package; packages containing alternate kernels are not allowed in the distribution. If there are kernel features which would be generally useful, please communicate with the link:Kernel[kernel team].
+Fedora allows only a single kernel package; packages containing alternate kernels are not allowed in the distribution. If there are kernel features which would be generally useful, please communicate with the {kernel-team}.
 
 == No external kernel modules
 
-Fedora does not allow kernel modules to be packaged outside of the main kernel package. You should communicate with the link:Kernel[kernel team] regarding enabling additional kernel modules.
+Fedora does not allow kernel modules to be packaged outside of the main kernel package. You should communicate with the {kernel-team} regarding enabling additional kernel modules.
 
 [#prebuilt-binaries-or-libraries]
 == No inclusion of pre-built binaries or libraries
@@ -74,21 +77,21 @@ Content binaries (such as .pdf, .png, .ps files) are _not_ required to be rebuil
 If you are in doubt as to whether something is considered a program binary or a program library, here is some helpful criteria:
 
 * Is it executable? If so, it is probably a program binary.
-* Does it contain a .so, ,so.#, or .so.#.#.# extension? If so, it is probably a program library.
+* Does it contain a `+.so+`, `+.so.#+`, or `+.so.#.#.#+` extension? If so, it is probably a program library.
 * If in doubt, ask your reviewer. If the reviewer is not sure, they should ask the Fedora Packaging Committee.
 
 Packages which require non-open source components to build are also not permitted (e.g. proprietary compiler required).
 
 When you encounter prebuilt binaries in a package you *MUST*:
 
-* Remove all pre-built program binaries and program libraries in %prep prior to the building of the package. Examples include, but are not limited to, *.class, *.dll, *.DS_Store, *.exe, *.jar, *.o, *.pyc, *.pyo, *.egg, *.so, *.swf files.
+* Remove all pre-built program binaries and program libraries in %prep prior to the building of the package. Examples include, but are not limited to, `+*.class+`, `+*.dll+`, `+*.DS_Store+`, `+*.exe+`, `+*.jar+`, `+*.o+`, `+*.pyc+`, `+*.pyo+`, `+*.egg+`, `+*.so+`, `+*.swf+` files.
 * Ask upstream to remove the binaries in their next release.
 
 === Exceptions
 
-* Some software (usually related to compilers or cross-compiler environments) cannot be built without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval. Please note that this exception, if granted, is limited to only the initial build of the package. You may bootstrap this build with a "bootstrap" pre-built binary, but after this is complete, you must immediately increment Release, drop the "bootstrap" pre-built binary, and build completely from source. Bootstrapped packages containing pre-built "bootstrap" binaries must not be pushed as release packages or updates under any circumstances. These packages should contain the necessary logic to be built once bootstrapping is completed and the prebuilt programs are no longer needed. Information about how you should break circular dependencies by bootstrapping can be found here: Packaging:Guidelines#Bootstrapping
-* An exception is made for binary firmware, as long as it meets the requirements documented here: Licensing:Main#Binary_Firmware
-* Some pre-packaged program binaries or program libraries may be under terms which do not permit redistribution, or be affected by legal scenarios such as patents. In such situations, simply deleting these files in %prep is not sufficient, the maintainer will need to make a modified source that does not contain these files. See: Packaging:SourceURL#When_Upstream_uses_Prohibited_Code
+* Some software (usually related to compilers or cross-compiler environments) cannot be built without the use of a previous toolchain or development environment (open source). If you have a package which meets this criteria, contact the Fedora Packaging Committee for approval. Please note that this exception, if granted, is limited to only the initial build of the package. You may bootstrap this build with a "bootstrap" pre-built binary, but after this is complete, you must immediately increment Release, drop the "bootstrap" pre-built binary, and build completely from source. Bootstrapped packages containing pre-built "bootstrap" binaries must not be pushed as release packages or updates under any circumstances. These packages should contain the necessary logic to be built once bootstrapping is completed and the prebuilt programs are no longer needed. Information about how you should break circular dependencies by bootstrapping can be found xref:index.adoc#bootstrapping[here].
+* An exception is made for binary firmware, as long as it meets the requirements documented https://fedoraproject.org/wiki/Licensing:Main#Binary_Firmware[here].
+* Some pre-packaged program binaries or program libraries may be under terms which do not permit redistribution, or be affected by legal scenarios such as patents. In such situations, simply deleting these files in %prep is not sufficient, the maintainer will need to make a modified source that does not contain these files. See: xref:SourceURL.adoc#when-upstream-uses-prohibited-code[When Upstream uses Prohibited Code].
 
 == Pregenerated code
 

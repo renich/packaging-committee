@@ -31,7 +31,7 @@ Where the language "must", "is required to" or "needs to" is used, the packager 
 
 == Allowed Packages
 
-Please review xref:What_Can_Be_Packaged.adoc[What Can Be Packaged] to ensure that what is to be packaged is allowed in Fedora.
+Please review xref:what-can-be-packaged.adoc[What Can Be Packaged] to ensure that what is to be packaged is allowed in Fedora.
 
 == Naming
 
@@ -1492,6 +1492,7 @@ If an update to your package resolves a known security concern (at the time of t
 
 Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (ie, for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository.
 
+[#bootstrapping]
 == Bootstrapping
 
 If your package introduces build time circular dependencies, you should use this macro to bootstrap your package:

@@ -28,6 +28,7 @@ Source0: foo-20070221.tar.xz
 
 When pulling from revision control, please remember to use a Name-version-release compatible with the Packaging:Versioning Guidelines. In particular, check the section on Packaging:Versioning#More_complex_versioning.
 
+[#when-upstream-uses-prohibited-code]
 == When Upstream uses Prohibited Code
 
 Some upstream packages include patents or trademarks that we are not allowed to ship even as source code. In these cases you have to modify the source tarball to remove this code before you even upload it to the build system. Here's an example of using a script to document how you went from the upstream tarball to the one included in the package:
