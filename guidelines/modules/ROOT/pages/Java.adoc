@@ -7,23 +7,23 @@ Fedora Java packaging is originally based on http://www.jpackage.org[JPackage Pr
 
 == Package naming
 
-Packages MUST follow the standard Fedora link:Packaging/NamingGuidelines[ package naming guidelines].
+Packages MUST follow the standard Fedora xref:Naming.adoc[package naming guidelines].
 
 Java API documentation MUST be placed into a sub-package called `+%{name}-javadoc+`.
 
 == Release tags
 
-Packages MUST follow the standard Fedora link:Packaging/NamingGuidelines#Package_Versioning[ package versioning guidelines].
+Packages MUST follow the standard Fedora xref:Versioning.adoc[package versioning guidelines].
 
 == Pre-built dependencies
 
-Packages MUST follow the standard Fedora Packaging:Guidelines#No_inclusion_of_pre-built_binaries_or_libraries[ dependency bundling guidelines].
+Packages MUST follow the standard Fedora xref:what-can-be-packaged.adoc#prebuilt-binaries-or-libraries[dependency bundling guidelines].
 
 In particular `+*.class+` and `+*.jar+` files from upstream releases MUST NOT be used during build of Fedora packages and they MUST NOT be included in binary RPM.
 
 == JAR file installation
 
-The following applies to all JAR files except link:#JNI[JNI-using JAR files] and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
+The following applies to all JAR files except <<JNI,JNI-using JAR files>> and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
 
 === Split JAR files
 
@@ -33,7 +33,7 @@ If a project offers the choice of packaging it as a single monolithic JAR or sev
 
 * All architecture-independent JAR files MUST go into `+%{_javadir}+` or its subdirectory.
 
-* For installation of architecture dependent JAR files, see link:#Packaging_JAR_files_that_use_JNI[Packaging JAR files that use JNI].
+* For installation of architecture dependent JAR files, see <<JNI>>.
 
 === Filenames
 
@@ -78,7 +78,7 @@ Packages MUST NOT hardcode paths to JAR files they use. When package needs to re
 
 If upstream project is shipping Maven `+pom.xml+` files, these MUST be installed. Additionally package MUST install mapping between upstream artifact and filesystem by using the `+%mvn_install+` macro.
 
-If upstream project does not ship Maven `+pom.xml+` file, official http://mvnrepository.com/[maven repository] should be searched and if there are `+pom.xml+` files they SHOULD be installed.
+If upstream project does not ship Maven `+pom.xml+` file, official https://mvnrepository.com/[maven repository] should be searched and if there are `+pom.xml+` files they SHOULD be installed.
 
 If modifications to Maven pom.xml files are needed `+%pom_*+` family of macros SHOULD be used
 
@@ -93,13 +93,14 @@ In certain cases it might be necessary to create compatibility packages that pro
 * Compatibility packages MUST be named in the same way as original except addition of version to package name,
 * Any JAR and POM files MUST be versioned.
 
+[#JNI]
 == Packaging JAR files that use JNI
 
 === Applicability
 
 Java programs that wish to make calls into native libraries do so via the Java Native Interface (JNI). A Java package uses JNI if it contains a .so file. Note that this file can be embedded within JAR files themselves.
 
-Note that GCJ packages contain `+.so+`s in `+%{_libdir}/gcj/%{name}+` but they are not JNI .sos.
+Note that GCJ packages contain `.so` files in `+%{_libdir}/gcj/%{name}+` but they are not JNI `.so` files.
 
 === Guideline
 
