@@ -100,8 +100,6 @@ In certain cases it might be necessary to create compatibility packages that pro
 
 Java programs that wish to make calls into native libraries do so via the Java Native Interface (JNI). A Java package uses JNI if it contains a .so file. Note that this file can be embedded within JAR files themselves.
 
-Note that GCJ packages contain `.so` files in `+%{_libdir}/gcj/%{name}+` but they are not JNI `.so` files.
-
 === Guideline
 
 * JNI packages MUST follow guidelines of ordinary Java packages with exceptions listed here

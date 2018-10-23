@@ -23,7 +23,6 @@
 * xref:Fortran.adoc[Fortran]
 * xref:FullExceptionList.adoc[FullExceptionList]
 * xref:GAP.adoc[GAP]
-* xref:GCJGuidelines.adoc[GCJGuidelines]
 * xref:Globus.adoc[Globus Toolkit]
 * xref:Haskell.adoc[Haskell]
 * xref:Initial_Service_Setup.adoc[Initial_Service_Setup]
