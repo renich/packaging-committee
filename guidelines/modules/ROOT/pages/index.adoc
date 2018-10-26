@@ -1580,7 +1580,6 @@ Some applications, languages and build systems have specific guidelines written 
 * xref:FontsPolicy.adoc[Fonts]
 * xref:Fortran.adoc[Fortran]
 * xref:GAP.adoc[GAP]
-* xref:Globus.adoc[Globus Toolkit]
 * xref:Haskell.adoc[Haskell]
 * xref:Java.adoc[Java]
 * xref:JavaScript.adoc[JavaScript]
