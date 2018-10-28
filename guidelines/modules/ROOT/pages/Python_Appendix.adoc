@@ -76,8 +76,6 @@ An python module which provides a convenient example.
 # Must do the python2 install first because the scripts in /usr/bin are
 # overwritten with every setup.py install, and in general we want the
 # python3 version to be the default.
-# If, however, we're installing separate executables for python2 and python3,
-# the order needs to be reversed so the unversioned executable is the python2 one.
 %py2_install
 %py3_install
 
@@ -148,8 +146,8 @@ popd
 
 %install
 # Must do the python2 install first because the scripts in /usr/bin are
-# overwritten with every setup.py install (and we want the python3 version
-# to be the default).
+# overwritten with every setup.py install, and in general we want the
+# python3 version to be the default.
 pushd python2
 %py2_install
 popd
