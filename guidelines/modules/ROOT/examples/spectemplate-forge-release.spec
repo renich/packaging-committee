@@ -1,3 +1,7 @@
+# This template shows how to package a commit state using the forgemeta macro.
+# That should be the default target use case.
+# Other less common use cases are documented in separate templates.
+#
 # The project url on the forge, for example
 # https://gitlab.gnome.org/GNOME/gtk/
 %global forgeurl 
