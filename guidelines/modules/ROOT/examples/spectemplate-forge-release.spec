@@ -1,19 +1,3 @@
-# Any software publishing website, permitting the download of source archives
-# via normalized URLs, that can be deduced from a project root URL and version,
-# commit, tag, scm, extension… values is a “forge” that can be supported by
-# the forgemeta macro. Common examples are GitLab and GitHub. forgemeta
-# centralizes and abstracts our knowledge about those forges, so packagers do
-# not have to handle download quirks manually.
-#
-# forgemeta makes it easy to switch from release to tag to commit source
-# archives. Using forgemeta, forge download URLs or guideline changes are
-# propagated to spec files without manual refactoring.
-#
-# When those changes result in a different naming or structure of the source
-# archive, the source file needs to be uploaded to the build system before
-# rebuilding existing spec files. That is the main drawback of using
-# forgemeta.
-#
 # The project url on the forge, for example
 # https://gitlab.gnome.org/GNOME/gtk/
 %global forgeurl 

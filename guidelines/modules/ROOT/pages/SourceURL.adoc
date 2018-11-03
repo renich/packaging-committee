@@ -16,17 +16,15 @@ Here are some specific examples:
 
 == Using Forges (Hosted Revision Control)
 
-Any software publishing website, permitting the download of source archives via normalized URLs, that can be deduced from a project root URL and version, commit, tag, scm, extension… values is a “forge” that can be supported by the  `redhat-rpm-config` `+%{forgemeta}+` macro. Common Forge examples are GitLab and GitHub. `+%{forgemeta}+` centralizes and abstracts our knowledge about those forges, so packagers do not have to handle download quirks manually.
+Any software publishing website, permitting the download of source archives via normalized URLs, that can be deduced from a project root URL and version, commit, tag, scm, extension… values is a _“forge”_ that can be supported by the `redhat-rpm-config` `+%{forgemeta}+` macro. Common Forge examples are _GitLab_ and _GitHub_. `+%{forgemeta}+` centralizes and abstracts our knowledge about those forges, so packagers do not have to handle download quirks manually.
 
 `+%{forgemeta}+` makes it easy to switch from release to tag to commit source archives. Using `+%{forgemeta}+`, forge download URLs or guideline changes are propagated to spec files without manual refactoring.
 
 When those changes result in a different naming or structure of the source archive, the source file needs to be uploaded to the build system before rebuilding existing spec files. That is the main drawback of using `+%{forgemeta}+`.
 
-Templates showcasing the various ways `+%{forgemeta}+` can be used are provided here and in the `rpmdevtools-redhat-rpm-config` package.
+The following examples are taken from the `redhat-rpm-templates` package, that provides their latest version.
 
-=== `+%{forgemeta}+` Examples
-
-==== Release
+=== Release Example
 
 .spectemplate-forge-release.spec
 [source]
@@ -34,7 +32,7 @@ Templates showcasing the various ways `+%{forgemeta}+` can be used are provided 
 include::{examplesdir}/spectemplate-forge-release.spec[]
 ----
 
-==== Tag
+=== Tag Example
 
 .spectemplate-forge-tag.spec
 [source]
@@ -42,7 +40,7 @@ include::{examplesdir}/spectemplate-forge-release.spec[]
 include::{examplesdir}/spectemplate-forge-tag.spec[]
 ----
 
-==== Commit
+=== Commit Example
 
 .spectemplate-forge-commit.spec
 [source]
@@ -50,14 +48,14 @@ include::{examplesdir}/spectemplate-forge-tag.spec[]
 include::{examplesdir}/spectemplate-forge-commit.spec[]
 ----
 
-==== Branch
+=== Branch Example
 .spectemplate-forge-branch.spec
 [source]
 ----
 include::{examplesdir}/spectemplate-forge-branch.spec[]
 ----
 
-==== Multiple Sources
+=== Multiple Sources Example
 .spectemplate-forge-multi.spec
 [source]
 ----
