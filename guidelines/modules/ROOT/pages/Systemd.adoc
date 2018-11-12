@@ -345,7 +345,7 @@ Packages with systemd unit files *must* put them into `+%{_unitdir}+`. `+%{_unit
 Please note that in order for the `+%{_unitdir}+` macro to exist, your package must have:
 
 ....
-BuildRequires: systemd
+BuildRequires: systemd-rpm-macros
 ....
 
 === %files section

@@ -35,7 +35,7 @@ In the spec file, the packager needs to install the tmpfiles.d conf file into th
 
 ....
 # For the _tmpfilesdir macro.
-BuildRequires: systemd
+BuildRequires: systemd-rpm-macros
 
 # tmpfiles.d configuration for the /run directory
 Source1:  %{name}-tmpfiles.conf

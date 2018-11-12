@@ -284,8 +284,8 @@ Packages containing systemd unit files need to use scriptlets to ensure proper h
 The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in Features/PackagePresets. The `+%systemd_requires+` macro is a shortcut for listing the per-scriptlet dependencies on systemd.
 
 ....
+BuildRequires: systemd-rpm-macros
 %{?systemd_requires}
-BuildRequires: systemd
 
 [...]
 %post
@@ -314,8 +314,8 @@ If a package is suitable for installation without systemd (in a container image,
 There are additional macros for user units (those installed under `+%_userunitdir+`) that should be used similarly to those for system units. These enable and disable user units according to presets, and are `+%systemd_user_post+` (to be used in `+%post+`) and `+%systemd_user_preun+` (to be used in `+%preun+`).
 
 ....
+BuildRequires: systemd-rpm-macros
 %{?systemd_requires}
-BuildRequires: systemd
 
 [...]
 %post
