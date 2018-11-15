@@ -257,21 +257,23 @@ If you have `+*.py+` files outside of the `+/usr/lib(64)?/pythonX.Y/+` directori
 
 Example for package that has both Python versions:
 
-`+# Disable automatic compilation of Python files in extra directories+` +
-`+%global _python_bytecompile_extra 0+` +
- +
-`+# Buildrequire both python2 and python3+` +
-`+BuildRequires: python2-devel python3-devel+` +
- +
-`+%install+` +
-`+# Installs a python2 private module into %{buildroot}%{_datadir}/mypackage/foo+` +
-`+# and installs a python3 private module into %{buildroot}%{_datadir}/mypackage/bar+` +
-`+make install DESTDIR=%{buildroot}+` +
- +
-`+# Manually invoke the python byte compile macro for each path that needs byte+` +
-`+# compilation.+` +
-`+%py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo+` +
-`+%py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar+`
+....
+# Disable automatic compilation of Python files in extra directories
+%global _python_bytecompile_extra 0
+
+# Buildrequire both python2 and python3
+BuildRequires: python2-devel python3-devel
+
+%install
+# Installs a python2 private module into %{buildroot}%{_datadir}/mypackage/foo
+# and installs a python3 private module into %{buildroot}%{_datadir}/mypackage/bar
+make install DESTDIR=%{buildroot}
+
+# Manually invoke the python byte compile macro for each path that needs byte
+# compilation.
+%py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
+%py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
+....
 
 Note that this *does not* disable the compilation of files in `+/usr/lib(64)?/pythonX.Y/+`.
 
