@@ -1,6 +1,9 @@
 = Ada Packaging Guidelines
 
-This document describes the current policies for packaging Ada programs and libraries for Fedora. These are Ada-specific amendments to the generic Packaging Guidelines. Ada packages must also conform to the Packaging:Guidelines[Packaging Guidelines] and the Packaging:ReviewGuidelines[Review Guidelines].
+This document describes the current policies for packaging Ada programs and libraries for Fedora.
+These are Ada-specific amendments to the generic Packaging Guidelines.
+Ada packages must also conform to the link:../[Packaging Guidelines]
+and the link:../ReviewGuidelines/[Review Guidelines].
 
 == Compilation
 
