@@ -12,12 +12,14 @@ All packages that contain Ada code *MUST* have “`+BuildRequires: gcc-gnat+`”
 to ensure that the compiler is available.
 * There are a number of RPM macros that contain Fedora’s standard compiler and linker flags adapted for GNAT.
 The appropriate macro *MUST* be used in the build stage. The right macro to use depends on what build tools the package uses.
-** For packages that are built with `+Gnatmake+` or `+GPRbuild+` but without `+Comfignat+` there are the macros `+%Gnatmake_optflags+` and `+%GPRbuild_optflags+`, which contain builder, compiler and linker flags.
-** In case a package’s build system invokes the underlying GNAT tools without using `+Gnatmake+` or `+GPRbuild+`,
+** For packages that are built with Gnatmake or GPRbuild but without Comfignat
+there are the macros +++<var>Gnatmake_optflags</var>+++ and +++<var>GPRbuild_optflags</var>+++,
+which contain builder, compiler and linker flags.
+** In case a package’s build system invokes the underlying GNAT tools without using Gnatmake or GPRbuild,
 then the appropriate macro for each tool *MUST* be used.
-If for example Gnatlink is invoked directly, then the expansion of Gnatlink_flags shall be passed to it.
-** For packages whose build systems use `+Comfignat+` there is the macro `+%Comfignat_make+`.
-It expands to a Make command with appropriate values for `+Comfignat+`’s configuration variables,
+If for example Gnatlink is invoked directly, then the expansion of +++<var>Gnatlink_flags</var>+++ shall be passed to it.
+** For packages whose build systems use Comfignat there is the macro +++<var>Comfignat_make</var>+++.
+It expands to a Make command with appropriate values for Comfignat’s configuration variables,
 including builder, compiler and linker flags, directory variables and the directories project.
 Use it alone to build the default target:
 +
@@ -32,8 +34,8 @@ If needed, a different target and/or additional variables may be appended:
 %{Comfignat_make} demo_programs atomic_doodads=true
 ....
 +
-For the installation stage of Comfignat-using packages, the macro `+%make_install+` (*not* `+%makeinstall+`) is recommended.
-* The macro GNAT_arches expands to a list of architectures where GNAT packages are available in Fedora.
+For the installation stage of Comfignat-using packages, the macro +++<var>make_install</var>+++ (*not* +++<var>makeinstall</var>+++) is recommended.
+* The macro +++<var>GNAT_arches</var>+++ expands to a list of architectures where GNAT packages are available in Fedora.
 Starting with Fedora 18, when there is a need to prevent attempts to build an Ada package on secondary architectures where GNAT has not been bootstrapped,
 this *MUST* be done with “`+ExclusiveArch: %{GNAT_arches}+`”.
 * All packages that contain Ada code *MUST* have “`+BuildRequires: fedora-gnat-project-common+`” to ensure that the necessary RPM macros are defined.
@@ -50,10 +52,13 @@ There are however cases where it would be advantageous to allow a runpath.
 Libraries can have test suites or auxiliary programs that aren’t installed
 but run during the build and need to link to the library in the build directory,
 and they may rely on an automatic runpath for this.
-In those cases the spec file may define a macro named GNAT_add_rpath.
-The builders will then be allowed to add a runpath in those parts of the spec file where GNAT_add_rpath is defined.
+In those cases the spec file may define a macro named +++<var>GNAT_add_rpath</var>+++.
+The builders will then be allowed to add a runpath in those parts of the spec file where +++<var>GNAT_add_rpath</var>+++ is defined.
 
-Packages that contain Ada code *SHOULD* run `+%{_rpmconfigdir}/check-rpaths+` as the last thing in the `+%check+` section. This is a precaution against packaging bugs and toolchain bugs that would cause binaries with runpaths to end up in packages. All packages that use GNAT_add_rpath *MUST* do this (and must therefore have a `+%check+` section).
+Packages that contain Ada code *SHOULD* run `+%{_rpmconfigdir}/check-rpaths+` as the last thing in the `+%check+` section.
+This is a precaution against packaging bugs and toolchain bugs that would cause binaries with runpaths to end up in packages.
+All packages that use +++<var>GNAT_add_rpath</var>+++ *MUST* do this
+(and must therefore have a `+%check+` section).
 
 == Devel packages
 
@@ -74,14 +79,14 @@ Typically only some body files are needed.)
 This means that the same project file must point to libraries in /usr/lib or /usr/lib64 depending on what target architecture the compiler is currently compiling for.
 This *SHOULD* be done by importing the “directories” project
 (that is, the project file directories.gpr)
-and using the variable Directories.Libdir which is defined there.
-The value of Directories.Libdir is set to either “/usr/lib” or “/usr/lib64” depending on the hardware platform.
+and using the variable +++<var>Directories.Libdir</var>+++ which is defined there.
+The value of +++<var>Directories.Libdir</var>+++ is set to either “/usr/lib” or “/usr/lib64” depending on the hardware platform.
 * Project files *MUST NOT* contain hard-coded directory names, neither absolute nor relative; they should get them from some source.
 The source may be an Autoconf-generated configuration script or other build system.
-Project files that aren’t pre-processed by such a build system *SHOULD* use the variable Directories.Includedir rather than a hard-coded “/usr/include”.
+Project files that aren’t pre-processed by such a build system *SHOULD* use the variable +++<var>Directories.Includedir</var>+++ rather than a hard-coded “/usr/include”.
 * If the “directories” project is used,
 then the -devel package *MUST* have an explicit “`+Requires: fedora-gnat-project-common+`”.
-* Project files *MUST* have an Externally_Built attribute equal to “true”.
+* Project files *MUST* have an +++<var>Externally_Built</var>+++ attribute equal to “true”.
 
 Here’s an example of what a project file installed with a library may look like:
 
