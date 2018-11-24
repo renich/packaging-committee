@@ -15,7 +15,31 @@ You can view the actual packaging guidelines
 
 ## Packaging Guideline Development
 
-### Building and viewing the guidelines locally
+### Checking the Effect of Your Changes
+
+To quickly check whether the changes you have made to a .adoc file
+cause the desired changes to the HTML code,
+use Asciidoctor.
+It is in the package rubygem-asciidoctor,
+and is, despite the package name, usable from a command prompt:
+
+```
+$ asciidoctor path/to/file.adoc
+```
+
+This will generate an HTML file corresponding to the input file.
+The style will differ
+but the HTML code as such is supposed to match what will end up on the website,
+allowing you to see whether the Asciidoc code works as you intended.
+
+### Building the Whole Set of Guidelines
+
+For building the whole set of guidelines locally
+and viewing them in the same style as on the website,
+there is a container-based build procedure.
+This will download and execute container blobs containing Antora,
+and produce a complete set of HTML documents and stylesheets,
+which can then be browsed through a temporary HTTP server.
 
 Prerequisites:
 
