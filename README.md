@@ -1,8 +1,8 @@
 # Fedora Packaging Committee
 
-Welcome!  This is the pagure instance for the Fedora Packaging Committee.
+Welcome!  This is the Pagure instance for the Fedora Packaging Committee.
 
-The pagure repository is used to store source of Packaging Guidelines,
+The Pagure repository is used to store the source of Packaging Guidelines,
 track related issues
 and accept changes via pull requests.
 
@@ -47,7 +47,7 @@ Prerequisites:
 * `podman`
 * `python3`
 
-Run following commands and open http://localhost:8000/
+Run the following commands and open http://localhost:8000/
 
 ```
 $ make
@@ -57,7 +57,7 @@ $ make serve
 ### Writing
 
 [Antora](https://antora.org/) is used for
-managing the various documents which comprise the guideliens
+managing the various documents which comprise the guidelines
 and integrating them into the rest of Fedora Documentation.
 
 The guidelines themselves are written in
