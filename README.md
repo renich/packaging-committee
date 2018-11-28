@@ -32,6 +32,25 @@ The style will differ
 but the HTML code as such is supposed to match what will end up on the website,
 allowing you to see whether the Asciidoc code works as you intended.
 
+### Quick Preview in the Browser
+
+You can install the Asciidoctor browser extension
+from https://github.com/asciidoctor/asciidoctor-browser-extension
+to get a quick browser preview.
+As with running asciidoctor directly,
+the results won't look exactly
+like the final result will,
+but it's reasonable for checking the formatting.
+
+This will also work to preview files from within Pagure,
+which is handy for checking the results of pull requests
+without pulling and locally generating the documents.
+Simply navigate to a file and click the `Raw` button.
+
+Note that under Firefox,
+the extension will not run on `file://` URLs
+unless you press enter on the URL bar.
+
 ### Building the Whole Set of Guidelines
 
 For building the whole set of guidelines locally
