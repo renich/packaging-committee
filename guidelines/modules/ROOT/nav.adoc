@@ -24,7 +24,7 @@
 * xref:RPM_Source_Dir.adoc[RPM Source Dir]
 * xref:Scriptlets.adoc[Scriptlets]
 * xref:SourceURL.adoc[SourceURL]
-* xref:SSLCertificateHandling.adoc[SSL Certificatei Handling]
+* xref:SSLCertificateHandling.adoc[SSL Certificate Handling]
 * xref:Systemd.adoc[Systemd]
 * xref:Tmpfiles.d.adoc[Tmpfiles.d]
 * xref:UnownedDirectories.adoc[Unowned Directories]
