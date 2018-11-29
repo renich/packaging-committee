@@ -19,6 +19,7 @@
 * xref:PatchUpstreamStatus.adoc[Patch Status]
 * xref:Per-Product_Configuration.adoc[Per-Product Configuration]
 * xref:PkgConfigBuildRequires.adoc[Pkgconfig Build Dependencies]
+* xref:Pkcs11Support.adoc[PKCS#11 / Smartcard Support Guidelines]
 * xref:ReviewGuidelines.adoc[Review Guidelines]
 * xref:RPMMacros.adoc[RPM Macros]
 * xref:RPM_Source_Dir.adoc[RPM Source Dir]
