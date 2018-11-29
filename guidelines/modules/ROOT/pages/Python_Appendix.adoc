@@ -264,7 +264,7 @@ you MUST compile them explicitly using the `+%py_byte_compile+` macro.
 Note that not all Python files are importable Python modules;
 when in doubt, grep the sources for the appropriate import statement.
 
-Example for package that has both Python versions:
+An example for a package that has both Python versions:
 
 ....
 # Buildrequire both python2 and python3
