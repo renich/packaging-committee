@@ -1,3 +1,5 @@
+include::{partialsdir}/versions.adoc[]
+
 = Versioning Guidelines
 :toc:
 
@@ -272,10 +274,11 @@ to hopefully minimize the need to involve `+Epoch:+` in the future.
 
 Sometimes, you may find yourself in a situation where an older branch needs a fix,
 but the newer branches are fine.
-For example, if pkg = 1.0-1%\{?dist} in F and F,
-and only F needs a fix.
+For example, if a package has a version-release of `1.0-1%{?dist}`
+in F{CURRENTVER} and F{NEXTVER},
+and only F{CURRENTVER} needs a fix.
 Normally, you would need to bump the release in each of the branches
-to ensure that F < F,
+to ensure that F{CURRENTVER} < F{NEXTVER},
 but that is a waste of time and energy for the newer branches
 which do not need to be touched.
 
