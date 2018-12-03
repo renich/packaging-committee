@@ -1,0 +1,17 @@
+////
+Macros for Fedora versions, to replace the wiki's FedoraVersionNumber macro.
+These must be updated manually, but it's not necessary to worry about timing or
+updating them for every single release.
+
+Use these in examples instead of hardcoding Fedora version numbers so that the
+macros don't appear to be out of date just because they reference old Fedora
+versions.
+
+DO NOT use these to indicate that guidelines are specific to certain Fedora
+versions, because then those guidelines will be wrong when these macros are
+updated.  In that you instead simply hardcode the version numbers.
+////
+
+:NEXTVER: 31
+:CURRENTVER: 30
+:PREVVER: 29
