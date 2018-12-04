@@ -49,6 +49,7 @@ include::{examplesdir}/spectemplate-forge-commit.spec[]
 ----
 
 === Branch Example
+
 .spectemplate-forge-branch.spec
 [source]
 ----
@@ -56,6 +57,7 @@ include::{examplesdir}/spectemplate-forge-branch.spec[]
 ----
 
 === Multiple Sources Example
+
 .spectemplate-forge-multi.spec
 [source]
 ----
