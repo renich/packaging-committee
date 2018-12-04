@@ -4,7 +4,7 @@ include::{partialsdir}/versions.adoc[]
 :toc:
 
 In Fedora, the package versioning scheme
-(which encompasses both the `+Version:+`i
+(which encompasses both the `+Version:+`
 and `+Release:+` tags, as well as `+Epoch:+`)
 balances two separate goals:
 
@@ -85,7 +85,7 @@ non-sorting version sequence::
 == Examples
 
 Examples of many possible versioning scenarios
-are available from link:Package_Versioning_Examples[Package Versioning Examples].
+are available from https://fedoraproject.org/wiki/Package_Versioning_Examples[Package Versioning Examples].
 
 == Simple versioning
 
@@ -115,7 +115,7 @@ To package *release versions* of software using this versioning scheme:
 * Use the upstream verbatim in the `+Version:+` tag.
   Don't trim leading zeroes.
 * Use a `+Release:+` tag starting with 1 (never 0).
-  Append the Packaging:DistTag[Dist tag].
+  Append the xref:DistTag.adoc[Dist Tag].
   Increment the release (by 1) for each update you make.
   Reset to 1 whenever you change `+Version:+`.
 
@@ -144,10 +144,10 @@ while imposing additional structure onto the `+Release:+` tag.
 There are potentially three fields which comprise
 the structured `+Release:+` tag:
 
-* package release number (`<pkgrel>`)
-* extra version information (`<extraver>`)
-* snapshot information (`<snapinfo>`)
-* minor release bump (`<minorbump>`)
+* package release number (`+<pkgrel>+`)
+* extra version information (`+<extraver>+`)
+* snapshot information (`+<snapinfo>+`)
+* minor release bump (`+<minorbump>+`)
 
 The package release number MUST always be present
 while the others may or may not be depending on the situation.
@@ -274,7 +274,7 @@ to hopefully minimize the need to involve `+Epoch:+` in the future.
 
 Sometimes, you may find yourself in a situation where an older branch needs a fix,
 but the newer branches are fine.
-For example, if a package has a version-release of `1.0-1%{?dist}`
+For example, if a package has a version-release of `+1.0-1%{?dist}+`
 in F{CURRENTVER} and F{NEXTVER},
 and only F{CURRENTVER} needs a fix.
 Normally, you would need to bump the release in each of the branches
@@ -282,10 +282,10 @@ to ensure that F{CURRENTVER} < F{NEXTVER},
 but that is a waste of time and energy for the newer branches
 which do not need to be touched.
 
-In this case, you MAY set `+minorbump+`
+In this case, you MAY set `+<minorbump>+`
 to an in integer beginning with '1'
 and increasing by one for each minor bump you need to do.
-Remove `+minorbump+` once you are able
+Remove `+<minorbump>+` once you are able
 to increase the package release normally
 without introducing ordering issues.
 
