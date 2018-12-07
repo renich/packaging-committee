@@ -156,6 +156,7 @@ before any potentially compromised code is executed.
 The verification *MUST* be done with the macro +++<var>gpgverify</var>+++,
 which expands into a command
 whose parameters shall be the pathnames of the keyring, the signature and the signed file.
+“`BuildRequires: gnupg2`” is necessary for the verification to work.
 
 Any detached signature file
 (e.g. foo.tar.gz.asc or foo.tar.gz.sig)
@@ -168,6 +169,8 @@ The following format must be used:
 Source0: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.gz
 Source1: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.gz.asc
 Source2: https://www.example.com/gpgkey-0123456789ABCDEF0123456789ABCDEF.gpg
+…
+BuildRequires: gnupg2
 …
 %prep
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
@@ -205,11 +208,14 @@ Source0: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.xz
 Source1: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.asc
 Source2: https://www.example.com/gpgkey-0123456789ABCDEF0123456789ABCDEF.gpg
 …
-BuildRequires:  xz
+BuildRequires: gnupg2 xz
 …
 %prep
 xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
 ....
+
+Packages that are vital during bootstrapping of Fedora
+may use a <<bootstrapping,bootstrap flag>> to skip the verification before GnuPG has been built.
 
 === Help
 
