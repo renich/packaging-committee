@@ -122,7 +122,7 @@ Fedora's git repository is the canonical location for Fedora spec files. Maintai
 == Source File Verification
 
 Where the upstream project publishes OpenPGP signatures of their releases,
-Fedora packages *MUST* verify that signature as part of the RPM build process.
+Fedora packages *SHOULD* verify that signature as part of the RPM build process.
 
 Although a checksum in the sources file certifies that a file retreived from the lookaside cache is the one that the packager uploaded,
 it is silent on whether the file is what the upstream project released.
@@ -151,7 +151,8 @@ or that a current attack will be detected later if future releases are signed by
 
 === Verifying Signatures
 
-Signature verification *MUST* be done first in the `%prep` section of the spec file,
+When source file verification is done,
+it *MUST* be done first in the `%prep` section of the spec file,
 before any potentially compromised code is executed.
 The verification *MUST* be done with the macro +++<var>gpgverify</var>+++,
 which expands into a command
