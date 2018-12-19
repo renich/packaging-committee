@@ -3,42 +3,12 @@ include::{partialsdir}/versions.adoc[]
 = Versioning Guidelines
 :toc:
 
-In Fedora, the package versioning scheme
-(which encompasses both the `+Version:+`
-and `+Release:+` tags, as well as `+Epoch:+`)
-balances two separate goals:
-
-* To provide information about the version of the packaged software to users.
-When a package version does not correspond directly to the upstream version of the software,
-some useful information is conveyed such as
-the date a snapshot was taken
-or whether a pre- or post-release version has been packaged.
-
-* To ensure proper ordering between updates
-to a package within a Fedora release,
-as well as between Fedora releases.
-Within a release, Fedora does not allow package versions to go backwards,
-so the versioning scheme must produce successive versions which increase monotonically,
-even if the upstream versions don't have this property
-when compared using RPM's version comparison function.
-The versioning scheme also ensures that
-for a package built at the same time for two different Fedora releases,
-the version in the newer release sorts higher than
-the version in the older release.
-
-Fedora's versioning scheme must adapt
-to whatever scheme any upstream developer may choose for versioning their software,
-while at the same time preserving the two goals above.
-
-The `+Epoch:+` tag,
-which provides the most significant input to RPM's version comparison function,
-SHOULD ONLY be used or incremented when necessary to avoid ordering issues.
-If present, it MUST contain a positive integer.
-`+Epoch:+` MUST NOT ever be decreased in any way.
-
-The tilde (`+~+`) notation
-which alters the way RPM does version comparisons
-MUST NOT be used.
+Fedora's package versioning scheme
+encompasses both the `+Version:+`
+and `+Release:+` tags, as well as `+Epoch:+`.
+The overriding goal is to provide sequences of packages
+which are treated as updates by RPM's version comparison algorithm
+while accommodating varied and often inconsistent upstream versioning schemes.
 
 == Some definitions
 
@@ -86,6 +56,15 @@ non-sorting version sequence::
 
 Examples of many possible versioning scenarios
 are available from https://fedoraproject.org/wiki/Package_Versioning_Examples[Package Versioning Examples].
+
+== Epoch: tag
+
+The `+Epoch:+` tag provides the most significant input to RPM's version comparison function.
+If present, it MUST consist of a positive integer.
+It SHOULD ONLY be introduced or incremented
+when necessary to avoid ordering issues.
+The `+Epoch:+` tag, once introduced to a package,
+MUST NOT ever be removed or decreased in any way.
 
 == Simple versioning
 
@@ -158,7 +137,7 @@ to construct the final `+Release:+` tag.
 In the usual notation where
 square brackets indicate that an item is optional:
 
-* `+<pkgrel>[.<extraver>][.<snapinfo>]%{?dist}[.<minorbump>]+`
+    <pkgrel>[.<extraver>][.<snapinfo>]%{?dist}[.<minorbump>]
 
 The actual values to be used for those three fields are situational
 and are referenced in the sections below.
@@ -166,6 +145,14 @@ Note that your particular situation might not result
 in the use of `+<extraver>+` or `+<snapinfo>+`,
 and in most situations `+<minorbump>+` won't be used at all.
 Simply do not include those which you don't have.
+
+Note that the Dist tag is supplied by other portions of the system
+and may in some circomstances contain additional structure,
+including tildes.
+As this is not under the control of the packager,
+that structure is not covered here.
+The packager MUST simply include `+%{?dist}+` verbatim
+as indicated above.
 
 === Upstream has never chosen a version
 
@@ -288,6 +275,31 @@ and increasing by one for each minor bump you need to do.
 Remove `+<minorbump>+` once you are able
 to increase the package release normally
 without introducing ordering issues.
+
+== Versioning prereleases with tilde
+
+If you wish to package a prerelease version
+and are confident that you will need to package
+only tagged releases and not any snapshots
+until the next release,
+you MAY make use of RPM's tilde ('`+~+`') notation.
+To do this, split upstream's prerelease version into two components:
+
+* the version that the next actual release will take (`+<nextrel>+`).
+* the "prerelease" portion (`+<prerel>+`).
+
+Then you construct `+Version:+` and `+Release:+` as follows:
+
+    Version: <nextrel>~<prerel>
+    Release: <pkgrel>%{?dist}[.<minorbump>]
+
+with `+<pkgrel>+` and `+<minorbump>+` as detailed above.
+
+Note that you MUST NOT mix the use of tilde with
+the previously detailed scheme for versioning prerelease snapshots.
+Once a snapshot has been packaged according to these guidelines,
+any `+Version:+` which uses tilde will be seen by RPM as older
+and thus will not serve as an upgrade to the existing package.
 
 == Rawhide is allowed to lag temporarily
 
