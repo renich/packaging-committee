@@ -293,7 +293,7 @@ The second is a file or directory to byte compile.
 If the second argument is a directory,
 the macro will recursively byte compile any *.py file in the directory.
 
-NOTE: You can opt-in for this behavior on Fedora 29 by setting `+%global _python_bytecompile_extra 0+` in the spec.
+NOTE: You can opt-in for this behavior on Fedora 28 and 29 by setting `+%global _python_bytecompile_extra 0+` in the spec.
 
 == Manual byte compilation for Fedora 29 or earlier (including EPEL)
 
