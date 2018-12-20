@@ -15,7 +15,7 @@ it meets the standards required of locally executed code as well.
 Please note that this section really only applies to JavaScript libraries
 intended for use on the web.
 Server-side JavaScript runtimes like
-Node.js Packaging:Node.js[have their own guidelines],
+Node.js xref:Node.js.adoc[have their own guidelines],
 and software like GNOME which embeds JavaScript for extensions
 have their own directories and policies as well.
 
@@ -23,7 +23,7 @@ have their own directories and policies as well.
 
 === Duplication
 
-We have a standard to avoid Packaging:Guidelines#Duplication_of_system_libraries[duplication of system libraries].
+We have a standard to avoid xref:index.adoc#bundling[duplication of system libraries].
 This applies as much to JavaScript libraries as it does to
 C, python, Java,
 and any other programming language.
@@ -63,51 +63,47 @@ makes diagnosing these problems much easier.
 
 == Naming Guidelines
 
-The name of a JavaScript library package must start with
-_js-_ then the upstream name. For example: _js-jquery_.
+The name of a JavaScript library package MUST start with
+`+js-+` then the upstream name. For example: `+js-jquery+`.
 
 == BuildRequires
 
 To ensure the presence of the necessary RPM macros,
-all packages that provide JavaScript in `+%{_jsdir}+` must have:
+all packages that provide JavaScript in `+%{_jsdir}+` MUST have:
 
-....
-BuildRequires:  web-assets-devel
-....
+    BuildRequires: web-assets-devel
 
 == Requires
 
 To ensure the availability of the necessary directories,
-all packages that provide JavaScript in `+%{_jsdir}+` must have:
+all packages that provide JavaScript in `+%{_jsdir}+` MUST have:
 
-....
-Requires:  web-assets-filesystem
-....
+    Requires: web-assets-filesystem
 
-JavaScript packages *must not* have Requires on any
+JavaScript packages MUST NOT have Requires on any
 HTTP daemon-specific configuration package,
 such as `+web-assets-httpd+`,
 since they could be used by any HTTP daemon.
 
 == RPM Macros
 
-[cols=",,",options="header",]
-|====================================================================================
+|===
 |Macro |Normal Definition |Notes
-|_jsdir |%\{_datadir}/javascript |The directory where JavaScript libraries are stored
-|====================================================================================
+
+|`+%{_jsdir}+` |`+%{_datadir}/javascript+` |The directory where JavaScript libraries are stored
+|===
 
 == Install Location
 
 * If a JavaScript library can be executed locally
   or consists purely of JavaScript code,
-  it must be installed into a subdirectory of `+%{_jsdir}+`.
+  it MUST be installed into a subdirectory of `+%{_jsdir}+`.
 
 * If a package contains JavaScript code,
   but is never useful outside the browser
   (e.g. if it is some sort of HTML user interface library)
   it may instead install to `+%{_assetdir}+`.
-  For more information, see Packaging:Web_Assets[the Web Assets guidelines].
+  For more information, see xref:Web_Assets.adoc[the Web Assets guidelines].
 
 * If a package contains JavaScript code
   that is only used as part of a web application,
@@ -119,22 +115,22 @@ since they could be used by any HTTP daemon.
 * If a package contains JavaScript code
   that is not useful on the web,
   but only in locally run software
-  (e.g. Packaging:Node.js[Node.js] or GNOME shell extensions),
+  (e.g. xref:Node.js.adoc[Node.js] or GNOME shell extensions),
   it should use the appropriate directory for its runtime,
   not `+%{_jsdir}+`.
 
 == Server Location
 
-JavaScript code is included as part of the general Packaging:Web_Assets[Web Assets framework].
+JavaScript code is included as part of the general xref:Web_Assets.adoc[Web Assets framework].
 Therefore, `+%{_jsdir}+` is available on Fedora-provided web servers
 by default at `+/_sysassets/javascript/+`.
 
 For instance, jQuery may be installed in `+%{_jsdir}/jquery/jquery-min.js+`,
 so web applications that need to use it can simply include this HTML tag:
 
-....
-&lt;script type="text/javascript" src="/_sysassets/javascript/jquery/jquery-min.js"&gt;&lt;/script&gt;
-....
+----
+<script type="text/javascript" src="/_sysassets/javascript/jquery/jquery-min.js"></script>;
+----
 
 Regardless, web applications may want to make
 subdirectories of `+%{_jsdir}+` available
@@ -145,23 +141,24 @@ or to eliminate needless deviation from upstream.
 == Compilation/Minification
 
 If a JavaScript library typically is shipped as minified or compiled code,
-it *must* be compiled or minified as part of the RPM build process.
+it MUST be compiled or minified as part of the RPM build process.
 Shipping pre-minified or pre-compiled code is unacceptable in Fedora.
 
 The compiler or minifier used by upstream
 should be used to compile or minify the code.
 If the minifier used by upstream is unable to be included in Fedora,
 an alternative minifier may be used.
-link:JavaScript/Minification_Issues[See this page for a list of known problem areas and suggestions for workarounds.]
+See https://fedoraproject.org/wiki/JavaScript/Minification_Issues[this page]
+for a list of known problem areas and suggestions for workarounds.
 
-Additionally, the uncompiled/unminified version must be includedr
- alongside the compiled/minified version.
+Additionally, the uncompiled/unminified version MUST be included
+alongside the compiled/minified version.
 
 Minified JavaScript is not useful for JavaScript run locally,
 as the entire point of minification is to reduce HTTP transfer times.
 Therefore, JavaScript not intended for the web
 (e.g. for Node.js or GNOME Shell extensions)
-*must not* be minified.
+MUST NOT be minified.
 
 == Static Inclusion of Libraries
 
@@ -172,31 +169,31 @@ like jQuery, which bundles sizzle.js,
 or when web applications only utilize parts of large JavaScript libraries like Dojo.
 
 JavaScript files intended for the web
-may include the source of other JavaScript libraries
-(in whole or in part) without an exception from the link:Packaging_Committee[FPC],
+MAY include the source of other JavaScript libraries
+(in whole or in part) without an exception from the https://fedoraproject.org/wiki/Packaging_Committee[FPC],
 provided the following conditions are met:
 
-* The bundled library must be shipped
+* The bundled library MUST be shipped
   as a separate package in Fedora,
   which also meets these guidelines.
 * The package that statically includes the library
-  must use the code from that separate package.
-  It *must not* bundle its own version of the library.
+  MUST use the code from that separate package.
+  It MUST NOT bundle its own version of the library.
 * The package that statically includes the library
-  must include virtual provides in the form `+Provides: js-includes(+``+)+`
+  MUST include virtual provides in the form `+Provides: js-includes(<package name>)+`
   for all libraries it statically includes in this fashion.
   `+web-assets-devel+` provides a `+%js_includes+` macro
   that will automatically add the version present in the mock buildroot
   to the virtual provides.
-  To use it, just add `+%js_includes +` anywhere
+  To use it, just add `+%js_includes <package name>+` anywhere
   before `+%prep+` in your spec file.
 
 Again, this is only useful for the web.
 Locally used JavaScript runtimes
 (like Node.js or GNOME Shell extensions)
-*must* have a mechanism for utilizing libraries,
+MUST have a mechanism for utilizing libraries,
 and they are not permitted to utilize this exception
-to the Packaging:No_Bundled_Libraries[standard bundled libraries policy].
+to the xref:index.adoc#bundling[standard bundled libraries policy].
 
 == Wrappers for Other Languages or Environments
 
@@ -221,6 +218,6 @@ Such packages should be shipped as one SRPM that contains two packages:
 
 * One `+nodejs-foo+` package that contains
   the Node.js module portion,
-  following the Packaging:Node.js[Node.js guidelines].
+  following the xref:Node.js.adoc[Node.js guidelines].
   This may symlink to the necessary files or directories
   of the `+js-foo+` package.

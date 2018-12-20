@@ -703,6 +703,7 @@ Executables and libraries SHOULD NOT be linked statically against libraries whic
 
 If it is necessary to link against `+.a+` files from a different package, a build dependency on the `+-static+` package (not just the `+-devel+` package) which provides those files MUST be present so that the usage can be tracked.
 
+[#bundling]
 == Bundling and Duplication of system libraries
 
 Fedora packages SHOULD make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
