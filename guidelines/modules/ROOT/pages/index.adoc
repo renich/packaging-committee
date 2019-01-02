@@ -72,21 +72,25 @@ on only the library and not the associated application(s). Installing an
 application that depends on a library or service should not automatically
 pull in other applications associated with that library or service.
 
-=== Application Independence
+== Package Independence
 
-Applications SHOULD be installable independently whenever this is technically feasible.
-Packages that contain a visible .desktop file (a .desktop file that does not contain the line
-`+NoDisplay=true+`) SHOULD NOT have a Requires, Recommends, or Supplements
-on any other package containing a visible desktop file, directly or indirectly, unless the
-dependency is required for technical reasons or truly makes sense to have.
+Packages SHOULD be installable independently whenever this is technically feasible,
+but they MUST specify dependencies of correct type on other packages if necessary,
+see <<Dependency types>> below.
+
+Desktop applications MUST NOT depend on other desktop applications unless strictly required.
+In particular, packages that contain a visible `.desktop` file (a `.desktop` file that does not contain the line
+`+NoDisplay=true+`) SHOULD NOT have a `Requires`, `Recommends`, or `Supplements`
+on any other package containing a visible desktop file, directly or indirectly.
+
 For example, it would be reasonable for a video game level editor to
 require the associated video game in order to function, or for an application's plugin to
 require the associated application. But it would not be reasonable for an application that happens
-to use a database library to depend on a database management application associated
+to use a database library to depend on a database management suite associated
 with that library, or for an application that happens to use a particular programming language
 to depend on management tools associated with that programming language.
 
-If a source package provides multiple desktop applications, those
+If a source package provides multiple graphical applications, those
 applications SHOULD be packaged in separate subpackages when feasible.
 
 == Spec Files
@@ -335,6 +339,16 @@ Versioned dependencies (build-time or runtime) SHOULD ONLY be used when actually
 
 A versioned dependency on a package with a defined Epoch MUST be included in that dependency. Otherwise the dependency will not function as expected.
 
+=== Dependency types
+
+`Requires` MUST be used if the dependency is required for the software to function correctly.
+
+If the package functions correctly but in diminished capacity, then
+`Recommends` or `Suggests` SHOULD be used.
+If the functionality should be available by default for users, `Recommends` SHOULD be used, and `Suggests` otherwise.
+Alternatively, the reverse dependencies `Supplements` or `Enhances` may be used in the other package.
+See xref:WeakDependencies.adoc[Packaging:WeakDependencies] for guidelines on using those dependency types.
+
 === Architecture-specific Dependencies
 
 A dependency is made arch-specific by appending the macro `+%{?_isa}+` to the package name. For example:
@@ -361,10 +375,6 @@ $ gtk-config --libs
 This means that gtk+-devel should contain
 
 `+Requires: glib-devel%{?_isa} libXi-devel%{?_isa} libXext-devel%{?_isa} libX11-devel%{?_isa}+`
-
-=== Weak dependencies
-
-Weak dependencies (`+Recommends:+`, `+Suggests:+`, `+Supplements:+` and `+Enhances:+`) MAY be used to specify relationships between packages which are less strict than mandatory requirements. Please see xref:WeakDependencies.adoc[Packaging:WeakDependencies] for guidelines on using these tags.
 
 === Rich/Boolean dependencies
 
