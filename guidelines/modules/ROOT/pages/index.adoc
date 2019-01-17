@@ -599,7 +599,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 == Shared Libraries
 
-Whenever possible (and feasible), Fedora packages containing libraries SHOULD build them as shared libraries. See xref:Scriptlets.adoc#shared-libraries[Scriptlets#Shared Libraries] for information about whether scriptlets are required.
+Whenever possible (and feasible),
+Fedora packages containing libraries SHOULD build them as shared libraries.
+It is not necessary to call `+ldconfig+` when installing shared libraries.
 
 === Listing shared library files
 
