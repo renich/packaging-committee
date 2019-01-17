@@ -321,5 +321,5 @@ make install DESTDIR=%{buildroot}
 
 Note that this *does disable* the compilation of files in `+/usr/lib(64)?/pythonX.Y/+`.
 
-In Fedora 27 or earlier, use `+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')+`
+In EPEL7 or earlier, use `+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')+`
 instead of the `+%undefine+` line above.
