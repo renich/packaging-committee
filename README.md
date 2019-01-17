@@ -73,6 +73,9 @@ $ make
 $ make serve
 ```
 
+Note that running `make` may require root
+on releases earlier than Fedora 29.
+
 ### Writing
 
 [Antora](https://antora.org/) is used for
