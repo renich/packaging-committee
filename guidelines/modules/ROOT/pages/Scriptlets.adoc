@@ -91,31 +91,6 @@ Of course, in the above situation it is better to use RPM file triggers if at al
 
 == Snippets
 
-[#shared-libraries]
-=== Shared Libraries
-
-On Fedora 28 and newer, no scriptlets are required when shared libraries are installed. However, the following scriptlets MAY be used, as they will simply evaluate to nothing on newer Fedora releases.
-
-On Fedora 27 and older, ldconfig MUST be called properly in order to regenerate the dynamic linker's cache. If the package or subpackage has no existing `+%post+` or `+%postun+` scriptlets, simply include the `+%ldconfig_scriptlets+` macro on its own line before the %files list.
-
-....
-[...]
-%install
-# Install the program
-
-%ldconfig_scriptlets libs
-
-%files libs
-%license GPL
-[...]
-....
-
-Using the `+%ldconfig_scriptlets+` macro will automatically generate a dependency on ldconfig where necessary. The macro will do nothing at all on F28 and later releases.
-
-If the package or subpackage already has existing `+%post+` or `+%postun+` scriptlet, then use of `+%ldconfig_scriptlets+` will cause an error. You can use `+%ldconfig_post+` or `+%ldconfig_postun+` individually to generate a scriptlet which doesn't already conflict.
-
-Within an existing `+%post+` or `+%postun+` scriptlet, use `+%{?ldconfig}+` on its own line to call ldconfig on those releases which need it. This will do nothing when not needed. When calling ldconfig in this way, you MUST also have the proper dependency on /sbin/ldconfig: `+Requires(post): /sbin/ldconfig+` and/or `+Requires(postun): /sbin/ldconfig+` as appropriate. (This will generate an unnecessary dependency on releases which do not strictly need it, but this does no harm.)
-
 === Linker Configuration Files
 
 Packages which place linker configuration files in `+/etc/ld.so.conf.d+` MUST call ldconfig in `+%post+` and `+%postun+` (on all Fedora releases) even if they install no actual libraries. They MUST NOT use the `+%ldconfig+`, `+%ldconfig_post+`, `+%ldconfig_postun+` or `+%ldconfig_scriptlets+` macros to do this, since these macros do not have any effect on Fedora 28 and newer. Instead simply call `+/sbin/ldconfig+` directly in both `+%post+` and `+%postun+` as well as adding the necessary dependencies when necessary:
