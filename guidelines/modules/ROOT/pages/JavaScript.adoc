@@ -1,4 +1,5 @@
 = JavaScript Packaging Guidelines
+:last-reviewed: tibbs
 
 == Overview
 
@@ -18,48 +19,6 @@ Server-side JavaScript runtimes like
 Node.js xref:Node.js.adoc[have their own guidelines],
 and software like GNOME which embeds JavaScript for extensions
 have their own directories and policies as well.
-
-== Rationale
-
-=== Duplication
-
-We have a standard to avoid xref:index.adoc#bundling[duplication of system libraries].
-This applies as much to JavaScript libraries as it does to
-C, python, Java,
-and any other programming language.
-The main concern is security.
-JavaScript code is not vulnerable to buffer overflows like C
-but it can be subject to attacks from malicious data
-that attempts to send the user to alternate web sites,
-steal their information,
-or execute code via jsonp requests to an alternate server.
-Duplicating third party libraries in an application
-leads to these problems sticking with an application
-even after the upstream library has fixed the issues.
-It is therefore prohibited.
-
-There are also some JavaScript libraries
-which are intended to be used on the local system,
-not served via a web server to a browser.
-These libraries clearly have all the standard reasons to avoid duplication.
-
-=== Licensing
-
-It is common to see third-party applications consuming multiple JavaScript libraries.
-When all of these libraries are placed together in one directory,
-there is little information to tell what the relationship is between the files.
-This leads to problems when incompatible licenses are found.
-For instance, consider a situation
-where Foo.js is licensed with Apache Software License-2.0,
-Bar.js and Baz.js licensed with LGPLv2+,
-and Qux.js with MIT.
-We have to then audit the code in Foo.js to determine
-what symbols are potentially being used in other files,
-and then audit Bar.js and Baz.js
-to see if those symbols are being used there.
-
-Having separate packages for each library
-makes diagnosing these problems much easier.
 
 == Naming Guidelines
 
@@ -160,40 +119,15 @@ Therefore, JavaScript not intended for the web
 (e.g. for Node.js or GNOME Shell extensions)
 MUST NOT be minified.
 
-== Static Inclusion of Libraries
+== Bundling of other Libraries
 
-A single minified JavaScript file
-may contain bundled code from other JavaScript libraries.
-This may be to reduce HTTP transfer times for incredibly common libraries,
-like jQuery, which bundles sizzle.js,
-or when web applications only utilize parts of large JavaScript libraries like Dojo.
-
-JavaScript files intended for the web
-MAY include the source of other JavaScript libraries
-(in whole or in part) without an exception from the https://fedoraproject.org/wiki/Packaging_Committee[FPC],
-provided the following conditions are met:
-
-* The bundled library MUST be shipped
-  as a separate package in Fedora,
-  which also meets these guidelines.
-* The package that statically includes the library
-  MUST use the code from that separate package.
-  It MUST NOT bundle its own version of the library.
-* The package that statically includes the library
-  MUST include virtual provides in the form `+Provides: js-includes(<package name>)+`
-  for all libraries it statically includes in this fashion.
-  `+web-assets-devel+` provides a `+%js_includes+` macro
-  that will automatically add the version present in the mock buildroot
-  to the virtual provides.
-  To use it, just add `+%js_includes <package name>+` anywhere
-  before `+%prep+` in your spec file.
-
-Again, this is only useful for the web.
-Locally used JavaScript runtimes
-(like Node.js or GNOME Shell extensions)
-MUST have a mechanism for utilizing libraries,
-and they are not permitted to utilize this exception
-to the xref:index.adoc#bundling[standard bundled libraries policy].
+It is common for a single minified JavaScript file
+to contain bundled code from other JavaScript libraries.
+JavaScript is treated no differently
+than other libraries in this respect,
+so the
+xref:index.adoc#bundling[Bundling Guidelines].
+MUST still be followed.
 
 == Wrappers for Other Languages or Environments
 
