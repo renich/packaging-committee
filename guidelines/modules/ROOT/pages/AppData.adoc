@@ -56,7 +56,7 @@ Here is the contents of a sample `+.metainfo.xml+` file
 include::{examplesdir}/metainfo.xml[]
 ....
 
-You can use anything as the
+You can use anything as the `+<id>+`
 but it needs to be unique and sensible
 and also match the `+.metainfo.xml+` filename prefix.
 
