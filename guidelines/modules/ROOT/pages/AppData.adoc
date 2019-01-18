@@ -1,3 +1,4 @@
+= Packaging Guidelines for AppData Files
 :toc:
 
 If a package contains a GUI application, then it SHOULD also install a `+.appdata.xml+` file into `+%{_metainfodir}+`. Installed `+.appdata.xml+` files MUST follow the http://people.freedesktop.org/~hughsient/appdata/[AppData specification page].
