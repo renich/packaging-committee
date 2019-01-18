@@ -1,8 +1,9 @@
 = Packaging Guidelines for AppData Files
+:last-reviewed: 2019-01-17
 :toc:
 
 If a package contains a GUI application,
-then it SHOULD also install a `+.appdata.xml+` file
+then it SHOULD install a `+.appdata.xml+` file
 into `+%{_metainfodir}+`.
 Installed `+.appdata.xml+` files MUST follow
 the http://people.freedesktop.org/~hughsient/appdata/[AppData specification page].
@@ -11,7 +12,7 @@ If a package contains an add-on for GUI application,
 then it SHOULD also install a `+.metainfo.xml+` file
 into `+%{_metainfodir}+`.
 Installed `+.metainfo.xml+` files MUST follow
-the http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification page].
+the http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification].
 
 The AppData files MUST correctly validate using
 `+appstream-util validate-relax+`.
@@ -20,16 +21,19 @@ The AppData files MUST correctly validate using
 
 If the package doesn't already include and install
 its own `+.appdata.xml+` file,
-you can make your own and sending it upstream.
-Benefits of sending the file upstream is
-that upstream can translate the file
-using the existing translation resources
+you can make your own and send it upstream.
+Some benefits of sending the file upstream are that
+upstream can translate the file using
+the existing translation resources
 and can also modify the screenshots and descriptions
 as the application changes over time.
-You can do this by including a `+.appdata.xml+` file you create
-as a Source: (e.g. Source3: %\{name}.appdata.xml)
-or generating it in the spec file.
-Here is the contents of a sample `+.appdata.xml+` file (comical.appdata.xml):
+
+You may include an `+.appdata.xml+` file you create
+as a Source: (e.g. `+Source3: %{name}.appdata.xml+`)
+or generate it in the spec file.
+
+Here is the contents of a sample `+.appdata.xml+` file
+(comical.appdata.xml):
 
 [source,xml]
 ----
@@ -44,9 +48,9 @@ then the AppData file MUST be called `+org.gnome.SomeApp.appdata.xml+`.
 
 If the add-on package doesn't already include and install
 its own `+.metainfo.xml+` file,
-you can make your own and sending it upstream.
+you can make your own and send it upstream.
 You can do this by including a `+.metainfo.xml+` file you create
-as a Source: (e.g. Source4: %\{name}.metainfo.xml)
+as a Source: (e.g. `+Source4: %{name}.metainfo.xml+`)
 or generating it in the spec file.
 Here is the contents of a sample `+.metainfo.xml+` file
 (gedit-bookmarks.metainfo.xml):
