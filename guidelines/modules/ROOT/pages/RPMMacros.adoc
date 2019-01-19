@@ -1,3 +1,5 @@
+:build-flags: link:https://src.fedoraproject.org/rpms/redhat-rpm-config/blob/master/f/buildflags.md[build flags documentation]
+
 RPM provides a rich set of macros
 to make package maintenance simpler and consistent across packages.
 For example, it includes a list of default path definitions
@@ -116,6 +118,9 @@ on a `x86_64` machine, as defined in the file `/usr/lib/rpm/redhat/macros`.
 
 The `+%{optflags}+` macro contains flags that determine `CFLAGS`, `CXXFLAGS`,
 `FFLAGS`, etc. -- the `+%{__global_cflags}+` macro evaluates to the same string.
+
+The current definitions of these values
+can be found in the `redhat-rpm-macros` package, in the {build-flags}.
 
 ....
 $ rpm --eval "%{optflags}"
