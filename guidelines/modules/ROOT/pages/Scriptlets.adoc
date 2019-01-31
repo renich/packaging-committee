@@ -126,7 +126,7 @@ In addition, in Fedora 28 or newer the following applies: If the configuration f
 /sbin/ldconfig
 ....
 
-Replace `+DIRECTORIES+` with the space-separated list of directories which the package adds to to the library search path via the configuration files in `+/etc/ld.so.conf.d+`.
+Replace `+DIRECTORIES+` with the space-separated list of directories which the package adds to the library search path via the configuration files in `+/etc/ld.so.conf.d+`.
 
 === Users and groups
 
