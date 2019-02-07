@@ -22,7 +22,8 @@ Once a module is registered the tokens/HSMs provided by it should be listed in t
 
 
  $ p11tool --list-tokens
-
+ 
+The packages SHOULD NOT provide the package config `*.pc` files for the PKCS#11 modules, since the applications are not supposed to link directly against these libraries. The PKCS#11 module shared object SHOULD NOT be in the -devel subpackage either.
 
 [#registered]
 == How applications take advantage of registered provider modules
