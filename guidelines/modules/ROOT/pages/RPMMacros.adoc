@@ -1,3 +1,4 @@
+:last-reviewed: 2019-02-14
 :build-flags: link:https://src.fedoraproject.org/rpms/redhat-rpm-config/blob/master/f/buildflags.md[build flags documentation]
 
 RPM provides a rich set of macros
