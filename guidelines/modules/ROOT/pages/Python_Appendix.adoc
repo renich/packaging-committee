@@ -1,10 +1,16 @@
 = Additional Python Guidelines
+:last-reviewed: 2019-02-14
+:toc:
 
 Here are some additional Python-related guidelines, moved here in order to keep the main page manageable.
 
 == Python 2 packages
 
-If your package needs to build for Python 2 only, follow the Packaging:Python[regular Python guidelines], except substitute 3 for 2. For example instead of `+%{python3_sitearch}+`, use `+%{python2_sitearch}+`.
+If your package needs to build for Python 2 only,
+follow the xref:Python.adoc[regular Python guidelines],
+except substitute 3 for 2.
+For example instead of `+%{python3_sitearch}+`,
+use `+%{python2_sitearch}+`.
 
 Special emphasis on the rule that packages MUST NOT use `+/usr/bin/python+`.
 
