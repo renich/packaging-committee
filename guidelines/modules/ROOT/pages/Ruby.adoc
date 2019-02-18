@@ -274,10 +274,11 @@ See xref:AutoProvidesAndRequiresFiltering.adoc[AutoProvidesAndRequiresFiltering]
 
 ==== Building gems
 
-Since gems aren't a standard archive format that rpm knows about
-and they encapsulate both an archive format
-and information to build the ruby library
-building an rpm from a gem looks a little different from other rpms.
+Since gems aren't just an archive format
+but instead encapsulate both an archive
+and information used for building the Ruby library,
+building an RPM from a gem looks a little different
+from other RPMs.
 
 A sample spec for building gems would look like this:
 
