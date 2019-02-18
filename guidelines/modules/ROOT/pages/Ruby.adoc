@@ -1,36 +1,83 @@
 = Ruby Packaging Guidelines
 :toc:
 
-NOTE: *JRuby Gems*: Although Fedora has fully functioning JRuby integrated with system RubyGems, we have decided to not include the JRuby specific packaging guidelines here, as they need some more work. They will appear here as soon as we feel that we've got everything covered properly. You can contact us on https://lists.fedoraproject.org/archives/list/ruby-sig@lists.fedoraproject.org/[Ruby-SIG mailing list] in case of any questions about the prepared JRuby packaging guidelines.
+NOTE: *JRuby Gems*:
+Although Fedora has fully functioning JRuby
+integrated with system RubyGems,
+we have decided to not include the JRuby specific packaging guidelines here,
+as they need some more work.
+They will appear here as soon as we feel that we've got everything covered properly.
+You can contact us on
+https://lists.fedoraproject.org/archives/list/ruby-sig@lists.fedoraproject.org/[Ruby-SIG mailing list]
+in case of any questions
+about the prepared JRuby packaging guidelines.
 
-There are three basic categories of ruby packages: <<RubyGems>>, <<Non-Gem Packages,non-gem Ruby packages>>, and <<Applications,applications written in Ruby>>. These guidelines contain sections common to all of these as well as sections which apply to each one individually. Be sure to read all the guidelines relevant to the type of ruby package you are building.
+There are three basic categories of ruby packages:
+<<RubyGems>>,
+<<Non-Gem Packages,non-gem Ruby packages>>,
+and <<Applications,applications written in Ruby>>.
+These guidelines contain sections common to all of these
+as well as sections which apply to each one individually.
+Be sure to read all the guidelines relevant
+to the type of ruby package you are building.
 
 == Ruby Compatibility
 
-Each Ruby package MUST indicate it depends on a Ruby interpreter (this does not apply to <<RubyGems>>). Use `ruby(release)` virtual requirement to achieve that:
+Each Ruby package MUST indicate it depends on a Ruby interpreter
+(this does not apply to <<RubyGems>>).
+Use `ruby(release)` virtual requirement to achieve that:
 
 ....
 Requires: ruby(release)
 ....
 
-If the package requires Ruby of certain version(s), make the requirement versioned like this:
+If the package requires Ruby of certain version(s),
+make the requirement versioned like this:
 
 ....
 Requires: ruby(release) >= 1.9.1
 ....
 
-NOTE: *Alternate interpreters*: Alternate Ruby interpreters (currently JRuby) also `Provide: ruby(release)`. This implies, that pure RubyGems packages (these are shared among interpreters) SHOULD NOT have `Requires: ruby` or `Requires: jruby` to have their dependencies satisfied by any of these interpreters.
+NOTE: *Alternate interpreters*:
+Alternate Ruby interpreters (currently JRuby)
+also `Provide: ruby(release)`.
+This implies, that pure RubyGems packages (these are shared among interpreters) SHOULD NOT have `Requires: ruby` or `Requires: jruby` to have their dependencies satisfied by any of these interpreters.
 
-WARNING: *Over specified ruby(release) versioning*: Please note, that if the `ruby(release)` version requirement is too specific, it might cause an unexpected interpreter to be drawn in. E.g. `ruby(release) = 1.8` will require JRuby package, since it is the only package that provides it.
+WARNING: *Over specified ruby(release) versioning*:
+Please note that if the `ruby(release)` version requirement is too specific,
+it might cause an unexpected interpreter to be drawn in.
+E.g. `ruby(release) = 1.8` will require JRuby package,
+since it is the only package that provides it.
 
 === Different Interpreters Compatibility
 
-Most of the pure Ruby packages will work on all Ruby interpreters. There are however cases, when the packages use interpreter-specific functions (like `fork()`) and won't run on other interpreters (JRuby). In this case, the package SHOULD require that interpreter. For example, a package that uses `fork` SHOULD explicitly specify `Requires: ruby`.
-In case of such package, packager SHOULD file a bug to ask upstream to provide support for other interpreter(s). This SHOULD be documented in specfile.
+Most of the pure Ruby packages will work on all Ruby interpreters.
+There are however cases when the packages use interpreter-specific functions
+(like `fork()`)
+and won't run on other interpreters (JRuby).
+In this case, the package SHOULD require that interpreter.
+For example, a package that uses `fork` SHOULD explicitly specify `Requires: ruby`.
+In case of such package,
+packager SHOULD file a bug to ask upstream
+to provide support for other interpreter(s).
+This SHOULD be documented in specfile.
 
 === Shebang lines
 
-On Fedora, `/usr/bin/ruby` is implemented via https://github.com/bkabrda/rubypick[Rubypick]. Rubypick is a tool similar to RVM or rbenv. It allows choosing interpreter to execute Ruby script. Rubypick routes anything executed via `/usr/bin/ruby` to `/usr/bin/ruby-mri` or `/usr/bin/jruby`. By default, it runs MRI (Matz's Ruby Implementation), but user can explicitly specify the interpreter by using `+_mri_+` or `+_jruby_+` as a first parameter. For example:
+On Fedora,
+`/usr/bin/ruby` is implemented via https://github.com/bkabrda/rubypick[Rubypick].
+Rubypick is a tool similar to RVM or rbenv.
+It allows choosing interpreter to execute Ruby script.
+Rubypick routes anything executed via
+`/usr/bin/ruby`
+to `/usr/bin/ruby-mri`
+or `/usr/bin/jruby`.
+By default, it runs MRI (Matz's Ruby Implementation),
+but user can explicitly specify the interpreter by using
+`+_mri_+`
+or `+_jruby_+`
+as a first parameter.
+For example:
 
 ....
 ruby _jruby_ jruby_script.rb
@@ -38,7 +85,9 @@ gem _mri_ install foo
 rails _jruby_ s
 ....
 
-Using the `RUBYPICK` environment variable can achieve the same results. The environment variable can be used to set one interpreter as the global default:
+Using the `RUBYPICK` environment variable can achieve the same results.
+The environment variable can be used
+to set one interpreter as the global default:
 
 ....
 export RUBYPICK=_jruby_
@@ -46,19 +95,41 @@ ruby jruby_script.rb  # Will use jruby
 gem install foo        # Will also use jruby
 ....
 
-Ruby executables that are known to only run on one Ruby implementation SHOULD use that specific implementation in their shebang - `+#!/usr/bin/ruby-mri+` or `+#!/usr/bin/jruby+` to ensure that they run using that implementation. All other code SHOULD use `+#!/usr/bin/ruby+`.
+Ruby executables that are known
+to only run on one Ruby implementation
+SHOULD use that specific implementation in their shebang
+(`+#!/usr/bin/ruby-mri+` or `+#!/usr/bin/jruby+`)
+to ensure that they run using that implementation.
+All other code SHOULD use `+#!/usr/bin/ruby+`.
 
 == Naming Guidelines
 
-* Packages that contain Ruby Gems MUST be called `+rubygem-%{gem_name}+`.
+* Packages that contain Ruby Gems MUST be called
+`+rubygem-%{gem_name}+`.
 
-* The name of a ruby extension/library package MUST start with the interpreter it is built for (ruby, jruby, etc) and then the `UPSTREAM` name. For example: `ruby-UPSTREAM`. If the upstream name `UPSTREAM` contains `ruby`, that SHOULD be dropped from the name. For example, the SQLite database driver for ruby is called `sqlite3-ruby`. The corresponding Fedora package SHOULD be called `ruby-sqlite3`, and not `ruby-sqlite3-ruby`.
+* The name of a ruby extension/library package MUST start
+with the interpreter it is built for
+(ruby, jruby, etc.)
+and then the `UPSTREAM` name.
+For example: `ruby-UPSTREAM`.
+If the upstream name `UPSTREAM` contains `ruby`,
+that SHOULD be dropped from the name.
+For example, the SQLite database driver for ruby is called `sqlite3-ruby`.
+The corresponding Fedora package SHOULD be called `ruby-sqlite3`,
+and not `ruby-sqlite3-ruby`.
 
-* Application packages that mainly provide user-level tools that happen to be written in Ruby MUST follow the general xref:Naming.adoc[Naming Guidelines] instead.
+* Application packages that mainly provide user-level tools
+that happen to be written in Ruby MUST follow
+the general xref:Naming.adoc[Naming Guidelines] instead.
 
 == Macros
 
-Non-gem ruby packages and ruby gem packages install to certain standard locations. The `ruby-devel` and `rubygems-devel` packages contain macros useful for the respective package types. Alternate ruby interpreters will have equivalent locations (To be added to this table later)
+Non-gem ruby packages and ruby gem packages
+install to certain standard locations.
+The `ruby-devel` and `rubygems-devel` packages
+contain macros useful for the respective package types.
+Alternate ruby interpreters will have equivalent locations
+(to be added to this table later).
 
 [%header,cols="1,2,1"]
 |===
@@ -118,33 +189,95 @@ Non-gem ruby packages and ruby gem packages install to certain standard location
 
 === Interpreter independence and directory macros
 
-You might have noticed that the table above has different directories for non-gem libraries on different ruby interpreters but only a single set of directories for rubygem libraries. This is because code written for one ruby interpreter will often run on all ruby interpreters that Fedora ships (ruby, jruby, etc). However, some code uses methods that are not available on all interpreters (see <<Different Interpreters Compatibility>>). Rubygems have a facility to ship different versions of the code in the same gem so that the gem can run on all versions of the interpreter so we only need to have one common directory for rubygems that all the interpreters can use.
+You might have noticed that the table above
+has different directories for non-gem libraries
+on different ruby interpreters
+but only a single set of directories for rubygem libraries.
+This is because code written for one ruby interpreter
+will often run on all ruby interpreters that Fedora ships
+(ruby, jruby, etc.).
+However, some code uses methods
+that are not available on all interpreters
+(see <<Different Interpreters Compatibility>>).
+Rubygems have a facility to ship different versions
+of the code in the same gem
+so that the gem can run on all versions
+of the interpreter,
+so we only need to have one common directory for rubygems
+that all the interpreters can use.
 
-The standard ruby `+%{vendorlib}+` directories lack this facility. For this reason, non-gem libraries need to be placed in per-interpreter directories and MUST have a separate subpackage (or package depending on upstream) for each interpreter that they support.
+The standard ruby `+%{vendorlib}+` directories lack this facility.
+For this reason, non-gem libraries need to be placed
+in per-interpreter directories
+and MUST have a separate subpackage
+(or package depending on upstream)
+for each interpreter that they support.
 
 == Libraries
 
-These guidelines only apply to Ruby packages whose main purpose is providing a Ruby library; packages that mainly provide user-level tools that happen to be written in Ruby MUST follow the <<Applications,Ruby applications Guidelines>> instead.
+These guidelines only apply to Ruby packages
+whose main purpose is providing a Ruby library;
+packages that mainly provide user-level tools
+that happen to be written in Ruby
+MUST follow the <<Applications,Ruby applications Guidelines>> instead.
 
 === RubyGems
 
-https://rubygems.org/[RubyGems] are Ruby's own packaging format. Gems contain a lot of the same metadata that RPM's need, making fairly smooth interoperation between RPM and Gems possible. This guideline ensures that Gems are packaged as RPM's in a way that such RPM's fit cleanly with the rest of the distribution and to make it possible for the end user to satisfy dependencies of a Gem by installing the appropriate RPM-packaged Gem.
+https://rubygems.org/[RubyGems] are Ruby's own packaging format.
+Gems contain a lot of the same metadata that RPM's need,
+making fairly smooth interoperation between RPM and Gems possible.
+This guideline ensures that Gems are packaged as RPMs
+in a way that such RPMs fit cleanly with the rest of the distribution
+and makes it possible for the end user
+to satisfy dependencies of a Gem
+by installing the appropriate RPM-packaged Gem.
 
-Both RPM's and Gems use similar terminology --- there are specfiles, package names, dependencies etc. for both. To keep confusion to a minimum, terms relating to Gem concepts will be explicitly refereed to with the word 'Gem' prefixed, eg 'Gem specification' (.gemspec). An unqualified 'package' in the following always means an RPM.
+Both RPM's and Gems use similar terminology;
+there are specfiles,
+package names,
+dependencies, etc.
+for both.
+To keep confusion to a minimum,
+terms relating to Gem concepts will be explicitly refereed to
+with the word "Gem" prefixed,
+eg "Gem specification" (.gemspec).
+An unqualified "package" in the following always means an RPM.
 
-* Spec files MUST contain a definition of `+%{gem_name}+` which is the name from the Gem's specification.
-* The `Source` of the package MUST be the full URL to the released Gem archive; the version of the package MUST be the Gem's version.
-* The package MUST `BuildRequires: rubygems-devel` to pull in the macros needed to build.
-* There SHOULD NOT be any rubygem `Requires` nor `Provides` listed, since those are autogenerated.
-* There SHOULD NOT be `Requires: ruby(release)`, unless you want to explicitly specify Ruby version compatibility. Automatically generated dependency on RubyGems (`Requires: ruby(rubygems)`) is enough.
+* Spec files MUST contain a definition of `+%{gem_name}+`
+which is the name from the Gem's specification.
+
+* The `Source` of the package MUST be
+the full URL to the released Gem archive;
+the version of the package MUST be the Gem's version.
+
+* The package MUST have
+`BuildRequires: rubygems-devel`
+to pull in the macros needed to build.
+
+* There SHOULD NOT be any rubygem `Requires` nor `Provides` listed,
+since those are autogenerated.
+
+* There SHOULD NOT be `Requires: ruby(release)`,
+unless you want to explicitly specify Ruby version compatibility.
+The automatically generated dependency on RubyGems
+(`Requires: ruby(rubygems)`)
+is enough.
 
 ==== Filtering Requires and Provides
 
-Runtime requires and provides are automatically generated by RPM's dependency generator. However, it can sometimes throw in additional dependencies contrary to reality. To fix this, the dependency generator needs to be overridden so that the additional dependencies can be filtered out. See xref:AutoProvidesAndRequiresFiltering.adoc[AutoProvidesAndRequiresFiltering] for details.
+Runtime requires and provides are automatically generated
+by RPM's dependency generator.
+However, it can sometimes throw in additional dependencies contrary to reality.
+To fix this, the dependency generator needs to be overridden
+so that the additional dependencies can be filtered out.
+See xref:AutoProvidesAndRequiresFiltering.adoc[AutoProvidesAndRequiresFiltering] for details.
 
 ==== Building gems
 
-Since gems aren't a standard archive format that rpm knows about and they encapsulate both an archive format and information to build the ruby library building an rpm from a gem looks a little different from other rpms.
+Since gems aren't a standard archive format that rpm knows about
+and they encapsulate both an archive format
+and information to build the ruby library
+building an rpm from a gem looks a little different from other rpms.
 
 A sample spec for building gems would look like this:
 
