@@ -17,7 +17,7 @@ While its obviously not possible to foresee all the cases
 where the need might arise,
 when the need *_is_* foreseeable,
 such as with bundled libraries,
-it'd be better to use a symlink from the start,
+it is better to use a symlink from the beginning,
 as the symlink target can be changed more easily.
 For instance,
 if you have a bundled `libfoo` library
@@ -34,16 +34,15 @@ without resorting to the scriptlets described below.
 
 To work around this problem,
 you must include a
-Packaging:Guidelines#The_.25pretrans_scriptlet[%pretrans scriptlet]
-that manually performs the conversion prior to RPM attempting to install the package.
+xref:Scriptlets.adoc#pretrans[%pretrans scriptlet]
+that manually performs the conversion
+prior to RPM attempting to install the package.
 
-'+%pretrans+' scriptlets must use `+-p +`
-to survive initial system installation,
-but since there will never be transitions like these
-to perform on initial system installation,
-you can count on a shell being present
-when it actually performs the conversion.
-This means that you need to use `+-p +`
+'+%pretrans+' scriptlets must be written in Lua
+and thus use `+-p <lua>+`
+in order to function during initial system installation
+when no shell has yet been installed.
+This means that you need to use Lua code
 in order to test if the replacement needs to be made
 (by examining whether the path is a directory or symlink),
 but you can safely shell out using `+os.execute()+`
@@ -60,7 +59,7 @@ RPM cannot simply remove a directory
 when it is replaced by a file or symlink,
 since users may have added or modified files to the directory.
 To protect against accidental data loss,
-you must use the following scriptlet
+you MUST use the following scriptlet
 which renames the directory with a `+.rpmmoved+` suffix
 so that users can find the backed up directory
 if they need to after the package is upgraded.
@@ -98,9 +97,10 @@ and the directory is empty.
 Replacing a symlink to a directory
 with a regular directory is much simpler,
 since there's no potential for accidentally removing files added externally.
-This scriptlet check the remove the symlink
-(there is no need to create the directory here,
-rpm will do so later when it is used):
+The following scriptlet checks for and removes the symlink.
+There is no need to create the directory here,
+as RPM will do so later in the transaction
+when the package is installed.
 
 ....
 %pretrans -p <lua>
