@@ -38,15 +38,10 @@ xref:Scriptlets.adoc#pretrans[%pretrans scriptlet]
 that manually performs the conversion
 prior to RPM attempting to install the package.
 
-'+%pretrans+' scriptlets must be written in Lua
+Note that '+%pretrans+' scriptlets MUST be written in Lua
 and thus use `+-p <lua>+`
 in order to function during initial system installation
 when no shell has yet been installed.
-This means that you need to use Lua code
-in order to test if the replacement needs to be made
-(by examining whether the path is a directory or symlink),
-but you can safely shell out using `+os.execute()+`
-to actually perform the replacement.
 
 Please use whichever of the two following snippets is necessary
 in packages that need this transition,
