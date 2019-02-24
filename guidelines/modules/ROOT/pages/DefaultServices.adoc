@@ -41,7 +41,7 @@ If the service cannot be hardware activated, but it is possible to configure it 
 
 == Approved Exceptions
 
-Some services which are permitted to be enabled by default as specific exceptions. Services that should be enabled by default throughout all of Fedora must be approved by https://fedorahosted.org/fesco/newticket[FESCo]. Services that should be enabled or disabled by default only on one or more of the Fedora Editions must be approved by those Editions' https://fedoraproject.org/wiki/Fedora.next#Working_groups[Working Groups].
+Some services which are permitted to be enabled by default as specific exceptions. Services that should be enabled by default throughout all of Fedora must be approved by https://pagure.io/fesco[FESCo]. Services that should be enabled or disabled by default only on one or more of the Fedora Editions must be approved by those Editions' https://fedoraproject.org/wiki/Fedora.next#Working_groups[Working Groups].
 
 Example:
 
@@ -50,9 +50,9 @@ Example:
 
 == Current list of enabled/disabled services
 
-* https://pagure.io/fedora-release/blob/master/f/90-default.preset[Fedora general]
-* https://pagure.io/fedora-release/blob/master/f/80-server.preset[Fedora Server]
-* https://pagure.io/fedora-release/blob/master/f/80-workstation.preset[Fedora Workstation]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/90-default.preset[Fedora general]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-server.preset[Fedora Server]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-workstation.preset[Fedora Workstation]
 
 == How to enable a service by default
 

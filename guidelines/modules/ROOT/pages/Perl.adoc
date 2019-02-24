@@ -5,7 +5,7 @@
 
 Perl itself is dual licensed, under both the GPL and Artistic licenses. Many Perl modules follow this practice; when they do, the license tag should be filled out as "GPL+ or Artistic", not the other way around.
 
-Note also that under the link:Licensing[license tag guidelines], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as Perl itself."
+Note also that under the https://fedoraproject.org/wiki/Licensing:Main[license tag guidelines], it's important to specify "GPL+" not just "GPL" for those packages "licensed under the same terms as Perl itself."
 
 ....
 License: GPL+ or Artistic
@@ -13,7 +13,7 @@ License: GPL+ or Artistic
 
 == Directory Ownership
 
-As specified in the Packaging:Guidelines#File_and_Directory_Ownership[ general Packaging Guidelines], Perl packages are expected to share ownership of certain directories.
+As specified in the xref:index.adoc#_file_and_directory_ownership[general Packaging Guidelines], Perl packages are expected to share ownership of certain directories.
 
 In general, a noarch Perl package must own:
 
@@ -186,6 +186,6 @@ PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
 
 == Perl SIG
 
-People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join https://lists.fedoraproject.org/mailman/listinfo/Perl-devel[the mailing list], where are discussed latest issues.
+People around Perl, who are packaging, maintaining & reviewing packages. If you are interested in Perl, join https://lists.fedoraproject.org/admin/lists/perl-devel.lists.fedoraproject.org/[the mailing list], where are discussed latest issues.
 
-New Perl packages should set the https://lists.fedoraproject.org/mailman/listinfo/Perl-devel[Fedora Perl SIG mailing list] as a member of the initial-cc list for bugzilla. This can be done by adding the user `+perl-sig+` to the initial CC list when creating the link:Package_SCM_admin_requests#New_Packages[New Package SCM Request].
+New Perl packages should set the https://lists.fedoraproject.org/admin/lists/perl-devel.lists.fedoraproject.org/[Fedora Perl SIG mailing list] as a member of the initial-cc list for bugzilla. This can be done by adding the user `+perl-sig+` to the initial CC list when creating the link:Package_SCM_admin_requests#New_Packages[New Package SCM Request].

@@ -15,7 +15,7 @@ The above is perfectly acceptable; but if you prefer, a brief comment about what
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
-Sending patches upstream and adding this comment will help ensure that Fedora is acting as a good FLOSS citizen (see link:PackageMaintainers/WhyUpstream[ Why Upstream?] ). It will help others (and even you) down the line in package maintenance by knowing what patches are likely to appear in a new upstream release.
+Sending patches upstream and adding this comment will help ensure that Fedora is acting as a good FLOSS citizen (see https://fedoraproject.org/wiki/Staying_close_to_upstream_projects[Staying close to upstream projects]). It will help others (and even you) down the line in package maintenance by knowing what patches are likely to appear in a new upstream release.
 
 ==== If upstream doesn't have a bug tracker
 
@@ -42,4 +42,4 @@ Patch0: jna-jni-path.patch
 
 == Why upstream?
 
-Refer link:PackageMaintainers/WhyUpstream[ Why Upstream?]
+Refer https://fedoraproject.org/wiki/Staying_close_to_upstream_projects[Staying close to upstream projects]

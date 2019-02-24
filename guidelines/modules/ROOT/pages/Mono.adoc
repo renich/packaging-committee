@@ -93,7 +93,7 @@ This suggestion may make it easier for applications targetting unstable library 
 
 There are several techniques for detecting the presence of these libraries, none of them fool proof. If you know of a better method, please add it:
 
-\1. Upstream tarball contains .dlls that were not rebuilt from source contained in the package.
+1. Upstream tarball contains .dlls that were not rebuilt from source contained in the package.
 2. Look through the installed .dlls for any that have the same name as system .dlls or are suspiciously out of place (Package is myDiary and contains mysql.dll, sqlite.dll, and gtk-sharp.dll)
 3. Source directories look odd:
 
@@ -110,7 +110,7 @@ atk-sharp/
 
 Packagers should avoid redefining _libdir in their spec file. Redefinition of this macro will cover up problems instead of helping fix them. Packagers should:
 
-\1. Identify which directories the files should install into according to the link:Packaging/Guidelines[ Packaging Guidelines] .
+1. Identify which directories the files should install into according to the xref:index.adoc[Packaging Guidelines] .
 2. Patch the packages build scripts to install to those locations.
 3. Identify places where the package has hardcoded the old locations instead of the new ones and fix those.
 4. Either report the issues to upstream or submit patches. Note that upstream projects are generally receptive to patches that allow package builders to redefine install locations at build time -- less receptive to patches which change upstream's hardcoded defaults to our hardcoded defaults.

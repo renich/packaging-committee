@@ -253,7 +253,7 @@ Some particular packages may do user compilation during runtime in which case th
 
 == RPM Macros
 
-The templates all have buildrequires for ghc-rpm-macros, which provides http://pkgs.fedoraproject.org/cgit/ghc-rpm-macros.git/tree/ghc-rpm-macros.ghc[macros.ghc] to assist with packaging Haskell Cabal packages.
+The templates all have buildrequires for ghc-rpm-macros, which provides https://src.fedoraproject.org/rpms/ghc-rpm-macros/blob/master/f/macros.ghc[macros.ghc] to assist with packaging Haskell Cabal packages.
 
 ....
 BuildRequires:  ghc-rpm-macros
@@ -369,8 +369,8 @@ Packages compiling Haskell code without Cabal, ie directly with `+ghc+` or `+ghc
 
 == References
 
-* http://fedorahosted.org/cabal2spec
-* http://pkgs.fedoraproject.org/gitweb/?p=ghc-rpm-macros.git
-* http://pkg-haskell.alioth.debian.org/haskell-policy/ - Debian Haskell packaging policy
-* link:Packaging/OCaml[Fedora OCaml Packaging Guidelines]
-* link:SIGs/Haskell[Fedora Haskell SIG]
+* https://hackage.haskell.org/package/cabal-rpm
+* https://src.fedoraproject.org/rpms/ghc-rpm-macros
+* https://wiki.debian.org/Haskell[Debian Haskell Group]
+* xref:OCaml.adoc[Fedora OCaml Packaging Guidelines]
+* https://fedoraproject.org/wiki/Haskell_SIG[Fedora Haskell SIG]

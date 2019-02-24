@@ -14,7 +14,13 @@ Rationale: this is how they are named in other distros (Debian, PLD) and this is
 
 == Packaging libraries
 
-image:Packaging_OCaml_ocaml-foolib.spec[Packaging_OCaml_ocaml-foolib.spec,title="fig:Packaging_OCaml_ocaml-foolib.spec"] - An example specfile for an imaginary OCaml library called _foolib_.
+The following is an example specfile for an imaginary OCaml library called _foolib_.
+
+.ocaml-example.spec
+[source]
+----
+include::{examplesdir}/ocaml-example.spec[]
+----
 
 === Main package
 
@@ -33,7 +39,7 @@ In order to allow OCaml scripts and the toplevel to use a library, the main pack
 
 If the package contains *.so files, then they should have rpaths removed, as per Fedora packaging guidelines.
 
-The packager should check the META file[[FootNote(http://www.ocaml-programming.de/packages/documentation/findlib/guide-html/x131.html - Findlib users guide - writing META files.)] . If there is no META file, then the packager should create one, include it in the package, and pass it to the upstream maintainer.
+The packager should check the META file footnote:[http://www.ocaml-programming.de/packages/documentation/findlib/guide-html/x131.html[Findlib users guide - writing META files.]]. If there is no META file, then the packager should create one, include it in the package, and pass it to the upstream maintainer.
 
 Rationale: OCaml does not support dynamic linking of binaries, and even if it did with the current module hash system for expressing strict typing requirements almost any conceivable change to a library would require the binary to be recompiled. OCaml scripts are the closest we come to dynamic linking, in as much as they do not usually depend on a specific version of a library (albeit this only works because the scripts are recompiled each time they run).
 
@@ -145,8 +151,6 @@ OCaml scripts do not need to be changed (unless resolving the security issue req
 
 == Further reading
 
-* http://pkg-ocaml-maint.alioth.debian.org/ocaml_packaging_policy.txt - Debian packaging policy document.
-* http://docs.pld-linux.org/ocaml.html
 * http://lists.debian.org/debian-ocaml-maint/2005/01/threads.html#00042 - Thread on ABI compatibility of different versions of OCaml.
 * https://www.redhat.com/archives/fedora-devel-list/2007-May/msg01234.html - Explains lack of dynamic linking in upstream.
 * https://www.redhat.com/archives/fedora-devel-list/2007-May/msg01280.html - Proposal to include MD5 sums in RPM deps.

@@ -114,7 +114,7 @@ You can also specify a version:
 %nodejs_fixdep foomodule '>2.0'
 ....
 
-The second argument to `+%nodejs_fixdep+` must be a valid _package.json_ version specifier as explained in https://npmjs.org/doc/json.html[`+\+`man npm json\`++`].
+The second argument to `+%nodejs_fixdep+` must be a valid _package.json_ version specifier as explained in https://docs.npmjs.com/files/package.json#version[`+\+`man npm json\`++`].
 
 You can also remove a dependency:
 

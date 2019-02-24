@@ -21,7 +21,7 @@ If a project provides multiple features, package each of the features as a separ
 
 == Source
 
-Obtaining source for Eclipse plugins is sometimes difficult. Most projects do not release source tarballs so it is often necessary to create an archive from a source revision control system. Ensure that instructions for reproducing the source archive are included in comments in the specfile. These instructions can take the form of either explicit instructions as in http://cvs.fedoraproject.org/viewcvs/*checkout*/devel/eclipse-cdt/eclipse-cdt.spec[eclipse-cdt] or be put into a http://cvs.fedoraproject.org/viewcvs/*checkout*/devel/eclipse-rpm-editor/fetch-specfile-editor.sh?content-type=text%2Fplain[separate shell script] as in http://cvs.fedoraproject.org/viewcvs/*checkout*/devel/eclipse-rpm-editor/eclipse-rpm-editor.spec[eclipse-rpm-editor] .
+Obtaining source for Eclipse plugins is sometimes difficult. Most projects do not release source tarballs so it is often necessary to create an archive from a source revision control system. Ensure that instructions for reproducing the source archive are included in comments in the specfile. These instructions can take the form of either explicit instructions as in https://src.fedoraproject.org/rpms/eclipse-cdt/blob/master/f/eclipse-cdt.spec[eclipse-cdt] or be put into a https://src.fedoraproject.org/rpms/eclipse-rpm-editor/blob/f10/f/fetch-specfile-editor.sh[separate shell script] as in https://src.fedoraproject.org/rpms/eclipse-rpm-editor/blob/f10/f/eclipse-rpm-editor.spec[eclipse-rpm-editor].
 
 Remember that Eclipse plugin packages, like all Fedora software packages, must be built from source, and cannot contain any "pre-built" binary components.
 
@@ -199,7 +199,7 @@ about.html  lib-httpclient  lib-rome  lib-xmlrpc  META-INF  org
 $ <do symlinking here>
 ....
 
-However, we end up with the plugin classes themselves being expanded in the `+org+` directory. https://bugzilla.redhat.com/273881[Bug #273881] causes build failures when building debuginfo packages in this case. The acceptable workaround is to modify the build.properties file in the plugin to JAR the plugin code separately (ex. `+mylyn-webcore.jar+`) and include it within this expanded plugin directory. An example of this work-around can be seen in http://cvs.fedoraproject.org/viewcvs/devel/eclipse-mylyn/[eclipse-mylyn] (specifically the patches related to `+org.eclipse.mylyn.webcore+`).
+However, we end up with the plugin classes themselves being expanded in the `+org+` directory. https://bugzilla.redhat.com/273881[Bug #273881] causes build failures when building debuginfo packages in this case. The acceptable workaround is to modify the build.properties file in the plugin to JAR the plugin code separately (ex. `+mylyn-webcore.jar+`) and include it within this expanded plugin directory. An example of this work-around can be seen in https://src.fedoraproject.org/rpms/eclipse-mylyn/[eclipse-mylyn] (specifically the patches related to `+org.eclipse.mylyn.webcore+`).
 
 === rpmstubby
 

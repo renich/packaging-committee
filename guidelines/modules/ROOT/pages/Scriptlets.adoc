@@ -13,7 +13,7 @@ please see the http://www.rpm.org/max-rpm-snapshot/[Maximum RPM book].
 
 The version of RPM in Fedora also has functionality
 to automatically run scripts when files are placed in certain locations.
-(See http://www.rpm.org/wiki/FileTriggers[1].)
+(See http://rpm.org/user_doc/file_triggers.html[1].)
 This potentially obviates the need for most of the scriptlets on this page,
 but is not currently implemented in all cases where it could be.
 
@@ -188,7 +188,7 @@ Replace `+DIRECTORIES+` with the space-separated list of directories which the p
 
 === Users and groups
 
-These are discussed on a link:Packaging/UsersAndGroups[ separate page]
+These are discussed on a xref:UsersAndGroups.adoc[separate page]
 
 === GConf
 

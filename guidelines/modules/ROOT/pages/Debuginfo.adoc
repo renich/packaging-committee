@@ -38,6 +38,6 @@ It is normal for noarch package builds to not produce a debuginfo package. If it
 
 * debuginfo package listings for Fedora, sorted by size. Most debuginfo packages roughly up to 20kB in size are candidates that should be examined - however significantly larger -debuginfo packages may suffer from the same problems too, esp. in the "missing -g" case.
 ** Note that due to the split repository, each directory must be examined separately.
-** http://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/x86_64/debug/a/?C=S;O=A
+** https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/x86_64/debug/tree/Packages/a/?C=S;O=A
 * StackTraces
 * rpmlint >= 0.77

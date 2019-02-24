@@ -1,6 +1,6 @@
 = DAP Packaging guidelines
 
-DevAssistant provides an easy extendability through Assistants. These assistants are normally distributed via the https://dapi.devassistant.org[DevAssistant Package Index] in the form of DAP (DevAssistant Package) files. If you want to include a DAP into the main Fedora repositories, you can do so. This document outlines the rules involved.
+DevAssistant provides an easy extendability through Assistants. These assistants are normally distributed via the https://devassistant.github.io[DevAssistant Package Index] in the form of DAP (DevAssistant Package) files. If you want to include a DAP into the main Fedora repositories, you can do so. This document outlines the rules involved.
 
 *Note:* Packaged DAPs only work with DevAssistant 0.10.0 and newer. They can not be used with DevAssistant versions 0.9.* packaged in Fedora 21 and earlier.
 

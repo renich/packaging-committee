@@ -59,11 +59,11 @@ BuildRequires: drupal7-rpmbuild &gt;= 7.23-3
 
 === Other Packages
 
-See Packaging:PHP#Other_Packages[PHP packaging guidelines].
+See xref:PHP.adoc#Other_Packages[PHP packaging guidelines].
 
 === PHP Extensions
 
-See Packaging:PHP#Extensions_Requires[PHP packaging guidelines].
+See xref:PHP.adoc#Extensions_Requires[PHP packaging guidelines].
 
 To get a list of required PHP extensions, use http://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)]:
 
@@ -75,7 +75,7 @@ To install http://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompat
 
 === Requiring a Minimum PHP Version
 
-See Packaging:PHP#Requiring_a_Minimum_PHP_version[PHP packaging guidelines] but note that this should not normally be required by most packages (see http://drupal.org/node/542202#php[1]).
+See xref:PHP.adoc#Requiring_a_Minimum_PHP_version[PHP packaging guidelines] but note that this should not normally be required by most packages (see https://drupal.org/node/542202#php[1]).
 
 === Common Issues
 
