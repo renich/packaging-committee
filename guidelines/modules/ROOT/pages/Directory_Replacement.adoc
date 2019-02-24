@@ -48,7 +48,7 @@ in packages that need this transition,
 replacing `+/path/to/dir+`
 with the path to the directory that is being converted.
 
-==== Scriptlet to replace a directory
+=== Scriptlet to replace a directory
 
 RPM cannot simply remove a directory
 when it is replaced by a file or symlink,
