@@ -148,6 +148,41 @@ ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 
 Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, `+%{nodejs_arches}+`. If it does exist, then you can use something like `+ExclusiveArch: %{nodejs_arches} noarch+` in your spec file. Take a look at the guidelines for the language to see if such a macro exists.
 
+=== No Arch-Specific Sources or Patches ===
+
+Packages MUST NOT have `+Source:+` or `+Patch:+` tagg
+which are conditionalized on architecture.
+For example, this is forbidden:
+
+....
+%ifarch ppc64
+Patch0: build-fix-for-ppc64.patch
+%endif
+....
+
+Conditionalizing `+Source:+` or `+Patch:+` tags by architecture
+causes the contents of the source package to differ
+depending on the architecture which was used to build it.
+
+Note that this unfortunately prevents `+%autosetup+`
+from being used to apply patches
+when some of those patches apply only to certain architectures.
+The best solution is to write patches
+which simply work on all architectures.
+
+If that is not possible, then simply use `+%setup+`
+and to use the `+%patch+` macro to apply each patch
+using `+%ifarch+` or `+%ifnarch+` as appropriate.
+For example:
+
+....
+%prep
+%setup -q
+%ifarch s390x
+%patch0 -p1
+%endif
+....
+
 == Filesystem Layout
 
 Fedora follows the http://www.pathname.com/fhs/[Filesystem Hierarchy Standard] with regards to filesystem layout, with exceptions noted below. The FHS defines where files should be placed on the system.
