@@ -169,7 +169,6 @@ from being used to apply patches
 when some of those patches apply only to certain architectures.
 The best solution is to write patches
 which simply work on all architectures.
-
 If that is not possible, then simply use `+%setup+`
 and to use the `+%patch+` macro to apply each patch
 using `+%ifarch+` or `+%ifnarch+` as appropriate.
