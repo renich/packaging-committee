@@ -150,7 +150,7 @@ Sometimes a language runtime you are packaging for will provide a macro for the 
 
 === No Arch-Specific Sources or Patches ===
 
-Packages MUST NOT have `+Source:+` or `+Patch:+` tagg
+Packages MUST NOT have `+Source:+` or `+Patch:+` tags
 which are conditionalized on architecture.
 For example, this is forbidden:
 
