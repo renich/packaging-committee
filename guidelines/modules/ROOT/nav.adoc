@@ -41,7 +41,7 @@
 ** xref:Fortran.adoc[Fortran]
 ** xref:Haskell.adoc[Haskell]
 ** xref:Java.adoc[Java]
-*** xref:java-packaging-howto:index.adoc[Java Packaging HOWTO]
+*** xref:java-packaging-howto:ROOT:index.adoc[Java Packaging HOWTO]
 ** xref:JavaScript.adoc[JavaScript]
 ** xref:Lisp.adoc[Lisp]
 ** xref:Mono.adoc[Mono]
