@@ -11,7 +11,7 @@ For more information on the issues involved, refer to
 https://bugzilla.redhat.com/show_bug.cgi?id=447156[bug 447156]
 and https://bugzilla.redhat.com/show_bug.cgi?id=646523[bug 646523].
 
-=== Try to avoid the problem in the first place
+== Try to avoid the problem in the first place
 
 While its obviously not possible to foresee all the cases
 where the need might arise,
@@ -30,7 +30,7 @@ and change the symlink to point
 to the corresponding system library directory,
 without resorting to the scriptlets described below.
 
-=== Working around it with scriptlets
+== Working around it with scriptlets
 
 To work around this problem,
 you must include a
@@ -87,7 +87,7 @@ so that the directory is not entirely orphaned
 and can be deleted if the package is ever uninstalled
 and the directory is empty.
 
-==== Scriptlet to replace a symlink to a directory with a directory
+=== Scriptlet to replace a symlink to a directory with a directory
 
 Replacing a symlink to a directory
 with a regular directory is much simpler,
