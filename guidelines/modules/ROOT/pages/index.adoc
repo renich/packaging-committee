@@ -1600,7 +1600,7 @@ Please note that usage of pre-built binaries in bootstrap still needs an excepti
 
 == System cryptographic policies
 
-Applications which make use the SSL or TLS cryptographic protocols MUST follow xref:CryptoPolicies[Crypto Policies].
+Applications which make use the SSL or TLS cryptographic protocols MUST follow xref:CryptoPolicies.adoc[Crypto Policies].
 
 == Shebang lines
 
