@@ -103,7 +103,7 @@ python3.7dist(tornado) >= 4
 python3.7dist(traitlets) >= 4.2.1
 ....
 
-This generator will most likely be enabled by default in the future. If a packager wishes to explicitly opt out of the generator because the upstream metadata are not applicable, a packager MUST NOT assume that the generator won't be used simply because it is not enabled explicitly. Rather, they SHOULD opt out explicitly by adding:
+This generator is enabled by default in Fedora 30 and later. If a packager wishes to explicitly opt out of the generator because the upstream metadata are not applicable, a packager SHOULD opt out explicitly by adding:
 
 `+%{?python_disable_dependency_generator}+`
 
