@@ -4,71 +4,90 @@
 %global crate ripgrep
 
 Name:           rust-%{crate}
-Version:        0.5.2
-Release:        3%{?dist}
+Version:        0.10.0
+Release:        1%{?dist}
 Summary:        Line oriented search tool using Rust's regex library
 
+# Upstream license specification: Unlicense OR MIT
 License:        Unlicense or MIT
 URL:            https://crates.io/crates/ripgrep
-Source0:        https://crates.io/api/v1/crates/%{crate}/%{version}/download#/%{crate}-%{version}.crate
+Source:         %{crates_source}
 # Initial patched metadata
+# * No windows
 # * No simd
-# * No paths
-# * Bump encoding_rs to 0.6, https://github.com/BurntSushi/ripgrep/pull/518
-Patch0:         ripgrep-0.5.2-fix-metadata.diff
+# * Use jit_if_available, https://github.com/BurntSushi/ripgrep/commit/eb18da04506b959c0251099eae83e16d22ce8bcb
+Patch0:         ripgrep-fix-metadata.diff
+# Really use jit_if_available
+Patch0001:      0001-pcre2-use-jit_if_available.patch
 
 ExclusiveArch:  %{rust_arches}
 
 BuildRequires:  rust-packaging
-# [dependencies]
-BuildRequires:  (crate(atty) >= 0.2.2 with crate(atty) < 0.3.0)
-BuildRequires:  (crate(bytecount) >= 0.1.4 with crate(bytecount) < 0.2.0)
-BuildRequires:  (crate(clap) >= 2.24.1 with crate(clap) < 3.0.0)
-BuildRequires:  (crate(encoding_rs) >= 0.6.0 with crate(encoding_rs) < 0.7.0)
-BuildRequires:  (crate(env_logger) >= 0.4.0 with crate(env_logger) < 0.5.0)
-BuildRequires:  (crate(grep) >= 0.1.5 with crate(grep) < 0.2.0)
-BuildRequires:  (crate(ignore) >= 0.2.0 with crate(ignore) < 0.3.0)
-BuildRequires:  (crate(lazy_static) >= 0.2.0 with crate(lazy_static) < 0.3.0)
-BuildRequires:  (crate(libc) >= 0.2.0 with crate(libc) < 0.3.0)
-BuildRequires:  (crate(log) >= 0.3.0 with crate(log) < 0.4.0)
-BuildRequires:  (crate(memchr) >= 1.0.0 with crate(memchr) < 2.0.0)
-BuildRequires:  (crate(memmap) >= 0.5.0 with crate(memmap) < 0.6.0)
-BuildRequires:  (crate(num_cpus) >= 1.0.0 with crate(num_cpus) < 2.0.0)
-BuildRequires:  (crate(regex) >= 0.2.1 with crate(regex) < 0.3.0)
-BuildRequires:  (crate(same-file) >= 0.1.1 with crate(same-file) < 0.2.0)
-BuildRequires:  (crate(termcolor) >= 0.3.0 with crate(termcolor) < 0.4.0)
-# [build-dependencies]
-BuildRequires:  (crate(clap) >= 2.24.1 with crate(clap) < 3.0.0)
-BuildRequires:  (crate(lazy_static) >= 0.2.0 with crate(lazy_static) < 0.3.0)
+BuildRequires:  (crate(clap/suggestions) >= 2.32.0 with crate(clap/suggestions) < 3.0.0)
+BuildRequires:  (crate(grep/default) >= 0.2.3 with crate(grep/default) < 0.3.0)
+BuildRequires:  (crate(grep/pcre2) >= 0.2.3 with crate(grep/pcre2) < 0.3.0)
+BuildRequires:  (crate(ignore/default) >= 0.4.4 with crate(ignore/default) < 0.5.0)
+BuildRequires:  (crate(lazy_static/default) >= 1.1.0 with crate(lazy_static/default) < 2.0.0)
+BuildRequires:  (crate(log/default) >= 0.4.5 with crate(log/default) < 0.5.0)
+BuildRequires:  (crate(num_cpus/default) >= 1.8.0 with crate(num_cpus/default) < 2.0.0)
+BuildRequires:  (crate(regex/default) >= 1.0.5 with crate(regex/default) < 2.0.0)
+BuildRequires:  (crate(serde_json/default) >= 1.0.23 with crate(serde_json/default) < 2.0.0)
+BuildRequires:  (crate(termcolor/default) >= 1.0.3 with crate(termcolor/default) < 2.0.0)
+%if %{with check}
+BuildRequires:  (crate(serde/default) >= 1.0.77 with crate(serde/default) < 2.0.0)
+BuildRequires:  (crate(serde_derive/default) >= 1.0.77 with crate(serde_derive/default) < 2.0.0)
+%endif
+BuildRequires:  %{_bindir}/a2x
 
-%description
-%{summary}.
+%global _description \
+Line oriented search tool using Rust's regex library.\
+Combines the raw performance of grep with the usability of the silver searcher.
+
+%description %{_description}
 
 %package     -n %{crate}
 Summary:        %{summary}
 
-%description -n %{crate}
-Line oriented search tool using Rust's regex library. Combines
-the raw performance of grep with the usability of the silver searcher.
-
-%prep
-%autosetup -n %{crate}-%{version} -p1
-%cargo_prep
-
-%build
-%cargo_build
-
-%install
-%cargo_install
-install -D -p -m0644 doc/rg.1 %{buildroot}%{_mandir}/man1/rg.1
-
-%if %{with check}
-%check
-%cargo_test
-%endif
+%description -n %{crate} %{_description}
 
 %files       -n %{crate}
 %license LICENSE-MIT UNLICENSE COPYING
 %doc README.md CHANGELOG.md
 %{_bindir}/rg
 %{_mandir}/man1/rg.1*
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/rg.bash
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_functions.d
+%{_datadir}/fish/vendor_functions.d/rg.fish
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_rg
+
+%prep
+%autosetup -n %{crate}-%{version_no_tilde} -p1
+%cargo_prep
+
+%build
+%cargo_build -a
+
+%install
+%cargo_install -a
+%{__install} -Dpm0644 -t %{buildroot}%{_mandir}/man1 \
+  target/release/build/%{crate}-*/out/rg.1
+%{__install} -Dpm0644 -t %{buildroot}%{_datadir}/bash-completion/completions \
+  target/release/build/%{crate}-*/out/rg.bash
+%{__install} -Dpm0644 -t %{buildroot}%{_datadir}/fish/vendor_functions.d \
+  target/release/build/%{crate}-*/out/rg.fish
+%{__install} -Dpm0644 -t %{buildroot}%{_datadir}/zsh/site-functions \
+  complete/_rg
+
+%if %{with check}
+%check
+%cargo_test -a
+%endif
+
+%changelog
+* Mon Mar 18 21:02:51 CET 2019 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 0.10.0-1
+- Initial package
