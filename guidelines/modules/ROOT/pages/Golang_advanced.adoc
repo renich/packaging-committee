@@ -1,0 +1,297 @@
+= Advanced uses cases
+:last-reviewed: 2019-06-19
+:toc:
+
+== Shipping additional files
+
+If you need to ship additional files in your source code packages, you can use
+the following macros in the preamble:
+
+* `+%global goextensions+`    A space separated list of extensions that should
+                              be included in the devel package in addition to
+                              Go default file extensions.
+* `+%global gosupfiles+`:     A space-separated list of shell globs matching
+                              other files to include in the devel package.
+* `+%global gosupfilesex+`    A space-separated list of shell globs matching
+                              other files you wish to exclude from package lists.
+                              Only works with “gosupfiles”-specified files.
+
+For example, if you have glide files to ship:
+
+[source,RPMSpec]
+----
+%global gosupfiles glide.yaml glide.lock
+----
+
+== Additional header declarations
+
+Use `+%godevelheader+` to add specific subpackage declarations. For example, you
+might want to require the main package containing the binaries, or
+Obsoletes/Provides another package in case of renaming.
+
+[source,RPMSpec]
+----
+%global godevelheader %{expand:
+Requires:
+Obsoletes:
+Provides:
+}
+----
+
+== Dealing with cyclic dependencies
+
+In many cases, you'll encounter packages that depend on each other, also known
+as cyclic dependencies, making it difficult to build either package.
+
+Typically, when you have a problematic requires, it is only used in specific
+project subpackages, and most project dependents do not need those subpackages
+directly or indirectly. The idea is then to affect the goipaths associated with
+the problematic subpackages to a separate -devel rpm package, to simplify
+your dependency graph.
+
+Let's take for example the following packages: `+cloud.google.com/go+` and
+`+golang.org/x/oauth2+`.
+
+`+cloud.google.com/go+` has the following dependency graph:
+
+
+[source]
+----
+github.com/golang/mock/gomock
+github.com/golang/protobuf/proto
+github.com/golang/protobuf/ptypes
+github.com/golang/protobuf/ptypes/any
+github.com/golang/protobuf/ptypes/duration
+github.com/golang/protobuf/ptypes/empty
+github.com/golang/protobuf/ptypes/struct
+github.com/golang/protobuf/ptypes/timestamp
+github.com/golang/protobuf/ptypes/wrappers
+github.com/google/btree
+github.com/google/go-cmp/cmp
+github.com/google/martian
+github.com/google/martian/fifo
+github.com/google/martian/httpspec
+github.com/google/martian/martianhttp
+github.com/google/martian/martianlog
+github.com/google/martian/mitm
+github.com/google/pprof/profile
+github.com/googleapis/gax-go/v2
+go.opencensus.io/plugin/ocgrpc
+go.opencensus.io/stats
+go.opencensus.io/stats/view
+go.opencensus.io/tag
+go.opencensus.io/trace
+golang.org/x/build/kubernetes
+golang.org/x/build/kubernetes/api
+golang.org/x/build/kubernetes/gke
+golang.org/x/oauth2
+golang.org/x/oauth2/google
+golang.org/x/oauth2/jwt
+golang.org/x/sync/errgroup
+golang.org/x/sync/semaphore
+golang.org/x/text/language
+golang.org/x/time/rate
+[…]
+----
+
+And `+golang.org/x/oauth2+` has the following dependency graph:
+
+[source]
+----
+cloud.google.com/go/compute/metadata
+golang.org/x/net/context/ctxhttp
+----
+
+As you can see both packages depend on each other.
+If we search for where `+cloud.google.com/go+` is used in
+`+golang.org/x/oauth2+`:
+
+[source,bash]
+----
+grep -nr "cloud.google.com/go/compute/metadata" $GOPATH/src/golang.org/x/oauth2
+
+/home/user/go/src/golang.org/x/oauth2/google/default.go:17:      "cloud.google.com/go/compute/metadata"
+/home/user/go/src/golang.org/x/oauth2/google/google.go:15:       "cloud.google.com/go/compute/metadata"
+----
+
+we can see that it is used in the`+golang.org/x/oauth2/google+` subpackage,
+which is precisely the subpackage needed by `+cloud.google.com/go+`. It is thus
+not possible to split `+golang.org/x/oauth2/google+` into separate devel
+subpackage to resolve our cyclic dependency graph.
+
+
+Now if we search for where `+golang.org/x/oauth2+` is used in
+`+cloud.google.com/go+`:
+
+[source,bash]
+----
+grep -nr "golang.org/x/oauth2/google" $GOPATH/src/cloud.google.com/go
+
+/home/user/go/src/cloud.google.com/go/cmd/go-cloud-debug-agent/debuglet.go:38:   "golang.org/x/oauth2/google"
+/home/user/go/src/cloud.google.com/go/internal/testutil/context.go:26:   "golang.org/x/oauth2/google"
+/home/user/go/src/cloud.google.com/go/profiler/integration_test.go:30:   "golang.org/x/oauth2/google"
+/home/user/go/src/cloud.google.com/go/authexample_test.go:22:    "golang.org/x/oauth2/google"
+----
+
+we can see that it is not used in the `+cloud.google.com/go/compute/metadata+`
+subpackage. As a result we can split `+cloud.google.com/go/compute/metadata+`
+into a separate devel subpackage to resolve our cyclic dependency graph.
+
+To achieve this, we use multiple `+goipaths+` in the preamble:
+
+[source,RPMSpec]
+----
+%global goipaths0       cloud.google.com/go
+%global goipathsex0     cloud.google.com/go/compute
+
+%global goipaths1       cloud.google.com/go/compute
+----
+
+`+goipaths0+` will be the main package from which we exclude `+compute+`, and
+`+goipaths1+` will be the split package containing it.
+
+After building, we end up with two packages:
+
+* `+golang-cloud-google-devel-0.36.0-1.fc31.x86_64.rpm+`, which provides:
++
+[source]
+----
+golang(cloud.google.com/go) = 0.36.0-1.fc31
+golang(cloud.google.com/go/asset/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/asset/v1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigquery) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigquery/datatransfer/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigquery/storage/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable/bttest) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable/internal/cbtconfig) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable/internal/gax) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable/internal/option) = 0.36.0-1.fc31
+golang(cloud.google.com/go/bigtable/internal/stat) = 0.36.0-1.fc31
+golang(cloud.google.com/go/civil) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cloudtasks/apiv2beta2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cloudtasks/apiv2beta3) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/breakpoints) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/controller) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/arch) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/dwarf) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/elf) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/gosym) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/local) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/remote) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/server) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/server/protocol) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/debug/tests/peek) = 0.36.0-1.fc31
+golang(cloud.google.com/go/cmd/go-cloud-debug-agent/internal/valuecollector) = 0.36.0-1.fc31
+golang(cloud.google.com/go/container) = 0.36.0-1.fc31
+golang(cloud.google.com/go/container/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/containeranalysis/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/dataproc/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/dataproc/apiv1beta2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/datastore) = 0.36.0-1.fc31
+golang(cloud.google.com/go/debugger/apiv2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/dialogflow/apiv2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/dlp/apiv2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/errorreporting) = 0.36.0-1.fc31
+golang(cloud.google.com/go/errorreporting/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/expr/apiv1alpha1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/firestore) = 0.36.0-1.fc31
+golang(cloud.google.com/go/firestore/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/firestore/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/firestore/genproto) = 0.36.0-1.fc31
+golang(cloud.google.com/go/firestore/internal) = 0.36.0-1.fc31
+golang(cloud.google.com/go/functions/metadata) = 0.36.0-1.fc31
+golang(cloud.google.com/go/httpreplay) = 0.36.0-1.fc31
+golang(cloud.google.com/go/httpreplay/internal/proxy) = 0.36.0-1.fc31
+golang(cloud.google.com/go/iam) = 0.36.0-1.fc31
+golang(cloud.google.com/go/iam/admin/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/iam/credentials/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/btree) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/fields) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/leakcheck) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/optional) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/pretty) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/protostruct) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/testutil) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/trace) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/tracecontext) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/uid) = 0.36.0-1.fc31
+golang(cloud.google.com/go/internal/version) = 0.36.0-1.fc31
+golang(cloud.google.com/go/irm/apiv1alpha2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/kms/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/language/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/language/apiv1beta2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/logging) = 0.36.0-1.fc31
+golang(cloud.google.com/go/logging/apiv2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/logging/internal) = 0.36.0-1.fc31
+golang(cloud.google.com/go/logging/internal/testing) = 0.36.0-1.fc31
+golang(cloud.google.com/go/logging/logadmin) = 0.36.0-1.fc31
+golang(cloud.google.com/go/longrunning) = 0.36.0-1.fc31
+golang(cloud.google.com/go/longrunning/autogen) = 0.36.0-1.fc31
+golang(cloud.google.com/go/monitoring/apiv3) = 0.36.0-1.fc31
+golang(cloud.google.com/go/oslogin/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/oslogin/apiv1beta) = 0.36.0-1.fc31
+golang(cloud.google.com/go/profiler) = 0.36.0-1.fc31
+golang(cloud.google.com/go/profiler/mocks) = 0.36.0-1.fc31
+golang(cloud.google.com/go/profiler/proftest) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub/internal/distribution) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub/loadtest) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub/loadtest/pb) = 0.36.0-1.fc31
+golang(cloud.google.com/go/pubsub/pstest) = 0.36.0-1.fc31
+golang(cloud.google.com/go/redis/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/redis/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/rpcreplay) = 0.36.0-1.fc31
+golang(cloud.google.com/go/rpcreplay/proto/intstore) = 0.36.0-1.fc31
+golang(cloud.google.com/go/rpcreplay/proto/rpcreplay) = 0.36.0-1.fc31
+golang(cloud.google.com/go/scheduler/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/securitycenter/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner/admin/database/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner/admin/instance/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner/internal/backoff) = 0.36.0-1.fc31
+golang(cloud.google.com/go/spanner/internal/testutil) = 0.36.0-1.fc31
+golang(cloud.google.com/go/speech/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/speech/apiv1p1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/storage) = 0.36.0-1.fc31
+golang(cloud.google.com/go/talent/apiv4beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/texttospeech/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/trace) = 0.36.0-1.fc31
+golang(cloud.google.com/go/trace/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/trace/apiv2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/translate) = 0.36.0-1.fc31
+golang(cloud.google.com/go/translate/internal/translate/v2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/videointelligence/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/videointelligence/apiv1beta1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/videointelligence/apiv1beta2) = 0.36.0-1.fc31
+golang(cloud.google.com/go/vision/apiv1) = 0.36.0-1.fc31
+golang(cloud.google.com/go/vision/apiv1p1beta1) = 0.36.0-1.fc31
+golang-cloud-google-devel = 0.36.0-1.fc31
+golang-cloud-google-devel(x86-64) = 0.36.0-1.fc31
+golang-ipath(cloud.google.com/go) = 0.36.0-1.fc31
+----
+* `+golang-cloud-google-compute-devel-0.36.0-1.fc31.x86_64.rpm+`, which
+provides:
++
+[source]
+----
+golang(cloud.google.com/go/compute/metadata) = 0.36.0-1.fc31
+golang-cloud-google-compute-devel = 0.36.0-1.fc31
+golang-cloud-google-compute-devel(x86-64) = 0.36.0-1.fc31
+golang-ipath(cloud.google.com/go/compute) = 0.36.0-1.fc31
+----
+
+We now have broken the cyclic dependency graph: `+golang.org/x/oauth2+` can now
+depend separately on `+golang-cloud-google-compute-devel+`.
+
+Here is the full example:
+
+.golang-cloud-google-go.spec
+[source,RPMSpec]
+----
+include::{examplesdir}/golang/golang-cloud-google-go.spec[]
+----
