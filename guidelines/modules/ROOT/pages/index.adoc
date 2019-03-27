@@ -1588,7 +1588,7 @@ make check
 %endif
 ....
 
-As a nice side-effect, when bootstrapping mode is enabled, the `~bootstrap` suffix is appended to the dist tag. This avoids the need to bump release between bootstrap and final build. You can disable the automatic suffix addition by specifying `%define _bootstrap %nil` in your spec file.
+As a nice side-effect, when bootstrapping mode is enabled, the `~bootstrap` suffix is appended to the dist tag. This avoids the need to bump release between bootstrap and final build. You can temporarily enable bootstrapping by commit, which places `%global with_bootstrap 1` after `%bcond_with bootstrap` and later reverting the commit to do final build. You can disable the automatic suffix addition by specifying `%define _bootstrap %nil` in your spec file.
 
 If your package explicitly `+Provides:+` some functionality that is missing when bootstrapped, then that `+Provides:+` should look like:
 
