@@ -84,7 +84,7 @@ Along with `+%{?dist}+`, there are several "helper" variables defined by the bui
 
 `+%{rhl}+`: This variable is only defined on Red Hat Linux builds. If defined, it is set to the release number of Red Hat Linux present at build time.
 
-`+%{fc#}+`: This variable is only defined on Fedora builds. For example, on Fedora {CURRENTVER} builds, `+%{{CURRENTVER}}+` is defined to 1.
+`+%{fc#}+`: This variable is only defined on Fedora builds. For example, on Fedora {CURRENTVER} builds, `%{fc{CURRENTVER}}` is defined to 1.
 
 `+%{el#}+`: This variable is only defined on Red Hat Enterprise Linux builds. For example, on RHEL 7 builds, `+%{el7}+` is defined to 1.
 
