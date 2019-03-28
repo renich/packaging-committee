@@ -285,10 +285,6 @@ including packages to rebuild:
 repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 ....
 
-==== EPEL Notes
-
-EPEL does not have macros.gconf2, so please follow the instructions found here: Packaging:EPEL#GConf
-
 === Texinfo
 
 The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
