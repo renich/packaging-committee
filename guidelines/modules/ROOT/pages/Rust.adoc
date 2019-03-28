@@ -8,10 +8,11 @@ automates many of these steps.
 It is advisable to try `+rust2rpm $crate+` first
 before attempting to write a specfile by hand.
 
-CAUTION: This document is applicable only for Rawhide.
+CAUTION: This document is applicable only for Fedora Rawhide.
          Stable releases do not contain any crates.
-         However, it can be used to build modules with Rust applications
-         (with filtered build-time dependencies).
+         However, this document can be used to build modules
+         with Rust applications
+         (with crates filtered out).
 
 == Naming
 
