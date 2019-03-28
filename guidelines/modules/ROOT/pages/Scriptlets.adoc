@@ -32,11 +32,11 @@ rather than having to spawn a shell to invoke the programs.
 (ie: %post -p /sbin/ldconfig)
 
 When scriptlets are called,
-they will be supplied aith an argument.
+they will be supplied with an argument.
 This argument, accessed via $1 (for shell scripts)
 is the number of packages of this name
 which will be left on the system when the action completes,
-except for %pretrans and %posttrans which are always run with $1 as 0..
+except for %pretrans and %posttrans which are always run with $1 as 0.
 So for the common case of install, upgrade, and uninstall we have:
 
 [cols=",,,",]
@@ -54,7 +54,7 @@ Note that these values will vary
 if there are multiple versions of the same package installed
 (This mostly occurs with parallel installable packages such as
 the kernel and multilib packages.
-owever, it can also occur when errors prevent a package upgrade from completing.)
+However, it can also occur when errors prevent a package upgrade from completing.)
 So it is a good idea to use this construct:
 
 ....
@@ -84,7 +84,7 @@ other error checking/prevention measures may be more appropriate.
 
 Non-zero exit codes from scriptlets can break installs/upgrades/erases
 such that no further actions will be taken for that package in a transaction
-(see link:#Scriptlet_Ordering[#Scriptlet Ordering] below),
+(see <<Ordering>>),
 which may for example prevent an old version of a package
 from being erased on upgrades,
 leaving behind duplicate rpmdb entries
@@ -97,6 +97,7 @@ whereas letting a transaction to proceed
 with some packages dropped out on the fly
 is more likely to result in broader system wide problems.
 
+[#ordering]
 == Ordering
 
 The scriptlets in %pre and %post are respectively run before and after a package is installed. The scriptlets %preun and %postun are run before and after a package is uninstalled. The scriptlets %pretrans and %posttrans are run at start and end of a transaction. On upgrade, the scripts are run in the following order:
@@ -310,7 +311,14 @@ These two scriptlets tell install-info to add entries for the info pages to the 
 
 === Systemd
 
-Packages containing systemd unit files need to use scriptlets to ensure proper handling of those services. Services can either be enabled or disabled by default. To determine which case your specific service falls into, please refer to FESCo's policy here: Packaging:DefaultServices. On upgrade, a package may only restart a service if it is running; it may not start it if it is off. Also, the service may not enable itself if it is currently disabled.
+Packages containing systemd unit files need to use scriptlets to ensure proper handling of those services.
+Services can either be enabled or disabled by default.
+To determine which case your specific service falls into,
+please refer to FESCo's policy xref:DefaultServices.adoc[here].
+On upgrade,
+a package may only restart a service if it is running;
+it may not start it if it is off.
+Also, the service may not enable itself if it is currently disabled.
 
 ==== Scriptlets
 
@@ -338,7 +346,7 @@ Some services do not support being restarted (e.g. D-Bus and various storage dae
 %systemd_postun apache-httpd.service
 ....
 
-If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the Packaging:DefaultServices[ Fedora preset policy].
+If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the xref:DefaultServices.adoc[Fedora preset policy].
 
 If a package is suitable for installation without systemd (in a container image, for example) and does not require any of the systemd mechanisms such as tmpfiles.d, then the `+%systemd_ordering+` macro MAY be used instead of the `+%systemd_requires+` macro.
 
