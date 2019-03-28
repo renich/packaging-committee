@@ -194,7 +194,6 @@ with regards to filesystem layout,
 with exceptions noted below.
 The FHS defines where files should be placed on the system.
 
-[#exceptions]
 === Exceptions
 
 * Fedora allows cross-compilers to place files in `+/usr/target+`.
