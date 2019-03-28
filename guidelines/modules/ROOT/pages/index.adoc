@@ -1611,7 +1611,7 @@ Provides: bar(some_functionality)
 %endif
 ....
 
-Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in <<exceptions>>.
+Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in <<General Exception Policy>>.
 
 == System cryptographic policies
 
