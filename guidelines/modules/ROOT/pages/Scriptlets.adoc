@@ -285,26 +285,6 @@ including packages to rebuild:
 repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 ....
 
-=== Texinfo
-
-The GNU project and many other programs use the texinfo file format for much of its documentation. These info files are usually located in /usr/share/info/.
-When installing or removing a package in Fedora 27, install-info from the info package takes care of adding the newly installed files to the main info index and removing them again on deinstallation. (In Fedora 28 and newer, this is done automatically and no scriptlets are required.)
-
-....
-Requires(post): info
-Requires(preun): info
-...
-%post
-/sbin/install-info %{_infodir}/%{name}.info %{_infodir}/dir || :
-
-%preun
-if [ $1 = 0 ] ; then
-  /sbin/install-info --delete %{_infodir}/%{name}.info %{_infodir}/dir || :
-fi
-....
-
-These two scriptlets tell install-info to add entries for the info pages to the main index file on installation and remove them at erase time. The "|| :" in this case prevents failures that would typically affect systems that have been configured not to install any %doc files, or have read-only mounted, %_netsharedpath /usr/share.
-
 === Systemd
 
 Packages containing systemd unit files need to use scriptlets to ensure proper handling of those services.
