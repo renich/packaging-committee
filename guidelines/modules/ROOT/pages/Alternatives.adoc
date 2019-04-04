@@ -32,7 +32,7 @@ Bad examples of using alternatives include:
 * the various MPI environments where users care both about which MPI environment they compile against and which one they run against
 * choice of editor when the user invokes "vi" where the user will care about feature availability, compatibility with plugins, etc
 
-Cases where parallel installation is desirable but alternatives is unsuitable may be scenarios where link:../[Environment Modules] are appropriate. MPI and python-sphinx (from Fedora 26 on) are example packages using environment-modules for this purpose.
+Cases where parallel installation is desirable but alternatives is unsuitable may be scenarios where link:../EnvironmentModules/[Environment Modules] are appropriate. MPI and python-sphinx (from Fedora 26 on) are example packages using environment-modules for this purpose.
 
 == How to use alternatives
 
