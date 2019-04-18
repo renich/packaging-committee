@@ -124,6 +124,7 @@ Please see
 xref:Conflicts.adoc#_conflicting_package_names[Packaging:Conflicts#Conflicting Package Names]
 for more details.
 
+[#multiple]
 == Multiple packages with the same base name
 
 For many reasons, it is sometimes advantageous
@@ -353,6 +354,29 @@ then it can use an underscore in the locale.
 ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
 ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
 ....
+
+=== Lua modules
+
+It is common that multiple versions of Lua are packaged,
+and each may have corresponding module packages.
+Of course the base Lua packages of course MUST follow the relevant
+xref:#multiple[naming guidelines]
+resulting in package names such as `+lua5.1+`.
+
+The module packages SHOULD carry the name
+of the corresponding base Lua package
+(as mandated by the xref:#multiple[relevant guidelines])
+as a prefix.
+Some examples:
+
+[cols=",,",]
+|=============================================
+| module name |base lua version |package name
+| argparse |(default) |lua-argparse
+| argparse | 5.1 | lua5.1-argparse
+| sql | 5.2 | lua5.2-sql
+|=============================================
+
 
 === OCaml modules
 
