@@ -306,7 +306,7 @@ xemacs-muse (muse component subpackage that provides XEmacs specific files)
 emacs-autex (autex component only for GNU Emacs)
 ....
 
-=== erlang modules
+=== Erlang modules
 
 Packages of erlang modules
 (thus they rely on erlang as a parent)
@@ -322,16 +322,37 @@ that you use when importing it into a script.
 erlang-esdl (erlang module named esdl)
 ....
 
-=== GAP
+=== GAP packages
 
 See the xref:GAP.adoc#_naming[GAP guidelines] for the proper naming of GAP addon packages.
 
-=== gnome shell extensions
+=== Gnome shell extensions
 
 Packages that extend gnome shell SHOULD begin
 with the prefix `+gnome-shell-extension-+`.
 In particular, this prefix SHOULD NOT be pluralized
 (ie: it SHOULD NOT be `+gnome-shell-extensions+`).
+
+=== LibreOffice extensions
+
+Packages of LibreOffice extensions
+(thus they rely on LibreOffice as a parent)
+have their own naming scheme.
+They must take into account the upstream name
+of the LibreOffice extension.
+This makes a package name format of `+libreoffice-$NAME+`.
+
+=== Locales
+
+If a package adds a locale to an existing parent package,
+then it can use an underscore in the locale.
+
+'''Examples: '''
+
+....
+ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
+ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
+....
 
 === OCaml modules
 
@@ -343,16 +364,7 @@ This naming does not apply to applications written in OCaml,
 which can be given their normal name.
 Examples include: mldonkey, virt-top, cduce.
 
-=== LibreOffice extensions
-
-Packages of LibreOffice extensions
-(thus they rely on LibreOffice as a parent)
-have their own naming scheme.
-They must take into account the upstream name
-of the LibreOffice extension.
-This makes a package name format of `+libreoffice-$NAME+`.
-
-=== perl modules
+=== Perl modules
 
 Packages of perl modules
 (thus they rely on perl as a parent)
@@ -372,7 +384,7 @@ perl-Archive-Zip (Archive-Zip is the CPAN distribution name)
 perl-Cache-Cache (Cache-Cache is the CPAN distribution name)
 ....
 
-=== php modules
+=== PHP modules
 
 For details on the PHP naming scheme, see Packaging/PHP#NamingScheme .
 
@@ -448,18 +460,6 @@ The name for all packaged Tcl/Tk extensions must be prefixed with tcl-.
 This rule applies even for Tcl/Tk packages
 that are already prefixed with tcl in the name.
 For more details, see xref:Tcl.adoc#_naming_conventions[Packaging/Tcl#NamingConventions].
-
-=== locales
-
-If a package adds a locale to an existing parent package,
-then it can use an underscore in the locale.
-
-'''Examples: '''
-
-....
-ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
-ttfonts-zh_CN (adds zh_CN locale fonts in ttfonts family)
-....
 
 === TeX
 
