@@ -58,7 +58,7 @@ the maintainer MUST use the dash '-' as the delimiter for name parts.
 The maintainer MUST NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.
 Version numbers used in compat libraries do not need to omit the dot '.'
 or change it into a dash '-'
-(see <<Multiple packages with the same base name>> 
+(see <<Multiple packages with the same base name>>
 for more info on this case).
 
 There are a few exceptions to the no underscore '_' rule.
@@ -120,8 +120,8 @@ but are not required to do so.
 Conflicting package names,
 even if they differ by case alone,
 are not allowed.
-Please see 
-xref:Conflicts.adoc#_conflicting_package_names[Packaging:Conflicts#Conflicting Package Names] 
+Please see
+xref:Conflicts.adoc#_conflicting_package_names[Packaging:Conflicts#Conflicting Package Names]
 for more details.
 
 == Multiple packages with the same base name
@@ -391,7 +391,7 @@ and SHOULD generally take into account the name of the module
 used when importing it in Python scripts.
 This name will be prefixed depending on the type of the package.
 
-Note that when a module that has a dot in its name, the 
+Note that when a module that has a dot in its name, the
 <<Separators>> about changing "." to "-" applies.
 
 === Python source package naming
