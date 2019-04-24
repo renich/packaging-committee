@@ -76,10 +76,9 @@ Since compatibility of code and library linking is especially complex with GPL a
 If your package is dual licensed (or triple licensed, etc.), the spec must reflect this by using "or" as a separator. Note that this only applies when the contents of the package are actually under a dual license, and not when the package contains items under multiple, distinct, and independent licenses.
 
 Example:
-
-....
 Package libfoo is dual licensed as Mozilla Public License v1.1 and GNU General Public License v2 or later. The package spec must have:
 
+....
 License: MPLv1.1 or GPLv2+
 ....
 
