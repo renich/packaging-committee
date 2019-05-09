@@ -212,7 +212,7 @@ User=root
 SystemdService=console-kit-daemon.service
 ....
 
-And the matching systemd unit file /lib/systemd/system/console-kit-daemon.service:
+And the matching systemd unit file /usr/lib/systemd/system/console-kit-daemon.service:
 
 ....
 [Unit]
@@ -259,7 +259,7 @@ SystemdService=dbus-org.freedesktop.Avahi.service
 Exec=/bin/false
 ....
 
-Here is the Avahi systemd unit `+.service+` file (/lib/systemd/system/avahi-daemon.service):
+Here is the Avahi systemd unit `+.service+` file (/usr/lib/systemd/system/avahi-daemon.service):
 
 ....
 [Unit]
@@ -339,7 +339,7 @@ For further details see the https://www.freedesktop.org/software/systemd/man/sys
 
 === Filesystem locations
 
-Packages with systemd unit files *must* put them into `+%{_unitdir}+`. `+%{_unitdir}+` evaluates to /lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not `+%{_lib}+`) and needed early in the boot process.
+Packages with systemd unit files *must* put them into `+%{_unitdir}+`. `+%{_unitdir}+` evaluates to /usr/lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not `+%{_lib}+`) and needed early in the boot process.
 
 Please note that in order for the `+%{_unitdir}+` macro to exist, your package must have:
 
