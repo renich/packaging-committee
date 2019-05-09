@@ -298,7 +298,7 @@ Also, the service may not enable itself if it is currently disabled.
 
 ==== Scriptlets
 
-The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in Features/PackagePresets. The `+%systemd_requires+` macro is a shortcut for listing the per-scriptlet dependencies on systemd.
+The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)]. The `+%systemd_requires+` macro is a shortcut for listing the per-scriptlet dependencies on systemd.
 
 ....
 BuildRequires: systemd-rpm-macros
@@ -344,10 +344,10 @@ BuildRequires: systemd-rpm-macros
 
 ===== Macro details
 
-For details on what these macros evaluate to, refer to the following sources: +
-https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in, +
-https://github.com/systemd/systemd/blob/master/src/core/triggers.systemd.in and +
-http://www.freedesktop.org/software/systemd/man/daemon.html.
+For details on what these macros evaluate to, refer to the following sources:
+https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in[macros.systemd.in],
+https://github.com/systemd/systemd/blob/master/src/core/triggers.systemd.in[triggers.systemd.in] and
+https://www.freedesktop.org/software/systemd/man/daemon.html[daemon(7)].
 
 === Shells
 
