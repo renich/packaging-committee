@@ -298,11 +298,10 @@ Also, the service may not enable itself if it is currently disabled.
 
 ==== Scriptlets
 
-The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)]. The `+%systemd_requires+` macro is a shortcut for listing the per-scriptlet dependencies on systemd.
+The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)].
 
 ....
 BuildRequires: systemd-rpm-macros
-%{?systemd_requires}
 
 [...]
 %post
@@ -324,15 +323,12 @@ Some services do not support being restarted (e.g. D-Bus and various storage dae
 
 If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the xref:DefaultServices.adoc[Fedora preset policy].
 
-If a package is suitable for installation without systemd (in a container image, for example) and does not require any of the systemd mechanisms such as tmpfiles.d, then the `+%systemd_ordering+` macro MAY be used instead of the `+%systemd_requires+` macro.
-
 ===== User units
 
 There are additional macros for user units (those installed under `+%_userunitdir+`) that should be used similarly to those for system units. These enable and disable user units according to presets, and are `+%systemd_user_post+` (to be used in `+%post+`) and `+%systemd_user_preun+` (to be used in `+%preun+`).
 
 ....
 BuildRequires: systemd-rpm-macros
-%{?systemd_requires}
 
 [...]
 %post
@@ -341,6 +337,13 @@ BuildRequires: systemd-rpm-macros
 %preun
 %systemd_user_preun %{name}.service
 ....
+
+===== Dependencies on the systemd package
+
+If package scriptlets call other systemd tools, for example `systemd-tmpfiles`, the package SHOULD declare appropriate dependencies. The `%systemd_requires` macro is a shortcut to require systemd for the `%pre`, `%post`, and `%postun` scriptlets. Note that those dependencies are **not** required for the `%systemd_{post,preun,postun_with_restart,user_post,user_preun}` macros listed above.
+
+If the package wants to use systemd tools if they are available, but does not want to declare a dependency, then the `%systemd_ordering`
+macro MAY be used as a weaker form of `%systemd_requires` that only declares an ordering during an RPM transaction.
 
 ===== Macro details
 
