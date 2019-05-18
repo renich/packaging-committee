@@ -37,7 +37,7 @@ Mirroring the policy for regular packages, the Python-version-specific subpackag
 
 == Naming
 
-The source package for a Python library MUST be named with the `python-` prefix. A built package however must include the Python major version in the name, using the `python3-` prefix. This is accomplished by adding a subpackage. See example bellow.
+The source package for a Python library MUST be named with the `python-` prefix. A built package however must include the Python major version in the name, using the `python3-` prefix. This is accomplished by adding a subpackage. See example below.
 
 This rule does not apply to applications.
 
