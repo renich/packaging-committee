@@ -1681,7 +1681,6 @@ Some applications, languages and build systems have specific guidelines written 
 * xref:Octave.adoc[Octave]
 * xref:Perl.adoc[Perl]
 * xref:PHP.adoc[PHP]
-* xref:PreupgradeAssistant.adoc[Preupgrade Assistant]
 * xref:Python.adoc[Python]
 * xref:R.adoc[R]
 * xref:Ruby.adoc[Ruby]
