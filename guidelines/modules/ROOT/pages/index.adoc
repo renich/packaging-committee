@@ -154,10 +154,10 @@ or that a current attack will be detected later if future releases are signed by
 When source file verification is done,
 it *MUST* be done first in the `%prep` section of the spec file,
 before any potentially compromised code is executed.
-The verification *MUST* be done with the macro +++<var>gpgverify</var>+++,
+The verification *MUST* be done with the macro `+%{gpgverify}+`,
 which expands into a command
 whose parameters shall be the pathnames of the keyring, the signature and the signed file.
-“`BuildRequires: gnupg2`” is necessary for the verification to work.
+`BuildRequires: gnupg2` is necessary for the verification to work.
 
 Any detached signature file
 (e.g. foo.tar.gz.asc or foo.tar.gz.sig)
