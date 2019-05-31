@@ -202,7 +202,7 @@ gpg2 --export --export-options export-minimal 7D33D762FD6C35130481347FDB4B54CBA4
 
 If upstream signed a tarball differently,
 for example by signing only the uncompressed tarball but distributing a compressed version,
-then the verification step must the adjusted accordingly, for example:
+then the verification step must be adjusted accordingly, for example:
 
 ....
 Source0: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.xz
