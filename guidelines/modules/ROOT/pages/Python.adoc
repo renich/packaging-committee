@@ -175,8 +175,8 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |Notes
 
 |`+%{__python}+`
-|`+/usr/bin/python+`
-|Prohibited (see note below).
+|`+/usr/bin/python+` (for backwards compatibility)
+|Don't use this macro without redefining it. Defining is changes the meaning of other "unversioned" Python macros such as `+%{python_sitelib}+`.
 
 |`+%{__python3}+`
 |`+/usr/bin/python3+`
