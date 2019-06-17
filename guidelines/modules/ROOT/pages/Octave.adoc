@@ -61,7 +61,7 @@ Limitations in the pkg function of octave (pkg.m) means that versioning of octav
 
 Octave maintains a list of installed packages in /usr/share/octave/octave_packages that needs to be updated on package install and removal. This file is in an octave plain-text format.
 
-The contents of the /usr/share/octave/packages/ directory are scanned for the follwing files when performing a pkg('rebuild') from within octave.
+The contents of the /usr/share/octave/packages/ directory are scanned for the following files when performing a pkg('rebuild') from within octave.
 
 * /usr/share/octave/packages/_NAMEOFPACKAGE_/packinfo/COPYING
 * /usr/share/octave/packages/_NAMEOFPACKAGE_/packinfo/DESCRIPTION
@@ -202,7 +202,7 @@ Actuarial functions for Casualty and Property lines.
 === Summary of differences between arch-specific and noarch octave packages
 
 * Noarch packages set `+BuildArch: noarch+`
-* Don't require a specific api version
+* Don't require a specific API version
 * Noarch packages don't install anything into %\{octpkglibdir}
 
 === Obsoletes notes

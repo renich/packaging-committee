@@ -15,7 +15,7 @@ The MinGW SIG have written an RPM comparison tool which makes it possible to com
 
 == Follow Fedora policy
 
-Cross compiled MinGW packages must follow Fedora policy, except where noted in this document. Cross compiled packages go through the same review process, GIT admin process etc as other Fedora packages.
+Cross compiled MinGW packages must follow Fedora policy, except where noted in this document. Cross compiled packages go through the same review process, GIT admin process etc. as other Fedora packages.
 
 == Package naming
 
@@ -147,7 +147,7 @@ These file lists can be included in the %files section for the targets:
 
 == Filenames of the cross-compilers and binutils
 
-The MinGW cross-compilers and binutils are Fedora binaries and are therefore placed in `+%{_bindir}+` (ie. `+/usr/bin+`) according to the FHS and Fedora guidelines.
+The MinGW cross-compilers and binutils are Fedora binaries and are therefore placed in `+%{_bindir}+` (i.e., `+/usr/bin+`) according to the FHS and Fedora guidelines.
 
 The MinGW cross-compilers and binutils which generate i686 binaries for Windows are named:
 
@@ -162,7 +162,7 @@ The MinGW cross-compilers and binutils which generate i686 binaries for Windows 
 
 The same binaries are present in
 `+%{_prefix}/i686-w64-mingw32/bin+` without any prefix in the
-name, ie:
+name, i.e.,
 
 ....
  %{_prefix}/i686-w64-mingw32/bin/gcc
@@ -403,7 +403,7 @@ the `+%{mingw32_libdir}+` directory. For example, for a library called `+foo+` t
  %{mingw32_libdir}/foo.dll.a
 ....
 
-The `+foo.dll+` file is the main library, `+foo.dll.a+` is a stub linked to applications so they can find the library at runtime. All of these files are required in those locations in order to link successfully. The `+.dll+` may contain a version number although not always (eg. `+foo-0.dll+`).
+The `+foo.dll+` file is the main library, `+foo.dll.a+` is a stub linked to applications so they can find the library at runtime. All of these files are required in those locations in order to link successfully. The `+.dll+` may contain a version number although not always (e.g., `+foo-0.dll+`).
 
 === Do not use %\{mingw32_bindir}/* or %\{mingw32_libdir}/* in %files section
 

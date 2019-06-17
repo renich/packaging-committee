@@ -238,9 +238,9 @@ package names,
 dependencies, etc.
 for both.
 To keep confusion to a minimum,
-terms relating to Gem concepts will be explicitly refereed to
+terms relating to Gem concepts will be explicitly referred to
 with the word "Gem" prefixed,
-eg "Gem specification" (.gemspec).
+e.g., "Gem specification" (.gemspec).
 An unqualified "package" in the following always means an RPM.
 
 * Spec files MUST contain a definition of `+%{gem_name}+`

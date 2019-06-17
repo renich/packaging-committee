@@ -61,7 +61,7 @@
 ** xref:Rust.adoc[Rust]
 ** xref:Tcl.adoc[Tcl/Tk extensions]
 
-* Other Domain-specific Guideliens
+* Other Domain-specific Guidelines
 ** xref:CronFiles.adoc[CronFiles]
 ** xref:DevAssistant.adoc[DevAssistant]
 ** xref:Drupal7.adoc[Drupal7]

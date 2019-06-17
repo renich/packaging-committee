@@ -5,7 +5,7 @@
 
 == Naming Scheme
 
-Every package *MUST* be named `+drupal7-+`__`+<drupal_machine_name+`__`+>+`. Drupal itself enforces unique machine names for each of its' projects and there is a single namespace for all modules, themes, and distributions/profiles. The __`+<drupal_machine_name+`__`+>+` *MUST* match the drupal.org project name (i.e. drupal.org/project/__`+<drupal_machine_name+`__`+>+`).
+Every package *MUST* be named `+drupal7-+`__`+<drupal_machine_name+`__`+>+`. Drupal itself enforces unique machine names for each of its projects and there is a single namespace for all modules, themes, and distributions/profiles. The __`+<drupal_machine_name+`__`+>+` *MUST* match the drupal.org project name (i.e. drupal.org/project/__`+<drupal_machine_name+`__`+>+`).
 
 == Macros and Scriptlets
 
@@ -98,14 +98,14 @@ find . -type f -executable -print0 | xargs -0 chmod -x
 
 == Additional Hints
 
-* Every module package *SHOULD* list the Drupal modules it provides in its' description:
+* Every module package *SHOULD* list the Drupal modules it provides in its description:
 +
 ....
  This package provides the following Drupal module(s):
  * %{module}
 ....
 +
-For example, the `+drupal7-domain+` package contains the following in its' description:
+For example, the `+drupal7-domain+` package contains the following in its description:
 +
 ....
 This package provides the following Drupal modules:

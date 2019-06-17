@@ -23,7 +23,7 @@ In particular `+*.class+` and `+*.jar+` files from upstream releases MUST NOT be
 
 == JAR file installation
 
-The following applies to all JAR files except <<JNI,JNI-using JAR files>> and application-specific JAR files (ie. JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
+The following applies to all JAR files except <<JNI,JNI-using JAR files>> and application-specific JAR files (i.e., JAR files that can only reasonably be used as part of an application and therefore constitute application-private data).
 
 === Split JAR files
 

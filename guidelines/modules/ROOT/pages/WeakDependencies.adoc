@@ -69,7 +69,7 @@ dependencies cannot enforce a older version of a package to be chosen.
 
 If there are multiple (typically virtual) providers for a dependency the
 requiring package may add a Suggests: to provide a hint to the dependency
-resolver as to which poption is preferred. `+Enhances:+` should only
+resolver as to which option is preferred. `+Enhances:+` should only
 be used for the rare occasion when the main package and other providers agree
 that adding the hint to the required package is for some reason the cleaner
 solution.

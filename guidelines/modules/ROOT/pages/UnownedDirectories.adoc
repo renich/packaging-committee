@@ -70,7 +70,7 @@ to include the directory _and_ the entire tree below it.
 %{_includedir}/%{name}-%{version}/*.h
 ----
 
-This is the same as the unversioned scenario with the addition that everytime the package is upgraded to a new version the old directory will remain on the filesystem. Correct would be:
+This is the same as the unversioned scenario with the addition that every time the package is upgraded to a new version the old directory will remain on the filesystem. Correct would be:
 
 ----
 %{_docdir}/%{name}-%{version}/

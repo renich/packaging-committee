@@ -29,7 +29,7 @@ of the rpm spec file.
 The scripts support a special flag, -p
 which allows the scriptlet to invoke a single program directly
 rather than having to spawn a shell to invoke the programs.
-(ie: %post -p /sbin/ldconfig)
+(i.e., %post -p /sbin/ldconfig)
 
 When scriptlets are called,
 they will be supplied with an argument.

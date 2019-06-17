@@ -54,7 +54,7 @@ PEAR documentation provided by upstream are installed in %\{pear_docdir}, should
 
 PECL documentation provided by upstream are installed in %\{pecl_docdir}, should stay there, and must be marked as %doc.
 
-The composer.json file is not used, and should be installed as %doc as it provides usefull information about the package and its dependencies.
+The composer.json file is not used, and should be installed as %doc as it provides useful information about the package and its dependencies.
 
 == Requires and Provides
 

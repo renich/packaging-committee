@@ -147,7 +147,7 @@ and in most situations `+<minorbump>+` won't be used at all.
 Simply do not include those which you don't have.
 
 Note that the Dist tag is supplied by other portions of the system
-and may in some circomstances contain additional structure,
+and may in some circumstances contain additional structure,
 including tildes.
 As this is not under the control of the packager,
 that structure is not covered here.

@@ -74,7 +74,7 @@ Some packages link to `+libperl.so+`, usually to provide embedded Perl functiona
 
 === Filtering Requires and Provides
 
-RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overriden so that the additional dependencies can be filtered out. Please see https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl for information.
+RPM's dependency generator can often throw in additional dependencies and will often think packages provide functionality contrary to reality. To fix this, the dependency generator needs to be overridden so that the additional dependencies can be filtered out. Please see https://fedoraproject.org/wiki/Packaging:AutoProvidesAndRequiresFiltering#Perl for information.
 
 === Manual Requires and Provides
 
@@ -131,9 +131,9 @@ URL: https://metacpan.org/release/Net-XMPP
 
 == Testing and Test Suites
 
-Perl packages typically have a large, healthy test suite. It is policy to run as much of the test suite as possible, subject to the technical limitations of the buildsystem. This means, at the least:
+Perl packages typically have a large, healthy test suite. It is policy to run as much of the test suite as possible, subject to the technical limitations of the build system. This means, at the least:
 
-* All modules required for tests should be listed as a buildrequires
+* All modules required for tests should be listed as a BuildRequires
 * Any "optional" tests should be enabled
 * Any modules needed for the tests but not yet in Fedora that could be included in Fedora should also be submitted for review
 
@@ -142,7 +142,7 @@ Perl packages typically have a large, healthy test suite. It is policy to run as
 There are a couple caveats here:
 
 * Optional tests do not need to be enabled if they will cause circular build deps
-* Tests which require network or display access should be disabled for the buildsystem, but with a method provided for local builds
+* Tests which require network or display access should be disabled for the build system, but with a method provided for local builds
 * Tests which do not test package functionality should still be invoked, but their exclusion not be considered a blocker (e.g. `+Test::Pod::Coverage+`, `+Test::Kwalitee+` and the like)
 * Author, "release candidate", or smoke tests do not need to be enabled e.g. tests using `+Perl::Critic+`.
 
@@ -150,7 +150,7 @@ Additionally, for "meta" packages that provide a common interface to a number of
 
 == Conditionally enabling/disabling tests
 
-One common way to disable a test for mock but enable it locally is to use a `+_with_foo+` macro test. e.g.:
+One common way to disable a test for mock but enable it locally is to use a `+_with_foo+` macro test, e.g.,
 
 ....
 %check
@@ -158,11 +158,11 @@ One common way to disable a test for mock but enable it locally is to use a `+_w
 ./Build test
 ....
 
-With this construct, an offending test will be removed and not executed, unless `+--with network_tests+` is passed to `+rpmbuild+` or %_with_network_tests is defined somewhere, e.g. in a user's `+$HOME/.rpmmacros+`. This approach preserves the test suite for local builds while working within the technical limitations of the buildsystem.
+With this construct, an offending test will be removed and not executed, unless `+--with network_tests+` is passed to `+rpmbuild+` or %_with_network_tests is defined somewhere, e.g. in a user's `+$HOME/.rpmmacros+`. This approach preserves the test suite for local builds while working within the technical limitations of the build system.
 
 == Makefile.PL vs Build.PL
 
-Perl modules typically utilize one of two different buildsystems:
+Perl modules typically utilize one of two different build systems:
 
 * `+ExtUtils::MakeMaker+`
 * `+Module::Build+`

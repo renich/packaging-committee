@@ -287,7 +287,7 @@ the main package SHOULD contain only files common
 to all emacs compatible editors,
 and the code specific to each SHOULD be placed
 in a subpackage reflecting the specific editor $EDITOR-$NAME
-eg. xemacs-$NAME, emacs-$NAME
+e.g., xemacs-$NAME, emacs-$NAME
 (the latter being the package specific to GNU Emacs).
 An example of this scheme can be found in the package
 emacs-common-muse.
@@ -332,7 +332,7 @@ See the xref:GAP.adoc#_naming[GAP guidelines] for the proper naming of GAP addon
 Packages that extend gnome shell SHOULD begin
 with the prefix `+gnome-shell-extension-+`.
 In particular, this prefix SHOULD NOT be pluralized
-(ie: it SHOULD NOT be `+gnome-shell-extensions+`).
+(i.e., it SHOULD NOT be `+gnome-shell-extensions+`).
 
 === LibreOffice extensions
 
@@ -398,7 +398,7 @@ where CPANDIST is the name of the packaged CPAN module distribution
 (which is almost always also the unit of perl module packaging).
 In the rare cases when a CPAN module distribution needs to be split
 into smaller subpackages
-eg. due to dependencies,
+e.g., due to dependencies,
 the extra subpackages SHOULD be named perl-CPANDIST-Something.
 
 '''Examples: '''

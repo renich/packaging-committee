@@ -13,7 +13,7 @@ and https://bugzilla.redhat.com/show_bug.cgi?id=646523[bug 646523].
 
 == Try to avoid the problem in the first place
 
-While its obviously not possible to foresee all the cases
+While it's obviously not possible to foresee all the cases
 where the need might arise,
 when the need *_is_* foreseeable,
 such as with bundled libraries,
