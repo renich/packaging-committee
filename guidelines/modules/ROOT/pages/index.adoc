@@ -453,7 +453,7 @@ Please put personal preferences aside and use American English spelling in the s
 
 Packagers should be careful how they use trademarks in Summary or Description. There are a few rules to follow:
 
-* Never use "(TM)" or "(R)" (or the unicode equivalents, ™/®). It is incredibly complicated to use these properly, so it is actually safer for us to not use them at all.
+* Never use "(TM)" or "(R)" (or the Unicode equivalents, ™/®). It is incredibly complicated to use these properly, so it is actually safer for us to not use them at all.
 * Use trademarks in a way that is not ambiguous. Avoid phrasing like "similar to" or "like". Some examples:
 
 * *BAD:* It is similar to Adobe Photoshop.
@@ -1045,7 +1045,7 @@ Sometimes it is necessary to write a short script (perhaps a one-liner) that is 
 
 Additionally, if your package cannot build without a specific scripting language (such as Ruby, or Tcl), and therefore already has a BuildRequires on that language, it may also be called from the spec file.
 
-Note: If you call perl or python in your spec file (and it is not already a BuildRequires for the package), you need to explicitly add a BuildRequires for perl or python.
+Note: If you call Perl or Python in your spec file (and it is not already a BuildRequires for the package), you need to explicitly add a BuildRequires for Perl or Python.
 
 == %global preferred over %define
 

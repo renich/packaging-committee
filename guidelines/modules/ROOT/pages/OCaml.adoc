@@ -1,6 +1,6 @@
 = OCaml Packaging Guidelines
 
-This document seeks to document the conventions and customs surrounding the proper packaging of ocaml modules in Fedora. It does not intend to cover all situations, but to codify those practices which have served the Fedora ocaml community well.
+This document seeks to document the conventions and customs surrounding the proper packaging of OCaml modules in Fedora. It does not intend to cover all situations, but to codify those practices which have served the Fedora OCaml community well.
 
 == Naming
 
@@ -10,7 +10,7 @@ OCaml modules, libraries and syntax extensions should be named ocaml-foo. Exampl
 
 This naming does not apply to applications written in OCaml, which can be given their normal name. Examples include: mldonkey, virt-top, cduce.
 
-Rationale: this is how they are named in other distros (Debian, PLD) and this is consistent with perl / php / python naming.
+Rationale: this is how they are named in other distros (Debian, PLD) and this is consistent with Perl / PHP / Python naming.
 
 == Packaging libraries
 

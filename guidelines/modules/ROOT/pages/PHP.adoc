@@ -5,13 +5,13 @@ Fedora Packaging Guidelines for PHP addon modules
 
 == Different types of PHP packages
 
-There are basically 4 different kinds of php modules, which are packaged for Fedora:
+There are basically 4 different kinds of PHP modules, which are packaged for Fedora:
 
 * http://pecl.php.net[PECL] (PHP Extention Community Library), which are PHP modules usually written in C, which are dynamically loaded by the PHP interpreter on startup.
 * http://pear.php.net[PEAR] (PHP Extension and Application Repository), which are reusable components written in PHP, usually classes, which can be used in your own PHP applications and scripts by using e.g. the include() directive.
 * Composer registered libraries, which are reusable components written in PHP, usually PSR-O compliant classes, registered on a package registry, most often on https://packagist.org/[Packagist].
-* CHANNEL : a package which register a channel. A channel is a repository which provides php extensions
-* Other package providing php extension not handled by pear/pecl mechanisms
+* CHANNEL : a package which register a channel. A channel is a repository which provides PHP extensions
+* Other package providing PHP extension not handled by PEAR/PECL mechanisms
 
 While upstream used the same package and distribution format for PECL and PEAR, creating RPMs has to take some differences into account.
 
@@ -125,7 +125,7 @@ Composer.json useful attributes (see https://getcomposer.org/doc/04-schema.md[Co
 * description : 1 line, could be used as RPM summary attribute
 * homepage : could be used as RPM URL attribute
 * license
-* require : describes mandatory dependencies: php version, php extensions or other composer libraries, those must be required by the RPM package as php-composer(foo)
+* require : describes mandatory dependencies: PHP version, PHP extensions or other composer libraries, those must be required by the RPM package as php-composer(foo)
 * require-dev : describes development dependencies, usually useful a build time (ex: to run unit test), so could appears as BuidRequires
 * suggest : describes optional dependencies, so could appears as Requires (packager choice)
 * conflict : as RPM Conflicts

@@ -181,7 +181,7 @@ Summary of tools used for updates and helpful comments can be found here Perl/up
 
 == Useful tips
 
-Some modules try to pull in modules from cpan. Instead of patching makefile, you can easily add
+Some modules try to pull in modules from CPAN. Instead of patching makefile, you can easily add
 PERL5_CPANPLUS_IS_RUNNING=1 to avoid CPAN entirely.
 
 == Perl SIG

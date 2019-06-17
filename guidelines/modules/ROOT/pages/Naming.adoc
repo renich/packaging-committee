@@ -255,7 +255,7 @@ This naming scheme is usually the same as used for the source tarball name.
 *Examples:*
 
 ....
-mod_perl (perl components for Apache httpd, relies on httpd)
+mod_perl (Perl components for Apache httpd, relies on httpd)
 pam_krb5 (krb5 components for pam, relies on pam)
 SDL_gfx (Additional graphics components for SDL, relies on SDL)
 SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
@@ -309,10 +309,10 @@ emacs-autex (autex component only for GNU Emacs)
 
 === Erlang modules
 
-Packages of erlang modules
-(thus they rely on erlang as a parent)
+Packages of Erlang modules
+(thus they rely on Erlang as a parent)
 have their own naming scheme.
-They SHOULD take into account the upstream name of the erlang module.
+They SHOULD take into account the upstream name of the Erlang module.
 This makes a package name format of `+erlang-$NAME+`.
 When in doubt, use the name of the module
 that you use when importing it into a script.
@@ -320,7 +320,7 @@ that you use when importing it into a script.
 '''Example: '''
 
 ....
-erlang-esdl (erlang module named esdl)
+erlang-esdl (Erlang module named esdl)
 ....
 
 === GAP packages
@@ -390,12 +390,12 @@ Examples include: mldonkey, virt-top, cduce.
 
 === Perl modules
 
-Packages of perl modules
-(thus they rely on perl as a parent)
+Packages of Perl modules
+(thus they rely on Perl as a parent)
 use a slightly different naming scheme.
 They SHOULD be named perl-CPANDIST
 where CPANDIST is the name of the packaged CPAN module distribution
-(which is almost always also the unit of perl module packaging).
+(which is almost always also the unit of Perl module packaging).
 In the rare cases when a CPAN module distribution needs to be split
 into smaller subpackages
 e.g., due to dependencies,

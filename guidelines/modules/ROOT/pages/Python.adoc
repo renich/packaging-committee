@@ -7,7 +7,7 @@
 In Fedora we have multiple Python runtimes,
 one for each supported major Python release.
 At this point that's one for python3.x and one for python2.7.
-However the python2 stack will be removed from Fedora and is xref:deprecating-packages.adoc[deprecated].
+However the Python 2 stack will be removed from Fedora and is xref:deprecating-packages.adoc[deprecated].
 Upstream support for the python2 interpreter officially ends in 2020.
 If a piece of software supports python3,
 it MUST be packaged for python3.
@@ -109,7 +109,7 @@ This generator is enabled by default in Fedora 30 and later. If a packager wishe
 
 == Provides
 
-Using a fictional module named "example", the subpackage containing the python3 version *must* provide `python3-example`. This is of course always the case if the subpackage is named `python3-example` (as in the examples below). If the subpackage has some other name then then `Provides: python3-example` must be added explicitly (but see the `+%python_provide+` macro below).
+Using a fictional module named "example", the subpackage containing the Python 3 version *must* provide `python3-example`. This is of course always the case if the subpackage is named `python3-example` (as in the examples below). If the subpackage has some other name then then `Provides: python3-example` must be added explicitly (but see the `+%python_provide+` macro below).
 
 === The %python_provide macro
 
