@@ -963,7 +963,7 @@ Packagers are strongly encouraged to use macros instead of hard-coded directory 
 * The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two.
 * %\{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path.
 
-Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, `+rm+` should be used in preference to `+%{__rm}+`, but `+%{__python}+` is acceptable.
+Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, `+rm+` should be used in preference to `+%{__rm}+`, but `+%{__python3}+` is acceptable.
 
 Having macros in a Source: or Patch: line is a matter of style. Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used. In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid. spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
 
