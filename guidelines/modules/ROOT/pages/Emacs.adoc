@@ -44,7 +44,7 @@ The compiled elisp source and the elisp source files should be packaged as part 
 * If the package requires a startup file this should be called foo-init.el and be placed in `+%{_emacs_sitestartdir}+`.
 2.  File locations for XEmacs add-on (sub-)packages:
 * All elisp files for package should be installed in the directory `+%{_xemacs_sitelispdir}/foo+` (`+%{_xemacs_sitelispdir}+` translates to `+/usr/share/xemacs/site-packages/lisp/+`)
-* All other files for the add-on package should be installed under the relevant sub-directories in `+%{_xemacs_sitepkgdir}+` e.g., `+%{_xemacs_sitepkgdir}/etc/foo+` (`+%{_xemacs_sitepkgdir}+` translates to `+/usr/share/xemacs/site-packages+`).
+* All other files for the add-on package should be installed under the relevant sub-directories in `+%{_xemacs_sitepkgdir}+`, e.g. `+%{_xemacs_sitepkgdir}/etc/foo+` (`+%{_xemacs_sitepkgdir}+` translates to `+/usr/share/xemacs/site-packages+`).
 * If the package requires a startup file this should be called `+foo-init.el+` and be placed in `+%{_xemacs_sitestartdir}+`.
 
 == Package Requires
