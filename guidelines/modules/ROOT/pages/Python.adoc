@@ -103,7 +103,7 @@ python3.7dist(tornado) >= 4
 python3.7dist(traitlets) >= 4.2.1
 ....
 
-Note that since RPM 4.15, `+.0+` suffixes are removed from version numbers to match the behavior of Python tools.
+Note that since Fedora 31, `+.0+` suffixes are removed from version numbers to match the behavior of Python tools.
 (https://www.python.org/dev/peps/pep-0440/#final-releases[PEP 440] specifies that `+X.Y+` and `+X.Y.0+` are treated as equal.)
 
 This generator is enabled by default in Fedora 30 and later. If a packager wishes to explicitly opt out of the generator because the upstream metadata are not applicable, a packager SHOULD opt out explicitly by adding:
