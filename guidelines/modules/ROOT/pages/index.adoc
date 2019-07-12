@@ -981,24 +981,31 @@ i.e., the conditionals no longer apply.
 == Summary and Description
 
 The summary should be a short and concise description of the package.
-The description expands upon this.
-Do not include installation instructions in the description;
-it is not a manual.
-If the package requires some manual configuration
-or there are other important instructions to the user,
-refer the user to the documentation in the package.
-Add a _README.Fedora_, or similar,
-if you feel this is necessary.
-Also, please make sure that there are no lines in the description
-longer than 80 characters.
+The description should expand upon this.
 
-Please put personal preferences aside
-and use American English spelling in the summary and description.
-Packages can contain additional translated summary/description
-for supported Non-English languages,
-if available.
+=== Dos and Don'ts
 
-The Summary tag value SHOULD NOT end in a period.
+* Do not end the summary with a period.
+* The summary should be 80 characters/columns or less.
+  If you are using something other than ASCII
+  look at a utf length function or something similar
+  to calculate the column count.
+* Make sure that there are no lines in the description longer than 80 characters/columns.
+  If you are using something other than ASCII
+  look at a utf length function or something similar
+  to calculate the column count.
+* Do not include installation instructions in the description;
+  it is not a manual.
+  If the package requires some manual configuration
+  or there are other important instructions to the user,
+  refer the user to the documentation in the package.
+  Add a _README.Fedora_, or similar, if you feel this is necessary.
+* For consistency,
+  we use the American English spelling and grammar rules
+  in the summary and description.
+  Packages can contain additional translated summary/description
+  for supported Non-English languages,
+  if available.
 
 === Trademarks in Summary or Description
 
