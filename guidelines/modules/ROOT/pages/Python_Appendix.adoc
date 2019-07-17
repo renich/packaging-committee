@@ -334,10 +334,9 @@ For other executables, the general rule is:
 
 * If only one executable is to be shipped, then it owns its own slot and should use /usr/bin/python3.
 * If executables are to be shipped for both python 2 and python 3:
-** Both python 2 and python 3 variants must provide symlinks with a '-X' and '-X.Y' suffix (python runtime major version, or python runtime major.minor version), unless upstream already provides appropriately versioned executables without the dash.
-** The unversioned executable *should* be the python3 version, unless it would break users expectations, in that case it *may* be the python2 version.
-** For example, the python3 version of "twisted" *must* ship executables `+/usr/bin/twistd-3+` and `+/usr/bin/twistd-3.7+` (assuming python3 is currently version 3.7) and it *should* ship `+/usr/bin/twistd+`; while the python2 version *must* provide `+/usr/bin/twistd-2+` and `+/usr/bin/twistd-2.7+`.
-** As an example of the exception, users might except that the `+ipython+` command will run the same Python version as `+python+`.
+** Both python 2 and python 3 variants MUST provide symlinks with a '-X' and '-X.Y' suffix (python runtime major version, or python runtime major.minor version), unless upstream already provides appropriately versioned executables without the dash.
+** The unversioned executable MUST be the python3 version.
+** For example, the python3 version of "twisted" MUST ship executables `+/usr/bin/twistd-3+` and `+/usr/bin/twistd-3.7+` (assuming python3 is currently version 3.7) and `+/usr/bin/twistd+`; while the python2 version MUST provide `+/usr/bin/twistd-2+` and `+/usr/bin/twistd-2.7+`.
 ** For compatibility packages, the Python version is appended *after* the specific package version, for example `+/usr/bin/coverage-v1.2-3+` and `+/usr/bin/coverage-v1.2-3.4+` for python3-coverage1.2 compat package.
 
 === Running 2to3 from the spec file
