@@ -51,16 +51,17 @@ Source0:        %pypi_source
 
 BuildArch:      noarch
 
-%description
-An python module which provides a convenient example.
+%global _description %{expand:
+A python module which provides a convenient example.}
+
+%description %_description
 
 %package -n python2-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python2-devel
 %{?python_provide:%python_provide python2-%{srcname}}
 
-%description -n python2-%{srcname}
-An python module which provides a convenient example.
+%description -n python2-%{srcname} %_description
 
 
 %package -n python3-%{srcname}
@@ -68,8 +69,7 @@ Summary:        %{summary}
 BuildRequires:  python3-devel
 %{?python_provide:%python_provide python3-%{srcname}}
 
-%description -n python3-%{srcname}
-An python module which provides a convenient example.
+%description -n python3-%{srcname} %_description
 
 
 %prep
@@ -210,10 +210,10 @@ Source0:        %pypi_source
 
 BuildArch:      noarch
 
+%global _description %{expand:
+A python module which provides a convenient example.}
 
-%description
-An python module which provides a convenient example.
-
+%description %_description
 
 %if %{with python2}
 %package -n python2-%{srcname}
@@ -221,8 +221,7 @@ Summary:        %{summary}
 BuildRequires:  python2-devel
 %{?python_provide:%python_provide python2-%{srcname}}
 
-%description -n python2-%{srcname}
-An python module which provides a convenient example.
+%description -n python2-%{srcname} %_description
 %endif
 
 
@@ -231,8 +230,7 @@ Summary:        %{summary}
 BuildRequires:  python3-devel
 %{?python_provide:%python_provide python3-%{srcname}}
 
-%description -n python3-%{srcname}
-An python module which provides a convenient example.
+%description -n python3-%{srcname} %_description
 
 
 %prep

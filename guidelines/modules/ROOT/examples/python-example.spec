@@ -11,16 +11,18 @@ Source0:        %{pypi_source}
 
 BuildArch:      noarch
 
-%description
-An python module which provides a convenient example.
+%global _description %{expand:
+A python module which provides a convenient example. This is the
+rest of of the description that provides more details.}
+
+%description %_description
 
 %package -n python3-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python3-devel
 %{?python_provide:%python_provide python3-%{srcname}}
 
-%description -n python3-%{srcname}
-An python module which provides a convenient example.
+%description -n python3-%{srcname} %_description
 
 %prep
 %autosetup -n %{srcname}-%{version}
