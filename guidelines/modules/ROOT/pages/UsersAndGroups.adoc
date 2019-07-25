@@ -138,7 +138,8 @@ exit 0
 === Soft static allocation
 
 To allocate a UID and/or GID,
-file a https://fedorahosted.org/fpc/newticket[ticket for the FPC] to evaluate.
+file a ticket https://pagure.io/packaging-committee/new_issue[here]
+for the FPC to evaluate.
 If the FPC finds that your package needs a soft static UID or GID,
 they will approve your request
 and pass it on to the maintainers of the `+setup+` package for implementation.
