@@ -100,7 +100,7 @@ More information here : https://pagure.io/r2spec/
 
 Packages of R modules (thus they rely on R as a parent) have their own naming scheme. They should take into account the upstream name of the R module. This makes a package name format of `+R-$NAME+`. When in doubt, use the name of the module that you type to import it in R.
 
-'''Examples: '''
+==== Examples
 
 ....
 R-mAr (R module named mAr)
@@ -114,7 +114,7 @@ Many R packages contain '-' in their version. Usually, the versioning used is a 
 
 To be consistent with the versioning system used in Fedora, you should simply replace dashes with dots.
 
-Example:
+==== Example
 
 ....
 Upstream tarball: Rfoo-0.5-8.tar.gz
@@ -131,7 +131,10 @@ Instead of calling make install, to install the R addon components, you need to 
 
 === Deleting the R.css file
 
-Most R addon modules generate a new `+R.css file+`, but it would conflict with the master `+R.css+` file, included in the main R package. You must delete this file, and do not include it in your package.
+Most R addon modules generate a new `+R.css+` file,
+but it would conflict with the master `+R.css+` file,
+included in the main R package.
+You must delete this file, and do not include it in your package.
 
 === Cleaning the R directory of binaries
 
