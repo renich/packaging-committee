@@ -120,7 +120,7 @@ in a particular situation:
 The methods for dealing with most of these issues involves
 potentially removing some information from the `+Version:+` tag
 while imposing additional structure onto the `+Release:+` tag.
-There are potentially three fields which comprise
+There are potentially four fields which comprise
 the structured `+Release:+` tag:
 
 * package release number (`+<pkgrel>+`)
