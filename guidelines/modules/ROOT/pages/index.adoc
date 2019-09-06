@@ -985,7 +985,7 @@ Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contai
 
 === Configuration of Package Managers
 
-Packages MUST NOT install repository configuration files which violate the https://fedoraproject.org/wiki/Third_Party_Repository_Policy[Third Party Repository Policy], unless those files are installed under `+%{_docdir}+`.
+Packages MUST NOT install repository configuration files which violate the https://docs.fedoraproject.org/en-US/fesco/Third_Party_Repository_Policy/[Third Party Repository Policy], unless those files are installed under `+%{_docdir}+`.
 
 == Per-product Configuration
 
