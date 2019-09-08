@@ -4,9 +4,9 @@ This document provides CMake best-practices for generating Fedora RPMS using CMa
 
 == RPM Macros
 
-If CMake is installed, see /usr/lib/rpm/macros.d/cmake or /etc/rpm/macros.cmake on EL6.
+If CMake is installed, see `+/usr/lib/rpm/macros.d/macros.cmake+` or `+/etc/rpm/macros.cmake+` on EL6.
 
-If kde-filesystem is installed, see /usr/lib/rpm/macros.d/macros.kde4
+If kde-filesystem is installed, see `+/usr/lib/rpm/macros.d/macros.kde4+`
 
 == Specfile Usage
 
