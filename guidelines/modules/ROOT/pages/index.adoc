@@ -671,7 +671,20 @@ You can do this any number of times, until you actually build 1.0-1 in the build
 
 == Manpages
 
-As man pages are the traditional method of getting help on a Unix system, packages SHOULD contain them for all executables. If some man pages are absent, packagers SHOULD work with upstream to add them. It is also occasionally possible to find pages created by other distributions, or to use the output of the help2man program; those are often useful as a starting point. When installing man pages, note that they should be installed uncompressed as the build system will compress them as needed. The compression method may change, so it is important to reference the pages in the %files section with a pattern that takes this into account:
+As man pages are the traditional method of getting help on a Unix system,
+packages SHOULD contain them for all executables.
+If some man pages are absent,
+packagers SHOULD work with upstream to add them.
+It is also occasionally possible to find pages created by other distributions,
+or to use the output of the help2man program;
+those are often useful as a starting point.
+When installing man pages,
+note that they should be installed uncompressed
+as the build system will compress them as needed.
+The compression method may change,
+so it is important to reference the pages
+in the %files section
+with a pattern that takes this into account:
 
 ....
 %files
