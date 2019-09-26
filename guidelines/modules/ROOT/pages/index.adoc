@@ -691,6 +691,11 @@ with a pattern that takes this into account:
 %{_mandir}/man1/foo.1*
 ....
 
+Note also that files installed in `+%{_mandir}+`
+are automatically marked by RPM as documentation.
+Thus it is not necessary to use `+%doc+`.
+
+
 [#compiler]
 == Compiler
 
