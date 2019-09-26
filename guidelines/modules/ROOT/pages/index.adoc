@@ -679,11 +679,11 @@ It is also occasionally possible to find pages created by other distributions,
 or to use the output of the help2man program;
 those are often useful as a starting point.
 When installing man pages,
-note that they should be installed uncompressed
+note that they SHOULD be installed uncompressed
 as the build system will compress them as needed.
-The compression method may change,
-so it is important to reference the pages
-in the %files section
+The compression method may change
+(or in some cases compression might not be used),
+so the %files section MUST reference manpages
 with a pattern that takes this into account:
 
 ....
