@@ -683,7 +683,7 @@ note that they SHOULD be installed uncompressed
 as the build system will compress them as needed.
 The compression method may change
 (or in some cases compression might not be used),
-so the %files section MUST reference manpages
+so the `+%files+` section MUST reference manpages
 with a pattern that takes this into account:
 
 ....
