@@ -114,8 +114,22 @@ The packager MUST inspect the generated Requires for correctness.
 All dependencies MUST be resolvable within the targeted Fedora version.
 
 Unwanted dependencies may be removed by editing the installed `+DESCRIPTION+` file
-or using https://rpm.org/user_doc/dependency_generators.html#tweaking-dependency-generators[rpm's `+%__requires_exclude+`]
+or using xref:AutoProvidesAndRequiresFiltering.adoc[rpm's `+%__requires_exclude+`]
 (substitute `+suggests+` or `+enhances+` if necessary).
+For example, to filter out `+Suggests+` on `+foo+`, use:
+
+....
+%global __suggests_exclude ^R\\(foo\\)
+....
+
+To filter out multiple packages, use:
+
+....
+%global __suggests_exclude ^R\\((foo\\.bar|baz)\\)
+....
+
+Note that you need to escape regular expression special characters with backslash
+_and_ you need to escape said backslash for RPM.
 
 == R packaging tips
 
