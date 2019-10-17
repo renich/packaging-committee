@@ -676,14 +676,11 @@ packages SHOULD contain them for all executables.
 If some man pages are absent,
 packagers SHOULD work with upstream to add them.
 It is also occasionally possible to find pages created by other distributions,
-or to use the output of the help2man program;
+or to use the output of the `+help2man+` program;
 those are often useful as a starting point.
 When installing man pages,
-note that they SHOULD be installed uncompressed
-as the build system will compress them as needed.
-The compression method may change
-(or in some cases compression might not be used),
-so the `+%files+` section MUST reference manpages
+note that RPM will re-compress them into its preferred format.
+So the `+%files+` section MUST reference manpages
 with a pattern that takes this into account:
 
 ....
