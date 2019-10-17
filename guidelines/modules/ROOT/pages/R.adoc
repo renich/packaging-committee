@@ -95,6 +95,9 @@ More information here : https://pagure.io/r2spec/
 
 == Automatically generated dependencies
 
+WARNING: Automatically generated dependencies are only enabled for Fedora 31 and later.
+On older versions, you must provide the dependencies manually.
+
 All R packages that depend on `+R-devel+` will automatically produce Provides, Requires, Suggests, and Enhances via a generator in `+R-rpm-macros+`.
 This generator uses upstream metadata in `+DESCRIPTION+` files to determine what the package should depend on.
 
