@@ -5,7 +5,7 @@
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.
 
-https://pagure.io/GoSIG/[go2rpm] is tool that automates many of these steps.
+https://pagure.io/GoSIG/go2rpm/[go2rpm] is tool that automates many of these steps.
 It is advisable to try `+go2rpm import_path+` first
 before attempting to write a SPEC by hand.
 
