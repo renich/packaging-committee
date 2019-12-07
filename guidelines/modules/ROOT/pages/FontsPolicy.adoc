@@ -40,8 +40,8 @@ See also the <<Fontconfig>> section.
 
 [NOTE]
 ====
-.OpenType: one standard, four formats
-https://en.wikipedia.org/wiki/OpenType[OpenType] uses an _SFNT_ container around bitmaps and outlines in _TT_ (`+*.ttf+`) or _CFF_ (`+*.otf+`) formats. Multiple fonts can be consolidated in a single collection (`+*.ttc+` or `+*.otc+`).
+.OpenType: one standard, five formats
+https://en.wikipedia.org/wiki/OpenType[OpenType] uses an _SFNT_ container around bitmaps (`+*.otb+`) and outlines in _TT_ (`+*.ttf+`) or _CFF_ (`+*.otf+`) formats. Multiple fonts can be consolidated in a single collection (`+*.ttc+` or `+*.otc+`).
 ====
 
 * [x] Font packages MUST contain font files in OpenType formats.
@@ -716,13 +716,13 @@ Avoid packaging `+*.ttc+` and `+*.otc+` files unless left no choice by upstream.
 
 ==== Legacy deprecated formats
 
-Legacy formats are too limited to handle Unicode-level coverage, fail to declare their encoding, do not permit the kind of style selection expected in modern fonts, do not support whitespace in naming, etc. They’re full of quirks and a source of (security) bugs in applications.
+Legacy formats are too limited to handle Unicode-level coverage, fail to declare their encoding, do not permit the kind of style selection expected in modern fonts, do not provide human-friendly naming layers, etc. They’re full of quirks and a source of (security) bugs in applications.
 
 In 2006, at the first https://www.freedesktop.org/wiki/TextLayout/[Text Layout] summit, all the major Free Desktop players agreed to converge on a unified text layout engine, built around the http://harfbuzz.org/[HarfBuzz] project and the OpenType format. As a result, modern Free Desktop applications and libraries https://bugzilla.redhat.com/show_bug.cgi?id=1753295[no] https://bugs.documentfoundation.org/show_bug.cgi?id=104701[longuer] https://gitlab.gnome.org/GNOME/pango/issues/368[support] other formats.
 
-Use tools like https://fontforge.github.io/[fontforge] or https://github.com/freedesktop/fonttosfnt[fonttosfnt] to https://gitlab.gnome.org/GNOME/pango/issues/386#note_568255[convert] legacy fonts to an OpenType format. Get it done upstream or script it within the `%build` section of your `spec` file.
+Use tools like https://fontforge.github.io/[fontforge] or https://fedoraproject.org/wiki/BitmapFontConversion[fonttosfnt] (provided by xorg-x11-font-utils) to https://gitlab.gnome.org/GNOME/pango/issues/386#note_568255[convert] legacy fonts to an OpenType format. Get it done upstream or script it within the `%build` section of your `spec` file.
 
-As any format conversion it will need some proofing. That’s why packaging fonts in a *single* *correct* format is a requisite for reliable text rendering.
+Like any other format conversion it will need some proofing. That’s why packaging fonts in a *single* *correct* format is a requisite for reliable text rendering.
 
 ===== Web fonts
 
