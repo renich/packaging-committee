@@ -13,7 +13,7 @@ BuildArch:      noarch
 
 %global _description %{expand:
 A python module which provides a convenient example. This is the
-rest of of the description that provides more details.}
+rest of the description that provides more details.}
 
 %description %_description
 
