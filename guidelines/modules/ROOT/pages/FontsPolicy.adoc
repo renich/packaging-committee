@@ -200,7 +200,7 @@ When packaging such a partial design:
 === Bitmap console fonts
 
 * [x] Bitmap console fonts MAY be packaged in a legacy font format, understood by http://www.kbd-project.org/[kbd].
-* [x] Bitmap console fonts MUST be installed in `/usr/share/consolefonts/` not `/usr/share/fonts`.
+* [x] Bitmap console fonts MUST be installed in `/lib/kbd/consolefonts/` not `/usr/share/fonts`.
 * [x] Bitmap console font packages SHOULD be named `_<something>_-fonts-console` not `_<something>_-fonts`.
 
 [NOTE]
