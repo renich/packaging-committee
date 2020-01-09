@@ -251,7 +251,7 @@ To verify the font names installed by a package named `${pkg}` are correct, use:
 .Checking font naming fixes
 [source,bash]
 ----
-fc-scan -f "%{family[0]}@%{style[0]}@%{fullname[0]}@%{file[0]}\n" /usr/share/fonts/${pkg}/* \
+fc-scan -f "%{family[0]}@%{style[0]}@%{fullname[0]}@%{file[0]}\n" /usr/share/fonts/${pkg} \
   | sort -t@  -k1,1 -k2,2 -u | column --separator @ -t
 ----
 
@@ -291,19 +291,24 @@ Accanthis ADF Std  Bold                         Accanthis ADF Std Bold          
 Accanthis ADF Std  Bold Italic                  Accanthis ADF Std Bold Italic              /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-BoldItalic.otf
 Accanthis ADF Std  Italic                       Accanthis ADF Std Italic                   /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Italic.otf
 Accanthis ADF Std  Regular                      Accanthis ADF Std                          /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Regular.otf
-Dai Banna SIL      Bold                         Dai Banna SIL Bold                         /usr/share/fonts/sil-dai-banna-fonts/DBSILBB.ttf
-Dai Banna SIL      Bold Italic                  Dai Banna SIL Bold Italic                  /usr/share/fonts/sil-dai-banna-fonts/DBSILBC.ttf
-Dai Banna SIL      Italic                       Dai Banna SIL Italic                       /usr/share/fonts/sil-dai-banna-fonts/DBSILBO.ttf
+Dai Banna SIL      Black                        Dai Banna SIL Black                        /usr/share/fonts/sil-dai-banna-fonts/DBSILBB.ttf
+Dai Banna SIL      Black Italic                 Dai Banna SIL Black Italic                 /usr/share/fonts/sil-dai-banna-fonts/DBSILBC.ttf
 Dai Banna SIL      Light                        Dai Banna SIL Light                        /usr/share/fonts/sil-dai-banna-fonts/DBSILLR.ttf
-Dai Banna SIL      Light Bold                   Dai Banna SIL Light Bold                   /usr/share/fonts/sil-dai-banna-fonts/DBSILLB.ttf
-Dai Banna SIL      Light Bold Italic            Dai Banna SIL Light Bold Italic            /usr/share/fonts/sil-dai-banna-fonts/DBSILLC.ttf
 Dai Banna SIL      Light Italic                 Dai Banna SIL Light Italic                 /usr/share/fonts/sil-dai-banna-fonts/DBSILLO.ttf
-Dai Banna SIL      Regular                      Dai Banna SIL                              /usr/share/fonts/sil-dai-banna-fonts/DBSILBR.ttf
-IBM Plex Sans      Bold                         IBM Plex Sans Bold                         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Bold.otf
-IBM Plex Sans      Bold Condensed               IBM Plex Sans Bold Condensed               /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
-IBM Plex Sans      Bold Condensed Italic        IBM Plex Sans Bold Condensed Italic        /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+Dai Banna SIL      Medium                       Dai Banna SIL Medium                       /usr/share/fonts/sil-dai-banna-fonts/DBSILBR.ttf
+Dai Banna SIL      Medium Italic                Dai Banna SIL Medium Italic                /usr/share/fonts/sil-dai-banna-fonts/DBSILBO.ttf
+IBM Plex Sans                                   IBM Plex Sans                              /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans      Bold                         IBM Plex Sans Bold                         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Bold.otf
 IBM Plex Sans      Bold Italic                  IBM Plex Sans Bold Italic                  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-BoldItalic.otf
 IBM Plex Sans      Condensed                    IBM Plex Sans Condensed                    /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Regular.otf
+IBM Plex Sans      Condensed Bold               IBM Plex Sans Condensed Bold               /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Bold.otf
+IBM Plex Sans      Condensed Bold Italic        IBM Plex Sans Condensed Bold Italic        /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-BoldItalic.otf
+IBM Plex Sans      Condensed ExtraLight         IBM Plex Sans Condensed ExtraLight         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLight.otf
+IBM Plex Sans      Condensed ExtraLight Italic  IBM Plex Sans Condensed ExtraLight Italic  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLightItalic.otf
+IBM Plex Sans      Condensed Italic             IBM Plex Sans Condensed Italic             /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Italic.otf
+IBM Plex Sans      Condensed Light              IBM Plex Sans Condensed Light              /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Light.otf
+IBM Plex Sans      Condensed Light Italic       IBM Plex Sans Condensed Light Italic       /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-LightItalic.otf
+IBM Plex Sans      Condensed Medium             IBM Plex Sans Condensed Medium             /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Medium.otf
 …
 ----
 
