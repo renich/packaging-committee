@@ -248,7 +248,7 @@ The `fonts-rpm-templates` package contains `fontconfig` templates, corresponding
 
 To verify the metadata of font files installed by a package named `${pkg}`:
 
-.Checking fontconfig fixes
+.Checking the fontconfig state
 [source,bash]
 ----
 fc-scan -f \
