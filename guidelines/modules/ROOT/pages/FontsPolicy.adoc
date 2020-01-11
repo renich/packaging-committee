@@ -263,20 +263,28 @@ include::{examplesdir}/fonts/before-fontconfig-fixes.txt[]
 …
 -----
 
-Using fontconfig, you can fix problems and help users and software make sense of broken font files. The https://docs.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass[OpenType] https://docs.microsoft.com/en-us/typography/opentype/spec/os2#uswidthclass[specification], the https://www.w3.org/TR/css-fonts-4/#font-weight-prop[CSS] https://www.w3.org/TR/css-fonts-4/#font-stretch-prop[specification] and the https://www.freedesktop.org/software/fontconfig/fontconfig-user.html[fontconfig manual] document the canonical mappings of style keywords.
+Using fontconfig, you can fix problems, and help users and software make sense of broken font files. The https://docs.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass[OpenType] https://docs.microsoft.com/en-us/typography/opentype/spec/os2#uswidthclass[specification], the https://www.w3.org/TR/css-fonts-4/#font-weight-prop[CSS] https://www.w3.org/TR/css-fonts-4/#font-stretch-prop[specification] and the https://www.freedesktop.org/software/fontconfig/fontconfig-user.html[fontconfig manual] document the canonical mappings of style keywords.
 
-Those mappings are not absolute — the addition of variable axes in OpenType enables the creation of new keywords and axes values (including in non variable font files). Nevertheless the OpenType specification requires correlating the new axes with the traditional keyword scale:
-* [x] an axis step, with a value, close to one of the specification keywords, SHOULD be named with this keyword (a slight deviation from the canonical keyword value, for design reasons, is expected and accepted).
-* [x] an axis step, SHOULD NOT be named with a keyword, when its value differs greatly from the keyword canonical values.
-** font files that define new intermediary steps should also define new step keywords.
+
+Those mappings are not absolute. The addition of variable capabilities enabled the creation of new keywords and axes values, including in non variable font files.
+
+Nevertheless, the OpenType specification requires correlating the new capabilities with the traditional keyword scale:
+
+* [x] an axis step, with a value, close to one of the specification keywords, SHOULD be named with this keyword,
+** a slight deviation from the canonical keyword value, for design reasons, is expected and accepted.
+* [x] an axis step, SHOULD NOT be named with a keyword, when its value differs greatly from the keyword canonical value,
+** font files that define new intermediary steps should also define new keywords.
 
 Additionnally:
-* [x] axis keywords SHOULD NOT use whitespace (for obvious software processing constrains). `SemiCondensed` is a good keyword; `Semi Condensed` — not.
-* [x] keywords SHOULD be assembled in `width weight slant` order in style name for historical reasons (with the default `Regular` ommited except when alone).
+
+* [x] axis keywords SHOULD NOT use whitespace, for obvious software processing constrains,
+** `SemiCondensed` is a good keyword; `Semi Condensed` — not.
+* [x] keywords SHOULD be assembled in `width weight slant` order in style name for historical reasons,
+** with the default `Regular` ommited except when alone.
 
 Honoring technical conventions is required to satisfy the expectations of applications and users, and make their font use easier.
 
-We understand that this fixing may produce annoying divergences, with systems that keep the breakage intact. That’s no reason to keep things broken in Fedora. The root cause of those divergences is the upstream release of files in a broken state. Producing daring glyph shapes is the designer prerogative and value. That artistic license does not extend to flouting the technical conventions, software relies on.
+We understand that this fixing may produce annoying divergences, with systems that keep the breakage intact. That’s no reason to keep things broken in Fedora. The root cause of those divergences is the upstream release of files in a broken state. Producing daring glyph shapes is the designer prerogative. That artistic license does not extend to flouting technical conventions, software relies on.
 
 .Command output, once fixed
 [source,options="nowrap"]
