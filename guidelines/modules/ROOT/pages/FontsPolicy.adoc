@@ -279,7 +279,7 @@ Additionnally:
 
 * [x] axis keywords SHOULD NOT use whitespace, for obvious software processing constrains,
 ** `SemiCondensed` is a good keyword; `Semi Condensed` — not.
-* [x] keywords SHOULD be assembled in `width weight slant` order in style name for historical reasons,
+* [x] keywords SHOULD be assembled in `width weight slant` order in style names, for historical reasons,
 ** with the default `Regular` ommited except when alone.
 
 Honoring technical conventions is required to satisfy the expectations of applications and users, and make their font use easier.
