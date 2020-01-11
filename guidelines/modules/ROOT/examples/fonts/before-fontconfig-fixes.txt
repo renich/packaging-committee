@@ -1,0 +1,110 @@
+Accanthis ADF Std         Regular                      AccanthisADFStd-Regular                        100       80       0    131400  /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Regular.otf
+Accanthis ADF Std         Italic                       AccanthisADFStd-Italic                         100       80       100  131400  /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Italic.otf
+Accanthis ADF Std         Bold                         AccanthisADFStd-Bold                           100       200      0    131400  /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Bold.otf
+Accanthis ADF Std         Bold Italic                  AccanthisADFStd-BoldItalic                     100       200      100  131400  /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-BoldItalic.otf
+Dai Banna SIL Book        Regular                      Dai Banna SIL Book                             100       80       0    144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILBR.ttf
+Dai Banna SIL Book        Italic                       Dai Banna SIL Book Italic                      100       80       100  144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILBO.ttf
+Dai Banna SIL Book        Bold                         Dai Banna SIL Book Bold                        100       200      0    144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILBB.ttf
+Dai Banna SIL Book        Bold Italic                  Dai Banna SIL Book Bold Italic                 100       200      100  144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILBC.ttf
+Dai Banna SIL Light       Regular                      Dai Banna SIL Light                            100       80       0    144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILLR.ttf
+Dai Banna SIL Light       Italic                       Dai Banna SIL Light Italic                     100       80       100  144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILLO.ttf
+Dai Banna SIL Light       Bold                         Dai Banna SIL Light Bold                       100       200      0    144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILLB.ttf
+Dai Banna SIL Light       Bold Italic                  Dai Banna SIL Light Bold Italic                100       200      100  144179  /usr/share/fonts/sil-dai-banna-fonts/DBSILLC.ttf
+IBM Plex Sans             Thin                         IBM Plex Sans Thin                             100       0        0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Thin.otf
+IBM Plex Sans             Thin Italic                  IBM Plex Sans Thin Italic                      100       0        100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-ThinItalic.otf
+IBM Plex Sans             ExtraLight                   IBM Plex Sans ExtraLight                       100       40       0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-ExtraLight.otf
+IBM Plex Sans             ExtraLight Italic            IBM Plex Sans ExtraLight Italic                100       40       100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-ExtraLightItalic.otf
+IBM Plex Sans             Light                        IBM Plex Sans Light                            100       50       0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Light.otf
+IBM Plex Sans             Light Italic                 IBM Plex Sans Light Italic                     100       50       100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-LightItalic.otf
+IBM Plex Sans             Regular                      IBM Plex Sans                                  100       80       0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Regular.otf
+IBM Plex Sans             Italic                       IBM Plex Sans Italic                           100       80       100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Italic.otf
+IBM Plex Sans             Text                         IBM Plex Sans Text                             100       90       0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Text.otf
+IBM Plex Sans             Text Italic                  IBM Plex Sans Text Italic                      100       90       100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-TextItalic.otf
+IBM Plex Sans             Medium                       IBM Plex Sans Medium                           100       100      0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Medium.otf
+IBM Plex Sans             Medium Italic                IBM Plex Sans Medium Italic                    100       100      100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-MediumItalic.otf
+IBM Plex Sans             SemiBold                     IBM Plex Sans SemiBold                         100       180      0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-SemiBold.otf
+IBM Plex Sans             SemiBold Italic              IBM Plex Sans SemiBold Italic                  100       180      100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-SemiBoldItalic.otf
+IBM Plex Sans             Bold                         IBM Plex Sans Bold                             100       200      0    196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Bold.otf
+IBM Plex Sans             Bold Italic                  IBM Plex Sans Bold Italic                      100       200      100  196673  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-BoldItalic.otf
+IBM Plex Sans Arabic      Thin                         IBM Plex Sans Arabic Thin                      100       0        0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Thin.otf
+IBM Plex Sans Arabic      ExtraLight                   IBM Plex Sans Arabic ExtraLight                100       40       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-ExtraLight.otf
+IBM Plex Sans Arabic      Light                        IBM Plex Sans Arabic Light                     100       50       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Light.otf
+IBM Plex Sans Arabic      Regular                      IBM Plex Sans Arabic                           100       80       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Regular.otf
+IBM Plex Sans Arabic      Text                         IBM Plex Sans Arabic Text                      100       90       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Text.otf
+IBM Plex Sans Arabic      Medium                       IBM Plex Sans Arabic Medium                    100       100      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Medium.otf
+IBM Plex Sans Arabic      SemiBold                     IBM Plex Sans Arabic SemiBold                  100       180      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-SemiBold.otf
+IBM Plex Sans Arabic      Bold                         IBM Plex Sans Arabic Bold                      100       200      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Bold.otf
+IBM Plex Sans Condensed   Thin                         IBM Plex Sans Condensed Thin                   75        0        0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Thin.otf
+IBM Plex Sans Condensed   Thin Italic                  IBM Plex Sans Condensed Thin Italic            75        0        100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ThinItalic.otf
+IBM Plex Sans Condensed   ExtraLight                   IBM Plex Sans Condensed ExtraLight             75        40       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLight.otf
+IBM Plex Sans Condensed   ExtraLight Italic            IBM Plex Sans Condensed ExtraLight Italic      75        40       100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLightItalic.otf
+IBM Plex Sans Condensed   Light                        IBM Plex Sans Condensed Light                  75        50       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Light.otf
+IBM Plex Sans Condensed   Light Italic                 IBM Plex Sans Condensed Light Italic           75        50       100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-LightItalic.otf
+IBM Plex Sans Condensed   Regular                      IBM Plex Sans Condensed                        75        80       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Regular.otf
+IBM Plex Sans Condensed   Italic                       IBM Plex Sans Condensed Italic                 75        80       100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Italic.otf
+IBM Plex Sans Condensed   Text                         IBM Plex Sans Condensed Text                   75        90       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Text.otf
+IBM Plex Sans Condensed   Text Italic                  IBM Plex Sans Condensed Text Italic            75        90       100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-TextItalic.otf
+IBM Plex Sans Condensed   Medium                       IBM Plex Sans Condensed Medium                 75        100      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Medium.otf
+IBM Plex Sans Condensed   Medium Italic                IBM Plex Sans Condensed Medium Italic          75        100      100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-MediumItalic.otf
+IBM Plex Sans Condensed   SemiBold                     IBM Plex Sans Condensed SemiBold               75        180      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-SemiBold.otf
+IBM Plex Sans Condensed   SemiBold Italic              IBM Plex Sans Condensed SemiBold Italic        75        180      100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-SemiBoldItalic.otf
+IBM Plex Sans Condensed   Bold                         IBM Plex Sans Condensed Bold                   75        200      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Bold.otf
+IBM Plex Sans Condensed   Bold Italic                  IBM Plex Sans Condensed Bold Italic            75        200      100  65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-BoldItalic.otf
+IBM Plex Sans Devanagari  Thin                         IBM Plex Sans Devanagari Thin                  100       0        0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Thin.otf
+IBM Plex Sans Devanagari  ExtraLight                   IBM Plex Sans Devanagari ExtraLight            100       40       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-ExtraLight.otf
+IBM Plex Sans Devanagari  Light                        IBM Plex Sans Devanagari Light                 100       50       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Light.otf
+IBM Plex Sans Devanagari  Regular                      IBM Plex Sans Devanagari                       100       80       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Regular.otf
+IBM Plex Sans Devanagari  Text                         IBM Plex Sans Devanagari Text                  100       90       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Text.otf
+IBM Plex Sans Devanagari  Medium                       IBM Plex Sans Devanagari Medium                100       100      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Medium.otf
+IBM Plex Sans Devanagari  SemiBold                     IBM Plex Sans Devanagari SemiBold              100       180      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-SemiBold.otf
+IBM Plex Sans Devanagari  Bold                         IBM Plex Sans Devanagari Bold                  100       200      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansDevanagari-Bold.otf
+IBM Plex Sans Hebrew      Thin                         IBM Plex Sans Hebrew Thin                      100       0        0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Thin.otf
+IBM Plex Sans Hebrew      ExtraLight                   IBM Plex Sans Hebrew ExtraLight                100       40       0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-ExtraLight.otf
+IBM Plex Sans Hebrew      Light                        IBM Plex Sans Hebrew Light                     100       50       0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Light.otf
+IBM Plex Sans Hebrew      Regular                      IBM Plex Sans Hebrew                           100       80       0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Regular.otf
+IBM Plex Sans Hebrew      Text                         IBM Plex Sans Hebrew Text                      100       90       0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Text.otf
+IBM Plex Sans Hebrew      Medium                       IBM Plex Sans Hebrew Medium                    100       100      0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Medium.otf
+IBM Plex Sans Hebrew      SemiBold                     IBM Plex Sans Hebrew SemiBold                  100       180      0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-SemiBold.otf
+IBM Plex Sans Hebrew      Bold                         IBM Plex Sans Hebrew Bold                      100       200      0    65667   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansHebrew-Bold.otf
+IBM Plex Sans Thai        Thin                         IBM Plex Sans Thai Thin                        100       0        0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Thin.otf
+IBM Plex Sans Thai        ExtraLight                   IBM Plex Sans Thai ExtraLight                  100       40       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-ExtraLight.otf
+IBM Plex Sans Thai        Light                        IBM Plex Sans Thai Light                       100       50       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Light.otf
+IBM Plex Sans Thai        Regular                      IBM Plex Sans Thai                             100       80       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Regular.otf
+IBM Plex Sans Thai        Text                         IBM Plex Sans Thai Text                        100       90       0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Text.otf
+IBM Plex Sans Thai        Medium                       IBM Plex Sans Thai Medium                      100       100      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Medium.otf
+IBM Plex Sans Thai        SemiBold                     IBM Plex Sans Thai SemiBold                    100       180      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-SemiBold.otf
+IBM Plex Sans Thai        Bold                         IBM Plex Sans Thai Bold                        100       200      0    65601   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansThai-Bold.otf
+IBM Plex Sans Var                                      IBM Plex Sans Var Regular                      [85 100]  [0 200]  0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var                                      IBM Plex Sans Var Italic                       [85 100]  [0 200]  100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Thin Condensed               IBM Plex Sans Var Thin Condensed               85        0        0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Thin Condensed Italic        IBM Plex Sans Var Thin Condensed Italic        85        0        100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         ExtraLight Condensed         IBM Plex Sans Var ExtraLight Condensed         85        40       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         ExtraLight Condensed Italic  IBM Plex Sans Var ExtraLight Condensed Italic  85        40       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Light Condensed              IBM Plex Sans Var Light Condensed              85        50       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Light Condensed Italic       IBM Plex Sans Var Light Condensed Italic       85        50       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Condensed                    IBM Plex Sans Var Condensed                    85        80       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Condensed Italic             IBM Plex Sans Var Condensed Italic             85        80       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Text Condensed               IBM Plex Sans Var Text Condensed               85        90       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Text Condensed Italic        IBM Plex Sans Var Text Condensed Italic        85        90       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Medium Condensed             IBM Plex Sans Var Medium Condensed             85        100      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Medium Condensed Italic      IBM Plex Sans Var Medium Condensed Italic      85        100      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         SemiBold Condensed           IBM Plex Sans Var SemiBold Condensed           85        180      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         SemiBold Condensed Italic    IBM Plex Sans Var SemiBold Condensed Italic    85        180      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Bold Condensed               IBM Plex Sans Var Bold Condensed               85        200      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Bold Condensed Italic        IBM Plex Sans Var Bold Condensed Italic        85        200      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Thin                         IBM Plex Sans Var Thin                         100       0        0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Thin Italic                  IBM Plex Sans Var Thin Italic                  100       0        100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         ExtraLight                   IBM Plex Sans Var ExtraLight                   100       40       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         ExtraLight Italic            IBM Plex Sans Var ExtraLight Italic            100       40       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Light                        IBM Plex Sans Var Light                        100       50       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Light Italic                 IBM Plex Sans Var Light Italic                 100       50       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Regular                      IBM Plex Sans Var Regular                      100       80       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Italic                       IBM Plex Sans Var Italic                       100       80       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Text                         IBM Plex Sans Var Text                         100       90       0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Text Italic                  IBM Plex Sans Var Text Italic                  100       90       100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Medium                       IBM Plex Sans Var Medium                       100       100      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Medium Italic                IBM Plex Sans Var Medium Italic                100       100      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         SemiBold                     IBM Plex Sans Var SemiBold                     100       180      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         SemiBold Italic              IBM Plex Sans Var SemiBold Italic              100       180      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
+IBM Plex Sans Var         Bold                         IBM Plex Sans Var Bold                         100       200      0    65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Roman.ttf
+IBM Plex Sans Var         Bold Italic                  IBM Plex Sans Var Bold Italic                  100       200      100  65536   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf

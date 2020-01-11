@@ -246,71 +246,44 @@ Those macros and variables are defined in the `fonts-rpm-macros` package. The `f
 
 The `fonts-rpm-templates` package contains `fontconfig` templates, corresponding to common fonts packaging needs.
 
-To verify the font names installed by a package named `${pkg}` are correct, use:
+To verify the metadata of font files installed by a package named `${pkg}`:
 
-.Checking font naming fixes
+.Checking fontconfig fixes
 [source,bash]
 ----
-fc-scan -f "%{family[0]}@%{style[0]}@%{fullname[0]}@%{file[0]}\n" /usr/share/fonts/${pkg} \
-  | sort -t@  -k1,1 -k2,2 -u | column --separator @ -t
+fc-scan -f \
+ %{family[0]};%{style[0]};%{fullname[0]};%{width};%{weight};%{slant};%{fontversion};%{file}\n" \
+ /usr/share/fonts/${pkg} | sort -t ';' -k1,1d -k4,4n -k5,5n -k6,6n -k2,2d -k7,7dr | \
+ uniq | column --separator ';' -t
 ----
 
 .Command output, before fixes
-[source,options="nowrap"]
-....
-Accanthis ADF Std         Bold                         AccanthisADFStd-Bold                       /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Bold.otf
-Accanthis ADF Std         Bold Italic                  AccanthisADFStd-BoldItalic                 /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-BoldItalic.otf
-Accanthis ADF Std         Italic                       AccanthisADFStd-Italic                     /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Italic.otf
-Accanthis ADF Std         Regular                      AccanthisADFStd-Regular                    /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Regular.otf
-Dai Banna SIL Book        Bold                         Dai Banna SIL Book Bold                    /usr/share/fonts/sil-dai-banna-fonts/DBSILBB.ttf
-Dai Banna SIL Book        Bold Italic                  Dai Banna SIL Book Bold Italic             /usr/share/fonts/sil-dai-banna-fonts/DBSILBC.ttf
-Dai Banna SIL Book        Italic                       Dai Banna SIL Book Italic                  /usr/share/fonts/sil-dai-banna-fonts/DBSILBO.ttf
-Dai Banna SIL Book        Regular                      Dai Banna SIL Book                         /usr/share/fonts/sil-dai-banna-fonts/DBSILBR.ttf
-Dai Banna SIL Light       Bold                         Dai Banna SIL Light Bold                   /usr/share/fonts/sil-dai-banna-fonts/DBSILLB.ttf
-Dai Banna SIL Light       Bold Italic                  Dai Banna SIL Light Bold Italic            /usr/share/fonts/sil-dai-banna-fonts/DBSILLC.ttf
-Dai Banna SIL Light       Italic                       Dai Banna SIL Light Italic                 /usr/share/fonts/sil-dai-banna-fonts/DBSILLO.ttf
-Dai Banna SIL Light       Regular                      Dai Banna SIL Light                        /usr/share/fonts/sil-dai-banna-fonts/DBSILLR.ttf
-IBM Plex Arabic           Bold                         IBM Plex Arabic Bold                       /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Bold.otf
-IBM Plex Arabic           ExtraLight                   IBM Plex Arabic ExtraLight                 /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-ExtraLight.otf
-IBM Plex Arabic           Light                        IBM Plex Arabic Light                      /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Light.otf
-IBM Plex Arabic           Medium                       IBM Plex Arabic Medium                     /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Medium.otf
-IBM Plex Arabic           Regular                      IBM Plex Arabic                            /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Regular.otf
-IBM Plex Arabic           SemiBold                     IBM Plex Arabic SemiBold                   /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-SemiBold.otf
-IBM Plex Arabic           Text                         IBM Plex Arabic Text                       /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Text.otf
-IBM Plex Arabic           Thin                         IBM Plex Arabic Thin                       /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexArabic-Thin.otf
-IBM Plex Sans             Bold                         IBM Plex Sans Bold                         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-Bold.otf
-IBM Plex Sans             Bold Italic                  IBM Plex Sans Bold Italic                  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-BoldItalic.otf
+-----
+include::{examplesdir}/fonts/before-fontconfig-fixes.txt[]
 …
-....
+-----
 
+Using fontconfig, you can fix problems and help users and software make sense of broken font files. The https://docs.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass[OpenType] https://docs.microsoft.com/en-us/typography/opentype/spec/os2#uswidthclass[specification], the https://www.w3.org/TR/css-fonts-4/#font-weight-prop[CSS] https://www.w3.org/TR/css-fonts-4/#font-stretch-prop[specification] and the https://www.freedesktop.org/software/fontconfig/fontconfig-user.html[fontconfig manual] document the canonical mappings of style keywords.
+
+Those mappings are not absolute — the addition of variable axes in OpenType enables the creation of new keywords and axes values (including in non variable font files). Nevertheless the OpenType specification requires correlating the new axes with the traditional keyword scale:
+* [x] an axis step, with a value, close to one of the specification keywords, SHOULD be named with this keyword (a slight deviation from the canonical keyword value, for design reasons, is expected and accepted).
+* [x] an axis step, SHOULD NOT be named with a keyword, when its value differs greatly from the keyword canonical values.
+** font files that define new intermediary steps should also define new step keywords.
+
+Additionnally:
+* [x] axis keywords SHOULD NOT use whitespace (for obvious software processing constrains). `SemiCondensed` is a good keyword; `Semi Condensed` — not.
+* [x] keywords SHOULD be assembled in `width weight slant` order in style name for historical reasons (with the default `Regular` ommited except when alone).
+
+Honoring technical conventions is required to satisfy the expectations of applications and users, and make their font use easier.
+
+We understand that this fixing may produce annoying divergences, with systems that keep the breakage intact. That’s no reason to keep things broken in Fedora. The root cause of those divergences is the upstream release of files in a broken state. Producing daring glyph shapes is the designer prerogative and value. That artistic license does not extend to flouting the technical conventions, software relies on.
 
 .Command output, once fixed
 [source,options="nowrap"]
-----
-Accanthis ADF Std  Bold                         Accanthis ADF Std Bold                     /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Bold.otf
-Accanthis ADF Std  Bold Italic                  Accanthis ADF Std Bold Italic              /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-BoldItalic.otf
-Accanthis ADF Std  Italic                       Accanthis ADF Std Italic                   /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Italic.otf
-Accanthis ADF Std  Regular                      Accanthis ADF Std                          /usr/share/fonts/adf-accanthis-fonts/AccanthisADFStd-Regular.otf
-Dai Banna SIL      Black                        Dai Banna SIL Black                        /usr/share/fonts/sil-dai-banna-fonts/DBSILBB.ttf
-Dai Banna SIL      Black Italic                 Dai Banna SIL Black Italic                 /usr/share/fonts/sil-dai-banna-fonts/DBSILBC.ttf
-Dai Banna SIL      Light                        Dai Banna SIL Light                        /usr/share/fonts/sil-dai-banna-fonts/DBSILLR.ttf
-Dai Banna SIL      Light Italic                 Dai Banna SIL Light Italic                 /usr/share/fonts/sil-dai-banna-fonts/DBSILLO.ttf
-Dai Banna SIL      Medium                       Dai Banna SIL Medium                       /usr/share/fonts/sil-dai-banna-fonts/DBSILBR.ttf
-Dai Banna SIL      Medium Italic                Dai Banna SIL Medium Italic                /usr/share/fonts/sil-dai-banna-fonts/DBSILBO.ttf
-IBM Plex Sans                                   IBM Plex Sans                              /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansVar-Italic.ttf
-IBM Plex Sans      Bold                         IBM Plex Sans Bold                         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansArabic-Bold.otf
-IBM Plex Sans      Bold Italic                  IBM Plex Sans Bold Italic                  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSans-BoldItalic.otf
-IBM Plex Sans      Condensed                    IBM Plex Sans Condensed                    /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Regular.otf
-IBM Plex Sans      Condensed Bold               IBM Plex Sans Condensed Bold               /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Bold.otf
-IBM Plex Sans      Condensed Bold Italic        IBM Plex Sans Condensed Bold Italic        /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-BoldItalic.otf
-IBM Plex Sans      Condensed ExtraLight         IBM Plex Sans Condensed ExtraLight         /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLight.otf
-IBM Plex Sans      Condensed ExtraLight Italic  IBM Plex Sans Condensed ExtraLight Italic  /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-ExtraLightItalic.otf
-IBM Plex Sans      Condensed Italic             IBM Plex Sans Condensed Italic             /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Italic.otf
-IBM Plex Sans      Condensed Light              IBM Plex Sans Condensed Light              /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Light.otf
-IBM Plex Sans      Condensed Light Italic       IBM Plex Sans Condensed Light Italic       /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-LightItalic.otf
-IBM Plex Sans      Condensed Medium             IBM Plex Sans Condensed Medium             /usr/share/fonts/ibm-plex-sans-fonts/IBMPlexSansCondensed-Medium.otf
+-----
+include::{examplesdir}/fonts/after-fontconfig-fixes.txt[]
 …
-----
+-----
 
 === Packaging a single font family
 
