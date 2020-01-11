@@ -253,8 +253,8 @@ To verify the metadata of font files installed by a package named `${pkg}`:
 ----
 fc-scan -f \
  %{family[0]};%{style[0]};%{fullname[0]};%{width};%{weight};%{slant};%{fontversion};%{file}\n" \
- /usr/share/fonts/${pkg} | sort -t ';' -k1,1d -k4,4n -k5,5n -k6,6n -k2,2d -k7,7dr | \
- uniq | column --separator ';' -t
+ /usr/share/fonts/${pkg} | sort -t ';' -k1,1d -k4,4n -k5,5n -k6,6n -k2,2d -k7,7dr \
+ | uniq | column --separator ';' -t
 ----
 
 .Command output, before fixes
