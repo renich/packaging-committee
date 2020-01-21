@@ -70,7 +70,7 @@ MUST NOT ever be removed or decreased in any way.
 
 Most upstream versioning schemes are "simple";
 they generate versions like "1.2.03.007p1".
-They consists of one or more version components,
+They consist of one or more version components,
 separated by periods.
 Each component is a whole number,
 potentially with leading zeroes.
