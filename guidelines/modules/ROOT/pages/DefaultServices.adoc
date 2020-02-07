@@ -10,6 +10,7 @@ For the purposes of this document, a "service" is defined as one or more of:
 * A http://www.freedesktop.org/software/systemd/man/systemd.timer.html[systemd timer unit] that runs periodically.
 
 Note that this includes processes which are not persistent. If something started by a systemd service unit runs for a short period of time and then exits, it is still a service. An example would be `+iptables+`.
+This also includes services in the user session (i.e. started per-user by the `systemd --user` manager).
 
 == Enabling Services by Default
 
@@ -51,6 +52,7 @@ Example:
 == Current list of enabled/disabled services
 
 * https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/90-default.preset[Fedora general]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/90-default-user.preset[Fedora general]
 * https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-server.preset[Fedora Server]
 * https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-workstation.preset[Fedora Workstation]
 
