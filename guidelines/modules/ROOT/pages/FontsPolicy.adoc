@@ -6,11 +6,11 @@
 
 The bulk of Fedora software relies on OpenType compliance and was tested against compliant fonts.
 
-Unfortunately, most font makers feel the OpenType specification is a document written by “software people” for “software people”. They spurn its recommendations. They can not be relied upon to release fonts in a clean state, nor to fix the resulting technical problems, nor to provide useful advice.
+Unfortunately, most font makers feel the OpenType specification is a document written by “software people” for “software people”. They spurn its recommendations. They can not be relied upon to release fonts in a software-friendly state, nor to fix the resulting problems, nor to provide useful advice.
 
-To enable the packaging of fonts by non experts, <<Checklist>> provides a list of sanity rules. Most are short unambiguous one liners, easy to understand and apply. Do read the list, even if it feels long. Unless your upstream is a model of discipline, you WILL need it. Avoid <<Exceptions>> if you do not feel ambitious – here be dragons.
+To enable the packaging of fonts by non experts, <<Checklist>> provides a list of sanity rules. Most are short unambiguous one liners, easy to understand and apply. Do read this list, even if it feels long. Unless your upstream is a model of discipline, you WILL need it. Avoid <<Exceptions>> if you do not feel ambitious – here be dragons.
 
-Once the sorting is done, the rpm-specific part of fonts packaging is simple:
+Once you sorted what to package using the checklist, the rpm-specific part of fonts packaging is simple:
 
 * take our spec templates,
 * fill in the blanks with descriptions and the file lists resulting from the sorting.
