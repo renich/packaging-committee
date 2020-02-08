@@ -61,7 +61,6 @@ See also the <<Fontconfig>> section.
 https://en.wikipedia.org/wiki/OpenType[OpenType] uses an _SFNT_ container around bitmaps (`+*.otb+`) and outlines in _TT_ (`+*.ttf+`) or _CFF_ (`+*.otf+`) formats. Multiple fonts can be consolidated in a single collection (`+*.ttc+` or `+*.otc+`).
 ====
 
-* [x] Font packages MUST contain font files in OpenType formats.
 * [x] Other font formats MUST be converted to OpenType,
 ** except for fonts, intended to be used in the console (NOT a terminal emulator): see <<Bitmap console fonts>>.
 * [x] Font packages MUST NOT contain font files in non OpenType formats.
