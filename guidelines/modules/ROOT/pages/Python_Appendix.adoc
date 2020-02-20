@@ -1,5 +1,5 @@
 = Additional Python Guidelines
-:last-reviewed: 2019-02-14
+:last-reviewed: 2020-01-01
 :toc:
 
 Here are some additional Python-related guidelines, moved here in order to keep the main page manageable.
@@ -87,8 +87,8 @@ BuildRequires:  python3-devel
 %py3_install
 
 %check
-%{__python2} setup.py test
-%{__python3} setup.py test
+%{python2} setup.py test
+%{python3} setup.py test
 
 # Note that there is no %%files section for the unversioned python module if we are building for several python runtimes
 %files -n python2-%{srcname}
@@ -137,11 +137,9 @@ cp -pr docs psfl.txt zpl.txt ../
 popd
 
 cp -a python2 python3
-find python3 -name '*.py' | xargs sed -i '1s|^#!.*|#!%{__python3}|'
-find python2 -name '*.py' | xargs sed -i '1s|^#!.*|#!%{__python2}|'
-....
+find python3 -name '*.py' | xargs sed -i '1s|^#!.*|#!%{python3}|'
+find python2 -name '*.py' | xargs sed -i '1s|^#!.*|#!%{python2}|'
 
-....
 %build
 pushd python2
 %py2_build
@@ -165,11 +163,11 @@ popd
 
 %check
 pushd python2
-%{__python2} setup.py test
+%{python2} setup.py test
 popd
 
 pushd python3
-%{__python3} setup.py test
+%{python3} setup.py test
 popd
 ....
 
@@ -253,9 +251,9 @@ BuildRequires:  python3-devel
 
 %check
 %if %{with python2}
-%{__python2} setup.py test
+%{python2} setup.py test
 %endif
-%{__python3} setup.py test
+%{python3} setup.py test
 
 %if %{with python2}
 %files -n python2-%{srcname}
@@ -352,7 +350,7 @@ You should usually follow upstream's directions on how to run `+2to3+` and build
 [#manual-bytecompilation]
 == Manual byte compilation
 
-When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime. Files in `+%{python?_sitelib}+` and `+%{python?_sitearch}+` MUST correspond to the runtime for which they were built. For instance, a pure python module compiled for the 3.4 runtime MUST be below `+%{_usr}/lib/python3.4/site-packages+`
+When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime. Files in `+%{python?_sitelib}+` and `+%{python?_sitearch}+` MUST correspond to the runtime for which they were built. For instance, a pure Python module compiled for the 3.4 runtime MUST be below `+%{_usr}/lib/python3.4/site-packages+`
 
 The `+brp-python-bytecompile+` script tries to figure this out for you.
 The script determines which interpreter to use when byte compiling the module
@@ -383,8 +381,8 @@ make install DESTDIR=%{buildroot}
 
 # Manually invoke the python byte compile macro for each path that needs byte
 # compilation.
-%py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
-%py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
+%py_byte_compile %{python2} %{buildroot}%{_datadir}/mypackage/foo
+%py_byte_compile %{python3} %{buildroot}%{_datadir}/mypackage/bar
 ....
 
 The `+%py_byte_compile+` macro takes two arguments.
@@ -393,23 +391,21 @@ The second is a file or directory to byte compile.
 If the second argument is a directory,
 the macro will recursively byte compile any *.py file in the directory.
 
-NOTE: You can opt-in for this behavior on Fedora 28 and 29 by setting `+%global _python_bytecompile_extra 0+` in the spec.
+== Manual byte compilation for EPEL 6 and 7
 
-== Manual byte compilation for Fedora 29 or earlier (including EPEL)
-
-The script interpreter defined in `+%{__python}+` is used to compile the modules outside of `+/usr/lib(64)?/pythonX.Y/+` directories. This defaults to `+/usr/bin/python+` (that's Python 2.7 on Fedora). If you need to compile the modules for python3, set it to `+/usr/bin/python3+` instead:
+The script interpreter defined in `+%{__python}+` is used to compile the modules outside of `+/usr/lib(64)?/pythonX.Y/+` directories. This defaults to `+/usr/bin/python+` (that's Python 2.6 or on EPEL 6 and 2.7 on EPEL 7). If you need to compile the modules for python3, set it to `+/usr/bin/python3+` instead:
 
 ....
-%global __python %{__python3}
+%global __python %{python3}
 ....
 
-Doing this is useful when you have a python3 application that's installing a private module into its own directory. For instance, if the foobar application installs a module for use only by the command line application in `+%{_datadir}/foobar+`. Since these files are not in one of the python3 library paths (i.e., `+/usr/lib/python3.1+`) you have to override `+%{__python}+` to tell `+brp-python-bytecompile+` to use the python3 interpreter for byte compiling.
+Doing this is useful when you have a python3 application that's installing a private module into its own directory. For instance, if the foobar application installs a module for use only by the command line application in `+%{_datadir}/foobar+`. Since these files are not in one of the python3 library paths (i.e., `+/usr/lib/python3.6+`) you have to override `+%{__python}+` to tell `+brp-python-bytecompile+` to use the python3 interpreter for byte compiling.
 
-These settings are enough to properly byte compile any package that builds python modules in `+%{python?_sitelib}+` or `+%{python?_sitearch}+` or builds for only a single python interpreter. However, if the application you're packaging needs to build with both python2 and python3 and install into a private module directory (perhaps because it provides one utility written in python2 and a second utility written in python3) then you need to do this manually. Here's a sample spec file snippet that shows what to do:
+These settings are enough to properly byte compile any package that builds Python modules in `+%{python?_sitelib}+` or `+%{python?_sitearch}+` or builds for only a single Python interpreter. However, if the application you're packaging needs to build with both python2 and python3 and install into a private module directory (perhaps because it provides one utility written in python2 and a second utility written in python3) then you need to do this manually. Here's a sample spec file snippet that shows what to do:
 
 ....
 # Turn off the brp-python-bytecompile script
-%undefine __brp_python_bytecompile
+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')
 # Buildrequire both python2 and python3
 BuildRequires: python2-devel python3-devel
 [...]
@@ -421,11 +417,8 @@ make install DESTDIR=%{buildroot}
 
 # Manually invoke the python byte compile macro for each path that needs byte
 # compilation.
-%py_byte_compile %{__python2} %{buildroot}%{_datadir}/mypackage/foo
-%py_byte_compile %{__python3} %{buildroot}%{_datadir}/mypackage/bar
+%py_byte_compile %{python2} %{buildroot}%{_datadir}/mypackage/foo
+%py_byte_compile %{python3} %{buildroot}%{_datadir}/mypackage/bar
 ....
 
 Note that this *does disable* the compilation of files in `+/usr/lib(64)?/pythonX.Y/+`.
-
-In EPEL7 or earlier, use `+%global __os_install_post %(echo '%{__os_install_post}' | sed -e 's!/usr/lib[^[:space:]]*/brp-python-bytecompile[[:space:]].*$!!g')+`
-instead of the `+%undefine+` line above.
