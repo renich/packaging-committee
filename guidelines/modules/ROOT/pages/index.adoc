@@ -1055,7 +1055,7 @@ usage:
 
 ....
 desktop-file-install                                    \
---dir=${RPM_BUILD_ROOT}%{_datadir}/applications         \
+--dir=%{buildroot}%{_datadir}/applications              \
 %{SOURCE3}
 ....
 
