@@ -185,7 +185,7 @@ If you need to specify a minimum PHP version, the recommended method is to add a
 
 == C extensions and PECL packages configuration file
 
-Each extension should drop a configuration file in %\{php_inidir} and/or %\{php_ztsinidir} to enable the extension. This file must contains the name of the loaded extension. Starting with Fedora 21, the file must use a numeric prefix to ensure correct load order:
+Each extension should drop a configuration file in %\{php_inidir} and/or %\{php_ztsinidir} to enable the extension. This file must contains the name of the loaded extension. The file must use a numeric prefix to ensure correct load order:
 
 * range 00-19 is reserved for zend_extensions (ex: 10-opcache.ini, 15-xdebug.ini...)
 * range 20-39 is reserved for extensions from php sources (ex: 20-pdo.ini, 30-pdo_pgsql.ini...)
@@ -316,7 +316,7 @@ You may need to define a few additional macros to extract some information from 
 %{!?php_extdir: %{expand: %%global php_extdir %(php-config --extension-dir)}}
 ....
 
-In Fedora 24 and later, module (un)registration is handled automatically by file triggers in the php-pear package.
+Module (un)registration is handled automatically by file triggers in the php-pear package.
 
 For older releases, here are some recommended scriptlets for properly registering and unregistering a module:
 
