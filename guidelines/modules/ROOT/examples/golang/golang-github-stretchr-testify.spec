@@ -39,7 +39,7 @@ BuildRequires: golang(github.com/stretchr/objx)
 %gopkginstall
 
 %check
-%gochecks
+%gocheck
 
 %gopkgfiles
 
