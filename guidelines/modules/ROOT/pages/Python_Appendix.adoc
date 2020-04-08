@@ -59,7 +59,6 @@ A python module which provides a convenient example.}
 %package -n python2-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python2-devel
-%{?python_provide:%python_provide python2-%{srcname}}
 
 %description -n python2-%{srcname} %_description
 
@@ -67,7 +66,6 @@ BuildRequires:  python2-devel
 %package -n python3-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python3-devel
-%{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname} %_description
 
@@ -217,7 +215,6 @@ A python module which provides a convenient example.}
 %package -n python2-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python2-devel
-%{?python_provide:%python_provide python2-%{srcname}}
 
 %description -n python2-%{srcname} %_description
 %endif
@@ -226,7 +223,6 @@ BuildRequires:  python2-devel
 %package -n python3-%{srcname}
 Summary:        %{summary}
 BuildRequires:  python3-devel
-%{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname} %_description
 
