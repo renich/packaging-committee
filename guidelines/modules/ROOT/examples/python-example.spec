@@ -34,7 +34,7 @@ BuildRequires:  python3-devel
 %py3_install
 
 %check
-%{__python3} setup.py test
+%{python3} setup.py test
 
 # Note that there is no %%files section for the unversioned python module
 %files -n python3-%{srcname}
