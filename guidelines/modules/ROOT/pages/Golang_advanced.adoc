@@ -275,7 +275,7 @@ golang-cloud-google-devel(x86-64) = 0.36.0-1.fc31
 golang-ipath(cloud.google.com/go) = 0.36.0-1.fc31
 ----
 * `+golang-cloud-google-compute-devel-0.36.0-1.fc31.x86_64.rpm+`, which
-provides:
+  provides:
 +
 [source]
 ----

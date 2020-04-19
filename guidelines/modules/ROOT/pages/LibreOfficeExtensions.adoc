@@ -8,7 +8,7 @@
 6.  Many extensions are actually architecture independent, but cannot be noarch packages due to libreoffice limitations. Such packages will generate empty debuginfo sub-packages. If this is the case, add '%global debug_package %\{nil}' to the package.
 
 .. +
-An example is... +
+   An example is... +
 
 ....
 %global extname writer2latex

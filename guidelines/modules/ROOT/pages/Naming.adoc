@@ -64,14 +64,14 @@ for more info on this case).
 There are a few exceptions to the no underscore '_' rule.
 
 * httpd, pam, and SDL addon packages are excluded,
-refer to "'''Addon Packages <<httpd, pam, and SDL>> '''".
+  refer to "'''Addon Packages <<httpd, pam, and SDL>> '''".
 * packages that are locale specific,
-and use the locale in the name are excluded,
-refer to "'''Addon Packages <<locales>> '''".
+  and use the locale in the name are excluded,
+  refer to "'''Addon Packages <<locales>> '''".
 * Compat packages where the base package name ends in a digit.
-refer to "*<<Multiple packages with the same base name>>*"
+  refer to "*<<Multiple packages with the same base name>>*"
 * packages where the upstream name naturally contains an underscore
-are excluded from this. Examples of these packages include:
+  are excluded from this. Examples of these packages include:
 
 ....
 arptables_jf
@@ -138,28 +138,28 @@ suffixed by either:
 
 * The package version, which SHOULD include the periods present in the original version.
 ** If the base package name ends with a digit,
-a single underscore ("_") MUST be appended to the name,
-and the version MUST be appended to that,
-in order to avoid confusion over where the name ends and the version begins.
+   a single underscore ("_") MUST be appended to the name,
+   and the version MUST be appended to that,
+   in order to avoid confusion over where the name ends and the version begins.
 ** If the base package name does not end with a digit,
-the version MUST be directly appended to the package name with no intervening separator.
+   the version MUST be directly appended to the package name with no intervening separator.
 * a hyphen ("-") followed by a descriptive suffix
-such as "stable"
-which provides some indication
-as to the nature of the packaged version.
+  such as "stable"
+  which provides some indication
+  as to the nature of the packaged version.
 
 *Examples:*
 
 * The python-sqlalchemy package occasionally has multiple versions in Fedora
-for backwards compatibility.
-The most current version of python-sqlalchemy is named
-`+python-sqlalchemy+`
-and an older supported version is
-`+python-sqlalchemy0.5+`.
-No delimiter is used in this situation.
+  for backwards compatibility.
+  The most current version of python-sqlalchemy is named
+  `+python-sqlalchemy+`
+  and an older supported version is
+  `+python-sqlalchemy0.5+`.
+  No delimiter is used in this situation.
 * The most current version of the v8 package is named `+v8+`.
-In order to package version "3.13",
-the package MUST be named `+v8_3.13+`.
+  In order to package version "3.13",
+  the package MUST be named `+v8_3.13+`.
 
 Please also note that strings such as "-latest"
 can often become misleading over time

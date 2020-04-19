@@ -305,7 +305,7 @@ The FHS defines where files should be placed on the system.
 * Fedora allows cross-compilers to place files in `+/usr/target+`.
 
 * Fedora does not allow new directories
-directly under `+/+` or `+/usr+` without FPC approval.
+  directly under `+/+` or `+/usr+` without FPC approval.
 
 === Libexecdir
 

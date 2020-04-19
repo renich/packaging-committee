@@ -186,44 +186,44 @@ exit 0
 === Values given to useradd and groupadd
 
 * `+HOMEDIR+` should usually be a directory created and owned by the package,
-with appropriately restrictive permissions.
-One good choice for the location of the directory
-is the package's data directory in case it has one.
+  with appropriately restrictive permissions.
+  One good choice for the location of the directory
+  is the package's data directory in case it has one.
 * `+USERNAME+` and `+GROUPNAME+` are the symbolic names used by your package.
-Be aware that all code in the package should use these names,
-not the UID or GID.
-If this is not possible, please mention it within the ticket
-so that the FPC can see if this is a different type of problem than we usually encounter.
+  Be aware that all code in the package should use these names,
+  not the UID or GID.
+  If this is not possible, please mention it within the ticket
+  so that the FPC can see if this is a different type of problem than we usually encounter.
 * `+ALLOCATED_UID+` and `+ALLOCATED_GID+` are the UID and GID
-that FPC tells you has been allocated for use by your package.
+  that FPC tells you has been allocated for use by your package.
 * User accounts created by packages are rarely used for interactive logons,
-and should thus generally use `+/sbin/nologin+` as the user's shell.
+  and should thus generally use `+/sbin/nologin+` as the user's shell.
 
 === Rationale for some of the implementation choices
 
 * We run `+getent+` before `+groupadd+` and `+useradd+`
-to check whether the user/group we're about to create
-already exists and skip the creation if they do.
-This is what allows the local system administrators
-to customize the users and groups beforehand
-in case they wish to get a predefined static UID/GID mapping for those users.
-Similarly, we verify whether the ID values
-allocated in the "setup" package
-aren't already allocated by the local system administrators.
+  to check whether the user/group we're about to create
+  already exists and skip the creation if they do.
+  This is what allows the local system administrators
+  to customize the users and groups beforehand
+  in case they wish to get a predefined static UID/GID mapping for those users.
+  Similarly, we verify whether the ID values
+  allocated in the "setup" package
+  aren't already allocated by the local system administrators.
 * We want to invoke `+groupadd+` explicitly
-instead of relying on `+useradd+` to create the group for us.
-This is because `+useradd+` alone would fail
-if the group it tries to create already existed.
+  instead of relying on `+useradd+` to create the group for us.
+  This is because `+useradd+` alone would fail
+  if the group it tries to create already existed.
 * We run the `+groupadd+`/`+useradd+` always
--- both on initial installs and upgrades -- in `+%pre+`.
-This is made possible by the `+getent+` checks above,
-and should fix things up if the user/group has disappeared
-after the package to be upgraded was initially installed
-(just like file permissions get reset on upgrades etc).
+  -- both on initial installs and upgrades -- in `+%pre+`.
+  This is made possible by the `+getent+` checks above,
+  and should fix things up if the user/group has disappeared
+  after the package to be upgraded was initially installed
+  (just like file permissions get reset on upgrades etc).
 * The `+exit 0+` at the end will result in the `+%pre+` scriptlet
-passing through even if the user/group creation fails for some reason.
-This is suboptimal but has less potential for system wide breakage
-than allowing it to fail.
-If the user/group aren't available
-at the time the package's payload is unpacked,
-rpm will fall back to setting those files owned by root.
+  passing through even if the user/group creation fails for some reason.
+  This is suboptimal but has less potential for system wide breakage
+  than allowing it to fail.
+  If the user/group aren't available
+  at the time the package's payload is unpacked,
+  rpm will fall back to setting those files owned by root.
