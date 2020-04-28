@@ -915,8 +915,8 @@ In addition to indicating bundling in this manner, packages whose upstreams have
 
 === Avoid bundling of fonts in other packages
 
-Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines (Packaging:FontsPolicy[1]), and should always be packaged in the system-wide font repositories instead of private application directories.
-For more information, see: Packaging:FontsPolicy#Package_layout_for_fonts.
+Fonts in general-purpose formats such as Type1, OpenType TT (TTF) or OpenType CFF (OTF) are subject to specific packaging guidelines (xref:FontsPolicy.adoc[Packaging/FontsPolicy]), and should always be packaged in the system-wide font repositories instead of private application directories.
+For more information, see: xref:FontsPolicy.adoc[Packaging/FontsPolicy].
 
 == Beware of Rpath
 
