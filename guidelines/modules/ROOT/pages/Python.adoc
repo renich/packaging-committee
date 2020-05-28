@@ -337,6 +337,13 @@ so for older Python versions
 (such as 3.4 in EPEL 6 or 7),
 you need to list the files manually.
 
+NOTE: In case you need to use other macros with the `+%pycached+` macro,
+such as `+%exclude+` or `+%ghost+`,
+pass the other macro as part of the argument to `+%pycached+`.
+For example:
+`+%pycached %exclude /path/to/foo.py+`
+Using the macros in wrong order would only apply `+%exclude+` to the first entry that `+%pycached+` generates.
+
 === Manual byte compilation
 
 For more details on the internals of byte compilation, please see xref:Python_Appendix.adoc#manual-bytecompilation[the appendix].
