@@ -1,6 +1,6 @@
 = Debuginfo packages
 
-This page contains information about debuginfo packages and common pitfalls about them for packagers. For usage information and an explanation why debuginfo packages are important, see StackTraces.
+This page contains information about debuginfo packages and common pitfalls about them for packagers. For usage information and an explanation why debuginfo packages are important, see https://fedoraproject.org/wiki/StackTraces[StackTraces].
 
 == Checking your debuginfo package for usefulness
 
@@ -39,5 +39,5 @@ It is normal for noarch package builds to not produce a debuginfo package. If it
 * debuginfo package listings for Fedora, sorted by size. Most debuginfo packages roughly up to 20kB in size are candidates that should be examined - however significantly larger -debuginfo packages may suffer from the same problems too, esp. in the "missing -g" case.
 ** Note that due to the split repository, each directory must be examined separately.
 ** https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/x86_64/debug/tree/Packages/a/?C=S;O=A
-* StackTraces
+* https://fedoraproject.org/wiki/StackTraces[StackTraces]
 * rpmlint >= 0.77
