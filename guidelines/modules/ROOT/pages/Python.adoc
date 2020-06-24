@@ -43,6 +43,8 @@ This rule does not apply to applications.
 == Dependencies
 
 Packages building for Python 3 will need `BuildRequires: python3-devel`.
+Most of them will also need `BuildRequires: python3-setuptools`.
+When in doubt, inspect the `setup.py` file for `setuptools` import.
 
 Packages MUST NOT have dependencies (either build-time or runtime) on packages named with the unversioned `python-` prefix. Dependencies on Python packages instead MUST use names beginning with `python3-`.
 
