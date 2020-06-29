@@ -337,7 +337,7 @@ For example:
 == Filesystem Layout
 
 Fedora follows the
-http://www.pathname.com/fhs/[Filesystem Hierarchy Standard]
+https://refspecs.linuxfoundation.org/fhs.shtml/[Filesystem Hierarchy Standard]
 with regards to filesystem layout,
 with exceptions noted below.
 The FHS defines where files should be placed on the system.
