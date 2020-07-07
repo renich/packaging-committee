@@ -11,7 +11,7 @@
 To build a package containing pure JavaScript node modules, you need to have:
 
 ....
-BuildRequires: nodejs-packaging
+BuildRequires: nodejs
 ....
 
 Additional BuildRequires are necessary for native modules. See <<Building native modules with node-gyp>> for more information.
