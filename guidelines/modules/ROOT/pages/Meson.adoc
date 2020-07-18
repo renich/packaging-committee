@@ -16,22 +16,21 @@ BuildRequires: meson
 You will generally make use of these in your specs:
 
 `+%meson+`::
-  Defines CFLAGS, LDFLAGS, etc. and calls %__meson with appropriate parameters (`+--libdir=%{_libdir}+` and such). You can pass `+-Doption=value+` to this macro in order to set options for the buildsystem.
+  Defines CFLAGS, LDFLAGS, etc. and calls `+%__meson+` with appropriate parameters (`+--libdir=%{_libdir}+` and such).
+  You can pass `+-Doption=value+` to this macro in order to set options for the buildsystem.
 `+%meson_build+`::
-  An alias for `+%ninja_build -C %{_vpath_builddir}+`
+  An alias for `+%ninja_build -C %{_vpath_builddir}+`.
 `+%meson_install+`::
-  An alias for `+%ninja_install -C %{_vpath_builddir}+`
+  An alias for `+%ninja_install -C %{_vpath_builddir}+`.
 `+%meson_test+`::
-  An alias for `+%ninja_test -C %{_vpath_builddir}+`
+  An alias for `+%ninja_test -C %{_vpath_builddir}+`.
 
 It is rarely necessary (but permissible) to use or alter these:
 
-`+%_vpath_srcdir+`::
-  Path (relative to the RPM build directory) where the sources to be built are located (default: `+.+`)
-`+%_vpath_builddir+`::
-  Path (relative to the RPM build directory) where the built objects are located (default: `+%{_target_platform}+`)
 `+%__meson+`::
   The path to the meson executable
+
+Also see xref:vpath.adoc[Defining source and build directories].
 
 == Example RPM spec file
 
