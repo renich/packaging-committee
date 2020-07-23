@@ -1,29 +1,60 @@
-= Guidelines for CMake
+:last-reviewed: 2020-07-18
 
-This document provides CMake best-practices for generating Fedora RPMS using CMake
+= CMake Packaging Guidelines
+:toc:
 
-== RPM Macros
+This document provides best practices for the usage of https://cmake.org/[the CMake build system] in Fedora packages.
 
-If CMake is installed, see `+/usr/lib/rpm/macros.d/macros.cmake+`.
+== Build Dependencies
 
-If kde-filesystem is installed, see `+/usr/lib/rpm/macros.d/macros.kde4+`
+You *MUST* add following BuildRequires:
 
-== Specfile Usage
+....
+BuildRequires: cmake
+....
+
+== Available Macros
+
+You will generally make use of these in your specs:
+
+`+%cmake+`::
+  Defines CFLAGS, LDFLAGS, etc. and calls `+%__cmake+` with appropriate parameters (`+-DCMAKE_INSTALL_PREFIX:PATH=/usr+` and such). You can pass `+-Doption=value+` to this macro in order to set options for the buildsystem.
+`+%cmake_build+`::
+  Builds the project (using `+%__cmake --build+`).
+`+%cmake_install+`::
+  Installs the built project (using `+%__cmake --install+`).
+`+%ctest+`::
+  Runs the tests that are defined with `+add_test()+` in project (using `+%__ctest+`).
+
+When packaging KDE software, you most likely would replace `+%cmake+` with `+%cmake_kf5+` that defines multiple KDE-related variables (shipped in `+kf5+` package).
+
+It is rarely necessary (but permissible) to use or alter these:
+
+`+%__cmake+`::
+  The path to the cmake executable.
+`+%__ctest+`::
+  The path to the ctest executable.
+`+%__cmake_in_source_build+`::
+  Controls whether builds are done in-source (when defined) or out-of-source (when undefined).
+  See the xref:vpath.adoc[Defining source and build directories] for more information.
+
+== Example usage in the spec file
 
 ....
 %build
-%cmake .
-%make_build
-
+%cmake
+%cmake_build
 
 %install
-%make_install
+%cmake_install
 
 %check
-ctest -V %{?_smp_mflags}
+%ctest
 ....
 
 == Notes
+
+NOTE: Since Fedora 33, `+%__cmake_in_source_build+` is not defined so if you want to have consistent behavior across different releases, make sure to `+%define+` or `+%undefine+` it accordingly.
 
 *NOTE*: `+-DCMAKE_SKIP_RPATH:BOOL=ON+`.
 With recent cmake-2.4, it should not be used.
@@ -37,5 +68,5 @@ in this case `+INSTALL(TARGETS ...)+` must be used in combination with changing 
 
 *NOTE*: CMake has good documentation in two places:
 
-* https://www.cmake.org/documentation/
+* https://cmake.org/documentation/
 * https://gitlab.kitware.com/cmake/community/wikis/Home

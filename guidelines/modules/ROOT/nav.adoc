@@ -3,18 +3,17 @@
 * xref:Alternatives.adoc[Alternatives]
 * xref:AppData.adoc[AppData]
 * xref:AutoProvidesAndRequiresFiltering.adoc[Dependency Filtering]
-* xref:CMake.adoc[CMake]
 * xref:Conflicts.adoc[Conflicts]
 * xref:CryptoPolicies.adoc[Crypto Policies]
 * xref:Debuginfo.adoc[Debuginfo]
 * xref:DefaultServices.adoc[Default Services]
+* xref:vpath.adoc[Defining source and build directories]
 * xref:deprecating-packages.adoc[Deprecating Packages]
 * xref:Directory_Replacement.adoc[Directory Replacement]
 * xref:DistTag.adoc[Dist Tag]
 * xref:Initial_Service_Setup.adoc[Initial Service Setup]
 * xref:Langpacks.adoc[Language Packs]
 * xref:LicensingGuidelines.adoc[Licensing]
-* xref:Meson.adoc[Meson]
 * xref:Naming.adoc[Naming]
 * xref:PatchUpstreamStatus.adoc[Patch Status]
 * xref:Per-Product_Configuration.adoc[Per-Product Configuration]
@@ -33,6 +32,10 @@
 * xref:Versioning.adoc[Versioning]
 * xref:WeakDependencies.adoc[Weak Dependencies]
 * xref:what-can-be-packaged.adoc[What Can Be Packaged]
+
+* Build Systems
+** xref:CMake.adoc[CMake]
+** xref:Meson.adoc[Meson]
 
 * Programming Languages
 ** xref:Ada.adoc[Ada]
