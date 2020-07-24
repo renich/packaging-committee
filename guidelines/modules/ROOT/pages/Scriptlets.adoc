@@ -114,7 +114,7 @@ The scriptlets in %pre and %post are respectively run before and after a package
 10. (removal of old package)
 11. %postun of old package
 12. %triggerpostun of old package (if it's set off by uninstalling the old package)
-13. %triggerpostun of other packages (if they're setu off by uninstalling the old package)
+13. %triggerpostun of other packages (if they're set off by uninstalling the old package)
 14. %posttrans of new package
 
 [#pretrans]
