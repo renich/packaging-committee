@@ -44,7 +44,7 @@ The macros `+%__requires_exclude_from+` and `+%__provides_exclude_from+` can be 
 
 # Do not check .so files in an application-specific library directory
 # or any files in the application's data directory for provides
-%global __provides_exclude_from ^(.%{libdir}/%{name}/*\\.so|%{_datadir}/myapp/.*)$
+%global __provides_exclude_from ^(%{_libdir}/%{name}/.*\\.so|%{_datadir}/myapp/.*)$
 ....
 
 Note that this macro replaces the `+%filter_provides_in+` macro from the old filtering guidelines but it does not do the same thing. In particular:
