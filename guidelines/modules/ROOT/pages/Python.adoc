@@ -253,6 +253,14 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |`+%{__python3} setup.py install --skip-build …+`
 |Various flags are passed to `+setup.py install+`, see `/usr/lib/rpm/macros.d/macros.python3` for details and similar macros. To add extra flags/arguments to `+setup.py install+`, separate them with `+--+`, for example: `+%py3_install -- --install-scripts %{_libexecdir}+`. To pass custom command line arguments directly to `+setup.py+`, define `+%py_setup_args+`.
 
+|`+%__pytest+`
+|`+/usr/bin/pytest+`
+|The `pytest` command used in `+%pytest+`. Don't use this macro directly, but feel free to redefine it for usage in `+%pytest+` if desired.
+
+|`+%pytest+`
+|`+PATH=… PYTHONPATH=… … %{__pytest}+`
+|Various environment variables are set to ensure the packaged version is tested. Use this macro instead of direct `pytest` calls in `+%check+`. Pass additional argument as if passed to `pytest`, e.g. `+%pytest -m "not network"+` to deselect tests marked as `network`.
+
 |`+%{py_dist_name}+`
 |(Lua script)
 |Given a standardized name (i.e. dist name, name on PyPI) of Python software, it will convert it to a canonical format. See <<Automatic Provides with a standardized name>> for more information.
