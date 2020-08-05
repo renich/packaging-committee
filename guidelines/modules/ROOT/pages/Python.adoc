@@ -17,7 +17,7 @@ For guidelines on maintaining already existing python2 packages, see the xref:Py
 
 == Multiple Python Runtimes
 
-Since Fedora 31 `/usr/bin/python` is, if it is installed, a symbolic link to `/usr/bin/python3`.
+On Fedora `/usr/bin/python` is, if it is installed, a symbolic link to `/usr/bin/python3`.
 It was a symbolic link to `/usr/bin/python2` on previous releases.
 
 Packages in Fedora MUST NOT use `/usr/bin/python`. Instead packages for Python 3 MUST use `/usr/bin/python3` (even if upstream supports both Python 2 and 3). As a result of that `/usr/bin/python` (as well as `/usr/bin/env python` and similar) MUST NOT be used in shebang lines or as a dependency of a package. All uses of unversioned python executables in shebang lines will fail the build.
@@ -96,7 +96,7 @@ python3.7dist(tornado) >= 4
 python3.7dist(traitlets) >= 4.2.1
 ....
 
-Note that since Fedora 31, `+.0+` suffixes are removed from version numbers to match the behavior of Python tools.
+Note that any `+.0+` suffixes are removed from version numbers to match the behavior of Python tools.
 (https://www.python.org/dev/peps/pep-0440/#final-releases[PEP 440] specifies that `+X.Y+` and `+X.Y.0+` are treated as equal.)
 
 This generator is enabled by default in Fedora. If a packager wishes to explicitly opt out of the generator because the upstream metadata are not applicable, a packager SHOULD opt out explicitly by adding:
