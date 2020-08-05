@@ -41,6 +41,13 @@ The source package for a Python library MUST be named with the `python-` prefix.
 
 This rule does not apply to applications.
 
+The character `+` in names of built packages (i.e. non-SRPM)
+that include `.dist-info` or `.egg-info` directories is reserved for <<Python Extras>> and MUST NOT be used for any other purpose.
+The `+` character triggers the automatic dependency generator for extras.
+Replace any `+` signs in the upstream name with `-`,
+or omit them when at the beginning of the name.
+As an exception, `+` characters are permitted at the _end_ of the name.
+
 == Dependencies
 
 Packages building for Python 3 will need `BuildRequires: python3-devel`.
@@ -104,6 +111,111 @@ This generator is enabled by default in Fedora. If a packager wishes to explicit
 `+%{?python_disable_dependency_generator}+`
 
 Although this statement can be used anywhere in the spec, we recommend putting it just before the main package's `+%description+` declaration.
+
+=== Python Extras
+
+https://www.python.org/dev/peps/pep-0508/#extras[Python extras] are a way for Python projects to declare that extra dependencies are required for additional functionality.
+
+For example, `requests` has several standard dependencies (e.g. `urllib3`).
+But it also declares an _extra_ named `+requests[security]+`,
+which lists additional dependencies (e.g. `cryptography`).
+Unlike RPM subpackages,
+extras can only specify additional dependencies,
+not additional files.
+The main package will work if the optional dependency is not installed,
+but it might have limited functionality.
+
+Python tools treat extras as virtual packages.
+For example,
+if a user runs `+pip install requests[security]+`,
+or installs a project that depends on `+requests[security]+`,
+both `requests` and `cryptography` will be installed.
+
+Starting with Fedora 33,
+extras are usually provided by packages with no files.
+Instead of square brackets,
+Fedora package names conventionally use the `+` character to separate the package name and the _extra_ name,
+e.g. the package would be named `python3-requests+security`.
+The plus sign is valid in RPM package names,
+but not in Python canonical project names nor in extras identifiers.
+
+Python packages SHOULD have `Provides` for all extras the upstream project specifies,
+except those that are not useful for other packages
+(for example build/development requirements,
+commonly named `dev`, `doc` or `test`).
+
+A package that provides a Python extra MUST provide `+python3dist(…[…])+` and `+python3.Xdist(…[…])+`,
+for example, `+python3.9dist(requests[security])+`.
+These requirements SHOULD be generated using the automatic dependency generator.
+
+A package that provides a Python extra MUST require the extra's main package with exact NEVR.
+
+A subpackage that primarily provides one Python extra SHOULD be named by appending `+` and the extra name to the main package name.
+For example, `++python3-requests+security++`.
+
+The most straightforward way to provide an extra is with a dedicated subpackage containing no files (a "metapackage").
+This case can be automated with the `+%python_extras_subpkg+` macro.
+
+Alternative approach:
+when some extra is always useful in a distro,
+it can be provided by the main package;
+when several extras are related,
+they may be provided by a single subpackage.
+However,
+having one dedicated subpackage per extra
+allows you to use the automatic dependency generator to ensure that the extras' requirements will stay in sync with upstream.
+If you create a dedicated subpackage and want it to be always/usually installed, you MAY Require/Recommend/Suggest it from the main package.
+
+The dependency generator for extras activates if the following holds:
+
+- The package must contain the `.egg-info`/`.dist-info` directory, usually as `+%ghost+`.
+- The package name must end with `+EXTRA` (where `EXTRA` is the extra name).
+
+As an example,
+the extra subpackage for `+requests[security]+` can be specified using the `+%python_extras_subpkg+` convenience macro as follows.
+The macro takes the main package name and name(s) of the extra(s) as well as path to the `.egg-info` or `.dist-info` directory:
+
+----
+%{?python_extras_subpkg:%python_extras_subpkg -n python3-requests -i %{python3_sitelib}/*.egg-info security}
+----
+
+For this case,
+the extras dependency generator will read upstream metadata from the `.egg-info` directory.
+If it finds that the `security` extra has a dependency on `cryptography`,
+it will generate `+Requires: python3.Xdist(cryptography)+`,
+`+Provides: python3dist(requests[security])+`
+(and the corresponding `+python3.Xdist+` variant).
+
+If you need additional features that the `+%python_extras_subpkg+` macro does not cover,
+you will need to write the subpackage sections manually.
+Such features can be, for example:
+
+- Obsoleting/providing other names (e.g. obsoleted extras packages)
+- Manual strong or weak dependencies on other (possibly non-Python) packages
+- Including files excluded from the main package (if such files only make sense with the extra and the base package does not fail without them)
+
+As an example of what you need to write in these cases,
+the `+%python_extras_subpkg+` macro invocation above expands to the following:
+
+----
+%package -n python3-requests+security
+Summary: Metapackage for python3-requests: security extras
+Requires: python3-requests = %{?epoch:%{epoch}:}%{version}-%{release}
+%description -n python3-requests+security
+This is a metapackage bringing in security extras requires for python3-requests.
+It contains no code, just makes sure the dependencies are installed.
+
+%files -n python3-requests+security
+%ghost %{python3_sitelib}/*.egg-info
+----
+
+Note that the dependency generator does not add a dependency on the main package
+(the `+Requires: python3-setuptools_scm = ...+` above).
+If you are not using the `+%python_extras_subpkg+` macro,
+you need to add it manually.
+
+NOTE: The `+%python_extras_subpkg+` can take multiple extras names to generate multiple packages.
+For more options, see the https://fedoraproject.org/wiki/Changes/PythonExtras[change proposal which introduced this].
 
 == Provides
 
