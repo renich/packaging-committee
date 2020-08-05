@@ -206,7 +206,7 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |Notes
 
 |`+%{__python}+`
-|`+/usr/bin/python+` (for backwards compatibility)
+|(Error)
 |Don't use this macro without redefining it. Defining it changes the meaning of other "unversioned" Python macros such as `+%{python}+` or `+%{python_sitelib}+`.
 
 
