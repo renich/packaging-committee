@@ -112,34 +112,47 @@ This is of course always the case if the subpackage is named `python3-foo`
 (as in the examples below).
 If the subpackage has some other name,
 then `Provides: python3-foo` should be added explicitly
-(along with `+%python_provide python3-foo+`, see below).
+(via `+%py_provides python3-foo+`, see below).
 
-=== The %python_provide macro
+=== The %py_provides macro
 
-All packages that provide `+python3-...+` (for any `+...+`) SHOULD use the `+%python_provide+` macro with the provide, for example:
+All packages that provide `+python3-...+` (for any `+...+`) SHOULD also provide `+python-...+` and `+python3.X-...+`.
+Starting from Fedora 33,
+most of the Python packages named `+python3-...+` will provide such names automatically via the dependency generator in `/usr/lib/rpm/fileattrs/pythonname.attr`.
+
+Any manually added virtual provides of `+python3-...+` SHOULD be done via the `+%py_provides+` macro.
+
+Instead of:
 
 ----
 Provides: python3-pkg_resources = %{version}-%{release}
-%{?python_provide:%python_provide python3-pkg_resources}
 ----
 
-In Fedora 31 and further, it adds a virtual provide of `+python-...+` for Python 3 libraries.
-For previous releases, it used to add the virtual provide for Python 2 libraries.
-Since Fedora 33, it also adds virtual provide of `+python3X-...+` (for example `+python39-...+`).
+Do:
 
-On Fedora 33 or newer it is no longer needed to use `+%python_provide+` for package names:
+----
+%py_provides python3-pkg_resources
+----
+
+Optionally,
+supply a custom `epoch-version-release` as a second argument to `+%py_provides+`.
+
+On releases older than Fedora 33,
+or (for technical limitations) for packages without files,
+it is necessary to use `+%py_provides+` even for package names:
 
 ----
 %package -n python3-%{srcname}
 Summary: %{summary}
-%{?python_provide:%python_provide python3-%{srcname}}
+%py_provides python3-%{srcname}
 ----
 
-Such provides are now added automatically.
-(The only exception are meta-packages without files, for technical limitations.)
-Packagers SHOULD try to remove explicit `+%python_provide+` calls for package names,
-but MAY preserve them if they aim for compatibility with older releases.
+Packagers SHOULD try to remove explicit `+%py_provides+` calls for package names,
+but MAY preserve them if they aim for compatibility with older releases or packages without files.
 
+NOTE: Historically, there was `+%python_provide+` macro with similar but different semantics.
+It still works for compatibility reasons but it is deprecated and SHOULD NOT be used
+and packagers SHOULD replace is with appropriate `+%py_provides+` call.
 
 == Automatic Provides with a standardized name
 
@@ -204,9 +217,9 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |`+%{__python3}+`
 |Python 3 interpreter. Use this macro in spec files.
 
-|`+%{python_provide}+`
+|`+%py_provides+`
 |(Lua script)
-|See <<The %python_provide macro>> for detailed explanation.
+|See <<The %py_provides macro>> for detailed explanation.
 
 |`+%{python3_sitelib}+`
 |`+/usr/lib/python3.X/site-packages+`
@@ -376,5 +389,5 @@ The following briefly summarizes the guidelines for reviewers to go over:
 * *Must*: Python modules must not download any dependencies during the build process.
 * *Must*: When building a compat package, it must install using easy_install -m so it won't conflict with the main package.
 * *Must*: When building multiple versions (for a compat package) one of the packages must contain a default version that is usable via "import MODULE" with no prior setup.
-* *Should*: Additional `+python3-...+` provides should be accompanied by a `+%python_provide+` call.
+* *Should*: Additional `+python3-...+` provides should be accomplished via a `+%py_provides+` call.
 * *Should*: A package which is used by another package via an egg interface should provide egg info.
