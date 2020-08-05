@@ -189,7 +189,7 @@ Requires: %{py3_dist virtualenv pyPEG2}
 When packaging software which is available from PyPI, you can make use of the `+%pypi_source+` macro. This macro accepts from zero to three arguments and evaluates to an appropriate URL for the source file on PyPI. The arguments are:
 
 1.  The name of the PyPI project. Defaults to `+%srcname+` if defined, or to `+%pypi_name+` if defined, or to `+%name+` (the package name).
-2.  The version of the PyPI project. Defaults to `+%version+` (the package version).
+2.  The version of the PyPI project. Defaults to `+%version+` (the package version) with any `~` characters removed  (used for alpha/beta/dev versions in RPM version but not in Python package version).
 3.  The file extension to use. Defaults to `tar.gz`.
 
 In most cases it is not necessary to specify any arguments.
