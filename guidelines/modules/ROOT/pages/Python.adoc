@@ -21,7 +21,8 @@ Since Fedora 31 `/usr/bin/python` is, if it is installed, a symbolic link to `/u
 It was a symbolic link to `/usr/bin/python2` on previous releases.
 
 Packages in Fedora MUST NOT use `/usr/bin/python`. Instead packages for Python 3 MUST use `/usr/bin/python3` (even if upstream supports both Python 2 and 3). As a result of that `/usr/bin/python` (as well as `/usr/bin/env python` and similar) MUST NOT be used in shebang lines or as a dependency of a package. All uses of unversioned python executables in shebang lines will fail the build.
-These shebangs MUST be fixed. If it is necessary to disable the checks, please see the information in xref:index#_shebang_lines[Shebang lines].
+These shebangs MUST be fixed (for example by using the `+%py3_shebang_fix+` macro in the spec file).
+If it is necessary to disable the checks, please see the information in xref:index#_shebang_lines[Shebang lines].
 
 All Python runtimes have a virtual provide for `+python(abi) = $MAJOR.$MINOR+`. For example, the Python 3.7 runtime package has:
 
@@ -276,6 +277,14 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |`+%pycached ….py+`
 |(Lua script)
 |Given a Python file, lists the file and the files with its bytecode cache. See <<Byte compiling>> for more information.
+
+|`+%{py3_shebang_flags}+`
+|`s`
+|The default set of flags for Python shebangs. Redefine or undefine this to change the set. Used by `+%py3_shebang_fix+`.
+
+|`+%py3_shebang_fix …+`
+|(Python script)
+|Given paths for Python files or directories with them, it changes Python shebangs to `+#! %{__python3}+`, preserves any existing flags (if found) and adds flags defined in `+%{py3_shebang_flags}+` (if not already present).
 
 |===
 
