@@ -106,7 +106,13 @@ Although this statement can be used anywhere in the spec, we recommend putting i
 
 == Provides
 
-Using a fictional module named "example", the subpackage containing the Python 3 version *must* provide `python3-example`. This is of course always the case if the subpackage is named `python3-example` (as in the examples below). If the subpackage has some other name then then `Provides: python3-example` must be added explicitly (but see the `+%python_provide+` macro below).
+For any module `foo` intended to be used in Python 3 with `import foo`,
+the package that includes it *should* provide `python3-foo`.
+This is of course always the case if the subpackage is named `python3-foo`
+(as in the examples below).
+If the subpackage has some other name,
+then `Provides: python3-foo` should be added explicitly
+(along with `+%python_provide python3-foo+`, see below).
 
 === The %python_provide macro
 
