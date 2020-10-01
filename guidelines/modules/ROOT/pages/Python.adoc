@@ -248,7 +248,7 @@ Do:
 ----
 
 Optionally,
-supply a custom `epoch-version-release` as a second argument to `+%py_provides+`.
+supply a custom `epoch:version-release` as a second argument to `+%py_provides+`.
 
 On releases older than Fedora 33,
 or (for technical limitations) for packages without files,
