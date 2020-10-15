@@ -7,7 +7,7 @@ This is a set of guidelines for Package Reviews. Note that a complete list of th
 Contributors and reviewers MUST follow the https://fedoraproject.org/wiki/Package_Review_Process[Package Review Process], with the following exceptions:
 
 * FPC grants an explicit exemption from the process, as indicated https://fedoraproject.org/wiki/Packaging_Committee#Review_Process_Exemption_Procedure[here].
-* The package is being created so that multiple versions of the same package can coexist in the distribution. The package MUST be properly named according to the xref:Naming.adoc#_multiple_packages_with_the_same_base_name[naming guidelines] and MUST NOT conflict with all other versions of the same package. If these requirements are not met, an exemption is required as above.
+* The package is being created so that multiple versions of the same package can coexist in the distribution (or coexist between EPEL and RHEL). The package MUST be properly named according to the xref:Naming.adoc#_multiple_packages_with_the_same_base_name[naming guidelines] and MUST NOT conflict with all other versions of the same package. If these requirements are not met, an exemption is required as above.
 * The package exists in both Fedora and RHEL, but the packager wants to ship it in EPEL under an alternative name (as required by https://fedoraproject.org/wiki/EPEL/GuidelinesAndPolicies#Policy[EPEL policy]) to provide a subpackage that exists in Fedora but does not exist (or is not shipped) in RHEL.
 
 == Things To Check On Review
