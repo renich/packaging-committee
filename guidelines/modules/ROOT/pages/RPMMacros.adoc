@@ -131,7 +131,7 @@ $ rpm --eval "%{optflags}"
 ....
 
 The value of the `LDFLAGS` environment variable set by build systems
-is determined by the `+%{build_flags}+` macro:
+is determined by the `+%{build_ldflags}+` macro:
 
 ....
 $ rpm -E "%{build_ldflags}"
