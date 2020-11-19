@@ -1,3 +1,5 @@
+= Python Eggs Guidelines
+
 :toc:
 
 Python packages provide extra metadata about the package in the form of egg metadata. This document explains how to package those metadata.
