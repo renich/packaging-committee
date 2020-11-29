@@ -348,7 +348,7 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 
 |`+%{python3_version}+`
 |`+3.X+`
-|Python 3 version. Useful when running programs with Python version in filename, such as `+nosetest-%{python3_version}+`.
+|Python 3 version. Useful when running programs with Python version in filename, such as `+nosetests-%{python3_version}+`.
 
 |`+%{python3_version_nodots}+`
 |`+3X+`
