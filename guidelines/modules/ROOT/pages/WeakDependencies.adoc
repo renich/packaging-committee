@@ -27,8 +27,8 @@ Weak dependencies are by default treated similarly to regular
 `+Requires:+`. Matching packages are added to the dnf transaction. If
 adding the package would lead to an error dnf will by default ignore the
 dependency. This allows users to exclude packages that would be added by weak
-dependencies or remove them later. (Future versions of dnf might also allow to
-switch weak deps off on the command line.)
+dependencies or remove them later. To skip installing weak dependencies, pass
+`--setopt=install_weak_deps=False` to `dnf`.
 
 As with regular dependencies, weak dependencies MUST be satisfiable within the official Fedora repositories.
 
