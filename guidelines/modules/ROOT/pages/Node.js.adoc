@@ -6,7 +6,7 @@ The upstream Node.js stance on https://nodejs.org/en/blog/npm/npm-1-0-global-vs-
 
 * The interpreter, development headers/libraries, and the assorted tools to manage project-level installations.
 ** Examples: nodejs, npm, yarn
-* Packages that provide binaries that users would want to use in their shell.
+* Packages that provide applications that users would want to use in their shell.
 ** Examples: uglify
 
 == Naming Guidelines
@@ -17,16 +17,10 @@ The upstream Node.js stance on https://nodejs.org/en/blog/npm/npm-1-0-global-vs-
 
 == BuildRequires
 
-To build a package that requires the nodejs macros you need to have:
+To build a package that is a nodejs module, bundles or uses nodejs modules, or needs nodejs for building or testing, you need to have:
 
 ....
-BuildRequires: nodejs-packaging
-....
-
-Often packages need nodejs for building or testing.  If you package does, then you need to have:
-
-....
-BuildRequires: nodejs
+BuildRequires: nodejs-devel
 ....
 
 == Macros
@@ -127,11 +121,12 @@ popd
 ...
 %install
 ...
+# Copy over bundled nodejs modules
 cp -pr node_modules node_modules_prod %{buildroot}%{nodejs_sitelib}/%{npm_name}
 ...
 %check
 %nodejs_symlink_deps --check
-%if 0%{?enable_tests}
+# Setup bundled dev node_modules for testing
 tar xfz %{SOURCE2}
 pushd node_modules
 ln -s ../node_modules_dev/* .
@@ -141,7 +136,6 @@ ln -s ../../node_modules_dev/.bin/* .
 popd
 # Example test run using the binary in ./node_modules/.bin/
 ./node_modules/.bin/vows --spec --isolate
-%endif
 ...
 ....
 
@@ -275,79 +269,6 @@ Any other tests made available by upstream should also be run wherever possible.
 
 For convienence, %nodejs_symlink_deps also accepts a `+--check+` argument, which will make it operate in the current working directory instead of the buildroot. You can use this in the `+%check+` section to make dependencies available for running tests. When this argument is used, development dependencies as listed in the "devDependencies" key in _package.json_ are also linked.
 
-== Sample Bundling Script
+== Bundling Script
 
-The following sample bundling script is ran `+./npm-bundler.sh <npm_name> [version]+`  If a version is not supplied, it gets the latest version available.
-
-....
-#!/bin/bash
-OUTPUT_DIR="${HOME}/rpmbuild/SOURCES"
-
-usage() {
-  echo "Usage `basename $0` <npm_name> [version] " >&2
-  echo >&2
-  echo "  Given a npm module name, and optionally a version," >&2
-  echo "    download the npm, the prod and dev dependencies," >&2
-  echo "    each in their own tarball." >&2
-  echo "    Also finds licenses prod dependencies." >&2
-  echo "  All three tarballs  and license list are copied to ${OUTPUT_DIR}" >&2
-  echo >&2
-  exit 1
-}
-
-if [ $# -lt 1 ]; then 
-  usage
-else
-  case $1 in
-	  -h | --help )
-		  usage
-		;;
-		* )
-		  PACKAGE="$1"
-		;;
-	esac
-fi 
-
-if [ $# -ge 2 ]; then 
-  VERSION="$2"
-else
-  VERSION="$(npm view ${PACKAGE} version)"
-fi 
-
-TMP_DIR=$(mktemp -d -t ci-XXXXXXXXXX)
-mkdir -p ${OUTPUT_DIR}
-mkdir -p ${TMP_DIR}
-pushd ${TMP_DIR}
-npm pack ${PACKAGE}
-tar xfz *.tgz
-cd package
-echo " Downloading prod dependencies"
-npm install --no-optional --only=prod
-if [ $? -ge 1 ] ; then
-  echo "    ERROR WILL ROBINSON"
-	rm -rf node_modules
-else
-  echo "    Successful prod dependences download"
-	mv node_modules/ node_modules_prod
-fi
-echo "LICENSES IN BUNDLE:"
-find . -name "package.json" -exec jq .license {} \; | sort -u -o ${TMP_DIR}/${PACKAGE}-${VERSION}-bundled-licenses.txt
-echo " Downloading dev dependencies"
-npm install --no-optional --only=dev
-if [ $? -ge 1 ] ; then
-  echo "    ERROR WILL ROBINSON"
-else
-  echo "    Successful dev dependences download"
-	mv node_modules/ node_modules_dev
-fi
-if [ -d node_modules_prod ] ; then
-  tar cfz ../${PACKAGE}-${VERSION}-nm-prod.tgz node_modules_prod
-fi
-if [ -d node_modules_dev ] ; then
-  tar cfz ../${PACKAGE}-${VERSION}-nm-dev.tgz node_modules_dev
-fi
-cd ..
-cp -v ${PACKAGE}-${VERSION}* $HOME/rpmbuild/SOURCES
-popd > /dev/null
-rm -rf ${TMP_DIR}
-....
+It is recommended to use the nodejs-packaging-bundler script found in the Fedora nodejs-packaging-bundler package.  More documentation for it can be found at the  https://src.fedoraproject.org/rpms/nodejs-packaging/[_Fedora nodejs-packaging repo] .
