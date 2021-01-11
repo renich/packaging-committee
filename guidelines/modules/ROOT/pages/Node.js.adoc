@@ -68,7 +68,7 @@ Native (binary) packages must omit `+noarch+` and list only `+%{nodejs_arches}+`
 
 == Bundled Licenses
 
-The licenses of the bundled Node.js modules need to be in the spec file.  If you are using our bundling script they will be listed in <package>-<version>-bundled-licenses.txt.
+The licenses of the bundled Node.js modules need to be in the spec file.  If you are using our bundling script they will be listed in <package>-<version>-bundled-licenses.txt.  It is recommended that you include <package>-<version>-bundled-licenses.txt in your rpm
 
 Each time you update your package, you need to verify the bundled licenses against https://fedoraproject.org/wiki/Licensing:Main#Software_License_List[Fedoras Software License List].
 
@@ -76,6 +76,15 @@ List all unuique licenses on the License: line of your spec file.  https://fedor
 
 ....
 License:  <license1> and <license2> and <license3>
+...
+Source3:        %{npm_name}-%{version}-bundled-licenses.txt
+...
+%prep
+...
+cp %{SOURCE3} .
+...
+%files
+%license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
 ....
 
 If you have further questions refer to the https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/[Fedora Licensing Guidelines]
@@ -105,13 +114,18 @@ These tarballs store the bundled modules in a directory called node_modules_prod
 
 If your packages does not need one of the tarballs, then change these instructions accordingly.  If it does not need the prod tarball, remove  `+Source1+` plus the `+%build+` and `+%install+` sections.  If it does not need the dev tarball, remove  `+Source2+` and the `+%check+` section.
 
+Note1: The setup of the prod and dev tarballs will soon become a macro.  At the time of this writting, they are not.
+
+Note2: The tarball with the dev dependencies needs to be unpacked in %check and not in %prep to avoid accidentally bundling the unpackaged dependencies that are only needed for testing.
+
 ....
 ...
 Source1:       %{npm_name}-%{version}-nm-prod.tgz
 Source2:       %{npm_name}-%{version}-nm-dev.tgz
 ...
-%build
-# Setup bundled node modules
+%prep
+...
+# Setup bundled runtime(prod) node modules
 tar xfz %{SOURCE1}
 mkdir -p node_modules
 pushd node_modules
@@ -125,8 +139,10 @@ popd
 cp -pr node_modules node_modules_prod %{buildroot}%{nodejs_sitelib}/%{npm_name}
 ...
 %check
-%nodejs_symlink_deps --check
+%{__nodejs} -e 'require("./")'
 # Setup bundled dev node_modules for testing
+#   Note: this cannot be in %prep or the dev node_modules
+#            can get pulled into the regular rpm
 tar xfz %{SOURCE2}
 pushd node_modules
 ln -s ../node_modules_dev/* .
@@ -272,3 +288,83 @@ For convienence, %nodejs_symlink_deps also accepts a `+--check+` argument, which
 == Bundling Script
 
 It is recommended to use the nodejs-packaging-bundler script found in the Fedora nodejs-packaging-bundler package.  More documentation for it can be found at the  https://src.fedoraproject.org/rpms/nodejs-packaging/[_Fedora nodejs-packaging repo] .
+
+== Example Spec
+
+....
+%global npm_name tape
+
+Name:           nodejs-%{npm_name}
+Version:        5.1.1
+Release:        1%{?dist}
+Summary:        Tap-producing test harness for Node.js and browsers
+
+License:        MIT and ICS
+URL:            https://github.com/substack/tape
+Source0:        http://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
+Source1:        %{npm_name}-%{version}-nm-prod.tgz
+Source2:        %{npm_name}-%{version}-nm-dev.tgz
+Source3:        %{npm_name}-%{version}-bundled-licenses.txt
+
+BuildArch:       noarch
+ExclusiveArch:  %{nodejs_arches} noarch
+
+Requires:         nodejs
+BuildRequires:  nodejs-devel
+
+%description
+%{summary}.
+
+
+%prep
+%setup -q -n package
+cp %{SOURCE3} .
+# Setup bundled runtime(prod) node modules
+tar xfz %{SOURCE1}
+mkdir -p node_modules
+pushd node_modules
+ln -s ../node_modules_prod/* .
+ln -s ../node_modules_prod/.bin .
+popd
+
+%build
+#nothing to do
+
+%install
+mkdir -p %{buildroot}%{nodejs_sitelib}/tape
+cp -pr package.json index.js lib/ \
+    %{buildroot}%{nodejs_sitelib}/tape
+# Copy over bundled nodejs modules
+cp -pr node_modules node_modules_prod \
+    %{buildroot}%{nodejs_sitelib}/%{npm_name}
+
+mkdir -p %{buildroot}%{nodejs_sitelib}/tape/bin
+install -p -D -m0755 bin/tape %{buildroot}%{nodejs_sitelib}/tape/bin/tape
+mkdir -p %{buildroot}%{_bindir}
+ln -sf %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
+
+%check
+%{__nodejs} -e 'require("./")'
+# Setup bundled dev node_modules for testing
+#   Note: this cannot be in %prep or the dev node_modules
+#            can get pulled into the regular rpm
+tar xfz %{SOURCE2}
+pushd node_modules
+ln -s ../node_modules_dev/* .
+popd
+pushd node_modules/.bin
+ln -s ../../node_modules_dev/.bin/* .
+popd
+# Run tests
+./node_modules/.bin/tap test/*.js
+
+
+%files
+%doc readme.markdown
+%license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
+%{nodejs_sitelib}/tape
+%{_bindir}/tape
+
+
+%changelog
+....
