@@ -141,7 +141,7 @@ cp -pr node_modules node_modules_prod %{buildroot}%{nodejs_sitelib}/%{npm_name}
 %check
 %{__nodejs} -e 'require("./")'
 # Setup bundled dev node_modules for testing
-#   Note: this cannot be in %prep or the dev node_modules
+#   Note: this cannot be in %%prep or the dev node_modules
 #            can get pulled into the regular rpm
 tar xfz %{SOURCE2}
 pushd node_modules
@@ -331,9 +331,9 @@ popd
 #nothing to do
 
 %install
-mkdir -p %{buildroot}%{nodejs_sitelib}/tape
+mkdir -p %{buildroot}%{nodejs_sitelib}/%{npm_name}
 cp -pr package.json index.js lib/ \
-    %{buildroot}%{nodejs_sitelib}/tape
+    %{buildroot}%{nodejs_sitelib}/%{npm_name}
 # Copy over bundled nodejs modules
 cp -pr node_modules node_modules_prod \
     %{buildroot}%{nodejs_sitelib}/%{npm_name}
@@ -346,7 +346,7 @@ ln -sf %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
 %check
 %{__nodejs} -e 'require("./")'
 # Setup bundled dev node_modules for testing
-#   Note: this cannot be in %prep or the dev node_modules
+#   Note: this cannot be in %%prep or the dev node_modules
 #            can get pulled into the regular rpm
 tar xfz %{SOURCE2}
 pushd node_modules
