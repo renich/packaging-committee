@@ -305,7 +305,7 @@ Additionnally:
 
 ==== Checking results
 
-To verify the metadata of font files installed by a package named `${pkg}`:
+To verify the metadata of font files installed by a package named `$\{pkg}`:
 
 .Check command
 [source,bash]
@@ -369,9 +369,9 @@ URL:
 Then it declares elements, that will be shared by all the packaged font families. Here, we only process one of those, but the block will be at the same place in the other patterns.
 
 [horizontal]
-%{foundry}:: an optional upstream identifier, when upstream publishes multiple font families, with consistent QA rules. Font families released by the same upstream will usually play well with one another. Marking them as such helps users choose good font package sets.
+%\{foundry}:: an optional upstream identifier, when upstream publishes multiple font families, with consistent QA rules. Font families released by the same upstream will usually play well with one another. Marking them as such helps users choose good font package sets.
 * for example, the http://openfontlibrary.org/[Open Font Library] identifier is `oflb`.
-%{fontlicense}:: the identifier of the font family license, according to our licensing rules.
+%\{fontlicense}:: the identifier of the font family license, according to our licensing rules.
 
 Those identifiers are followed by variables, containing:
 
@@ -380,9 +380,9 @@ Those identifiers are followed by variables, containing:
 * as they exist in the build root at the end of the `%build` stage.
 
 [horizontal]
-%{fontlicenses}:: the font family legal files
-%{fontdocs}:: the font family documentation files
-%{fontdocsex}:: exclusions from the `%{fontdocs}` list
+%\{fontlicenses}:: the font family legal files
+%\{fontdocs}:: the font family documentation files
+%\{fontdocsex}:: exclusions from the `%\{fontdocs}` list
 
 .Shared font declarations
 [source,RPMSpec]
@@ -399,19 +399,19 @@ Those identifiers are followed by variables, containing:
 This is followed by a family-specific declaration block.
 
 [horizontal]
-%{fontfamily}:: the human-friendly font family name, whitespace included, restricted to the *Basic Latin* Unicode block.
-%{fontsummary}:: the generated font package summary. It must be less than 80 columns in length.
+%\{fontfamily}:: the human-friendly font family name, whitespace included, restricted to the *Basic Latin* Unicode block.
+%\{fontsummary}:: the generated font package summary. It must be less than 80 columns in length.
 
 This block contains its own shell glob lists.
 
 [horizontal]
-%{fonts}:: the font family font files
-%{fontconfs}:: the font family fontconfig files
+%\{fonts}:: the font family font files
+%\{fontconfs}:: the font family fontconfig files
 
 Followed by:
 
 [horizontal]
-%{fontdescription}:: a multi-line description block for the generated package. Each line should be less than 80 columns in length.
+%\{fontdescription}:: a multi-line description block for the generated package. Each line should be less than 80 columns in length.
 
 .Family-specific font declarations
 [source,RPMSpec]
@@ -443,7 +443,7 @@ Keeping fontconfig file names in sync with the package name is a good idea. Take
 [NOTE]
 ====
 .Font package names
-Font package names will be automatically computed from the previous declarations, and put into the `%{fontpkgname}` variable. You MAY override this variable at need. However, needing an override usually indicates that either the upstream font naming is broken, or you’re trying to do something wrong.
+Font package names will be automatically computed from the previous declarations, and put into the `%\{fontpkgname}` variable. You MAY override this variable at need. However, needing an override usually indicates that either the upstream font naming is broken, or you’re trying to do something wrong.
 ====
 
 ====== Remainer of the spec file
@@ -500,12 +500,12 @@ Sometimes, packaging a font family requires a little more work, with the associa
 One more shell glob list:
 
 [horizontal]
-%{fontlicensesex}:: exclusions from the *%{fontlicenses}* list
+%\{fontlicensesex}:: exclusions from the *%\{fontlicenses}* list
 
 ====== Family-specific font declarations
 
 [horizontal]
-%{fontpkgheader}:: multi-line container for package header directives
+%\{fontpkgheader}:: multi-line container for package header directives
 
 .Semi-complex family declaration
 [source,RPMSpec]
@@ -529,10 +529,10 @@ from the Russian Federal Agency for Press and Mass Communications.}
 … and more shell glob lists:
 
 [horizontal]
-%{fontsex}:: exclusions from the *%{fonts}* list
-%{fontconfsex}:: exclusions from the *%{fontconfs}* list
-%{fontappstreams}:: the font family _appstream_ files, if any; those files are generated automatically if not specified
-%{fontappstreamsex}:: exclusions from the *%{fontappstreams}* list
+%\{fontsex}:: exclusions from the *%\{fonts}* list
+%\{fontconfsex}:: exclusions from the *%\{fontconfs}* list
+%\{fontappstreams}:: the font family _appstream_ files, if any; those files are generated automatically if not specified
+%\{fontappstreamsex}:: exclusions from the *%\{fontappstreams}* list
 
 ====== Remainer of the spec file
 
@@ -579,10 +579,10 @@ Those patterns can be extended the following way, when packaging multiple font f
 
 ====== Shared font declarations
 
-`%{foundry}`, `%{fontlicense}`, `%{fontlicensex}`, `%{fontdocs}` and `%{fontdocsex}` are applied to all font families,
+`%\{foundry}`, `%\{fontlicense}`, `%\{fontlicensex}`, `%\{fontdocs}` and `%\{fontdocsex}` are applied to all font families,
 
 * unless overriden by the same variable, suffixed with a specific block number
-* for example `%{fontdocs2}`
+* for example `%\{fontdocs2}`
 
 A variable, can be used to share a description block:
 
@@ -625,7 +625,7 @@ little something for developers, because monospace does not need to be monotone.
 
 * each font family is declared in a separate family-specific block,
 * each block is identified by a number, suffixed to the corresponding block variables,
-** for example `%{fontfamily1}`
+** for example `%\{fontfamily1}`
 * the zero-suffix block is used to generate SRPM metadata,
 * all the zero-suffix variables are aliased to no-suffix variables of the same name, and vice versa.
 
@@ -638,7 +638,7 @@ little something for developers, because monospace does not need to be monotone.
 ** consequently, packaging multiple font families will usually require the `-a` option
 
 [horizontal]
-%{fontmetapkg}:: generate font package headers. Optional arguments (usually unnecessary):
+%{\fontmetapkg}:: generate font package headers. Optional arguments (usually unnecessary):
 
 * `-n [name]`  use `[name]` as metapackage name
 * `-s [variable]`  use the content of `[text]` as metapackage summary
