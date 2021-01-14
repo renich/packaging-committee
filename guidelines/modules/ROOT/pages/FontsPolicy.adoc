@@ -359,9 +359,9 @@ This pattern starts with a block of traditional `spec` declarations:
 .SRPM generic declarations
 [source,RPMSpec]
 ----
-Version: 
-Release: 
-URL:     
+Version:
+Release:
+URL:
 ----
 
 ====== Shared font declarations
@@ -418,7 +418,7 @@ Followed by:
 ----
 %global fontfamily        Andika
 %global fontsummary       SIL Andika, a font family for literacy and beginning readers
- %global fonts             *.ttf
+%global fonts             *.ttf
 %global fontconfs         %{SOURCE10}
 %global fontdescription   %{expand:
 Andika is a sans serif, Unicode-compliant font family designed especially for
@@ -434,7 +434,7 @@ Then package sources are declared the usual way.
 .Source declarations
 [source,RPMSpec]
 ----
-Source0:  
+Source0:
 Source10: [number]-%{fontpkgname}.conf
 ----
 
