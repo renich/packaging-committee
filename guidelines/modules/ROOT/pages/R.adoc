@@ -102,7 +102,7 @@ This generator uses upstream metadata in `+DESCRIPTION+` files to determine what
 
 The generator adds run time Provides in the form of `+R(foo) = packageVersion+`.
 
-No mangling will be performed on the version from the metadata
+The version from the metadata will be normalized
 (as specified in <<_r_version>> for package versioning).
 
 === Dependencies on standardized names
