@@ -358,6 +358,10 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 |`+linux-x86_64+` on x86_64
 |The platform name used in Python, useful for specifying `+$PYTHONPATH+`, such as `+PYTHONPATH=build/lib.%{python3_platform}-%{python3_version}+`
 
+|`+%{python3_ext_suffix}+`
+|`+.cpython-3X-x86_64-linux-gnu.so+` on x86_64
+|The usual suffix of Python extension modules, useful when listing files. Note that extension modules can alternatively have a simple `+.so+` suffix as well, depending on how they are built.
+
 |`+%py3_build+`
 |`+%{__python3} setup.py build …+`
 |See `+%py3_install+` for passing arguments to `+setup.py build+` or directly to `+setup.py+`.
