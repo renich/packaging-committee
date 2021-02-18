@@ -52,10 +52,10 @@ Example:
 
 == Current list of enabled/disabled services
 
-* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/90-default.preset[Fedora general]
-* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/90-default-user.preset[Fedora general]
-* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-server.preset[Fedora Server]
-* https://src.fedoraproject.org/rpms/fedora-release/blob/master/f/80-workstation.preset[Fedora Workstation]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/rawhide/f/90-default.preset[Fedora general]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/rawhide/f/90-default-user.preset[Fedora general (per-user)]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/rawhide/f/80-server.preset[Fedora Server]
+* https://src.fedoraproject.org/rpms/fedora-release/blob/rawhide/f/80-workstation.preset[Fedora Workstation]
 
 == How to enable a service by default
 
