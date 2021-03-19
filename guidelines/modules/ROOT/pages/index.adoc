@@ -45,6 +45,17 @@ Documentation covering the proper way to use the Version and Release fields can 
 
 You should review https://fedoraproject.org/wiki/Licensing:Main and the xref:LicensingGuidelines.adoc[Licensing Guidelines] to ensure that your package is licensed appropriately and that the license is properly indicated.
 
+=== Fedora trademarks
+
+Packagers *MUST NOT* add any Fedora trademark assets including the Fedora logo, Fedora logo icons, or graphics that include the Fedora logo.
+Those assets *MUST* be added to the fedora-logos package.
+Your packages(s) install the logos by depending on the fedora-logos package.
+If the upstream contains Fedora trademark assets that you believe are used inappropriately, email legal@fedoraproject.org
+
+This is because the Fedora logo is a trademark, which are handled under a different legal framework than code.
+It must only be distributed under terms that protect the trademark.
+Keeping Fedora trademarks separate in their own package instead of scattered across various other packages is also an essential practice for enabling remixes that necessarily must https://fedoraproject.org/wiki/Legal:Trademark_guidelines#Secondary_Mark[not use the Fedora trademark], and instead roll their own *-logos package or use the generic-logos package.
+
 == Libraries and Applications
 
 Many language- or domain-specific guidelines refer to "libraries",
