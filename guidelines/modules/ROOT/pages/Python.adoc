@@ -510,10 +510,6 @@ The following is a very simple spec file for a Python module.
 include::{examplesdir}/python-example.spec[]
 ----
 
-== Packaging eggs
-
-Please see the Python eggs xref:Python_Eggs.adoc[guidelines] for information specific to Python eggs.
-
 == Reviewer checklist
 
 The following briefly summarizes the guidelines for reviewers to go over:

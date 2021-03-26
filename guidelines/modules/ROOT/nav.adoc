@@ -58,7 +58,6 @@
 ** xref:PHP.adoc[PHP]
 ** xref:Python.adoc[Python]
 *** xref:Python_Appendix.adoc[Python_Appendix]
-*** xref:Python_Eggs.adoc[Python_Eggs]
 ** xref:R.adoc[R]
 ** xref:Ruby.adoc[Ruby]
 ** xref:Rust.adoc[Rust]
