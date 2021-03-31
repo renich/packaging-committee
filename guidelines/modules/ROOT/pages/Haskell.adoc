@@ -176,8 +176,8 @@ This package provides the Haskell %{pkg_name} library documentation.
 
 %package -n ghc-%{name}-prof
 Summary:        Haskell %{pkg_name} profiling library
-Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
-Supplements:    (%{name}-devel and ghc-prof)
+Requires:       ghc-%{name}-devel%{?_isa} = %{version}-%{release}
+Supplements:    (ghc-%{name}-devel and ghc-prof)
 
 %description -n ghc-%{name}-prof
 This package provides the Haskell %{pkg_name} profiling library.
