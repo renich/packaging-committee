@@ -1121,33 +1121,21 @@ There are certain, security related flags that are commonly allowed. These flags
 
 PIE adds security to executables by composing them entirely of position-independent code. Position-independent code (PIC) is machine instruction code that executes properly regardless of where in memory it resides. PIE allows Exec Shield to use address space layout randomization to prevent attackers from knowing where existing executable code is during a security attack using exploits that rely on knowing the offset of the executable code in the binary, such as return-to-libc attacks.
 
-To use this in your spec, add:
+In Fedora, PIE is enabled by default. To disable it in your
+spec, add:
 
 ....
-%global _hardened_build 1
+%undefine _hardened_build
 ....
 
-This adds `+-fPIC+` (if `+-fPIE+` is not already present) to the compiler flags, and adds `+-z now+` to the linker flags.
-
-If your package meets any of the following criteria you MUST enable the PIE compiler flags:
+If your package meets any of the following criteria you
+MUST NOT disable the PIE compiler flags:
 
 * Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle.
 
 * Your package has suid binaries, or binaries with capabilities.
 
 * Your package runs as root.
-
-If your package meets the following criteria you should consider enabling the PIE compiler flags:
-
-* Your package accepts/processes untrusted input.
-
-FESCo maintains a https://fedoraproject.org/wiki/Hardened_Packages[list of packages] that MUST have PIE turned on. Other packages may enable the flags at the maintainer's discretion.
-
-There are some notable disadvantages to enabling PIE that should be considered in making the decision:
-
-* Some code does not compile with PIE (or does not function properly).
-
-* You can not use prelink on PIE enabled binaries, resulting in a slower startup time.
 
 == Debuginfo packages
 
