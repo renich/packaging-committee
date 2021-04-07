@@ -95,7 +95,7 @@ Rationale: OCaml does not offer binary compatibility between releases of the com
 
 == Packaging binaries
 
-The rules for packaging OCaml binaries are not significantly different from packaging ordinary programs (see ["Packaging/Guidelines"] ).
+The rules for packaging OCaml binaries are not significantly different from packaging ordinary programs (see xref:index.adoc[Packaging Guidelines]).
 
 However if the OCaml package also contains a library, then you should follow the rules above for packaging libraries as well.
 
