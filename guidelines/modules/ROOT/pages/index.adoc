@@ -12,6 +12,21 @@ they should also not be blindly followed.
 If you think that your package should be exempt from part of the Guidelines,
 please bring the issue to the {packaging-committee}.
 
+These documents cover the fine details of acceptable Fedora packaging
+and while they may include various examples
+they will not be particularly useful as a tutorial.
+They also do not cover the details
+and policies relating to gaining access
+to the Fedora repositories as a packager,
+or the mechanics of actually creating and releasing packages
+as part of the distribution.
+For documents which cover those issues,
+please see the following:
+
+* https://fedoraproject.org/wiki/Join_the_package_collection_maintainers?rd=PackageMaintainers/Join[Joining the package collection maintainers]
+* https://fedoraproject.org/wiki/New_package_process_for_existing_contributors[New package process for existing contributors]
+* https://docs.fedoraproject.org/en-US/quick-docs/creating-rpm-packages/index.html[Creating RPM packages]
+
 It is the package reviewer's responsibility to point out specific problems with a package
 and a packager's responsibility to deal with those issues.
 The reviewer and packager work together to determine the severity of the issues
