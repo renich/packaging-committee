@@ -5,13 +5,29 @@
 :updates-policy: https://fedoraproject.org/wiki/Updates_Policy[Updates Policy]
 :toc: macro
 
-The Packaging Guidelines are a collection of common issues and the severity that should be placed on them. While these guidelines should not be ignored, they should also not be blindly followed. If you think that your package should be exempt from part of the Guidelines, please bring the issue to the {packaging-committee}.
+The Packaging Guidelines are a collection of common issues
+and the severity that should be placed on them.
+While these guidelines should not be ignored,
+they should also not be blindly followed.
+If you think that your package should be exempt from part of the Guidelines,
+please bring the issue to the {packaging-committee}.
 
-It is the package reviewer's responsibility to point out specific problems with a package and a packager's responsibility to deal with those issues. The reviewer and packager work together to determine the severity of the issues (whether they block a package or can be worked on after the package is in the repository.) Please remember that any package that you submit must also conform to the xref:ReviewGuidelines.adoc[Review Guidelines].
+It is the package reviewer's responsibility to point out specific problems with a package
+and a packager's responsibility to deal with those issues.
+The reviewer and packager work together to determine the severity of the issues
+(whether they block a package
+or can be worked on after the package is in the repository.)
+Please remember that any package that you submit
+must also conform to the xref:ReviewGuidelines.adoc[Review Guidelines].
 
-The original author of these documents is https://fedoraproject.org/wiki/TomCallaway[Tom 'spot' Callaway], though they were originally based on many other documents. They have been significantly modified over the years by many members of the Packaging Committee.
+The original author of these documents is
+https://fedoraproject.org/wiki/TomCallaway[Tom 'spot' Callaway],
+though they were originally based on many other documents.
+They have been significantly modified over the years
+by many members of the Packaging Committee.
 
-Report issues with these guidelines, including typos, https://pagure.io/packaging-committee[here].
+Report issues with these guidelines, including typos,
+https://pagure.io/packaging-committee[here].
 
 toc::[]
 
