@@ -317,7 +317,7 @@ This makes a package name format of `+erlang-$NAME+`.
 When in doubt, use the name of the module
 that you use when importing it into a script.
 
-'''Example: '''
+*Example:*
 
 ....
 erlang-esdl (Erlang module named esdl)
@@ -348,7 +348,7 @@ This makes a package name format of `+libreoffice-$NAME+`.
 If a package adds a locale to an existing parent package,
 then it can use an underscore in the locale.
 
-'''Examples: '''
+*Examples:*
 
 ....
 ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
@@ -401,7 +401,7 @@ into smaller subpackages
 e.g., due to dependencies,
 the extra subpackages SHOULD be named perl-CPANDIST-Something.
 
-'''Examples: '''
+*Examples:*
 
 ....
 perl-Archive-Zip (Archive-Zip is the CPAN distribution name)
@@ -434,7 +434,7 @@ Note that when a module that has a dot in its name, the
 
 Source packages for Python modules SHOULD be named using the `+python-+` prefix.
 
-'''Examples: '''
+*Examples:*
 
 ....
 python-psycopg  (python module named psycopg)
