@@ -61,7 +61,7 @@ or change it into a dash '-'
 (see <<Multiple packages with the same base name>>
 for more info on this case).
 
-There are a few exceptions to the no underscore '_' rule.
+There are a few exceptions to the no underscore '_' rule:
 
 * httpd, pam, and SDL addon packages are excluded,
   refer to "`<<_httpd_pam_and_sdl,Addon Packages (httpd, pam, and SDL)>>`".
@@ -72,7 +72,7 @@ There are a few exceptions to the no underscore '_' rule.
   refer to "`<<Multiple packages with the same base name>>`".
 * packages where the upstream name naturally contains an underscore
   are excluded from this. Examples of these packages include:
-
++
 ....
 arptables_jf
 dhcpv6_client
