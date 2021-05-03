@@ -1,10 +1,12 @@
 = Naming Guidelines
 :toc:
 
-== Versioning guidelines have moved
-
+[NOTE]
+.Versioning guidelines have moved
+====
 This document previously contained information on both naming and versioning.
 The versioning guidelines are now at xref:Versioning.adoc[Packaging:Versioning].
+====
 
 == Common Character Set for Package Naming
 
