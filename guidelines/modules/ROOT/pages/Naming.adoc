@@ -64,12 +64,12 @@ for more info on this case).
 There are a few exceptions to the no underscore '_' rule.
 
 * httpd, pam, and SDL addon packages are excluded,
-  refer to "'''Addon Packages <<httpd, pam, and SDL>> '''".
+  refer to "`<<_httpd_pam_and_sdl,Addon Packages (httpd, pam, and SDL)>>`".
 * packages that are locale specific,
   and use the locale in the name are excluded,
-  refer to "'''Addon Packages <<locales>> '''".
-* Compat packages where the base package name ends in a digit.
-  refer to "*<<Multiple packages with the same base name>>*"
+  refer to "`<<_locales,Addon Packages (locales)>>`".
+* Compat packages where the base package name ends in a digit,
+  refer to "`<<Multiple packages with the same base name>>`".
 * packages where the upstream name naturally contains an underscore
   are excluded from this. Examples of these packages include:
 
@@ -190,7 +190,7 @@ you SHOULD default to lowercase naming.
 The exception to this is for perl module packaging.
 The CPAN Group and Type SHOULD be capitalized in the name,
 as if they were proper nouns.
-(Refer to '''Addon Packages (<<perl modules>>)] ''' for details.)
+(Refer to "`<<_perl_modules,Addon Packages (Perl modules)>>`" for details.)
 
 == Renaming/replacing existing packages
 
