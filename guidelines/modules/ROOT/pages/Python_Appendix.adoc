@@ -7,7 +7,7 @@ Here are some additional Python-related guidelines, moved here in order to keep 
 == Python 2 packages
 
 If your package needs to build for Python 2 only,
-follow the xref:Python.adoc[regular Python guidelines],
+follow the xref:_201xPython.adoc[201x-era Python guidelines],
 except substitute 3 for 2.
 For example instead of `+%{python3_sitearch}+`,
 use `+%{python2_sitearch}+`.
@@ -345,6 +345,10 @@ You should usually follow upstream's directions on how to run `+2to3+` and build
 
 [#manual-bytecompilation]
 == Manual byte compilation
+
+NOTE: This section only applies for the 201x-era guidelines.
+In the new guidelines, see the
+xref:Python.adoc#manual-bytecompilation[Manual byte compilation] section.
 
 When byte compiling a .py file, python embeds a magic number in the byte compiled files that correspond to the runtime. Files in `+%{python?_sitelib}+` and `+%{python?_sitearch}+` MUST correspond to the runtime for which they were built. For instance, a pure Python module compiled for the 3.4 runtime MUST be below `+%{_usr}/lib/python3.4/site-packages+`
 

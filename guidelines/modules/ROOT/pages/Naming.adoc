@@ -414,47 +414,29 @@ For details on the PHP naming scheme, see Packaging/PHP#NamingScheme .
 
 === Python modules
 
-Python packaging is complicated by the fact
-that there are two partially incompatible language versions in use,
-here called Python2 and Python3.
-However, the common case is for one source package to produce
-a binary package for each Python version,
-and this results in a naming convention where
-the source package does not generally produce a binary package of the same name.
+Naming of Python modules is fully covered
+in the  xref:Python.adoc#_naming[Naming section]
+of the Python Packaging Guidelines.
 
+In short:
 The package name SHOULD reflect the upstream name of the Python module,
 and SHOULD generally take into account the name of the module
 used when importing it in Python scripts.
 This name will be prefixed depending on the type of the package.
 
-Note that when a module that has a dot in its name, the
-<<Separators>> about changing "." to "-" applies.
+* A built (i.e. non-SRPM) package for a _Python library_
+MUST be named with the prefix `+python3-+`.
+* A source package containing primarily a _Python library_
+MUST be named with the prefix `+python-+`.
 
-=== Python source package naming
+The character `pass:[+]` is reserved for
+xref:Python.adoc#_extras[Extras].
 
-Source packages for Python modules SHOULD be named using the `+python-+` prefix.
-
-'''Examples: '''
-
-....
-python-psycopg  (python module named psycopg)
-python-PyQt4 (python module named PyQt4)
-....
-
-However, it does occur that two separately maintained modules
-have the same name but are targeted against different versions of Python.
-In this case, source package for the software targeted at Python2
-SHOULD take a `+python2-+` prefix,
-and the source package for the Python3 version
-SHOULD have a name beginning with `+python3-+`.
 
 ==== Python2 binary package naming
 
-Python2 binary packages MUST be named using a `+python2-+` prefix.
-
-==== Python3 binary package naming
-
-Python3 binary packages MUST be named with a prefix of `+python3-+`.
+Python 2 binary packages MUST be named using a `+python2-+` prefix.
+Note that Python 2 is deprecated in Fedora and requires an explicit exception.
 
 === R modules
 
