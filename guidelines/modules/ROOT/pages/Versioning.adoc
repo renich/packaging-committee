@@ -15,7 +15,7 @@ while accommodating varied and often inconsistent upstream versioning schemes.
 Note that upstreams may each have their own terminology
 and it is in general impossible to define these terms with complete generality.
 For some upstreams, every commit is itself considered a version.
-Many upstreams never make releases,
+Some upstreams never make releases,
 instead just letting users take whatever is in the code repository at any given time.
 
 release version::
@@ -60,31 +60,25 @@ are available from https://fedoraproject.org/wiki/Package_Versioning_Examples[Pa
 == Epoch: tag
 
 The `+Epoch:+` tag provides the most significant input to RPM's version comparison function.
-If present, it MUST consist of a positive integer.
-It SHOULD ONLY be introduced or incremented
+If present, it **must** consist of a positive integer.
+It **should only** be introduced or incremented
 when necessary to avoid ordering issues.
 The `+Epoch:+` tag, once introduced to a package,
-MUST NOT ever be removed or decreased in any way.
+**must never** be removed or decreased.
 
 == Simple versioning
 
 Most upstream versioning schemes are "simple";
-they generate versions like "1.2.03.007p1".
-They consist of one or more version components,
-separated by periods.
-Each component is a whole number,
-potentially with leading zeroes.
-The rightmost component can also include
-one or more ASCII letters,
-upper or lower case.
-The value of a component must *never* be reduced
-(to a value which sorts lower)
+they generate versions like `+1.2.03.007p1+`.
+They consist of one or more version components, separated by periods.
+Each component is a whole number, potentially with leading zeroes.
+The components can also include one or more ASCII letters, upper or lower case.
+The value of a component must *never* be reduced (to a value which sorts lower)
 without a component somewhere to the left increasing.
-Note that the version sequence
-("1.4a", "1.4b", "1.4")
+Note that the version sequence (`+1.4a+`, `+1.4b+`, `+1.4+`)
 does not meet this criterion,
-as "4" sorts lower than "4b".
-The sequence ("1.4", "1.4a", "1.4b") is, however, simple.
+as `+4+` sorts lower than `+4b+`.
+The sequence (`+1.4+`, `+1.4a+`, `+1.4b+`) is, however, simple.
 
 This is a very common versioning scheme,
 and the vast majority of software projects use something which works like this.
@@ -128,7 +122,7 @@ the structured `+Release:+` tag:
 * snapshot information (`+<snapinfo>+`)
 * minor release bump (`+<minorbump>+`)
 
-The package release number MUST always be present
+The package release number **must** always be present
 while the others may or may not be depending on the situation.
 
 Those items which are present are combined
@@ -151,7 +145,7 @@ and may in some circumstances contain additional structure,
 including tildes.
 As this is not under the control of the packager,
 that structure is not covered here.
-The packager MUST simply include `+%{?dist}+` verbatim
+The packager **must** simply include `+%{?dist}+` verbatim
 as indicated above.
 
 === Upstream has never chosen a version
@@ -197,11 +191,11 @@ use Version: 0 and move the _entire_ version string into `+<extraver>+`.
 
 === Snapshots
 
-All snapshots MUST contain a snapshot information field
+All snapshots **must** contain a snapshot information field
 (`+<snapinfo>:+`) in the `+Release:+` tag.
 That field must at minimum consist of the date
 in eight-digit "YYYYMMDD" format.
-The packager MAY include
+The packager **may** include
 up to 17 characters of additional information
 after the date.
 The following formats are suggested:
@@ -221,7 +215,7 @@ in upstream's source code control system.
 Obviously if CVS is used,
 no such revision information exists,
 so it would be omitted,
-but otherwise it SHOULD be included.
+but otherwise it **should** be included.
 
 === Prerelease versions
 
@@ -231,7 +225,7 @@ For the field of the `+Release:+` tag,
 use a number of the form "0.N"
 where N is an integer beginning with 1
 and increasing for each revision of the package.
-Prerelease versions MUST use
+Prerelease versions **must** use
 a `+Release:+` tag strictly less than 1,
 as this is the sole indicator that a prerelease has been packaged.
 
@@ -240,7 +234,7 @@ as this is the sole indicator that a prerelease has been packaged.
 For the `+<pkgrel>+` field of the `+Release:+` tag,
 use an integer beginning with 1
 and increasing for each revision of the package.
-Release and post-release versions MUST use
+Release and post-release versions **must** use
 a `+Release:+` tag greater than or equal to 1.
 
 === Upstream makes unsortable changes
@@ -269,7 +263,7 @@ to ensure that F{CURRENTVER} < F{NEXTVER},
 but that is a waste of time and energy for the newer branches
 which do not need to be touched.
 
-In this case, you MAY set `+<minorbump>+`
+In this case, you **may** set `+<minorbump>+`
 to an in integer beginning with '1'
 and increasing by one for each minor bump you need to do.
 Remove `+<minorbump>+` once you are able
@@ -303,7 +297,7 @@ and thus will not serve as an upgrade to the existing package.
 
 == Rawhide is allowed to lag temporarily
 
-A package MAY temporarily have a lower EVR in Rawhide
+A package **may** temporarily have a lower EVR in Rawhide
 when compared to a release branch of Fedora
 ONLY in the case where the package fails to build in Rawhide.
 This permits important updates to be pushed to existing Fedora releases
