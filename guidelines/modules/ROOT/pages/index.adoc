@@ -1298,6 +1298,11 @@ If it is necessary to link against `+.a+` files from a different package, a buil
 Fedora packages SHOULD make every effort to avoid having multiple, separate, upstream projects bundled together in a single package.
 
 All packages whose upstreams allow them to be built against system libraries MUST be built against system libraries.
+In this case, bundled libraries (and/or their source code)
+MUST be explicitly deleted during `+%prep+`.
+Build scripts may need to be patched to deal with this situation.
+Whenever possible, the patch should conditionalize the use of the bundled libraries,
+so that the patch can be sent upstream for consideration.
 
 All packages whose upstreams have no mechanism to build against system libraries MAY opt to carry bundled libraries, but if they do, they MUST include an indication of what they bundle. This provides a mechanism for locating libraries with bundled code which can, for example, assist in locating packages which may have particular security vulnerabilities.
 
