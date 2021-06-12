@@ -52,11 +52,6 @@ non-sorting version sequence::
   from RPM's implementation then simply using upstream's versions directly
   will result in updates which don't actually update any packages.
 
-== Examples
-
-Examples of many possible versioning scenarios
-are available from https://fedoraproject.org/wiki/Package_Versioning_Examples[Package Versioning Examples].
-
 == Epoch: tag
 
 The `+Epoch:+` tag provides the most significant input to RPM's version comparison function.
@@ -92,7 +87,7 @@ To package *release versions* of software using this versioning scheme:
   Increment the release (by 1) for each update you make.
   Reset to 1 whenever you change `+Version:+`.
 
-== More complex versioning
+== Complex versioning
 
 There are several ways in which the simple scheme might not work
 in a particular situation:
@@ -105,14 +100,252 @@ in a particular situation:
   (snapshot or otherwise).
 * You wish to package a postrelease snapshot.
 * Upstream was thought to be following one scheme
-  but then changed in a way that can't be sorted.
+  but then changed in a way that does not sort properly.
 * You need to apply a small fix to a release branch of Fedora
   without updating the newer branches.
 * More than one of the above may apply (lucky you).
   Follow all of the relevant recommendations below together.
 
-The methods for dealing with most of these issues involves
-potentially removing some information from the `+Version:+` tag
+=== Handling non-sorting versions with tilde and caret
+
+The tilde symbol ('`+~+`') is used before a version component which must sort *earlier* than any non-tilde component.
+It is used for any pre-release versions which wouldn't otherwise sort appropriately.
+
+For example, with upstream releases `+0.4.0+`, `+0.4.1+`, `+0.5.0-rc1+`, `+0.5.0-rc2+`, `+0.5.0+`,
+the two "release candidates" should use `+0.5.0~rc1+` and `+0.5.0~rc2+` in the `+Version:+` field.
+
+The caret symbol ('`+^+`') is used before a version component which must sort *later* than any non-caret component.
+It is used for any post-release versions which wouldn't otherwise sort appropriately.
+
+For example, if the same upstream released `+0.5.0-post20200508+` as a bugfix version,
+this "post-release" should use `+0.5.0^post20200508+` in the `+Version:+` field.
+Note that `+0.5.0^post20200508+` sorts lower than `+0.5.1+` **and** `+0.5.0.1+`.
+
+=== Snapshots
+
+Snapshots (a version taken from the upstream source control system not associated with a release),
+**must** contain a snapshot information field.
+That field must at minimum consist of the date in eight-digit "YYYYMMDD" format,
+which specifies the last modification of the source code.
+The packager **may** include up to 17 characters of additional information after the date,
+specifying the version control system and commit identifier.
+The snapshot information field **should** be appended to version field described above,
+possibly including the pre-release and post-release information.
+When the snapshot follows a normal release version, it should be separated by two carets (`+^^+`).
+When the snapshot follows a pre- or post-release version, it should be separated by a single caret (`+^+`).
+
+The following formats should be used for the snapshot information field:
+
+* `+YYYYMMDD.<revision>+`
+* `+YYYYMMDD<scm><revision>+`
+
+Where `+<scm>+` is a short string
+identifying the source code control system upstream uses
+(e.g. "git", "svn", "hg") or the string "snap".
+The `+<scm>+` string may be abbreviated to a single letter.
+`+<revision>+` is either a short git commit hash, a subversion revision number,
+or something else useful in identifying the precise revision in upstream's source code control system.
+If the version control system does not provide an identifier (e.g. CVS), this part should be omitted.
+A full hash **should not** be used for `+<revision>+`, to avoid overly long version numbers;
+only the first 7 to 10 characters.
+
+For example, if the last upstream release was `+0.4.1+`,
+a snapshot could use `+0.4.1^^20200601g01234ae+` in the `+Version:+` field.
+If the last upstream post-release was `+0.5.0-post20200508+`,
+a snapshot could use `+0.5.0^post20200508^20200601g01234ae+` in the `+Version:+` field.
+Similarly, if the upstream then makes a pre-release with version `+0.5.0-rc1+`,
+but it is buggy, and we need to actually package a post-pre-release snapshot,
+this shapshot could use `+0.5.0~rc1^20200701gdeadf00f+` in the `+Version:+` field.
+
+If upstream is known to never use post-release versions,
+or use post-release versions that already sort appropriately,
+a single caret **may** be used instead of the double for post-release snapshots.
+
+For example, if upstream releases `+5.13.0+` as the stable version,
+and then `+5.13.1+`, `+5.13.2+`, …, `+5.13.1.17+`, `+5.13.2.8+` as bugfix versions,
+a snapshot could be versioned as `+5.13.0^20200601g01234ae+`
+or `+5.13.1.17^20200701gdeadf00f+`.
+
+=== Upstream has never chosen a version
+
+When upstream has never chosen a version,
+you **must** use `+Version: 0+`.
+"`+0+`" sorts lower than any other possible value that upstream might choose.
+And if upstream does choose to release "version 0"
+then you can immediately move to using `+Release: 1%{?dist}+`
+with no ordering issues.
+
+=== Upstream uses invalid characters in the version
+
+It's possible that upstream uses characters besides ASCII letters
+(upper and lower case), digits and periods in its version.
+They must be removed and potentially replaced with valid characters.
+Any such alterations **must** be documented in the specfile.
+It is not possible to cover all potential situations here,
+so it is left to the packager
+to alter the upstream versioning scheme consistently.
+
+After altering the version to be free of invalid characters,
+see <<Unsortable versions>> below
+if the modifications,
+when applied to successive releases from upstream,
+will not order properly.
+
+=== Unsortable versions
+
+When upstream uses a versioning scheme that does not sort properly,
+first see if simply inserting a tilde or caret is enough to make the string sortable.
+
+For example, if upstream uses a sequence like `+1.2pre1+`, `+1.2pre2+`, `+1.2final+`,
+then `+1.2~pre1+`, `+1.2~pre2+`, `+1.2final+` could be used as `+Version+`.
+
+If this is not possible, use something similar to the snapshot versioning described above,
+with the upstream version moved to the second part of the snapshot information field:
+`+<date>.<version>+`.
+
+For example, if upstream releases versions `+I+`, `+II+`, …, `+VIII+`, `+IX+`
+use `+20200101.I+`, `+20200201.II+`, …, `+20200801.III+`, `+20200901.IX+`
+in the `+Version+` field.
+
+=== Upstream breaks version scheme
+
+It is possible that upstream simply adopts a different versioning scheme,
+fails to follow an expected pattern,
+or even simply resets their version to some lower value.
+If none of the above operations can help
+with giving a version which sorts properly,
+or give you a version which sorts lower
+than the packages already in Fedora,
+then you have little recourse but to increment the `+Epoch:+` tag,
+or to begin using it by adding `+Epoch: 1+`.
+At the same time, try to work with upstream
+to hopefully minimize the need to involve `+Epoch:+` in the future.
+
+=== Examples
+
+==== Comparing versions with `rpmdev-vercmp`
+
+When in doubt, verify the sorting with `rpmdev-vercmp` from the `rpmdevtools` package:
+
+```console
+$ rpmdev-vercmp 2~almost^post 2.0.1
+2~almost^post < 2.0.1
+```
+
+==== Simple versioning
+
+[%header]
+|===
+|Upstream| Version field | Release field | Explanation
+
+|1.0     |1.0         | 1%{?dist} | The first release.
+
+|1.1     |1.1         | 1%{?dist} | An upstream update.
+
+|1.1     |1.1         | 2%{?dist} | You made a change to the package but the upstream version didn't change.
+
+|1.2     |1.2         | 1%{?dist} | The upstream version changed, so Release: goes back to 1.
+
+|1.2.1   |1.2.1       |1%{?dist}  | Extra levels of versioning are OK…
+
+|1.3     |1.3         |1%{?dist}  | …they can come and go without problems.
+|===
+
+[%header]
+|===
+|Upstream| Version field | Release field | Explanation
+
+| 5.2    | 5.2           | 1%{?dist}     |
+
+| 5.2a   | 5.2a          | 1%{?dist}     | Upstream introduced a letter to indicate a patch release. You trust upstream to use letters in alphabetical order, so it's OK to use the version as is.
+
+| 5.2b   | 5.2b          | 1%{?dist}     |
+
+| 5.2b.1 | 5.2b.1        | 1%{?dist}     | Even this is OK as long as the sequence increases.
+
+| 5.3    | 5.3           |  1%{?dist}    |
+|===
+
+==== Complex versioning with a reasonable upstream
+
+[%header]
+|===
+|Upstream version | Full package NEVRA | Notes
+
+| 1.0.0-rc1 | `+pkg-1.0.0~rc1-1%{?dist}+` | first prerelease
+
+| 1.0.0-rc2 | `+pkg-1.0.0~rc2-1%{?dist}+` | second prerelease
+
+| 1.0.0     | `+pkg-1.0.0-1%{?dist}+`     | release
+
+| 1.0.1     | `+pkg-1.0.1-1%{?dist}+`     | bugfix release
+
+| 1.0.1-security1 | `+pkg-1.0.1^security1-1%{?dist}+` | security bufix release
+|===
+
+==== Complex versioning with non-sorting upstream post-release versions
+
+[%header]
+|===
+|Upstream version | Full package NEVRA | Notes
+
+| 1.1.0~BETA      | `+pkg-1.1.0~BETA-1%{?dist}+` | this is a prerelease, first beta
+
+| 1.1.0~BETA1     | `+pkg-1.1.0~BETA1-1%{?dist}+` | this is a prerelease, second beta
+
+| 1.1.0~BETA2     | `+pkg-1.1.0~BETA2-1%{?dist}+` | this is a prerelease, third beta
+
+| 1.1.0~CR1       | `+pkg-1.1.0~CR1-1%{?dist}+` | this is a prerelease, candidate release 1
+
+| 1.1.0~CR2       | `+pkg-1.1.0~CR2-1%{?dist}+` | this is a prerelease, candidate release 2
+
+|                 | `+pkg-1.1.0~CR2-2%{?dist}+` | this is a prerelease, candidate release 2, second build
+
+| 1.1.0-1%        | `+pkg-1.1.0-1%{?dist}+` | final release
+
+| 1.1.0-GA1       | `+pkg-1.1.0^GA1-1%{?dist}+` | post release, GA1
+
+| 1.1.0-CP1       | `+pkg-1.1.0^20201011.CP1-1%{?dist}+` | post release, CP1, after GA1, does not sort properly
+
+| 1.1.0-CP2       | `+pkg-1.1.0^20201101.CP2-1%{?dist}+` | post release, CP2, after CP1
+
+| 1.1.0-SP1       | `+pkg-1.1.0^20210101.SP1-1%{?dist}+` | post release, SP1, after CP2
+
+| 1.1.0-SP1-CP1   | `+pkg-1.1.0^20210105.SP1_CP1-1%{?dist}+` | post release, SP1_CP1, after SP1
+|===
+
+==== Complex versioning with a pre- and post-release snapshots
+
+[%header]
+|===
+|Upstream version | Full package NEVRA | Notes
+
+| 1.0.0-rc1            | `+pkg-1.0.0~rc1-1%{?dist}+` | first prerelease
+
+| 1.0.0-rc2            | `+pkg-1.0.0~rc2-1%{?dist}+` | second prerelease
+
+| git commit `f00fabd` | `+pkg-1.0.0~rc2-1%{?dist}^20210101gf00fabd+` | post-prerelease snapshot
+
+| 1.0.0                | `+pkg-1.0.0-1%{?dist}+`     | release
+
+|                      | `+pkg-1.0.0-2%{?dist}+`     | a rebuild from the same sources
+
+| 1.0.1                | `+pkg-1.0.1-1%{?dist}+`     | bugfix release
+
+| git commit `bbbccc0` | `+pkg-1.0.1^^20210203gbbbccc0-1%{?dist}+` | a snapshot
+
+| 1.0.1-security1      | `+pkg-1.0.1^security1-1%{?dist}+` | security bufix release
+
+| git commit `abc0202` | `+pkg-1.0.1^security1^20210301gabc0202-1%{?dist}+` | another snapshot
+|===
+
+
+== Traditional versioning with part of the upstream version information in the release field
+
+The method described in this section is deprecated, but **may** be used.
+
+This method for dealing with most pre- and post-release versions and unsortable versions
+involves potentially removing some information from the `+Version:+` tag
 while imposing additional structure onto the `+Release:+` tag.
 There are potentially four fields which comprise
 the structured `+Release:+` tag:
@@ -147,31 +380,6 @@ As this is not under the control of the packager,
 that structure is not covered here.
 The packager **must** simply include `+%{?dist}+` verbatim
 as indicated above.
-
-=== Upstream has never chosen a version
-
-When upstream has never chosen a version,
-you MUST use `+Version: 0+`.
-"`+0+`" sorts lower than any other possible value that upstream might choose.
-And if upstream does choose to release "version 0"
-then you can immediately move to using `+Release: 1%{?dist}+`
-with no ordering issues.
-
-=== Upstream uses invalid characters in the version
-
-It's possible that upstream uses characters besides ASCII letters
-(upper and lower case), digits and periods in its version.
-They must be removed and potentially replaced with valid characters.
-Any such alterations MUST be documented in the specfile.
-It is not possible to cover all potential situations here,
-so it is left to the packager
-to alter the upstream versioning scheme consistently.
-
-After altering the version to be free of invalid characters,
-see <<Unsortable versions>> below
-if the modifications,
-when applied to successive releases from upstream,
-will not order properly.
 
 === Unsortable versions
 
@@ -237,21 +445,17 @@ and increasing for each revision of the package.
 Release and post-release versions **must** use
 a `+Release:+` tag greater than or equal to 1.
 
-=== Upstream makes unsortable changes
+=== Examples
 
-It is possible that upstream simply adopts a different versioning scheme,
-fails to follow an expected pattern,
-or even simply resets their version to some lower value.
-If none of the above operations can help
-with giving a version which sorts properly,
-or give you a version which simply sorts lower
-than the packages already in Fedora,
-then you have little recourse but to increment the `+Epoch:+` tag,
-or to begin using it by adding `+Epoch: 1+`.
-At the same time, try to work with upstream
-to hopefully minimize the need to involve `+Epoch:+` in the future.
+Examples of many possible versioning scenarios of traditional versioning
+are available from
+https://fedoraproject.org/wiki/Package_Versioning_Examples[Package Versioning Examples].
 
-=== You need to change an old branch without rebuilding the others
+
+
+
+
+== You need to change an old branch without rebuilding the others
 
 Sometimes, you may find yourself in a situation where an older branch needs a fix,
 but the newer branches are fine.
@@ -270,30 +474,6 @@ Remove `+<minorbump>+` once you are able
 to increase the package release normally
 without introducing ordering issues.
 
-== Versioning prereleases with tilde
-
-If you wish to package a prerelease version
-and are confident that you will need to package
-only tagged releases and not any snapshots
-until the next release,
-you MAY make use of RPM's tilde ('`+~+`') notation.
-To do this, split upstream's prerelease version into two components:
-
-* the version that the next actual release will take (`+<nextrel>+`).
-* the "prerelease" portion (`+<prerel>+`).
-
-Then you construct `+Version:+` and `+Release:+` as follows:
-
-    Version: <nextrel>~<prerel>
-    Release: <pkgrel>%{?dist}[.<minorbump>]
-
-with `+<pkgrel>+` and `+<minorbump>+` as detailed above.
-
-Note that you MUST NOT mix the use of tilde with
-the previously detailed scheme for versioning prerelease snapshots.
-Once a snapshot has been packaged according to these guidelines,
-any `+Version:+` which uses tilde will be seen by RPM as older
-and thus will not serve as an upgrade to the existing package.
 
 == Rawhide is allowed to lag temporarily
 
