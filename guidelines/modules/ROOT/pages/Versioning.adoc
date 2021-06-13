@@ -128,17 +128,21 @@ It is used for post-release snapshots, see next section.
 
 Snapshots (a version taken from the upstream source control system not associated with a release),
 **must** contain a snapshot information field after a caret (`+^+`).
-That field must at minimum consist of the date in eight-digit "YYYYMMDD" format,
-which specifies the last modification of the source code.
+The first part of the field ensures proper sorting.
+That field may either the date in eight-digit "YYYYMMDD" format,
+which specifies the last modification of the source code,
+or a number.
 The packager **may** include up to 17 characters of additional information after the date,
 specifying the version control system and commit identifier.
 The snapshot information field is appended to version field described above,
 possibly including the pre-release and patchlevel information.
 
-The following formats should be used for the snapshot information field:
+One of the following formats should be used for the snapshot information field:
 
-* `+YYYYMMDD.<revision>+`
-* `+YYYYMMDD<scm><revision>+`
+* `+<date>.<revision>+`
+* `+<date><scm><revision>+`
+* `+<number>.<revision>+`
+* `+<number>.<scm><revision>+`
 
 Where `+<scm>+` is a short string
 identifying the source code control system upstream uses
@@ -153,8 +157,12 @@ only the first 7 to 10 characters.
 For example, if the last upstream release was `+0.4.1+`,
 a snapshot could use `+0.4.1^20200601g01234ae+` in the `+Version:+` field.
 Similarly, if the upstream then makes a pre-release with version `+0.5.0-rc1+`,
-but it is buggy, and we need to actually package a post-pre-release snapshot,
-this shapshot could use `+0.5.0~rc1^20200701gdeadf00f+` in the `+Version:+` field.
+but it is buggy, and we need to actually package two post-pre-release snapshots,
+those shapshots could use `+0.5.0~rc1^20200701gdeadf00f+` and `+0.5.0~rc1^20200702gdeadaeae+`
+in the `+Version:+` field.
+
+Alternatively, those three snapshots could be versioned as
+`+0.4.1^1.git01234ae+`,  `+0.5.0~rc1^1.gitdeadf00f+` and `+0.5.0~rc1^2.gitdeadaeae+`.
 
 Note that `+0.4.1^<something>+` sorts higher than `+0.4.1+`, but lower than both `+0.4.2+` and `+0.4.1.<anything>+`.
 
@@ -327,11 +335,11 @@ $ rpmdev-vercmp 2~almost^post 2.0.1
 
 | 1.0.1                | `+pkg-1.0.1-1%{?dist}+`     | A bugfix release
 
-| git commit `bbbccc0` | `+pkg-1.0.1^20210203gbbbccc0-1%{?dist}+` | A snapshot
+| git commit `bbbccc0` | `+pkg-1.0.1^20210203gbbbccc0-1%{?dist}+` or `+pkg-1.0.1^1.gbbbccc0-1%{?dist}+` | A snapshot
 
 | 1.0.1-security1      | `+pkg-1.0.1.security1-1%{?dist}+` | A security bufix release. From past history we know that the bugfix releases will have sortable versions. If not, we could use '`+<date>.security1+`' instead.
 
-| git commit `abc0202` | `+pkg-1.0.1.security1^20210301gabc0202-1%{?dist}+` | Another snapshot
+| git commit `abc0202` | `+pkg-1.0.1.security1^20210301gabc0202-1%{?dist}+` or `+pkg-1.0.1.security1^1.gabc0202-1%{?dist}+` | Another snapshot
 |===
 
 
