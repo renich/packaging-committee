@@ -118,7 +118,7 @@ For instance, if the package creates files with the assigned UID or GID
 that are likely to be shared over NFS.
 Soft static allocation *MUST* be evaluated by the FPC.
 See the paragraph in the
-link:#Soft_static_allocation[ soft static section]
+link:#_soft_static_allocation[ soft static section]
 for details the FPC will want.
 
 In some cases it is desirable to create only a group without a user account.
