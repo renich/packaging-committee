@@ -573,6 +573,7 @@ For these cases, the following invocation will provide `+python3-FOO+`,
 Using the generator or macro is important, because the specific form of
 the provide may change in the future.
 
+[#Machine-readable-provides]
 === Machine-readable provides[[_automatic_provides_with_a_standardized_name]]
 
 Every Python package *MUST* provide `+python3dist(DISTNAME)+`
@@ -589,8 +590,9 @@ if the generator fails to add it, the metadata *MUST* be fixed.
 
 These _Provides_ are used for automatically generated _Requires_.
 
-If absolutely necessary, the automatic generator can be disabled by using the
-<<python_disable_dependency_generator,`+%{?python_disable_dependency_generator}+` macro>>.
+If absolutely necessary,
+the automatic generator can be disabled by undefining the
+<<__pythondist_provides,`+%{?__pythondist_provides}+` macro>>.
 Consider discussing your use case with the Python SIG if you need to do this.
 
 === Dependencies
@@ -1720,6 +1722,13 @@ See <<Automatically generated dependencies>> for details.
 Disables automatic generation of unversioned/versioned provides for package names,
 e.g. `+python-FOO+` and `+python3.9-FOO+` for `+python3-foo+`.
 See <<Automatic-unversioned-provides>> for more details.
+
+[#__pythondist_provides]
+* `+%undefine __pythondist_provides+`
++
+Disables automatic generation of machine-readable Provides,
+e.g. `+python3dist(foo)+`.
+See <<Machine-readable-provides>> for more details.
 
 [#_python_no_extras_requires]
 * `+%global _python_no_extras_requires 1+`
