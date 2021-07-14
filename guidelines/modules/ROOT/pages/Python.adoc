@@ -1523,7 +1523,7 @@ Required arguments:
 +
 --
 ** `+-n+`: name of the “base” package (e.g. `+python3-requests+`)
-** Positional arguments: the extra name(s).
+** Positional arguments (separated by spaces or commas): the extra name(s).
 Multiple metapackages are generated when multiple names are provided.
 --
 +
@@ -1570,7 +1570,8 @@ Takes these arguments:
 --
 ** `+-n+`: name of the “base” package (e.g. `+python3-requests+`)
 ** `+-i+`: the `+%files %ghost+` path (glob) to the `+.dist-info+` directory
-** Positional arguments specify the extra name(s)
+** Positional arguments (separated by spaces or commas)
+specify the extra name(s)
 — multiple metapackages are generated when multiple names are provided.
 ** `+-f+`: Relative path to the filelist for this metapackage
 (which should contain the `+%files %ghost+` path (glob)
