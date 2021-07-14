@@ -623,6 +623,7 @@ if they embed Python.
 These rules help ensure a smooth upgrade path
 when `+python3+` is updated in new versions of Fedora.
 
+[#Automatically-generated-dependencies]
 === Automatically generated dependencies[[_requires_and_buildrequires_with_standardized_names]]
 
 Packages *MUST* use the automatic Python run-time dependency generator.
@@ -692,6 +693,7 @@ checking that the dependencies are available in Fedora.
 
 See the <<Tests>> section.
 
+[#Extras]
 === Extras[[_python_extras]]
 
 Python extras are a way for Python projects
@@ -1639,7 +1641,7 @@ Given one or more _project names_,
 it will convert them to the canonical format
 and evaluate to `+python3dist(DISTNAME)+`,
 which is useful when listing dependencies.
-See <<Machine-readable provides>> for more information.
+See <<Machine-readable-provides>> for more information.
 
 === System Settings
 
@@ -1714,7 +1716,7 @@ Consider contacting the Python SIG if you need to do this.
 * `+%{?python_disable_dependency_generator}+`
 +
 Disables the automatic dependency generator.
-See <<Automatically generated dependencies>> for details.
+See <<Automatically-generated-dependencies>> for details.
 
 [#__pythonname_provides]
 * `+%undefine __pythonname_provides+`
