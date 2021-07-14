@@ -1731,24 +1731,13 @@ The following macros are deprecated.
 See the xref:Python[201x-era Python Packaging guidelines]
 for how some of them were used.
 
-[#py3_build]
-* `+%py3_build+`
-[#py3_build_wheel]
-* `+%py3_build_wheel+`
-[#py3_build_egg]
-* `+%py3_build_egg+`
-[#py3_install]
-* `+%py3_install+`
-[#py3_install_wheel]
-* `+%py3_install_wheel+`
-[#py3_install_egg]
-* `+%py3_install_egg+`
-[#py3dir]
-* `+%py3dir+`
-[#py3_other_build]
-* `+%py3_other_build+`
-[#py3_other_install]
-* `+%py3_other_install+`
-[#python_provide]
-* `+%python_provide+`
-.
+* [[py3_build]] `+%py3_build+`
+* [[py3_build_wheel]] `+%py3_build_wheel+`
+* [[py3_build_egg]] `+%py3_build_egg+`
+* [[py3_install]] `+%py3_install+`
+* [[py3_install_wheel]] `+%py3_install_wheel+`
+* [[py3_install_egg]] `+%py3_install_egg+`
+* [[py3dir]] `+%py3dir+`
+* [[py3_other_build]] `+%py3_other_build+`
+* [[py3_other_install]] `+%py3_other_install+`
+* [[python_provide]] `+%python_provide+`
