@@ -1006,6 +1006,9 @@ network access,
 dependencies not packaged in Fedora,
 and/or specialized hardware or resources.
 
+In these cases,
+you can use <<py3_check_import,the `+%py3_check_import+` macro>>
+to test that installed modules are importable.
 
 ==== Tox
 
@@ -1259,7 +1262,7 @@ Summary:        %{summary}
 
 
 %check
-%tox / %pytest
+%tox / %pytest / %py3_check_import ...
 
 
 %files -n python3-... -f %{pyproject_files}
@@ -1489,6 +1492,18 @@ See <<Running tests>> for details.
 * `+%__pytest+` (`+/usr/bin/pytest+`)
 +
 The command that `+%pytest+` uses. May be redefined.
+
+[#py3_check_import]
+* `+%py3_check_import+`
++
+Imports all modules given as positional arguments
+(separated by spaces or commas).
+If running an upstream test suite is not feasible,
+use this macro in `+%check+` to test that public Python modules are importable.
++
+The macro sets various environment variables
+such as `+PATH+` and `+PYTHONPATH+`
+to ensure the packaged versions of modules are imported.
 
 === Extras macros
 
