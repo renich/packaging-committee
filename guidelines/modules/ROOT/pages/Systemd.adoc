@@ -1,4 +1,5 @@
-== Fedora systemd Services
+= Fedora systemd Services
+:toc:
 
 This document describes the guidelines for systemd services, for use and inclusion in Fedora packages.
 
