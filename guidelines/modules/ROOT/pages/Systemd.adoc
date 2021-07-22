@@ -340,9 +340,9 @@ For further details see the https://www.freedesktop.org/software/systemd/man/sys
 
 === Filesystem locations
 
-Packages with systemd unit files *must* put them into `+%{_unitdir}+`. `+%{_unitdir}+` evaluates to /usr/lib/systemd/system on all Fedora systems (F-15+). Unit files are architecture independent (hence, not `+%{_lib}+`) and needed early in the boot process.
+Packages with systemd unit files *must* put them into `+%{_unitdir}+` or `+%{_userunitdir}+`. `+%{_unitdir}+` evaluates to /usr/lib/systemd/system on all Fedora systems (F-15+) and `+%{_userunitdir}%+` evaluates to /usr/lib/systemd/user. Unit files are architecture independent (hence, not `+%{_lib}+`) and needed early in the boot process. Most systemd service files should use `+%{_unitdir}+`. However, if the service runs as part of a user session (e.g. pipewire services, gpg-agent, tracker, etc), use `+%{_userunitdir}+` instead.
 
-Please note that in order for the `+%{_unitdir}+` macro to exist, your package must have:
+Please note that in order for the `+%{_unitdir}+` or `+%{_userunitdir}+` macro to exist, your package must have:
 
 ....
 BuildRequires: systemd-rpm-macros
