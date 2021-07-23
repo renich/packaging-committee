@@ -1649,7 +1649,7 @@ See <<Machine-readable-provides>> for more information.
 The following macros can be redefined for special use cases.
 
 [#__python] 
-* `+%{__python}+` (`+/usr/bin/python+`)
+* `+%{__python}+` (errors by default if not redefined)
 +
 Defining this macro sets the meaning of all “unversioned” Python macros
 such as `+%{python}+` or `+%{python_sitelib}+`.
