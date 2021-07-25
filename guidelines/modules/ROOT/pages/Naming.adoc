@@ -410,7 +410,7 @@ perl-Cache-Cache (Cache-Cache is the CPAN distribution name)
 
 === PHP modules
 
-For details on the PHP naming scheme, see Packaging/PHP#NamingScheme .
+For details on the PHP naming scheme, see xref:PHP.adoc#_naming_scheme[Naming scheme].
 
 === Python modules
 
