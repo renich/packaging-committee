@@ -1741,7 +1741,7 @@ If defined, <<Automatic Requires for extras>> will not be generated.
 === Deprecated Macros
 
 The following macros are deprecated.
-See the xref:Python[201x-era Python Packaging guidelines]
+See the xref:Python_201x.adoc[201x-era Python Packaging guidelines]
 for how some of them were used.
 
 * [[py3_build]] `+%py3_build+`
