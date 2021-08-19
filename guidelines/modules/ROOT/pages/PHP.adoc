@@ -3,6 +3,7 @@
 
 Fedora Packaging Guidelines for PHP addon modules
 
+[#types]
 == Different types of PHP packages
 
 There are basically 4 different kinds of PHP modules, which are packaged for Fedora:
@@ -44,6 +45,7 @@ Pseudo-channel for static packages
 Other channels must be configured at RPM build time
 and at at RPM installation time.
 
+[#naming-scheme]
 == Naming scheme
 
 * PECL packages from standard pecl channel should be named
@@ -86,6 +88,7 @@ with the resulting packages being
 Note that applications that happen to be written in PHP
 do not belong under the `+php-*+` namespace.
 
+[#file-placement]
 == File Placement
 
 Non-PEAR PHP software which provides shared libraries
@@ -116,8 +119,10 @@ The `+composer.json+` file is not used,
 and should be installed as `+%doc+`
 as it provides useful information about the package and its dependencies.
 
+[#requires-provides]
 == Requires and Provides
 
+[#requires-provides-pear]
 === PEAR Packages from the standard channel/repository
 
 A PEAR package *MUST* have:
@@ -138,6 +143,7 @@ so should only requires those using the `+php-pear(foo)+` virtual provides.
 Known exception for unbundled libraries
 (which are often bundled because not available in any PEAR channel).
 
+[#requires-provides-channel]
 === Packages for CHANNEL (repository) configuration
 
 A CHANNEL package *MUST* have :
@@ -149,6 +155,7 @@ Requires(postun): %{__pear}
 Provides:         php-channel(channelname)
 ....
 
+[#requires-provides-pear-nonstandard]
 === PEAR Packages from a non standard channel/repository
 
 A PEAR package *MUST* have:
@@ -163,6 +170,7 @@ Requires:         php-channel(channelname)
 Provides:         php-pear(channelname/foo) = %{version}
 ....
 
+[#requires-provides-composer]
 === Composer registered Packages
 
 Each package registered on https://packagist.org/[Packagist]
@@ -226,6 +234,7 @@ so could appear as Requires (packager choice)
 for additional virtual provides,
 must also be in RPM Provides as `+php-composer(foo)+`
 
+[#requires-provides-c]
 === C extensions (PECL and others)
 
 To be certain that a binary extension will run correctly
@@ -240,9 +249,11 @@ Requires:      php(zend-abi) = %{php_zend_api}
 Requires:      php(api) = %{php_core_api}
 ....
 
+[#requires-provides-pecl]
 === PECL Packages
 
-PECL extension *MUST* have ABI check (see previous)
+PECL extension *MUST* have ABI check
+(see xref:requires-provides-c[C extensions] above).
 
 A PECL package *MUST* also have:
 
@@ -251,6 +262,7 @@ Provides:     php-pecl(foo) = %{version}
 Provides:     php-pecl(foo)%{?_isa}  = %{version}
 ....
 
+[#requires-provides-pecl-nonstandard]
 === PECL Packages from a non standard channel/repository
 
 A PECL package from a non standard channel MUST have
@@ -262,12 +274,14 @@ Provides: php-pecl(channelname/foo) = %{version}
 Provides: php-pecl(channelname/foo)%{?_isa} = %{version}
 ....
 
+[#requires-provides-other]
 === Other Packages
 
 PHP addons which are neither PEAR nor PECL
 should require what makes sense
 (either a base PHP version or a `+php-api+`, `+php(zend-abi)+` as necessary).
 
+[#requires-provides-httpd]
 === Apache requirement
 
 A PHP library must not have an explicit Requires on `+php+` or `+httpd+`,
@@ -278,24 +292,27 @@ Only a PHP web application,
 which provides a specific Apache httpd configuration,
 should have a Requires on `+httpd+` and `+mod_php+`.
 
+[#requires-provides-extensions]
 === Extensions Requires
 
 PHP extensions must have a Requires on all of the dependent extensions
 (`+php-date+`, `+php-gd+`, `+php-mbstring+`, ...).
 These extensions are virtual Provides of the php sub-packages.
 
+[#requires-provides-min-php]
 === Requiring a Minimum PHP version
 
 If you need to specify a minimum PHP version,
 the recommended method is to add a Requires: `+php(language) >= $VERSION+`
 (where `+$VERSION+` is the minimum PHP version).
 
-== C extensions and PECL packages configuration file
+[#c-pecl-config-file]
+== C extension and PECL package configuration files
 
 Each extension should drop a configuration file
 in `+%{php_inidir}+` and/or `+%{php_ztsinidir}+`
 to enable the extension.
-This file must contains the name of the loaded extension.
+This file must contain the name of the loaded extension.
 The file must use a numeric prefix to ensure correct load order:
 
 * range 00-19 is reserved for zend_extensions
@@ -307,8 +324,10 @@ The file must use a numeric prefix to ensure correct load order:
 * range 40-99 is available for other extensions
 (ex: `+40-zip.ini+`, ...)
 
+[#macros-scriptlets]
 == Macros and scriptlets
 
+[#macros-scriptlets-zts]
 === PHP ZTS extension
 
 When the Apache HTTPD is run in worker mode (instead of prefork mode),
@@ -349,6 +368,7 @@ which are:
 * `+zts-php-config+`
 * `+zts-php+` (which is only useful to run the test suite during build)
 
+[#macros-scriptlets-channel]
 === Packages for CHANNEL (repository) configuration
 
 Here are some recommended scriptlets
@@ -368,6 +388,7 @@ if [ $1 -eq 0 ] ; then
 fi
 ....
 
+[#macros-scriptlets-pear]
 === PEAR Modules
 
 The `+php-pear+` package provides several useful macros:
@@ -421,6 +442,7 @@ if [ "$1" -eq "0" ] ; then
 fi
 ....
 
+[#macros-scriptlets-pecl]
 === PECL Modules
 
 The `+php-pear+` package provides several useful macros:
@@ -463,6 +485,7 @@ if [ $1 -eq 0 ]  ; then
 fi
 ....
 
+[#macros-scriptlets-other]
 === Other Modules
 
 If your module includes compiled code,
@@ -476,8 +499,10 @@ It is recommended that you user the following:
 %global php_version %(php-config --version 2>/dev/null || echo 0)
 ....
 
+[#hints]
 == Additional Hints for Packagers
 
+[#hints-pear-pecl]
 === PEAR & PECL Packages
 
 The source archive contains a `+package.xml+` outside any directory,
@@ -489,6 +514,7 @@ so you have to use use
 
 in your `+%prep+` section to avoid writing files to the build root.
 
+[#hints-pear]
 === PEAR Packages
 
 To create your initial specfile,
