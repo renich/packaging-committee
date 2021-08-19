@@ -90,18 +90,18 @@ do not belong under the `+php-*+` namespace.
 
 Non-PEAR PHP software which provides shared libraries
 should put its PHP source files for such shared libraries
-in a subfolder of `+/usr/share/php+`,
+in a subfolder of `+%{_datadir}/php+`,
 named according to the name of the software.
 For example, a library called _Whizz_Bang_
 (with a RPM called `+php-something-Whizz-Bang+`)
 would put the PHP source files for its shared libraries
-in `+/usr/share/php/Whizz_Bang+`.
+in `+%{_datadir}/php/Whizz_Bang+`.
 
 A PSR-0 footnote:[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md[PSR-0]] compliant library
-would put its PHP files in `+/usr/share/php/+`
+would put its PHP files in `+%{_datadir}/php/+`
 
 A PSR-4 footnote:[https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md[PSR-4]] compliant library
-would put its PHP files in `+/usr/share/php/+`
+would put its PHP files in `+%{_datadir}/php/+`
 in a PSR-0 compliant tree.
 
 PEAR documentation provided by upstream are installed in `+%{pear_docdir}+`,
