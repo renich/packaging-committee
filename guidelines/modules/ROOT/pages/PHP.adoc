@@ -232,9 +232,7 @@ To be certain that a binary extension will run correctly
 with a particular version of PHP,
 it is necessary to check that a particular package
 has both API and ABIs matching the installed version of PHP.
-The mechanism for doing this has evolved over time and is as follows:
-
-For *Fedora* (all current versions):
+The mechanism for doing this is as follows:
 
 ....
 BuildRequires: php-devel
@@ -291,10 +289,6 @@ These extensions are virtual Provides of the php sub-packages.
 If you need to specify a minimum PHP version,
 the recommended method is to add a Requires: `+php(language) >= $VERSION+`
 (where `+$VERSION+` is the minimum PHP version).
-This works for all released versions of Fedora and RHEL/EPEL-6,
-but does NOT work for RHEL/EPEL-5.
-For RHEL/EPEL-5 packages,
-you will need to use `+Requires: php-common >= $VERSION+`.
 
 == C extensions and PECL packages configuration file
 
@@ -326,9 +320,9 @@ the maintainer must ensure that:
 * the extension is thread safe
 * the libraries used by the extension are thread safe
 
-The `+php-devel+` package in fedora >= 17 (5.4.0)
-provides the necessary files to build ZTS modules
-and provides several new helper macros:
+The `+php-devel+` package provides the necessary files
+to build ZTS modules
+and provides several helper macros:
 
 For standard (NTS) extensions
 
@@ -379,18 +373,11 @@ fi
 The `+php-pear+` package provides several useful macros:
 
 * `+%{pear_phpdir}+`
-
 * `+%{pear_docdir}+` (This evaluates to `+%{_docdir}/pear+`.)
-
 * `+%{pear_testdir}+`
-
 * `+%{pear_datadir}+`
-
 * `+%{pear_xmldir}+`
-
-* `+%{pear_metadir}+`
-(This evaluates to `+%{pear_phpdir}+`,
-except in Fedora 19+, where it evaluates to `+/var/lib/pear+`.)
+* `+%{pear_metadir}+` (This evaluates to `+/var/lib/pear+`.)
 
 These definitions for the .spec should be of interest:
 
@@ -436,8 +423,7 @@ fi
 
 === PECL Modules
 
-The `+php-pear+` package in Fedora Core 5 and above (version 1:1.4.9-1.2)
-provides several useful macros:
+The `+php-pear+` package provides several useful macros:
 
 * `+%{pecl_phpdir}+`
 * `+%{pecl_docdir}+`
