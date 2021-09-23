@@ -4,7 +4,7 @@ This is a set of guidelines for Package Reviews. Note that a complete list of th
 
 == Package Review Process
 
-Contributors and reviewers MUST follow the https://fedoraproject.org/wiki/Package_Review_Process[Package Review Process], with the following exceptions:
+Contributors and reviewers MUST follow the https://docs.fedoraproject.org/en-US/package-maintainers/Package_Review_Process/[Package Review Process], with the following exceptions:
 
 * FPC grants an explicit exemption from the process, as indicated https://fedoraproject.org/wiki/Packaging_Committee#Review_Process_Exemption_Procedure[here].
 * The package is being created so that multiple versions of the same package can coexist in the distribution (or coexist between EPEL and RHEL). The package MUST be properly named according to the xref:Naming.adoc#_multiple_packages_with_the_same_base_name[naming guidelines] and MUST NOT conflict with all other versions of the same package.
