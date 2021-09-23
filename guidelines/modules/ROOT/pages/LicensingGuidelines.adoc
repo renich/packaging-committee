@@ -45,7 +45,7 @@ Packagers should also take copies of license texts from reliable and canonical s
 * Choose not to package that software for Fedora.
 
 It is important to reiterate that in situations where the indicated license does not imply a requirement that the license be distributed along with the source/binaries,
-Fedora packagers are NOT required to manually include the full license text when it is absent from the source code.
+Fedora packagers are NOT required to manually include the full license text when it is absent from the source code,
 but are still encouraged to point out this issue to upstream and encourage them to remedy it.
 
 [#subpackage-licensing]
