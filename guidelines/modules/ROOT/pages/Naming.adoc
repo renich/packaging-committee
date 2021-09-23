@@ -1,10 +1,12 @@
 = Naming Guidelines
 :toc:
 
-== Versioning guidelines have moved
-
+[NOTE]
+.Versioning guidelines have moved
+====
 This document previously contained information on both naming and versioning.
 The versioning guidelines are now at xref:Versioning.adoc[Packaging:Versioning].
+====
 
 == Common Character Set for Package Naming
 
@@ -61,18 +63,18 @@ or change it into a dash '-'
 (see <<Multiple packages with the same base name>>
 for more info on this case).
 
-There are a few exceptions to the no underscore '_' rule.
+There are a few exceptions to the no underscore '_' rule:
 
 * httpd, pam, and SDL addon packages are excluded,
-  refer to "'''Addon Packages <<httpd, pam, and SDL>> '''".
+  refer to "`<<_httpd_pam_and_sdl,Addon Packages (httpd, pam, and SDL)>>`".
 * packages that are locale specific,
   and use the locale in the name are excluded,
-  refer to "'''Addon Packages <<locales>> '''".
-* Compat packages where the base package name ends in a digit.
-  refer to "*<<Multiple packages with the same base name>>*"
+  refer to "`<<_locales,Addon Packages (locales)>>`".
+* Compat packages where the base package name ends in a digit,
+  refer to "`<<Multiple packages with the same base name>>`".
 * packages where the upstream name naturally contains an underscore
   are excluded from this. Examples of these packages include:
-
++
 ....
 arptables_jf
 dhcpv6_client
@@ -190,7 +192,7 @@ you SHOULD default to lowercase naming.
 The exception to this is for perl module packaging.
 The CPAN Group and Type SHOULD be capitalized in the name,
 as if they were proper nouns.
-(Refer to '''Addon Packages (<<perl modules>>)] ''' for details.)
+(Refer to "`<<_perl_modules,Addon Packages (Perl modules)>>`" for details.)
 
 == Renaming/replacing existing packages
 
@@ -317,7 +319,7 @@ This makes a package name format of `+erlang-$NAME+`.
 When in doubt, use the name of the module
 that you use when importing it into a script.
 
-'''Example: '''
+*Example:*
 
 ....
 erlang-esdl (Erlang module named esdl)
@@ -348,7 +350,7 @@ This makes a package name format of `+libreoffice-$NAME+`.
 If a package adds a locale to an existing parent package,
 then it can use an underscore in the locale.
 
-'''Examples: '''
+*Examples:*
 
 ....
 ttfonts-zh_TW (adds zh_TW locale fonts in ttfonts family)
@@ -401,7 +403,7 @@ into smaller subpackages
 e.g., due to dependencies,
 the extra subpackages SHOULD be named perl-CPANDIST-Something.
 
-'''Examples: '''
+*Examples:*
 
 ....
 perl-Archive-Zip (Archive-Zip is the CPAN distribution name)
@@ -431,7 +433,6 @@ MUST be named with the prefix `+python-+`.
 
 The character `pass:[+]` is reserved for
 xref:Python.adoc#_extras[Extras].
-
 
 ==== Python2 binary package naming
 
