@@ -224,9 +224,16 @@ the spec file must be named `+example.spec+`.
 
 === Spec Legibility
 
-All spec files MUST be legible and maintained in such a way that the community of packagers is able to understand and work with them.
+All spec files MUST be legible and maintained in such a way
+that the community of packagers is able to understand and work with them.
 
-To help facilitate legibility, only macros and conditionals for Fedora and EPEL are allowed to be used in Fedora Packages. Use of macros and conditionals for other distributions, including Fedora derivatives, is not permitted in spec files of packages in the main Fedora repositories unless those macros and conditionals are also present in Fedora.
+To help facilitate legibility,
+only macros and conditionals for Fedora and EPEL
+are allowed to be used in Fedora Packages.
+Use of macros and conditionals for other distributions,
+including Fedora derivatives,
+is not permitted in spec files of packages in the main Fedora repositories
+unless those macros and conditionals are also present in Fedora.
 
 === Spec file Encoding
 
