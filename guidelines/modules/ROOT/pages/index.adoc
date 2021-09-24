@@ -150,13 +150,22 @@ may include applications, so the distinction is not always clear.
 
 === Library or Application?
 
-* If the primary purpose of a package is to provide executables to be run by users, it SHOULD be packaged as an application. If it also includes libraries which may be imported or linked to by other code, see <<Mixed Use Packages>> below.
-* If the primary purpose of a package is to provide libraries intended to be imported or loaded into other code, it is considered a library and MUST be packaged as such. If it contains utility programs that can be run by users as well, see <<Mixed Use Packages>> below.
+* If the primary purpose of a package
+is to provide executables to be run by users,
+it SHOULD be packaged as an application.
+If it also includes libraries which may be imported
+or linked to by other code,
+see <<Mixed Use Packages>> below.
+* If the primary purpose of a package
+is to provide libraries intended to be imported or loaded into other code,
+it is considered a library and MUST be packaged as such.
+If it contains utility programs that can be run by users as well,
+see <<Mixed Use Packages>> below.
 
-It is left to the packager to determine the primary purpose of a
-package. Often times upstream will already have done this with their
-choice of naming and that choice SHOULD be followed by the Fedora
-packager.
+It is left to the packager to determine the primary purpose of a package.
+Often times upstream will already have done this
+with their choice of naming
+and that choice SHOULD be followed by the Fedora packager.
 
 === Mixed Use Packages
 
