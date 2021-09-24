@@ -218,7 +218,9 @@ but here are a few general items.
 
 === Spec File Naming
 
-The spec file MUST be named `+%{name}.spec+`. That is, if your package is named `+example+`, the spec file must be named `+example.spec+`.
+The spec file MUST be named `+%{name}.spec+`.
+That is, if your package is named `+example+`,
+the spec file must be named `+example.spec+`.
 
 === Spec Legibility
 
