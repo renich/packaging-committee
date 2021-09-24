@@ -208,7 +208,13 @@ those applications SHOULD be packaged in separate subpackages when feasible.
 
 == Spec Files
 
-The spec file ("spec") is a fundamental element in the packaging workflow. Any change that is made to the package will include a change to the spec. Because packages in Fedora are maintained by a community of packagers as well as automated tooling, it is important for the specs to follow certain conventions. The bulk of these packaging guidelines involves what goes into a spec, but here are a few general items.
+The spec file ("spec") is a fundamental element in the packaging workflow.
+Any change that is made to the package will include a change to the spec.
+Because packages in Fedora are maintained by a community of packagers
+as well as automated tooling,
+it is important for the specs to follow certain conventions.
+The bulk of these packaging guidelines involves what goes into a spec,
+but here are a few general items.
 
 === Spec File Naming
 
