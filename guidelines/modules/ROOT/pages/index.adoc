@@ -169,12 +169,14 @@ and that choice SHOULD be followed by the Fedora packager.
 
 === Mixed Use Packages
 
-Many packages, regardless of their primary purpose, include both
-applications and libraries. In this case one or both SHOULD
-be packaged in subpackages in order to allow other applications to depend
-on only the library and not the associated application(s). Installing an
-application that depends on a library or service should not automatically
-pull in other applications associated with that library or service.
+Many packages, regardless of their primary purpose,
+include both applications and libraries.
+In this case one or both SHOULD be packaged in subpackages
+in order to allow other applications to depend on only the library
+and not the associated application(s).
+Installing an application that depends on a library or service
+should not automatically pull in other applications
+associated with that library or service.
 
 == Package Independence
 
