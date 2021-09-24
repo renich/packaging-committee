@@ -72,11 +72,25 @@ will not generally be indicated.
 
 == General Exception Policy
 
-As these guidelines can never cover all possible contingencies, there will always be packages which need exceptions. It is the packager's responsibility to follow these guidelines as closely as is feasible and to clearly document, as comments in the package specfile, instances where they cannot be followed.
+As these guidelines can never cover all possible contingencies,
+there will always be packages which need exceptions.
+It is the packager's responsibility to follow these guidelines
+as closely as is feasible and to clearly document,
+as comments in the package specfile,
+instances where they cannot be followed.
 
-If, in a guideline, the language "should" or "is suggested" is used and it is not feasible for the package to conform to that guideline, the packager may deviate from the it. The nature of the deviation and the reasoning behind it MUST be documented in the specfile.
+If, in a guideline, the language "should" or "is suggested" is used
+and it is not feasible for the package to conform to that guideline,
+the packager may deviate from the it.
+The nature of the deviation and the reasoning behind it
+MUST be documented in the specfile.
 
-Where the language "must", "is required to" or "needs to" is used, the packager may deviate from the guideline only with approval from the packaging committee. Please follow the procedure at the https://fedoraproject.org/wiki/Packaging_Committee#Bringing_Issues_to_the_Committee[Packaging Committee] page for making these requests.
+Where the language "must", "is required to" or "needs to" is used,
+the packager may deviate from the guideline
+only with approval from the packaging committee.
+Please follow the procedure at the
+https://fedoraproject.org/wiki/Packaging_Committee#Bringing_Issues_to_the_Committee[Packaging Committee]
+page for making these requests.
 
 == Allowed Packages
 
