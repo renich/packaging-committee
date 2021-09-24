@@ -155,4 +155,4 @@ By policy, nothing under `+%{_docdir}+` is allowed to either "provide" or "requi
 
 == Additional Information
 
-Additional information about RPM's dependency generator can be found here: http://rpm.org/user_doc/dependency_generators.html
+Additional information about RPM's dependency generator can be found here: https://rpm-software-management.github.io/rpm/manual/dependency_generators.html
