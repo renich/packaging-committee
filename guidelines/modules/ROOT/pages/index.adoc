@@ -111,7 +111,11 @@ can be found xref:Versioning.adoc[here].
 
 == Licensing
 
-You should review https://fedoraproject.org/wiki/Licensing:Main and the xref:LicensingGuidelines.adoc[Licensing Guidelines] to ensure that your package is licensed appropriately and that the license is properly indicated.
+You should review
+https://fedoraproject.org/wiki/Licensing:Main
+and the xref:LicensingGuidelines.adoc[Licensing Guidelines]
+to ensure that your package is licensed appropriately
+and that the license is properly indicated.
 
 === Fedora trademarks
 
