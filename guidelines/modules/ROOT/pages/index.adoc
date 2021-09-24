@@ -94,7 +94,9 @@ page for making these requests.
 
 == Allowed Packages
 
-Please review xref:what-can-be-packaged.adoc[What Can Be Packaged] to ensure that what is to be packaged is allowed in Fedora.
+Please review
+xref:what-can-be-packaged.adoc[What Can Be Packaged]
+to ensure that what is to be packaged is allowed in Fedora.
 
 == Naming
 
