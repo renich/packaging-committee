@@ -237,7 +237,14 @@ unless those macros and conditionals are also present in Fedora.
 
 === Spec file Encoding
 
-Unless you need to use characters outside the https://commons.wikimedia.org/wiki/File:Ascii_full.png[ASCII repertoire], you will not need to be concerned about the encoding of the spec file. If you do need non-ASCII characters, save your spec files as UTF-8. If you're in doubt as to what characters are ASCII, please refer to https://commons.wikimedia.org/wiki/File:Ascii_full.png[this chart].
+Unless you need to use characters outside the
+https://commons.wikimedia.org/wiki/File:Ascii_full.png[ASCII repertoire],
+you will not need to be concerned about the encoding of the spec file.
+If you do need non-ASCII characters,
+save your spec files as UTF-8.
+If you're in doubt as to what characters are ASCII,
+please refer to
+https://commons.wikimedia.org/wiki/File:Ascii_full.png[this chart].
 
 ==== Non-ASCII Filenames
 
