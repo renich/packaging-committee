@@ -100,7 +100,9 @@ to ensure that what is to be packaged is allowed in Fedora.
 
 == Naming
 
-You should go through the xref:Naming.adoc[Naming Guidelines] to ensure that your package is named appropriately.
+You should go through the
+xref:Naming.adoc[Naming Guidelines]
+to ensure that your package is named appropriately.
 
 == Version and Release
 
