@@ -48,9 +48,27 @@ toc::[]
 
 == Applicability
 
-In general, these guidelines apply to the currently released, non-end-of-life versions of Fedora, as well as the development version of Fedora (Rawhide). If a particular portion of these guidelines is relevant only to a subset of those releases, this will be specifically noted. However, please note that Rawhide can change rapidly, and there will be times when changes are visible there which are not yet reflected here.
+In general,
+these guidelines apply to the currently released,
+non-end-of-life versions of Fedora,
+as well as the development version of Fedora (Rawhide).
+If a particular portion of these guidelines is relevant
+only to a subset of those releases,
+this will be specifically noted.
+However, please note that Rawhide can change rapidly,
+and there will be times when changes are visible there
+which are not yet reflected here.
 
-The guidelines also to some degree cover packages for EPEL, but only when combined with the https://fedoraproject.org/wiki/EPEL:Packaging[EPEL packaging guidelines]. Fedora packaging changes far more rapidly than EPEL packaging, so over time these guidelines will drift further away from any particular EPEL release and for the older supported EPEL release the differences can be quite significant. Portions of these guidelines which do not apply to EPEL will not generally be indicated.
+The guidelines also to some degree cover packages for EPEL,
+but only when combined with the
+https://fedoraproject.org/wiki/EPEL:Packaging[EPEL packaging guidelines].
+Fedora packaging changes far more rapidly than EPEL packaging,
+so over time these guidelines will drift further away
+from any particular EPEL release
+and for the older supported EPEL release
+the differences can be quite significant.
+Portions of these guidelines which do not apply to EPEL
+will not generally be indicated.
 
 == General Exception Policy
 
