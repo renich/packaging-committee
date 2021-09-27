@@ -278,10 +278,14 @@ or using `+fedpkg import+`.
 Where the upstream project publishes OpenPGP signatures of their releases,
 Fedora packages *SHOULD* verify that signature as part of the RPM build process.
 
-Although a checksum in the sources file certifies that a file retreived from the lookaside cache is the one that the packager uploaded,
+Although a checksum in the sources file certifies
+that a file retreived from the lookaside cache
+is the one that the packager uploaded,
 it is silent on whether the file is what the upstream project released.
-A signature by the upstream developers certifies that the source is identical to what they released.
-Verifying the signature as part of the build ensures that packagers don't forget to verify it.
+A signature by the upstream developers certifies
+that the source is identical to what they released.
+Verifying the signature as part of the build ensures
+that packagers don't forget to verify it.
 
 === Obtaining the Correct Keys
 
