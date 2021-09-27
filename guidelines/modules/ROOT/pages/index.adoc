@@ -437,7 +437,16 @@ of the following bugs to simplify tracking such issues:
 
 === Noarch with Unported Dependencies
 
-Sometimes you are working on a noarch package that can only run in locations that a different, arched package builds on. This is common for packages written in a scripting language which depend on the language's interpreter package, for instance. If the arched package that your package deps on isn't available on all architectures Fedora (or EPEL) targets you run into a situation where you may need to exclude your package from certain architectures' package repositories or prevent it from building on certain architectures in the buildsystem.
+Sometimes you are working on a noarch package
+that can only run in locations that a different,
+arched package builds on.
+This is common for packages written in a scripting language
+which depend on the language's interpreter package, for instance.
+If the arched package that your package deps on isn't available
+on all architectures Fedora (or EPEL) targets
+you run into a situation where you may need to exclude your package
+from certain architectures' package repositories
+or prevent it from building on certain architectures in the buildsystem.
 
 ==== Arch-Specific Runtime and Build-Time Dependencies
 
