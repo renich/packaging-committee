@@ -348,24 +348,31 @@ and the third one is the keyring.
 If the upstream tarball of a package needs to be modified,
 for example because it contains forbidden items,
 then the tarball cannot be verified as part of the build process.
-In this case the upstream OpenPGP keyring must still be included in the package SCM
-and the instructions/script used to build the stripped-down tarball needs to verify the upstream source.
+In this case
+the upstream OpenPGP keyring must still be included in the package SCM
+and the instructions/script used to build the stripped-down tarball
+needs to verify the upstream source.
 
 If the upstream project does not publish a keyring file
 (for example if they publish only a fingerprint on their website
 and refer to a keyserver network for downloading the key),
 then you may need to create a keyring after you have verified the key.
 In this case there is no upstream URL to the keyring,
-so instead you should document how you created the keyring in a comment in the spec file.
-A minimal keyring with the key with the fingerprint `7D33D762FD6C35130481347FDB4B54CBA4826A18` can be created with the following command:
+so instead you should document how you created the keyring
+in a comment in the spec file.
+A minimal keyring with the key with the fingerprint
+`7D33D762FD6C35130481347FDB4B54CBA4826A18`
+can be created with the following command:
 
 ....
 gpg2 --export --export-options export-minimal 7D33D762FD6C35130481347FDB4B54CBA4826A18 > gpgkey-7D33D762FD6C35130481347FDB4B54CBA4826A18.gpg
 ....
 
 If upstream signed a tarball differently,
-for example by signing only the uncompressed tarball but distributing a compressed version,
-then the verification step must be adjusted accordingly, for example:
+for example by signing only the uncompressed tarball
+but distributing a compressed version,
+then the verification step must be adjusted accordingly,
+for example:
 
 ....
 Source0: ftp://ftp.example.com/pub/foo/%{name}-%{version}.tar.xz
@@ -379,7 +386,8 @@ xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}
 ....
 
 Packages that are vital during bootstrapping of Fedora
-may use a <<bootstrapping,bootstrap flag>> to skip the verification before GnuPG has been built.
+may use a <<bootstrapping,bootstrap flag>>
+to skip the verification before GnuPG has been built.
 
 === Help
 
