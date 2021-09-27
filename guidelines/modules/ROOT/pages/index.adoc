@@ -724,11 +724,18 @@ https://fedoraproject.org/wiki/Common_Rpmlint_issues[here].
 
 == Tags and Sections
 
-* The `+Copyright:+`, `+Packager:+`, `+Vendor:+` and `+PreReq:+` tags MUST NOT be used.
-* The `+BuildRoot:+` tag, `+Group:+` tag, and `+%clean+` section SHOULD NOT be used.
-* The contents of the buildroot SHOULD NOT be removed in the first line of `+%install+`.
+* The `+Copyright:+`, `+Packager:+`, `+Vendor:+` and `+PreReq:+` tags
+MUST NOT be used.
+* The `+BuildRoot:+` tag, `+Group:+` tag, and `+%clean+` section
+SHOULD NOT be used.
+* The contents of the buildroot SHOULD NOT be removed
+in the first line of `+%install+`.
 * The `+Summary:+` tag value SHOULD NOT end in a period.
-* The `+Source:+` tags document where to find the upstream sources for the package. In most cases this SHOULD be a complete URL to the upstream tarball. For special cases, please see the xref:SourceURL.adoc[SourceURL Guidelines].
+* The `+Source:+` tags document where to find
+the upstream sources for the package.
+In most cases this SHOULD be a complete URL to the upstream tarball.
+For special cases, please see the
+xref:SourceURL.adoc[SourceURL Guidelines].
 
 == Package Dependencies
 
