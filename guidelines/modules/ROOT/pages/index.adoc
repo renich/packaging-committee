@@ -393,7 +393,8 @@ to skip the verification before GnuPG has been built.
 
 If you need help getting your package compliant to this guideline,
 or if you do not know what to do if a build fails on a signature verification,
-then you should seek help on the Fedora devel mailing list before circumventing the check,
+then you should seek help on the Fedora devel mailing list
+before circumventing the check,
 to make sure that you do not build compromised software.
 
 == Architecture Support
