@@ -607,11 +607,34 @@ The package simply must not do this out of the box
 
 === Limited usage of /opt, /etc/opt, and /var/opt
 
-`+/opt+` and its related directories (`+/etc/opt+` and `+/var/opt+`) is reserved for the use of vendors in the FHS. We have reserved the `+fedora+` name with http://www.lanana.org/lsbreg/providers/providers.txt[LANANA] for our use. If a package installs files into `+/opt+` it may only use directories in the `+/opt/fedora+` hierarchy. Fedora attempts to organize this directory by allocating a subdirectory of our `+/opt/fedora+` directory for specific subsystems. If you think you need to use `+/opt/fedora+` please file an FPC ticket to decide whether it's a valid use of `+/opt+` and what subdirectory should be allocated for your use.
+`+/opt+` and its related directories (`+/etc/opt+` and `+/var/opt+`)
+is reserved for the use of vendors in the FHS.
+We have reserved the `+fedora+` name with
+http://www.lanana.org/lsbreg/providers/providers.txt[LANANA]
+for our use.
+If a package installs files into `+/opt+`
+it may only use directories in the `+/opt/fedora+` hierarchy.
+Fedora attempts to organize this directory by allocating a subdirectory
+of our `+/opt/fedora+` directory for specific subsystems.
+If you think you need to use `+/opt/fedora+`
+please file an FPC ticket to decide whether it's a valid use of `+/opt+`
+and what subdirectory should be allocated for your use.
 
-Currently, we have allocated `+/opt/fedora/scls+`, `+/etc/opt/fedora/scls+`, and `+/var/opt/fedora/scls+` for use by {scl-guidelines}.
+Currently, we have allocated
+`+/opt/fedora/scls+`, `+/etc/opt/fedora/scls+`, and `+/var/opt/fedora/scls+`
+for use by {scl-guidelines}.
 
-Because the Google-supplied Chrome packaging has chosen a specific file location for extension-specific files which, if used, would conflicts with the above guidelines, the Packaging Committee has approved the following exception: A package MAY install files into the `+/etc/opt/chrome/native-messaging-hosts+` directory, and may create that directory hierarchy, as long as package as a whole also supports Chromium. (The Chromium support MAY be in a different subpackage.) If Chrome in the future allows a more standard directory to be used for this purpose, this exception will be removed.
+Because the Google-supplied Chrome packaging has chosen
+a specific file location for extension-specific files which,
+if used, would conflicts with the above guidelines,
+the Packaging Committee has approved the following exception:
+A package MAY install files into the
+`+/etc/opt/chrome/native-messaging-hosts+` directory,
+and may create that directory hierarchy,
+as long as package as a whole also supports Chromium.
+(The Chromium support MAY be in a different subpackage.)
+If Chrome in the future allows a more standard directory
+to be used for this purpose, this exception will be removed.
 
 === Effect of the UsrMove Fedora Feature
 
