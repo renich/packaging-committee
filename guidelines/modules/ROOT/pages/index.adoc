@@ -318,7 +318,8 @@ it *MUST* be done first in the `%prep` section of the spec file,
 before any potentially compromised code is executed.
 The verification *MUST* be done with the macro `+%{gpgverify}+`,
 which expands into a command
-whose parameters shall be the pathnames of the keyring, the signature and the signed file.
+whose parameters shall be the pathnames of the keyring,
+the signature and the signed file.
 `BuildRequires: gnupg2` is necessary for the verification to work.
 
 Any detached signature file
