@@ -548,7 +548,15 @@ more appropriate for their distro).
 
 === Multilib Exempt Locations
 
-If a package is exempt from multilib, it may use `+%{_prefix}/lib+` instead of `+%{_libdir}+`. Packages that contain architecture specific files that would ordinarily be installed into `+%{_libexecdir}+` are always considered ineligible for multilib. However, you should be sure that the (sub)package that they are in does not have other content that would be considered eligible for multilib. If this is not the case for the files you wish to do this in for your package or you are just unsure, ask FESCo for an explicit multilib exemption.
+If a package is exempt from multilib,
+it may use `+%{_prefix}/lib+` instead of `+%{_libdir}+`.
+Packages that contain architecture specific files
+that would ordinarily be installed into `+%{_libexecdir}+`
+are always considered ineligible for multilib.
+However, you should be sure that the (sub)package that they are in
+does not have other content that would be considered eligible for multilib.
+If this is not the case for the files you wish to do this in for your package
+or you are just unsure, ask FESCo for an explicit multilib exemption.
 
 === `+/run+`
 
