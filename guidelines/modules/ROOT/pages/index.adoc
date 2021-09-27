@@ -579,14 +579,31 @@ Distributions must take care not to remove locally placed files in these
 directories without administrator permission."
 ....
 
-The FHS is explicitly handing control of the directory structure under `+/srv+` to the system administrator rather than the distribution. Therefore, no Fedora packages can have any files or directories under `+/srv+`, come preconfigured to use specific files or directories under `+/srv+`, to remove files there, or to modify the files there in any way.
+The FHS is explicitly handing control of the directory structure
+under `+/srv+` to the system administrator rather than the distribution.
+Therefore, no Fedora packages can have any files or directories under `+/srv+`,
+come preconfigured to use specific files or directories under `+/srv+`,
+to remove files there, or to modify the files there in any way.
 
-In addition, no Fedora package can contain files or directories or modify files under:
+In addition, no Fedora package can
+contain files or directories or modify files under:
 
-* `+/usr/local+` as these directories are not permitted to be used by Distributions in the FHS
-* `+/home/$USER+` as users can arbitrarily modify the files in their home directories and rpm packages that modify those files run the risk of destroying user data. Additionally, sites may be nfs mounting `+/home+` on many different types of systems or even network automounting them on demand. Modifying files in home directories that are thus configured will have negative effects in both of these situations.
+* `+/usr/local+`
+as these directories are not permitted to be used
+by Distributions in the FHS
+* `+/home/$USER+`
+as users can arbitrarily modify the files in their home directories
+and rpm packages that modify those files run the risk of destroying user data.
+Additionally, sites may be nfs mounting `+/home+`
+on many different types of systems
+or even network automounting them on demand.
+Modifying files in home directories that are thus configured
+will have negative effects in both of these situations.
 
-It is important to note that the software in a Fedora package, once installed and configured by a user, can use `+/srv+` as a location for data. The package simply must not do this out of the box
+It is important to note that the software in a Fedora package,
+once installed and configured by a user,
+can use `+/srv+` as a location for data.
+The package simply must not do this out of the box
 
 === Limited usage of /opt, /etc/opt, and /var/opt
 
