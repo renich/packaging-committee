@@ -260,7 +260,18 @@ to convert the filename in your %install section.
 
 === Spec Maintenance and Canonicity
 
-Fedora's git repository is the canonical location for Fedora spec files. Maintainers MUST expect that other maintainers and automated tooling will make changes to their packages, potentially without communicating prior to doing so (though communication is always encouraged). If some maintainers are also attempting to keep copies of a spec in an outside repository, they MUST be prepared to merge changes made to the spec in Fedora's repository, and MUST NOT overwrite those changes with a copy from an external repository or using `+fedpkg import+`.
+Fedora's git repository is the canonical location for Fedora spec files.
+Maintainers MUST expect that other maintainers
+and automated tooling will make changes to their packages,
+potentially without communicating prior to doing so
+(though communication is always encouraged).
+If some maintainers are also attempting
+to keep copies of a spec in an outside repository,
+they MUST be prepared to merge changes made to the spec
+in Fedora's repository,
+and MUST NOT overwrite those changes
+with a copy from an external repository
+or using `+fedpkg import+`.
 
 == Source File Verification
 
