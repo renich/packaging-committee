@@ -450,7 +450,9 @@ or prevent it from building on certain architectures in the buildsystem.
 
 ==== Arch-Specific Runtime and Build-Time Dependencies
 
-You can limit both the architectures used to build a noarch package, and the repositories to which the built noarch package will be added, by using either the `+ExcludeArch:+` or `+ExclusiveArch:+` tags:
+You can limit both the architectures used to build a noarch package,
+and the repositories to which the built noarch package will be added,
+by using either the `+ExcludeArch:+` or `+ExclusiveArch:+` tags:
 
 ....
 BuildArch: noarch
@@ -458,7 +460,14 @@ BuildArch: noarch
 ExclusiveArch: %{ix86} %{arm} x86_64 noarch
 ....
 
-Sometimes a language runtime you are packaging for will provide a macro for the arches it's available on, for instance, `+%{nodejs_arches}+`. If it does exist, then you can use something like `+ExclusiveArch: %{nodejs_arches} noarch+` in your spec file. Take a look at the guidelines for the language to see if such a macro exists.
+Sometimes a language runtime you are packaging for will provide a macro
+for the arches it's available on, for instance,
+`+%{nodejs_arches}+`.
+If it does exist, then you can use something like
+`+ExclusiveArch: %{nodejs_arches} noarch+`
+in your spec file.
+Take a look at the guidelines for the language
+to see if such a macro exists.
 
 === No Arch-Specific Sources or Patches ===
 
