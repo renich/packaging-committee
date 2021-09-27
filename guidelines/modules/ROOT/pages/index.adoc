@@ -291,7 +291,8 @@ that packagers don't forget to verify it.
 
 The verification method requires an OpenPGP keyring file
 with one or more public keys from the upstream project.
-The keyring shall contain all the keys that are trusted to certify the authenticity of the sources,
+The keyring shall contain all the keys that are trusted
+to certify the authenticity of the sources,
 and *MUST NOT* contain any other keys.
 
 Ideally the upstream project publishes such a keyring as a downloadable file.
@@ -300,12 +301,15 @@ and do everything you reasonably can to verify that it is authentic.
 Then you shall add it unmodified to the package SCM,
 and provide its URL in the spec file
 so that others can verify it.
-The URL *MUST* use HTTPS or a similarly authenticated protocol if at all possible.
+The URL *MUST* use HTTPS
+or a similarly authenticated protocol if at all possible.
 
 Even if you are unable to verify the key at the first addition,
 it still enhances security in a trust-on-first-use way.
-It will ensure that future attacks will be detected if the key is the right one,
-or that a current attack will be detected later if future releases are signed by the correct key.
+It will ensure that future attacks will be detected
+if the key is the right one,
+or that a current attack will be detected later
+if future releases are signed by the correct key.
 
 === Verifying Signatures
 
