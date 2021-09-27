@@ -739,11 +739,18 @@ xref:SourceURL.adoc[SourceURL Guidelines].
 
 == Package Dependencies
 
-All package dependencies (build-time or runtime, regular, weak or otherwise) MUST ALWAYS be satisfiable within the official Fedora repositories.
+All package dependencies
+(build-time or runtime, regular, weak or otherwise)
+MUST ALWAYS be satisfiable within the official Fedora repositories.
 
-RPM can automatically determine dependencies for most compiled libraries and for some scripting languages such as Perl. Automatically determined dependencies MUST NOT be duplicated by manual dependencies.
+RPM can automatically determine dependencies for most compiled libraries
+and for some scripting languages such as Perl.
+Automatically determined dependencies MUST NOT be duplicated
+by manual dependencies.
 
-Build dependencies, however, cannot be automatically determined and MUST be explicitly listed. Refer to the <<buildrequires>>.
+Build dependencies, however,
+cannot be automatically determined and MUST be explicitly listed.
+Refer to the <<buildrequires>>.
 
 Versioned dependencies (build-time or runtime) SHOULD ONLY be used
 when actually necessary to guarantee
@@ -753,7 +760,9 @@ by a version present in three previous Fedora releases
 then a versioned dependency is not needed
 and a regular unversioned dependency SHOULD be used instead.
 
-A versioned dependency on a package with a defined Epoch MUST be included in that dependency. Otherwise the dependency will not function as expected.
+A versioned dependency on a package with a defined Epoch
+MUST be included in that dependency.
+Otherwise the dependency will not function as expected.
 
 === Dependency types
 
