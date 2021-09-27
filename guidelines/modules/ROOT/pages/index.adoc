@@ -399,9 +399,16 @@ to make sure that you do not build compromised software.
 
 == Architecture Support
 
-All Fedora packages must successfully compile and build into binary rpms on at least one supported primary architecture, except where the package is useful only on a secondary architecture (such as an architecture-specific boot utility, microcode loader, or hardware configuration tool). Fedora packagers should make every effort to support all https://fedoraproject.org/wiki/Architectures#Primary_Architectures[primary architectures].
+All Fedora packages must successfully compile and build
+into binary rpms on at least one supported primary architecture,
+except where the package is useful only on a secondary architecture
+(such as an architecture-specific boot utility, microcode loader,
+or hardware configuration tool).
+Fedora packagers should make every effort to support all
+https://fedoraproject.org/wiki/Architectures#Primary_Architectures[primary architectures].
 
-Content, code which does not need to compile or build, and architecture independent code (noarch) are notable exceptions.
+Content, code which does not need to compile or build,
+and architecture independent code (noarch) are notable exceptions.
 
 === Architecture Build Failures
 
