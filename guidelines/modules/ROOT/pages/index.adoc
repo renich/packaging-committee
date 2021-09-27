@@ -766,13 +766,19 @@ Otherwise the dependency will not function as expected.
 
 === Dependency types
 
-`Requires` MUST be used if the dependency is required for the software to function correctly.
+`Requires` MUST be used if the dependency is required
+for the software to function correctly.
 
-If the package functions correctly but in diminished capacity, then
-`Recommends` or `Suggests` SHOULD be used.
-If the functionality should be available by default for users, `Recommends` SHOULD be used, and `Suggests` otherwise.
-Alternatively, the reverse dependencies `Supplements` or `Enhances` may be used in the other package.
-See xref:WeakDependencies.adoc[Packaging:WeakDependencies] for guidelines on using those dependency types.
+If the package functions correctly but in diminished capacity,
+then `Recommends` or `Suggests` SHOULD be used.
+If the functionality should be available by default for users,
+`Recommends` SHOULD be used,
+and `Suggests` otherwise.
+Alternatively, the reverse dependencies
+`Supplements` or `Enhances
+ may be used in the other package.
+See xref:WeakDependencies.adoc[Packaging:WeakDependencies]
+for guidelines on using those dependency types.
 
 === Architecture-specific Dependencies
 
