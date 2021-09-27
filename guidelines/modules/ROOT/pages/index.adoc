@@ -560,7 +560,11 @@ or you are just unsure, ask FESCo for an explicit multilib exemption.
 
 === `+/run+`
 
-System services should store small volatile run-time data in `+/run+`. This is a tmpfs backed directory that is mounted in very early boot, before any services are started (and before `+/var+` is available). `+/var/run+` is a legacy symlink to `+/run+`.
+System services should store small volatile run-time data in `+/run+`.
+This is a tmpfs backed directory that is mounted in very early boot,
+before any services are started
+(and before `+/var+` is available).
+`+/var/run+` is a legacy symlink to `+/run+`.
 
 === No Files or Directories under /srv, /usr/local, or /home/$USER
 
