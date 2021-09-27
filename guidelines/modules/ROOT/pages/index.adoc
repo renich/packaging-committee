@@ -782,7 +782,9 @@ for guidelines on using those dependency types.
 
 === Architecture-specific Dependencies
 
-A dependency is made arch-specific by appending the macro `+%{?_isa}+` to the package name. For example:
+A dependency is made arch-specific by appending the macro `+%{?_isa}+`
+to the package name.
+For example:
 
 ....
 Requires: foo
@@ -794,7 +796,10 @@ becomes:
 Requires: foo%{?_isa}
 ....
 
-If the foo-devel package has a foo-config script, you can try doing a foo-config --libs and foo-config --cflags to get strong hints what packages should be marked as foo's requirements. For example:
+If the foo-devel package has a foo-config script,
+you can try doing a foo-config --libs and foo-config --cflags
+to get strong hints what packages should be marked as foo's requirements.
+For example:
 
 ....
 $ gtk-config --cflags
