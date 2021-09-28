@@ -820,13 +820,21 @@ supported in RPM.
 
 === File and Directory Dependencies
 
-RPM gives you the ability to depend on arbitrary files or directories instead of packages. Packages SHOULD NOT include file dependencies outside of the following directories:
+RPM gives you the ability to depend on arbitrary files or directories
+instead of packages.
+Packages SHOULD NOT include file dependencies
+outside of the following directories:
 
 * /usr/bin
 * /usr/sbin
 * /etc
 
-Please also note that it is not uncommon for multiple packages to provide the same directory. Directory dependencies SHOULD ONLY be used to express the dependency on that directory existing, not on any other functionality of any other package that might provide that directory.
+Please also note that it is not uncommon
+for multiple packages to provide the same directory.
+Directory dependencies SHOULD ONLY be used
+to express the dependency on that directory existing,
+not on any other functionality of any other package
+that might provide that directory.
 
 === Explicit Requires
 
