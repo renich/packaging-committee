@@ -898,7 +898,12 @@ it is no longer necessary to list the explicit, versioned requirement.
 
 === Filtering Auto-Generated Requires
 
-RPM attempts to auto-generate Requires (and Provides) at build time, but in some situations, the auto-generated Requires/Provides are not correct or not wanted. For more details on how to filter out auto-generated Requires or Provides, please see: xref:AutoProvidesAndRequiresFiltering.adoc[Packaging:AutoProvidesAndRequiresFiltering].
+RPM attempts to auto-generate Requires (and Provides) at build time,
+but in some situations,
+the auto-generated Requires/Provides are not correct or not wanted.
+For more details on how to filter out auto-generated Requires or Provides,
+please see:
+xref:AutoProvidesAndRequiresFiltering.adoc[Packaging:AutoProvidesAndRequiresFiltering].
 
 [#buildrequires]
 == Build-Time Dependencies (BuildRequires)
