@@ -498,7 +498,7 @@ or to otherwise ensure the rule is followed.
 
 If your package is not or cannot be published on PyPI, you can:
 
-* Ask upstram to publish it
+* Ask upstream to publish it
 * If you wish: publish it to PyPI yourself and maintain it
 * Ask mailto:python-devel@lists.fedoraproject.org[Python SIG]
 to _block_ the name on PyPI for you
