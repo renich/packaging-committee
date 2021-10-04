@@ -53,7 +53,7 @@ is available at https://hackmd.io/@python-maint/rJmQQc4DP
 
 NOTE: These guidelines only support current Fedora releases.
 For older releases (such as in EPEL 8),
-consult the xref:Python.adoc[201x-era guidelines].
+consult the xref:Python_201x.adoc[201x-era guidelines].
 
 The two <<Distro-wide guidelines>> below
 apply to all software in Fedora that uses Python at build- or run-time.
