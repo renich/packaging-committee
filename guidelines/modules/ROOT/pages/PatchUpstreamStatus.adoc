@@ -5,7 +5,7 @@
 All patches in Fedora spec files *SHOULD* have a comment above them about their upstream status. Any time you create a patch, it is best practice to file it in an upstream bug tracker, and include a link to that in the comment above the patch. For example:
 
 ....
-# http://bugzilla.gnome.org/show_bug.cgi?id=12345
+# https://bugzilla.gnome.org/show_bug.cgi?id=12345
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
@@ -13,7 +13,7 @@ The above is perfectly acceptable; but if you prefer, a brief comment about what
 
 ....
 # Don't crash with frobnicator applet
-# http://bugzilla.gnome.org/show_bug.cgi?id=12345
+# https://bugzilla.gnome.org/show_bug.cgi?id=12345
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
