@@ -464,8 +464,8 @@ Release:        1%{?dist}
 Summary:        MinGW compiled example library
 
 License:        LGPLv2+
-URL:            http://fedoraproject.org
-Source0:        http://fedoraproject.org/example-%{version}.tar.bz2
+URL:            https://fedoraproject.org
+Source0:        https://fedoraproject.org/example-%{version}.tar.bz2
 
 BuildArch:      noarch
 
