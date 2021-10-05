@@ -123,4 +123,4 @@ For Ada packages,
 some of the rpmlint messages, such as “executable-stack”,
 can be disregarded,
 because GNAT uses trampolines for pointers to nested functions.
-(See for example http://gcc.gnu.org/bugzilla/show_bug.cgi?id=24355[this entry in the GCC Bugzilla].)
+(See for example https://gcc.gnu.org/bugzilla/show_bug.cgi?id=24355[this entry in the GCC Bugzilla].)
