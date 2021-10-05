@@ -520,7 +520,7 @@ The FHS defines where files should be placed on the system.
 
 === Libexecdir
 
-The http://www.pathname.com/fhs/[Filesystem Hierarchy Standard]
+The https://www.pathname.com/fhs/[Filesystem Hierarchy Standard]
 does not include any provision for libexecdir,
 but Fedora packages MAY store appropriate files there.
 Libexecdir (aka, `+/usr/libexec+` on Fedora systems)
@@ -568,7 +568,7 @@ before any services are started
 
 === No Files or Directories under /srv, /usr/local, or /home/$USER
 
-The http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM[FHS says]:
+The https://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM[FHS says]:
 
 ....
 "...no program should rely on a specific subdirectory structure of /srv existing
@@ -610,7 +610,7 @@ The package simply must not do this out of the box
 `+/opt+` and its related directories (`+/etc/opt+` and `+/var/opt+`)
 is reserved for the use of vendors in the FHS.
 We have reserved the `+fedora+` name with
-http://www.lanana.org/lsbreg/providers/providers.txt[LANANA]
+https://www.lanana.org/lsbreg/providers/providers.txt[LANANA]
 for our use.
 If a package installs files into `+/opt+`
 it may only use directories in the `+/opt/fedora+` hierarchy.
@@ -1902,7 +1902,7 @@ When there are multiple variants that each serve the needs of some user and thus
 All patches in Fedora spec files *SHOULD* have a comment above them about their upstream status. Any time you create a patch, it is best practice to file it in an upstream bug tracker, and include a link to that in the comment above the patch. For example:
 
 ....
-# http://bugzilla.gnome.org/show_bug.cgi?id=12345
+# https://bugzilla.gnome.org/show_bug.cgi?id=12345
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
@@ -1910,7 +1910,7 @@ The above is perfectly acceptable; but if you prefer, a brief comment about what
 
 ....
 # Don't crash with frobnicator applet
-# http://bugzilla.gnome.org/show_bug.cgi?id=12345
+# https://bugzilla.gnome.org/show_bug.cgi?id=12345
 Patch0: gnome-panel-fix-frobnicator.patch
 ....
 
