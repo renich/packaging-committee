@@ -8,7 +8,7 @@ These guidelines are relevant to maintainers of packages with smart cards driver
 Any package in Fedora containing a PKCS#11 provider module, intended to be used outside this package, MUST be registered with https://p11-glue.github.io/p11-glue/[p11-kit]. For example, the https://github.com/OpenSC/OpenSC/wiki[OpenSC] module which supports most major hardware smart cards, will automatically drop a config file into the appropriate place and then its module will automatically appear in well-behaved software which is integrated with the platform and uses p11-kit properly. The appropriate place in Fedora can be obtained with `+pkg-config p11-kit-1 --variable p11_module_configs+` or `+%{_datadir}/p11-kit/modules/+`. The dropped file should have the `.module` suffix and should contain something similar to the contents below (which is the opensc example).
 
  # This file describes how to load the opensc module
- # See: http://p11-glue.freedesktop.org/doc/p11-kit/config.html
+ # See: https://p11-glue.freedesktop.org/doc/p11-kit/config.html
 
  # This is a relative path, which means it will be loaded from
  # the p11-kit default path which is usually $(libdir)/pkcs11.
