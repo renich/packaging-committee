@@ -130,4 +130,4 @@ All implementations should be modified to load common-lisp-controller's %\{_sysc
 
 == Further reading
 
-See http://www.cliki.net/common-lisp-controller and http://common-lisp.net/project/asdf/ for more details on common-lisp-controller and asdf.
+See https://www.cliki.net/common-lisp-controller and https://common-lisp.net/project/asdf/ for more details on common-lisp-controller and asdf.
