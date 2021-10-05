@@ -2,13 +2,13 @@
 
 == What is Octave?
 
-The definition from http://www.octave.org/[website] says:
+The definition from https://www.octave.org/[website] says:
 
 _"GNU Octave is a high-level language, primarily intended for numerical computations. It provides a convenient command line interface for solving linear and nonlinear problems numerically, and for performing other numerical experiments using a language that is mostly compatible with Matlab. It may also be used as a batch-oriented language."_
 
 If you are interested in packaging Octave packages, you should check here for upstream sources:
 
-* http://octave.sourceforge.net/[The Octave Forge website]
+* https://octave.sourceforge.io/[The Octave Forge website]
 
 == RPM macros
 
@@ -91,8 +91,8 @@ Release:        1%{?dist}
 Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
-URL:            http://octave.sourceforge.net/image/
-Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
+URL:            https://octave.sourceforge.io/image/
+Source0:        https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
 BuildRequires:  octave-devel
 
@@ -152,8 +152,8 @@ Release:        1%{?dist}
 Summary:        Actuarial functions for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
-URL:            http://octave.sourceforge.net/
-Source0:        http://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
+URL:            https://octave.sourceforge.io
+Source0:        https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  octave-devel
