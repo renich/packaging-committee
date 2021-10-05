@@ -1,4 +1,4 @@
-http://wordpress.org/extend/plugins/[WordPress plugins] are packaged for Fedora so that the plugin can be used for both and without requiring both.
+https://wordpress.org/plugins/[WordPress plugins] are packaged for Fedora so that the plugin can be used for both and without requiring both.
 
 == Requirements for packaging
 
@@ -11,7 +11,7 @@ http://wordpress.org/extend/plugins/[WordPress plugins] are packaged for Fedora 
 
 === Example
 
-http://wordpress.org/extend/plugins/stats/
+https://wordpress.org/plugins/stats/
 
 ....
 %global plugin_name stats
@@ -35,11 +35,11 @@ Release:    1%{?dist}
 Summary:    %{plugin_human_name} plugin for WordPress
 
 Group:      Applications/Publishing
-# According to http://plugins.trac.wordpress.org/ all plugins are licensed
+# According to https://plugins.trac.wordpress.org/ all plugins are licensed
 # under the GPL unless otherwise stated in the plugin source.
 License:    GPLv3+
-URL:        http://wordpress.org/extend/plugins/%{plugin_name}/
-Source0:    http://downloads.wordpress.org/plugin/%{plugin_name}.%{version}.zip
+URL:        https://wordpress.org/plugins/%{plugin_name}/
+Source0:    https://downloads.wordpress.org/plugin/%{plugin_name}.%{version}.zip
 BuildRoot:  %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 Requires:   wordpress
 BuildArch:  noarch
@@ -54,7 +54,7 @@ wordpress-mu-plugin-%{plugin_name} for WordPress MU.
 %package -n wordpress-mu-plugin-%{plugin_name}
 Summary:    %{plugin_human_name} plugin for WordPress MU
 Group:      Applications/Publishing
-# According to http://plugins.trac.wordpress.org/ all plugins are licensed
+# According to https://plugins.trac.wordpress.org/ all plugins are licensed
 # under the GPL unless otherwise stated in the plugin source.
 License:    GPLv3+
 Requires:   wordpress-mu
