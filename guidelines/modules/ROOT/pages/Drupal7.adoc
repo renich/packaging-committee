@@ -65,13 +65,13 @@ See xref:PHP.adoc#Other_Packages[PHP packaging guidelines].
 
 See xref:PHP.adoc#Extensions_Requires[PHP packaging guidelines].
 
-To get a list of required PHP extensions, use http://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)]:
+To get a list of required PHP extensions, use https://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)]:
 
 ....
 phpcompatinfo print --recursive --report=extension unpacked_package_source_directory
 ....
 
-To install http://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)], run "`+yum install php-bartlett-PHP-CompatInfo+`".
+To install https://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)], run "`+yum install php-bartlett-PHP-CompatInfo+`".
 
 === Requiring a Minimum PHP Version
 
@@ -130,7 +130,7 @@ After installation, you must enable this module from the Drupal administration
 page.
 
 If upgrading this module separately from the core Drupal package, be sure to
-run the http://hostname/drupal7/upgrade.php script after this RPM is upgraded.
+run the https://hostname/drupal7/upgrade.php script after this RPM is upgraded.
 ....
 
 === Module
@@ -147,8 +147,8 @@ Summary:       __SUMMARY__
 
 Group:         Applications/Publishing
 License:       GPLv2+
-URL:           http://drupal.org/project/%{module}
-Source0:       http://ftp.drupal.org/files/projects/%{module}-7.x-%{version}.tar.gz
+URL:           https://drupal.org/project/%{module}
+Source0:       https://ftp.drupal.org/files/projects/%{module}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
 
 BuildArch:     noarch
@@ -203,8 +203,8 @@ Summary:       __SUMMARY__
 
 Group:         Applications/Publishing
 License:       GPLv2+
-URL:           http://drupal.org/project/%{theme}
-Source0:       http://ftp.drupal.org/files/projects/%{theme}-7.x-%{version}.tar.gz
+URL:           https://drupal.org/project/%{theme}
+Source0:       https://ftp.drupal.org/files/projects/%{theme}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
 
 BuildArch:     noarch
