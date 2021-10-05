@@ -12,7 +12,7 @@ If a package contains an add-on for GUI application,
 then it SHOULD install a `+.metainfo.xml+` file
 into `+%{_metainfodir}+`.
 Installed `+.metainfo.xml+` files MUST follow
-the http://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification].
+the https://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html[AppStream add-ons specification].
 
 The AppData files MUST correctly validate using
 `+appstream-util validate-relax+`.
