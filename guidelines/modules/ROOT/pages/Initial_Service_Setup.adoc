@@ -41,7 +41,7 @@ Therefore, instead of creating a self-signed certificate, we will create a tempo
 
 == Common Guidelines
 
-For all system-specific cases, we will take advantage of systemd's http://www.freedesktop.org/software/systemd/man/systemd.service.html[service] functionality. Packagers will create a new service unit file for each service unit in their package that requires per-system configuration. This service unit will be named `+-init.service+` and installed to `+/usr/lib/systemd/system+`. For example, the `+tog-pegasus.service+` configuration unit would be `+/usr/lib/systemd/tog-pegasus-init.service+`.
+For all system-specific cases, we will take advantage of systemd's https://www.freedesktop.org/software/systemd/man/systemd.service.html[service] functionality. Packagers will create a new service unit file for each service unit in their package that requires per-system configuration. This service unit will be named `+-init.service+` and installed to `+/usr/lib/systemd/system+`. For example, the `+tog-pegasus.service+` configuration unit would be `+/usr/lib/systemd/tog-pegasus-init.service+`.
 
 The contents of this service unit will be as follows:
 
@@ -59,7 +59,7 @@ RemainAfterExit=no
 ExecStart=/path/to/config/script
 ....
 
-The syntax for `+ConditionPathExists=+` uses the ! to indicate negation (the file is not present). The | is used to create an OR logical pairing (resulting in the lack of ANY of these files causing the configuration to be run). Those are called "triggering" conditions, for full explanation see http://www.freedesktop.org/software/systemd/man/systemd.unit.html#ConditionArchitecture=[systemd.unit(5)]. The `+/path/to/config/script+` can be any executable script or binary that will generate the initial configuration needed by this service. It *must* generate the files tested by `+ConditionPathExists+`. If the script is a single command, it can be run directly by this service unit. If it needs to run multiple commands, it is recommended to create a script file in the package's `+/usr/libexec/+` directory and execute that.
+The syntax for `+ConditionPathExists=+` uses the ! to indicate negation (the file is not present). The | is used to create an OR logical pairing (resulting in the lack of ANY of these files causing the configuration to be run). Those are called "triggering" conditions, for full explanation see https://www.freedesktop.org/software/systemd/man/systemd.unit.html#ConditionArchitecture=[systemd.unit(5)]. The `+/path/to/config/script+` can be any executable script or binary that will generate the initial configuration needed by this service. It *must* generate the files tested by `+ConditionPathExists+`. If the script is a single command, it can be run directly by this service unit. If it needs to run multiple commands, it is recommended to create a script file in the package's `+/usr/libexec/+` directory and execute that.
 
 To use `+tog-pegasus.service+` as an example:
 
