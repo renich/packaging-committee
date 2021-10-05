@@ -8,11 +8,11 @@ Fedora Packaging Guidelines for PHP addon modules
 
 There are basically 4 different kinds of PHP modules, which are packaged for Fedora:
 
-* http://pecl.php.net[PECL] (PHP Extension Community Library) modules,
+* https://pecl.php.net[PECL] (PHP Extension Community Library) modules,
 which are PHP modules usually written in C
 and are dynamically loaded by the PHP interpreter on startup.
 
-* http://pear.php.net[PEAR] (PHP Extension and Application Repository) modules,
+* https://pear.php.net[PEAR] (PHP Extension and Application Repository) modules,
 which are reusable components written in PHP, usually classes,
 which can be used in your own PHP applications and scripts
 by using e.g. the `+include()+` directive.
