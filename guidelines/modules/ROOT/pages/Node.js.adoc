@@ -91,10 +91,10 @@ If you have further questions refer to the https://docs.fedoraproject.org/en-US/
 
 == Using tarballs from the npm registry
 
-The canonical method for shipping most node modules is tarballs from the npm registry. The `+Source0+` for such modules should be of the form http://registry.npmjs.org/[]`+<modulename>/-/<modulename>-<version>.tgz+`. For instance:
+The canonical method for shipping most node modules is tarballs from the npm registry. The `+Source0+` for such modules should be of the form https://registry.npmjs.org/[]`+<modulename>/-/<modulename>-<version>.tgz+`. For instance:
 
 ....
-Source0:  http://registry.npmjs.org/npm/-/npm-1.1.70.tgz
+Source0:  https://registry.npmjs.org/npm/-/npm-1.1.70.tgz
 ....
 
 This method should be preferred to using checkouts from git or automatically generated tarballs from GitHub.
@@ -301,7 +301,7 @@ Summary:        Tap-producing test harness for Node.js and browsers
 
 License:        MIT and ICS
 URL:            https://github.com/substack/tape
-Source0:        http://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
+Source0:        https://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
 Source1:        %{npm_name}-%{version}-nm-prod.tgz
 Source2:        %{npm_name}-%{version}-nm-dev.tgz
 Source3:        %{npm_name}-%{version}-bundled-licenses.txt
