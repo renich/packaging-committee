@@ -30,7 +30,7 @@ An example:
 d /run/mysqld 0755 mysql mysql -
 ....
 
-Information on other options is available on the http://0pointer.de/public/systemd-man/tmpfiles.d.html[tmpfiles.d man page] should you need to do something more advanced.
+Information on other options is available on the https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html[tmpfiles.d man page] should you need to do something more advanced.
 
 == Example spec file
 
