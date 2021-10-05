@@ -2,14 +2,14 @@
 
 == Glossary
 
-* *Bundle*: An http://en.wikipedia.org/wiki/OSGi#Bundles["OSGi bundle"].
+* *Bundle*: An https://en.wikipedia.org/wiki/OSGi#Bundles["OSGi bundle"].
 * *Plugin*: A functional unit of Eclipse functionality. Post-Eclipse 3.0, the term "plugin" can almost always be interchanged with the term "bundle". Colloquially, among non-Eclipse developers, the term is used to refer to a set of functional Eclipse plugins ex. "CDT".
 * *Feature*: A collection of plugins.
 * *Fragment*: A bundle with native elements ex. `+org.eclipse.core.filesystem.linux.${arch}+`
 
 == Introduction
 
-Eclipse is a modular platform that can be used for building everything from server-side applications to full-blown graphical applications like the Eclipse IDE and Lotus Notes. Each of the modular blobs is referred to as a plugin or a bundle. In a nutshell, the system itself is a small runtime (Equinox) based on the OSGi specifications [see http://www.eclipse.org/equinox/ for more information] which loads and runs a given list of bundles. Most people think of Eclipse as a programming integrated development environment (IDE). This document details best practices for packaging Eclipse IDE plugins. Examples include adding Subversion functionality (`+eclipse-subclipse+`) and tools for tracking your tasks (`+eclipse-mylyn+`).
+Eclipse is a modular platform that can be used for building everything from server-side applications to full-blown graphical applications like the Eclipse IDE and Lotus Notes. Each of the modular blobs is referred to as a plugin or a bundle. In a nutshell, the system itself is a small runtime (Equinox) based on the OSGi specifications [see https://www.eclipse.org/equinox/ for more information] which loads and runs a given list of bundles. Most people think of Eclipse as a programming integrated development environment (IDE). This document details best practices for packaging Eclipse IDE plugins. Examples include adding Subversion functionality (`+eclipse-subclipse+`) and tools for tracking your tasks (`+eclipse-mylyn+`).
 
 == Naming
 
@@ -107,7 +107,7 @@ Summary:        Plugin provides such and such functionality for the Eclipse IDE.
 
 Group:          Development/Tools
 License:        EPL
-URL:            http://www.eclipse.org/plugin
+URL:            https://www.eclipse.org/plugin
 Source0:        org.eclipse.plugin-TAG-fetched-src.tar.bz2
 Arch:           noarch
 
@@ -203,4 +203,4 @@ However, we end up with the plugin classes themselves being expanded in the `+or
 
 === rpmstubby
 
-`+rpmstubby+` is a small project that is part of the http://eclipse.org/linuxtools[linuxdistros project] at eclipse.org. Its aim is to make packaging Eclipse plugins as RPMs extremely simple. Specfiles for packages like `+eclipse-mylyn+` were originally stubbed out using it. Available as eclipse-rpmstubby package.
+`+rpmstubby+` is a small project that is part of the https://eclipse.org/linuxtools[linuxdistros project] at eclipse.org. Its aim is to make packaging Eclipse plugins as RPMs extremely simple. Specfiles for packages like `+eclipse-mylyn+` were originally stubbed out using it. Available as eclipse-rpmstubby package.
