@@ -62,7 +62,7 @@ Web Assets must follow the general guidelines for Packaging:Guidelines#CodeVsCon
 
 == CSS
 
-Pure CSS frameworks can be included as-is. CSS frameworks that use an alternative language that compiles to CSS, such as http://lesscss.org/[LESS], must compile to CSS as part of the build process. It is not acceptable to include pre-compiled CSS in Fedora packages.
+Pure CSS frameworks can be included as-is. CSS frameworks that use an alternative language that compiles to CSS, such as https://lesscss.org/[LESS], must compile to CSS as part of the build process. It is not acceptable to include pre-compiled CSS in Fedora packages.
 
 == Flash
 
