@@ -5,10 +5,10 @@
 
 For the purposes of this document, a "service" is defined as one or more of:
 
-* A daemon or process started using a http://www.freedesktop.org/software/systemd/man/systemd.service.html[systemd service unit].
-* A daemon or process that is invoked by socket activation, either by using a http://www.freedesktop.org/software/systemd/man/systemd.socket.html[systemd socket unit], http://standards.freedesktop.org/desktop-entry-spec/1.1/ar01s07.html[D-BUS activation] or similar behavior.
+* A daemon or process started using a https://www.freedesktop.org/software/systemd/man/systemd.service.html[systemd service unit].
+* A daemon or process that is invoked by socket activation, either by using a https://www.freedesktop.org/software/systemd/man/systemd.socket.html[systemd socket unit], https://standards.freedesktop.org/desktop-entry-spec/1.1/ar01s07.html[D-BUS activation] or similar behavior.
 * A daemon or process that is invoked by hardware activation (i.e. started via a udev rule).
-* A http://www.freedesktop.org/software/systemd/man/systemd.timer.html[systemd timer unit] that runs periodically.
+* A https://www.freedesktop.org/software/systemd/man/systemd.timer.html[systemd timer unit] that runs periodically.
 
 Note that this includes processes which are not persistent. If something started by a systemd service unit runs for a short period of time and then exits, it is still a service. An example would be `+iptables+`.
 This also includes services in the user session (i.e. started per-user by the `systemd --user` manager).
@@ -59,7 +59,7 @@ Example:
 
 == How to enable a service by default
 
-Unit files must correspond to the Fedora Packaging xref:Scriptlets.adoc#_systemd[Guidelines]. Services are enabled or disabled by default through http://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd preset files]. Preset files can be overridden by a local administrator, but a set of defaults are provided by Fedora.
+Unit files must correspond to the Fedora Packaging xref:Scriptlets.adoc#_systemd[Guidelines]. Services are enabled or disabled by default through https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd preset files]. Preset files can be overridden by a local administrator, but a set of defaults are provided by Fedora.
 
 If the service should be enabled by default, it must be added to one of the distribution presets files (see above).
 
