@@ -7,7 +7,7 @@ The most common case is where upstream distributes source as a tar.gz, tar.bz2 o
 ....
 Source0: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 
-Source0: http://ftp.gnome.org/pub/GNOME/sources/gnome-common/2.12/gnome-common-2.12.0.tar.bz2
+Source0: https://ftp.gnome.org/pub/GNOME/sources/gnome-common/2.12/gnome-common-2.12.0.tar.bz2
 ....
 
 [NOTE]
@@ -79,7 +79,7 @@ In some cases you may want to pull sources from upstream's revision control syst
 ....
 # The source for this package was pulled from upstream's vcs.  Use the
 # following commands to generate the tarball:
-#  svn export -r 250 http://www.example.com/svn/foo/trunk foo-20070221
+#  svn export -r 250 https://www.example.com/svn/foo/trunk foo-20070221
 #  tar -cJvf foo-20070221.tar.xz foo-20070221
 Source0: foo-20070221.tar.xz
 ....
@@ -218,7 +218,7 @@ Using %\{version} in the SourceX: makes it easier for you to bump the version of
 When upstream has URLs for the download that do not end with the tarball name rpm will be unable to parse the tarball out of the source URL. One workaround for many cases is to construct a URL where the tarball is listed in a "URL fragment":
 
 ....
-Source0: http://example.com/foo/1.0/download.cgi#/%{name}-%{version}.tar.gz
+Source0: https://example.com/foo/1.0/download.cgi#/%{name}-%{version}.tar.gz
 ....
 
 rpm will then use %\{name}-%\{version}.tar.gz as the tarball name. If you use `+spectool -g foo.spec+` to download the tarball, it will rename the tarball for you.
@@ -228,6 +228,6 @@ Sometimes this does not work because the upstream cgi tries to parse the fragmen
 ....
  # Mysql has a mirror redirector for its downloads
  # You can get this tarball by following a link from:
- # http://dev.mysql.com/downloads/mysql/5.1.html
+ # https://dev.mysql.com/downloads/mysql/5.1.html
  Source0: mysql-5.1.31.tar.gz
 ....
