@@ -77,7 +77,7 @@ Because mono .dlls are generally architecture independent, upstream may ship tar
 === Distributing .DLLs from other projects
 
 The Mono project's website makes
-http://www.mono-project.com/Assemblies_and_the_GAC#Libraries_with_Unstable_APIs[this suggestion]
+https://www.mono-project.com/Assemblies_and_the_GAC#Libraries_with_Unstable_APIs[this suggestion]
 
 ....
 Sometimes developers might want to distribute a library to other developers but they might not have a library that is API stable or has not matured enough over time to guarantee the backwards-compatibility of their libraries or they are not willing to maintain multiple packages of the various versions for users.
