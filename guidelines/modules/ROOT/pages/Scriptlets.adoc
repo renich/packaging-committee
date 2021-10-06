@@ -348,8 +348,8 @@ macro MAY be used as a weaker form of `%systemd_requires` that only declares an 
 ===== Macro details
 
 For details on what these macros evaluate to, refer to the following sources:
-https://github.com/systemd/systemd/blob/master/src/core/macros.systemd.in[macros.systemd.in],
-https://github.com/systemd/systemd/blob/master/src/core/triggers.systemd.in[triggers.systemd.in] and
+https://github.com/systemd/systemd/blob/master/src/rpm/macros.systemd.in[macros.systemd.in],
+https://github.com/systemd/systemd/blob/master/src/rpm/triggers.systemd.in[triggers.systemd.in] and
 https://www.freedesktop.org/software/systemd/man/daemon.html[daemon(7)].
 
 === Shells
