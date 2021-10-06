@@ -263,13 +263,6 @@ SDL_gfx (Additional graphics components for SDL, relies on SDL)
 SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
 ....
 
-=== Eclipse plugins
-
-Eclipse plugin packages MUST be named `+eclipse-+`.
-For example,
-a package of the AnyEdit plugin for Eclipse would be named
-`+eclipse-anyedit+`.
-
 === emacs components
 
 Packages of emacs add-on components
