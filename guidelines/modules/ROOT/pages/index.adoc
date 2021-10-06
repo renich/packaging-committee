@@ -2194,7 +2194,6 @@ Some applications, languages and build systems have specific guidelines written 
 * xref:CMake.adoc[CMake]
 * xref:D.adoc[D]
 * xref:Drupal7.adoc[Drupal7]
-* xref:EclipsePlugins.adoc[Eclipse plugins]
 * xref:Emacs.adoc[Emacs]
 * xref:FontsPolicy.adoc[Fonts]
 * xref:Fortran.adoc[Fortran]
