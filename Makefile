@@ -11,5 +11,9 @@ serve:
 	$(info *** Make sure to refresh pages without cache ***)
 	python3 -m http.server
 
+linkcheck:
+	linkchecker http://localhost:8000 --complete --check-extern --no-robots \
+		--ignore-url "www.drupal.org"
+
 .DEFAULT_GOAL := doc
-.PHONY: doc serve
+.PHONY: doc linkcheck serve
