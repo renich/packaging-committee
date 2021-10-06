@@ -7,7 +7,7 @@ Most Haskell packages are released on https://hackage.haskell.org[Hackage] and u
 
 == Spec file templates
 
-Spec files in line with these templates are generated automatically by the https://apps.fedoraproject.org/packages/cabal-rpm[cabal-rpm] packaging tool
+Spec files in line with these templates are generated automatically by the https://src.fedoraproject.org/rpms/cabal-rpm[cabal-rpm] packaging tool
 which also adds dependencies listed in the package's `+.cabal+` configuration file.
 Most packages should then build, though for some packages it may be necessary to specify some additional BuildRequires and/or Requires, and to check non-Haskell devel dependencies.
 
