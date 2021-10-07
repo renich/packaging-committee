@@ -35,8 +35,7 @@ When scriptlets are called,
 they will be supplied with an argument.
 This argument, accessed via $1 (for shell scripts)
 is the number of packages of this name
-which will be left on the system when the action completes,
-except for %pretrans and %posttrans which are always run with $1 as 0.
+which will be left on the system when the action completes.
 So for the common case of install, upgrade, and uninstall we have:
 
 [cols=",,,",]
