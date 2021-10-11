@@ -184,8 +184,8 @@ While case sensitivity is not a mandatory requirement,
 case SHOULD only be used where necessary.
 Keep in mind to respect the wishes of the upstream maintainers.
 If they refer to their application as "ORBit",
-you SHOULD use "ORBit" as the package name,
-and not "orbit".
+you SHOULD use `+ORBit+` as the package name,
+and not `+orbit+`.
 However, if they do not express any preference of case,
 you SHOULD default to lowercase naming.
 
@@ -209,7 +209,7 @@ Large can refer to either size or quantity of files.
 == Font Packages
 
 Packages containing fonts must be named
-*[foundryname-]projectname[-fontfamilyname]-fonts*,
+`+[foundryname-]projectname[-fontfamilyname]-fonts+`,
 in lowercase.
 For a full explanation, see xref:FontsPolicy.adoc#_naming[Packaging/FontsPolicy#Naming].
 
@@ -276,23 +276,23 @@ The package name SHOULD take into account the upstream name
 of the emacs component.
 
 Where a component adds functionality to more than one emacs compatible editor,
-the package name SHOULD be of the form emacs-common-$NAME.
+the package name SHOULD be of the form `+emacs-common-$NAME+`.
 In this case,
 the main package SHOULD contain only files common
 to all emacs compatible editors,
 and the code specific to each SHOULD be placed
-in a subpackage reflecting the specific editor $EDITOR-$NAME
-e.g., xemacs-$NAME, emacs-$NAME
+in a subpackage reflecting the specific editor `+$EDITOR-$NAME+`
+e.g., `+xemacs-$NAME+`, `+emacs-$NAME+`
 (the latter being the package specific to GNU Emacs).
 An example of this scheme can be found in the package
-emacs-common-muse.
+`+emacs-common-muse+`.
 
 Where a component is designed to add functionality
 to only a single emacs compatible editor,
 the main package name SHOULD reflect this
-by being called $EDITOR-$NAME.
+by being called `+$EDITOR-$NAME+`.
 An example of this situation can be found in the package
-emacs-auctex, which is built only for GNU Emacs.
+`+emacs-auctex+`, which is built only for GNU Emacs.
 
 *Examples:*
 
@@ -367,34 +367,34 @@ Some examples:
 [cols=",,",]
 |=============================================
 | module name |base lua version |package name
-| argparse |(default) |lua-argparse
-| argparse | 5.1 | lua5.1-argparse
-| sql | 5.2 | lua5.2-sql
+| argparse |(default) | `+lua-argparse+`
+| argparse | 5.1 | `+lua5.1-argparse+`
+| sql | 5.2 | `+lua5.2-sql+`
 |=============================================
 
 
 === OCaml modules
 
 OCaml modules, libraries and syntax extensions
-SHOULD be named ocaml-foo.
-Examples include: ocaml-extlib, ocaml-ssl.
+SHOULD be named `+ocaml-foo+`.
+Examples include: `+ocaml-extlib+`, `+ocaml-ssl+`.
 
 This naming does not apply to applications written in OCaml,
 which can be given their normal name.
-Examples include: mldonkey, virt-top, cduce.
+Examples include: `+mldonkey+`, `+virt-top+`, `+cduce+`
 
 === Perl modules
 
 Packages of Perl modules
 (thus they rely on Perl as a parent)
 use a slightly different naming scheme.
-They SHOULD be named perl-CPANDIST
-where CPANDIST is the name of the packaged CPAN module distribution
+They SHOULD be named `+perl-CPANDIST+`
+where `+CPANDIST+` is the name of the packaged CPAN module distribution
 (which is almost always also the unit of Perl module packaging).
 In the rare cases when a CPAN module distribution needs to be split
 into smaller subpackages
 e.g., due to dependencies,
-the extra subpackages SHOULD be named perl-CPANDIST-Something.
+the extra subpackages SHOULD be named `+perl-CPANDIST-Something+`.
 
 *Examples:*
 
@@ -451,14 +451,14 @@ R-waveslim (R module named waveslim)
 
 === Sugar Activities
 
-The name for all packaged Sugar activities must be prefixed with sugar-.
+The name for all packaged Sugar activities must be prefixed with `+sugar-+`.
 For more details, see xref:SugarActivityGuidelines.adoc[Packaging/SugarActivityGuidelines].
 
 === Tcl/Tk extensions
 
-The name for all packaged Tcl/Tk extensions must be prefixed with tcl-.
+The name for all packaged Tcl/Tk extensions must be prefixed with `+tcl-+`.
 This rule applies even for Tcl/Tk packages
-that are already prefixed with tcl in the name.
+that are already prefixed with `+tcl+` in the name.
 For more details, see xref:Tcl.adoc#_naming_conventions[Packaging/Tcl#NamingConventions].
 
 === TeX
@@ -466,7 +466,7 @@ For more details, see xref:Tcl.adoc#_naming_conventions[Packaging/Tcl#NamingConv
 As Fedora has switched TeX environments in the past,
 TeX packages SHOULD not be named after the TeX environment
 (TeX Live or teTeX)
-but instead SHOULD carry the prefix "tex-".
+but instead SHOULD carry the prefix `+tex-+`.
 
 == Authorship
 
