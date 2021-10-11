@@ -441,7 +441,7 @@ They SHOULD take into account the upstream name of the R module.
 This makes a package name format of `+R-$NAME+`.
 When in doubt, use the name of the module that you type to import it in R.
 
-'''Examples: '''
+*Examples:*
 
 ....
 R-mAr (R module named mAr)
