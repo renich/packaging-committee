@@ -56,14 +56,14 @@ for instance.
 === Separators
 
 When naming packages for Fedora,
-the maintainer MUST use the dash '-' as the delimiter for name parts.
-The maintainer MUST NOT use an underscore '_', a plus '+', or a period '.' as a delimiter.
-Version numbers used in compat libraries do not need to omit the dot '.'
-or change it into a dash '-'
+the maintainer MUST use the dash `+-+` as the delimiter for name parts.
+The maintainer MUST NOT use an underscore `+_+`, a plus `+++`, or a period `+.+` as a delimiter.
+Version numbers used in compat libraries do not need to omit the dot `+.+`
+or change it into a dash `+-+`
 (see <<Multiple packages with the same base name>>
 for more info on this case).
 
-There are a few exceptions to the no underscore '_' rule:
+There are a few exceptions to the no underscore `+_+` rule:
 
 * httpd, pam, and SDL addon packages are excluded,
   refer to "`<<_httpd_pam_and_sdl,Addon Packages (httpd, pam, and SDL)>>`".
@@ -140,12 +140,12 @@ suffixed by either:
 
 * The package version, which SHOULD include the periods present in the original version.
 ** If the base package name ends with a digit,
-   a single underscore ("_") MUST be appended to the name,
+   a single underscore (`+_+`) MUST be appended to the name,
    and the version MUST be appended to that,
    in order to avoid confusion over where the name ends and the version begins.
 ** If the base package name does not end with a digit,
    the version MUST be directly appended to the package name with no intervening separator.
-* a hyphen ("-") followed by a descriptive suffix
+* a hyphen (`+-+`) followed by a descriptive suffix
   such as "stable"
   which provides some indication
   as to the nature of the packaged version.
@@ -249,9 +249,9 @@ and they are noted below.
 Packages that rely on Apache httpd, pam, or SDL
 as a parent use a slightly different naming scheme.
 pam and SDL addons use the format: `+%{parent}_%{child}+`,
-with an underscore "_" as a delimiter.
+with an underscore `+_+` as a delimiter.
 Apache httpd addons use the format: `+mod_%{child}+`,
-with an underscore "_" as a delimiter.
+with an underscore `+_+` as a delimiter.
 This naming scheme is usually the same as used for the source tarball name.
 
 *Examples:*
@@ -424,7 +424,7 @@ MUST be named with the prefix `+python3-+`.
 * A source package containing primarily a _Python library_
 MUST be named with the prefix `+python-+`.
 
-The character `pass:[+]` is reserved for
+The character `+++` is reserved for
 xref:Python.adoc#_extras[Extras].
 
 ==== Python2 binary package naming
