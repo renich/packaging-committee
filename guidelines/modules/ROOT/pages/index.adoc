@@ -1840,7 +1840,8 @@ Systemd units must be used instead.
 
 == Systemd units
 
-Detailed guidelines for packaging systemd units and systemd-managed services are xref:Systemd.adoc[here].
+Detailed guidelines for packaging systemd units
+and systemd-managed services are xref:Systemd.adoc[here].
 
 == Desktop files
 
