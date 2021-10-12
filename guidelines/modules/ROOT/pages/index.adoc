@@ -2374,9 +2374,14 @@ Further clarification: That should hold true irrespective of the builder's uid.
 
 == Build packages with separate user accounts
 
-When building software, which you have not conducted a full security-audit on, protect sensitive data, such as your GPG private key, in a separate user account.
+When building software,
+which you have not conducted a full security-audit on,
+protect sensitive data, such as your GPG private key,
+in a separate user account.
 
-The same applies to reviewers/testers. Rebuild src.rpms in a separate account which does not have access to any sensitive data.
+The same applies to reviewers/testers.
+Rebuild src.rpms in a separate account
+which does not have access to any sensitive data.
 
 == Relocatable packages
 
