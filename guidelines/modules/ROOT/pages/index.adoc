@@ -1932,7 +1932,8 @@ Do *not* apply a vendor tag to .desktop files (using --vendor).
 
 == AppData files
 
-Packages containing graphical applications should include AppData files. See xref:AppData.adoc[Packaging:AppData] for the relevant guidelines.
+Packages containing graphical applications should include AppData files.
+See xref:AppData.adoc[Packaging:AppData] for the relevant guidelines.
 
 == Macros
 
