@@ -1803,7 +1803,8 @@ As a rule of thumb,
 use `+%config(noreplace)+` instead of plain `+%config+`
 unless your best, educated guess is that doing so will break things.
 In other words,
-think hard before overwriting local changes in configuration files n package upgrades.
+think hard before overwriting local changes
+in configuration files n package upgrades.
 An example case when *not* to use `+noreplace+`
 is when a package's configuration file changes
 so that the new package revision wouldn't work
@@ -1811,11 +1812,14 @@ with the config file from the previous package revision.
 Whenever plain `+%config+` is used,
 add a brief comment to the specfile explaining why.
 
-Don't use %config or %config(noreplace) under /usr. /usr is deemed to not contain configuration files in Fedora.
+Don't use %config or %config(noreplace) under /usr.
+/usr is deemed to not contain configuration files in Fedora.
 
 === Configuration of Package Managers
 
-Packages MUST NOT install repository configuration files which violate the https://docs.fedoraproject.org/en-US/fesco/Third_Party_Repository_Policy/[Third Party Repository Policy], unless those files are installed under `+%{_docdir}+`.
+Packages MUST NOT install repository configuration files which violate
+the https://docs.fedoraproject.org/en-US/fesco/Third_Party_Repository_Policy/[Third Party Repository Policy],
+unless those files are installed under `+%{_docdir}+`.
 
 == Per-product Configuration
 
