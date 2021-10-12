@@ -3100,9 +3100,16 @@ near the beginning of the specfile.
 
 == BRP (BuildRoot Policy) Scripts
 
-BRP scripts are injected at the end of `+%install+` (via the `+%__os_install_post+` macro) and perform some automatic sanity checks of, or adjustments to, files installed in the build root.
+BRP scripts are injected at the end of `+%install+`
+(via the `+%__os_install_post+` macro)
+and perform some automatic sanity checks of, or adjustments to,
+files installed in the build root.
 
-All packages SHOULD always be subject to all the BRP scripts, but sometimes it is necessary for a package to opt-out of certain ones. It is possible to disable any BRP script simply by defining the corresponding variable to `+%{nil}+`. For example, to disable the brp-python-bytecompile script:
+All packages SHOULD always be subject to all the BRP scripts,
+but sometimes it is necessary for a package to opt-out of certain ones.
+It is possible to disable any BRP script
+simply by defining the corresponding variable to `+%{nil}+`.
+For example, to disable the brp-python-bytecompile script:
 
 ....
 # Turn off Python bytecode compilation because this is a Jython
@@ -3110,7 +3117,10 @@ All packages SHOULD always be subject to all the BRP scripts, but sometimes it i
 %global __brp_python_bytecompile %{nil}
 ....
 
-Any package that disables a BRP script this way MUST also note the reason in an accompanying comment. For a list of the BRP scripts run by default, on F28 and newer invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
+Any package that disables a BRP script this way MUST also note the reason
+in an accompanying comment.
+For a list of the BRP scripts run by default,
+on F28 and newer invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
 
 == Packaging for EPEL
 
