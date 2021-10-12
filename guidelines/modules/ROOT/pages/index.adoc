@@ -2396,30 +2396,58 @@ you MUST state this intent and reasoning in the request for package review.
 
 == File and Directory Ownership
 
-Your package should own all of the files that are installed as part of the %install process.
+Your package should own all of the files
+that are installed as part of the %install process.
 
-In most cases, it should not be necessary for multiple packages to contain identical copies of the same file. However, if it is necessary, multiple packages may contain identical copies of the same file, as long as the following requirements are met:
+In most cases,
+it should not be necessary for multiple packages
+to contain identical copies of the same file.
+However, if it is necessary,
+multiple packages may contain identical copies of the same file,
+as long as the following requirements are met:
 
-* The packages sharing ownership of the identical files are built from a single SRPM.
+* The packages sharing ownership of the identical files
+are built from a single SRPM.
 
 OR
 
-* The packages sharing ownership of the identical files are not in a dependency chain (e.g. if package A requires package B, they should not both contain identical files, either A or B must own the common files, but not both.)
+* The packages sharing ownership of the identical files
+are not in a dependency chain
+(e.g. if package A requires package B,
+they should not both contain identical files,
+either A or B must own the common files, but not both.)
 
-In addition, identical files are defined as files which are always identical in content, checksum, permissions, and location on the filesystem in each package.
+In addition,
+identical files are defined as files which are always identical in
+content, checksum, permissions, and location on the filesystem
+in each package.
 
-Directory ownership is a little more complex than file ownership. Packages must own all directories they put files in, except for:
+Directory ownership is a little more complex than file ownership.
+Packages must own all directories they put files in, except for:
 
-* any directories owned by the `+filesystem+`, `+man+`, or other explicitly created `+-filesystem+` packages
-* any directories owned by other packages in your package's natural dependency chain
+* any directories owned by the `+filesystem+`, `+man+`,
+or other explicitly created `+-filesystem+` packages
+* any directories owned by other packages
+in your package's natural dependency chain
 
-In this context, a package's "natural dependency chain" is defined as the set of packages necessary for that package to function normally. To be specific, you do not need to require a package for the sole fact that it happens to own a directory that your package places files in. If your package already requires that package for other reasons, then your package should not also own that directory.
+In this context, a package's "natural dependency chain" is defined
+as the set of packages necessary for that package to function normally.
+To be specific, you do not need to require a package for the sole fact
+that it happens to own a directory that your package places files in.
+If your package already requires that package for other reasons,
+then your package should not also own that directory.
 
-In all cases we are guarding against unowned directories being present on a system. Please see xref:UnownedDirectories.adoc[Packaging:UnownedDirectories] for the details.
+In all cases we are guarding against unowned directories
+being present on a system.
+Please see xref:UnownedDirectories.adoc[Packaging:UnownedDirectories]
+for the details.
 
-IMPORTANT: When co-owning directories, you *must* ensure that the ownership and permissions on the directory match in all packages that own it.
+IMPORTANT: When co-owning directories,
+you *must* ensure that the ownership and permissions
+on the directory match in all packages that own it.
 
-Here are examples that describe how to handle most cases of directory ownership.
+Here are examples that describe how to handle most cases
+of directory ownership.
 
 === The directory is wholly contained in your package, or involves core functionality of your package
 
@@ -2429,7 +2457,8 @@ An example:
 gnucash places many files under the /usr/share/gnucash directory
 ....
 
-Solution: the `+gnucash+` package should own the `+/usr/share/gnucash+` directory
+Solution: the `+gnucash+` package should own
+the `+/usr/share/gnucash+` directory
 
 === The directory is also owned by a package implementing required functionality of your package
 
@@ -2441,11 +2470,15 @@ gdm places files into /etc/pam.d
 gdm depends on pam to function normally, and would Require: pam (either implicitly or explicitly) separate from the directory ownership.
 ....
 
-Solution: the `+pam+` package should own the `+/etc/pam.d+` directory, and `+gdm+` should `+Require:+` the `+pam+` package.
+Solution: the `+pam+` package should own the `+/etc/pam.d+` directory,
+and `+gdm+` should `+Require:+` the `+pam+` package.
 
 === The directory is owned by a package which is not required for your package to function
 
-Some packages create and own directories with the intention of permitting other packages to store appropriate files, but those other packages do not need that original package to be present to function properly.
+Some packages create and own directories
+with the intention of permitting other packages to store appropriate files,
+but those other packages do not need that original package
+to be present to function properly.
 
 An example:
 
@@ -2456,32 +2489,83 @@ evolution does not need gtk-doc in order to function properly.
 Nothing in evolution's dependency chain owns /usr/share/gtk-doc/
 ....
 
-Solution: the `+evolution+` package should own the `+/usr/share/gtk-doc+` directory. There is no need to add an explicit Requires on gtk-doc solely for the directory ownership.
+Solution: the `+evolution+` package should own the
+`+/usr/share/gtk-doc+` directory.
+There is no need to add an explicit Requires on gtk-doc
+solely for the directory ownership.
 
-Sometimes, it may be preferable for such directories to be owned by an "artificial filesystem" package, such as `+mozilla-filesystem+`. These packages are designed to be explicitly required when other packages store files in their directories, thus, in such situations, these packages should explicitly Require the artificial filesystem package and not multiply own those directories. Packagers should consider the number of affected directories and packages when determining whether to create artificial filesystem packages, and use their own best judgement to determine if this is necessary or not.
+Sometimes, it may be preferable for such directories to be owned
+by an "artificial filesystem" package, such as `+mozilla-filesystem+`.
+These packages are designed to be explicitly required
+when other packages store files in their directories,
+thus, in such situations,
+these packages should explicitly Require the artificial filesystem package
+and not multiply own those directories.
+Packagers should consider the number of
+affected directories and packages
+when determining whether to create artificial filesystem packages,
+and use their own best judgement to determine if this is necessary or not.
 
-TIP: *Rule of Thumb*: When determining whether this exception applies, packagers and reviewers should ask this question: Do the files in this common directory enhance or add functionality to another package, where that other package is not necessary to be present for the primary functionality of this package?
+TIP: *Rule of Thumb*: When determining whether this exception applies,
+packagers and reviewers should ask this question:
+Do the files in this common directory enhance
+or add functionality to another package,
+where that other package is not necessary to be present
+for the primary functionality of this package?
 
 === The package you depend on to provide a directory may choose to own a different directory in a later version and your package will run unmodified with that later version
 
 An example involving Perl modules:
 
-Assume `+perl-A-B+` depends on `+perl-A+` and installs files into /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.
-The base Perl package guarantees that it will own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi for as long as it remains compatible with version 5.8.8, but a future upgrade of the `+perl-A+` package may install into (and thus own) /usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A. So the `+perl-A-B+` package needs to own /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B in order to maintain proper ownership.
+Assume `+perl-A-B+` depends on `+perl-A+`
+and installs files into
+/usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B.
+The base Perl package guarantees that it will own
+/usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi
+for as long as it remains compatible with version 5.8.8,
+but a future upgrade of the `+perl-A+` package may install into
+(and thus own)
+/usr/lib/perl5/vendor_perl/5.9.0/i386-linux-thread-multi/A.
+So the `+perl-A-B+` package needs to own
+/usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A
+as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B
+in order to maintain proper ownership.
 
 === Duplicate Files
 
-A Fedora package must not list a file more than once in the spec file's %files listings. If you think your package is a valid exception to this, please bring it to the attention of the Packaging Committee so they can improve on this Guideline.
+A Fedora package must not list a file more than once
+in the spec file's %files listings.
+If you think your package is a valid exception to this,
+please bring it to the attention of the Packaging Committee
+so they can improve on this Guideline.
 
-One notable exception to this rule is around license texts. There are certain situations where it is required to duplicate the license text across multiple %files section within a package. For more details, please refer to xref:LicensingGuidelines.adoc#subpackage-licensing[Subpackage Licensing].
+One notable exception to this rule is around license texts.
+There are certain situations where it is required to duplicate the license text
+across multiple %files section within a package.
+For more details, please refer to
+xref:LicensingGuidelines.adoc#subpackage-licensing[Subpackage Licensing].
 
 === File Permissions
 
-Permissions on files MUST be set properly. Inside of /usr, files should be owned by root:root unless a more specific user or group is needed for security. They MUST be universally readable (and executable if appropriate). Outside of /usr, non-config and non-state files SHOULD be owned by root:root, universally readable (and executable if appropriate) unless circumstances require otherwise.
+Permissions on files MUST be set properly.
+Inside of /usr, files should be owned by root:root
+unless a more specific user or group is needed for security.
+They MUST be universally readable (and executable if appropriate).
+Outside of /usr, non-config and non-state files SHOULD be owned by root:root,
+universally readable (and executable if appropriate)
+unless circumstances require otherwise.
 
-The default file mode is 0644 or 0755. Directories should be mode 0755. Most well behaved build scripts and rpm will use these defaults. If the directory needs to be group writable, it SHOULD also have the setgid bit set so that files written there are owned by that group. These directories SHOULD have mode 2775.
+The default file mode is 0644 or 0755.
+Directories should be mode 0755.
+Most well behaved build scripts and rpm will use these defaults.
+If the directory needs to be group writable,
+it SHOULD also have the setgid bit set
+so that files written there are owned by that group.
+These directories SHOULD have mode 2775.
 
-The %defattr directive in the %files list SHOULD ONLY be used when setting a non-default value, or to reset to the default value after having set a non-default value.
+The %defattr directive in the %files list
+SHOULD ONLY be used when setting a non-default value,
+or to reset to the default value after having set a non-default value.
 
 == Users and Groups
 
