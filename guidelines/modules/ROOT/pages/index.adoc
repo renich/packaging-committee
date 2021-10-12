@@ -2580,10 +2580,14 @@ but MUST instead allocate their own system user.
 
 == Web Applications
 
-Web applications packaged in Fedora should put their content into /usr/share/%\{name} and NOT into /var/www/. This is done because:
+Web applications packaged in Fedora should put their content into
+/usr/share/%\{name} and NOT into /var/www/.
+This is done because:
 
-* /var is supposed to contain variable data files and logs. /usr/share is much more appropriate for this.
-* Many users already have content in /var/www, and we do not want any Fedora package to step on top of that.
+* /var is supposed to contain variable data files and logs.
+/usr/share is much more appropriate for this.
+* Many users already have content in /var/www,
+and we do not want any Fedora package to step on top of that.
 * /var/www is no longer specified by the Filesystem Hierarchy Standard
 
 == Conflicts
