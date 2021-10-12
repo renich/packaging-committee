@@ -1517,50 +1517,106 @@ $ objdump -p /path/to/libfoo.so.0.n | grep 'SONAME'
 [#packaging-static-libraries]
 == Packaging Static Libraries
 
-Packages including libraries SHOULD exclude static libs as far as possible (e.g., by configuring with _--disable-static_). Applications linking against libraries SHOULD link against shared libraries not static versions.
+Packages including libraries SHOULD exclude static libs as far as possible
+(e.g., by configuring with _--disable-static_).
+Applications linking against libraries SHOULD link against shared libraries
+not static versions.
 
-Libtool archives, _foo.la_ files, SHOULD NOT be included. Packages using libtool will install these by default even if you configure with _--disable-static_, so they may need to be removed before packaging. Due to bugs in older versions of libtool or bugs in programs that use it, there are times when it is not always possible to remove *.la files without modifying the program. In most cases it is fairly easy to work with upstream to fix these issues. Note that if you are updating a library in a stable release (not devel) and the package already contains *.la files, removing the *.la files SHOULD be treated as an API/ABI change -- i.e., removing them changes the interface that the library gives to the rest of the world thus MUST follow Fedora policies for potentially destabilizing updates.
+Libtool archives, _foo.la_ files, SHOULD NOT be included.
+Packages using libtool will install these by default
+even if you configure with _--disable-static_,
+so they may need to be removed before packaging.
+Due to bugs in older versions of libtool or bugs in programs that use it,
+there are times when it is not always possible to remove *.la files
+without modifying the program.
+In most cases it is fairly easy to work with upstream to fix these issues.
+Note that if you are updating a library in a stable release (not devel)
+and the package already contains *.la files,
+removing the *.la files SHOULD be treated as an API/ABI change
+-- i.e., removing them changes the interface that the library gives
+to the rest of the world thus MUST follow Fedora policies
+for potentially destabilizing updates.
 
 === Packaging Static Libraries
 
 * In general, packagers SHOULD NOT ship static libraries.
 
-* We want to be able to track which packages are using static libraries (so we can find which packages need to be rebuilt if a security flaw in a static library is fixed, for instance). There are two scenarios in which static libraries are packaged:
+* We want to be able to track which packages are using static libraries
+(so we can find which packages need to be rebuilt
+if a security flaw in a static library is fixed, for instance).
+There are two scenarios in which static libraries are packaged:
 
-1.  *Static libraries and shared libraries.* In this case, the static libraries MUST be placed in a _*-static_ subpackage. Separating the static libraries from the other development files in _*-devel_ allow us to track this usage by checking which packages `+BuildRequire+` the _*-static_ package. The intent is that whenever possible, packages will move away from using these static libraries, to the shared libraries. If the _*-static_ subpackage requires headers or other files from _*-devel_ in order to be useful it MUST require the _*-devel_ subpackage.
-2.  *Static libraries only.* When a package only provides static libraries you MAY place all the static library files in the _*-devel_ subpackage. When doing this you also MUST have a virtual Provide for the _*-static_ package:
+1.  *Static libraries and shared libraries.*
+In this case, the static libraries MUST be placed in a _*-static_ subpackage.
+Separating the static libraries from the other development files
+in _*-devel_ allow us to track this usage by checking which packages
+`+BuildRequire+` the _*-static_ package.
+The intent is that whenever possible,
+packages will move away from using these static libraries,
+to the shared libraries.
+If the _*-static_ subpackage requires headers or other files
+from _*-devel_ in order to be useful it MUST require the _*-devel_ subpackage.
+2.  *Static libraries only.*
+When a package only provides static libraries
+you MAY place all the static library files in the _*-devel_ subpackage.
+When doing this you also MUST have a virtual Provide
+for the _*-static_ package:
 
 ....
 %package devel
 Provides: foo-static = %{version}-%{release}
 ....
 
-Packages which explicitly need to link against the static version MUST `+BuildRequire: foo-static+`, so that the usage can be tracked.
+Packages which explicitly need to link against the static version
+MUST `+BuildRequire: foo-static+`,
+so that the usage can be tracked.
 
-* If (and only if) a package has shared libraries which require static libraries to be functional, the static libraries can be included in the _*-devel_ subpackage. The devel subpackage must have a virtual Provide for the _*-static_ package, and packages dependent on it must `+BuildRequire+` the _*-static_ package.
+* If (and only if) a package has shared libraries
+which require static libraries to be functional,
+the static libraries can be included in the _*-devel_ subpackage.
+The devel subpackage must have a virtual Provide for the _*-static_ package,
+and packages dependent on it must `+BuildRequire+` the _*-static_ package.
 
 === Packaging Header Only Libraries
 
-Certain libraries, especially some {cpp} template libraries, are header only libraries. Since the code is generated during compile time, they act just like static libraries and need to be treated as such.
+Certain libraries, especially some {cpp} template libraries,
+are header only libraries.
+Since the code is generated during compile time,
+they act just like static libraries and need to be treated as such.
 
-Place all of the header files in the _*-devel_ subpackage and then you must have a virtual Provide for the _*-static_ package:
+Place all of the header files in the _*-devel_ subpackage
+and then you must have a virtual Provide for the _*-static_ package:
 
 ....
 %package devel
 Provides: foo-static = %{version}-%{release}
 ....
 
-Packages which use the header library must `+BuildRequire: foo-static+`, so that the usage can be tracked.
+Packages which use the header library must `+BuildRequire: foo-static+`,
+so that the usage can be tracked.
 
 ==== Do not use noarch
 
-It may be tempting to make the header library package noarch, since the header files themselves are simply text. However, a library should have tests which should be run on all architectures. Also, the install process may modify the installed headers depending on the build architecture. For these reasons, header-only packages must not be marked noarch.
+It may be tempting to make the header library package noarch,
+since the header files themselves are simply text.
+However, a library should have tests which should be run on all architectures.
+Also, the install process may modify the installed headers
+depending on the build architecture.
+For these reasons, header-only packages must not be marked noarch.
 
 === Statically Linking Executables
 
-Executables and libraries SHOULD NOT be linked statically against libraries which come from other packages. (It is of course acceptable for files generated during a package's build process to be linked statically against `+.a+` files generated as part of that build process.)
+Executables and libraries SHOULD NOT be linked statically against libraries
+which come from other packages.
+(It is of course acceptable for files generated
+during a package's build process
+to be linked statically against `+.a+` files
+generated as part of that build process.)
 
-If it is necessary to link against `+.a+` files from a different package, a build dependency on the `+-static+` package (not just the `+-devel+` package) which provides those files MUST be present so that the usage can be tracked.
+If it is necessary to link against `+.a+` files from a different package,
+a build dependency on the `+-static+` package
+(not just the `+-devel+` package)
+which provides those files MUST be present so that the usage can be tracked.
 
 [#bundling]
 == Bundling and Duplication of system libraries
