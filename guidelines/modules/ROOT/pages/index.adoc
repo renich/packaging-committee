@@ -1835,7 +1835,8 @@ that need to behave differently between Fedora.next Products.
 
 == Initscripts
 
-SystemV-style initscripts are forbidden in Fedora. Systemd units must be used instead.
+SystemV-style initscripts are forbidden in Fedora.
+Systemd units must be used instead.
 
 == Systemd units
 
