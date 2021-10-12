@@ -1253,16 +1253,39 @@ to either clang or gcc.
 
 == Compiler flags
 
-Compilers used to build packages must honor the applicable compiler flags set in the system rpm configuration. Honoring means that the contents of that variable is used as the basis of the flags actually used by the compiler during the package build.
+Compilers used to build packages must honor the applicable compiler flags
+set in the system rpm configuration.
+Honoring means that the contents of that variable is used
+as the basis of the flags actually used by the compiler
+during the package build.
 
-For C, {cpp}, and Fortran code, the xref:RPMMacros.adoc#build-flags-macros-and-variables[%\{optflags} macro] contains these flags.
-Overriding these flags for performance optimizations (for instance, -O3 instead of -O2) is generally discouraged. If you can present benchmarks that show a significant speedup for this particular code, this could be revisited on a case-by-case basis. Adding to and overriding or filtering parts of these flags is permitted if there's a good reason to do so; the rationale for doing so must be documented in the specfile.
+For C, {cpp}, and Fortran code,
+the xref:RPMMacros.adoc#build-flags-macros-and-variables[%\{optflags} macro]
+contains these flags.
+Overriding these flags for performance optimizations
+(for instance, -O3 instead of -O2)
+is generally discouraged.
+If you can present benchmarks that show a significant speedup
+for this particular code,
+this could be revisited on a case-by-case basis.
+Adding to and overriding or filtering parts of these flags is permitted
+if there's a good reason to do so;
+the rationale for doing so must be documented in the specfile.
 
-There are certain, security related flags that are commonly allowed. These flags may degrade performance slightly but the increased security can be worthwhile for some programs.
+There are certain, security related flags that are commonly allowed.
+These flags may degrade performance slightly
+but the increased security can be worthwhile for some programs.
 
 === PIE
 
-PIE adds security to executables by composing them entirely of position-independent code. Position-independent code (PIC) is machine instruction code that executes properly regardless of where in memory it resides. PIE allows Exec Shield to use address space layout randomization to prevent attackers from knowing where existing executable code is during a security attack using exploits that rely on knowing the offset of the executable code in the binary, such as return-to-libc attacks.
+PIE adds security to executables
+by composing them entirely of position-independent code.
+Position-independent code (PIC) is machine instruction code
+that executes properly regardless of where in memory it resides.
+PIE allows Exec Shield to use address space layout randomization
+to prevent attackers from knowing where existing executable code is
+during a security attack using exploits that rely on knowing the offset
+of the executable code in the binary, such as return-to-libc attacks.
 
 In Fedora, PIE is enabled by default. To disable it in your
 spec, add:
@@ -1274,7 +1297,9 @@ spec, add:
 If your package meets any of the following criteria you
 MUST NOT disable the PIE compiler flags:
 
-* Your package is long running. This means it's likely to be started and keep running until the machine is rebooted, not start on demand and quit on idle.
+* Your package is long running.
+This means it's likely to be started and keep running
+until the machine is rebooted, not start on demand and quit on idle.
 
 * Your package has suid binaries, or binaries with capabilities.
 
