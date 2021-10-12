@@ -3113,7 +3113,7 @@ For example, to disable the brp-python-bytecompile script:
 Any package that disables a BRP script this way MUST also note the reason
 in an accompanying comment.
 For a list of the BRP scripts run by default,
-on F28 and newer invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
+invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
 
 == Packaging for EPEL
 
