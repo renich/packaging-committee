@@ -1226,22 +1226,29 @@ should document the reason for this decision in a comment in the spec file.
 
 == Compiler macros
 
-If clang is being used to build a package, packagers must set the %toolchain macro to clang:
+If clang is being used to build a package,
+packagers must set the %toolchain macro to clang:
 
 ....
 %global toolchain clang
 ....
 
-This ensures that Fedora's clang-specific compiler flags are used when compiling.
+This ensures that Fedora's clang-specific compiler flags are used
+when compiling.
 
-If a packager wants to use conditional macros in a spec file to make it easier to switch between two different compilers, then the following macros names should be used:
+If a packager wants to use conditional macros in a spec file
+to make it easier to switch between two different compilers,
+then the following macros names should be used:
 
 ....
 %bcond_with toolchain_clang
 %bcond_with toolchain_gcc
 ....
 
-Packagers may also use the %build_cc, %build_cxx, or %build_cpp macros in the spec file in place of hard-coding the compiler name.  The values of these variables are controled by setting the %toolchain macro to either clang or gcc.
+Packagers may also use the %build_cc, %build_cxx, or %build_cpp macros
+in the spec file in place of hard-coding the compiler name.
+The values of these variables are controled by setting the %toolchain macro
+to either clang or gcc.
 
 
 == Compiler flags
