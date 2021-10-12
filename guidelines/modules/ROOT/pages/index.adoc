@@ -2808,7 +2808,9 @@ for information about doing this.
 
 == Test Suites
 
-If the source code of the package provides a test suite, it should be executed in the `+%check+` section, whenever it is practical to do so.
+If the source code of the package provides a test suite,
+it should be executed in the `+%check+` section,
+whenever it is practical to do so.
 
 == binfmt.d, sysctl.d and tmpfiles.d
 
