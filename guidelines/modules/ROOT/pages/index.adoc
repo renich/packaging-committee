@@ -2971,7 +2971,9 @@ See xref:deprecating-packages.adoc[Deprecating Packages].
 
 == Networking Support
 
-If an application contains native and stable support for both IPv4 and IPv6, and support for IPv6 does not negatively affect IPv4 then both MUST be enabled in the Fedora package.
+If an application contains native and stable support for both IPv4 and IPv6,
+and support for IPv6 does not negatively affect IPv4 then both MUST be enabled
+in the Fedora package.
 
 == Cron Files
 
