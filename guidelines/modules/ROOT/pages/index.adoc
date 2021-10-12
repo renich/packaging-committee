@@ -2989,7 +2989,12 @@ you should mention the CVE number in the RPM changelog entry.
 
 == Build time network access
 
-Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they don't themselves create (i.e., for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository.
+Packages in the Fedora buildsystem are built in a mock chroot
+with no access to the internet.
+Packages must not depend or or use any network resources
+that they don't themselves create (i.e., for tests).
+In no cases should source code be downloaded from any external sources,
+only from the lookaside cache and/or the Fedora git repository.
 
 [#bootstrapping]
 == Bootstrapping
