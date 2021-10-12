@@ -2333,13 +2333,16 @@ Whenever possible, invocations of `+make+` should be done as
 
 This generally speeds up builds and especially on SMP machines.
 
-Do make sure, however, that the package builds cleanly this way as some make files do not support parallel building. Therefore you should consider adding
+Do make sure, however, that the package builds cleanly this way
+as some make files do not support parallel building.
+Therefore you should consider adding
 
 ....
 %_smp_mflags -j3
 ....
 
-to your `+~/.rpmmacros+` file -- even on UP machines -- as this will expose most of these errors.
+to your `+~/.rpmmacros+` file -- even on UP machines --
+as this will expose most of these errors.
 
 == Scriptlets
 
