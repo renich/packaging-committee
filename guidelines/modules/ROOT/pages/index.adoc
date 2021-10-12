@@ -1007,21 +1007,63 @@ When in doubt, try to leave the trademark out.
 
 == Documentation
 
-Any relevant documentation included in the source distribution should be included in the package in the proper documentation directory. Irrelevant documentation includes build instructions, the omnipresent _INSTALL_ file containing generic build instructions, for example, and documentation for non-Linux systems, e.g. _README.MSDOS_. Also pay attention about which subpackage you include documentation in. For example API documentation belongs in the `+-devel+` subpackage, not the main one. Or if there's a lot of documentation, consider putting it into a subpackage. In this case, it is recommended to use `+*-doc+` as the subpackage name.
+Any relevant documentation included in the source distribution
+should be included in the package in the proper documentation directory.
+Irrelevant documentation includes build instructions,
+the omnipresent _INSTALL_ file containing generic build instructions,
+or example,
+and documentation for non-Linux systems, e.g. _README.MSDOS_.
+Also pay attention about which subpackage you include documentation in.
+For example API documentation belongs in the `+-devel+` subpackage,
+not the main one.
+Or if there's a lot of documentation,
+consider putting it into a subpackage.
+In this case, it is recommended to use `+*-doc+` as the subpackage name.
 
-Marking a _relative_ path with `+%doc+` in the `+%files+` section will cause RPM to copy the referenced file or directory from `+%_builddir+` to the proper location for documentation. Files can also be placed in `+%_pkgdocdir+`, and the build scripts of the software being packaged may do this automatically when called in `+%install+`. However, mixing these methods is problematic and may result in duplicated or conflicting files, so use of `+%doc+` with _relative_ paths and installation of files directly into `+%_pkgdocdir+` in the same source package is forbidden.
+Marking a _relative_ path with `+%doc+` in the `+%files+` section
+will cause RPM to copy the referenced file or directory
+from `+%_builddir+` to the proper location for documentation.
+Files can also be placed in `+%_pkgdocdir+`,
+and the build scripts of the software being packaged may do this automatically
+when called in `+%install+`.
+However, mixing these methods is problematic
+and may result in duplicated or conflicting files,
+so use of `+%doc+` with _relative_ paths and installation of files
+directly into `+%_pkgdocdir+` in the same source package is forbidden.
 
-Files marked as documentation must not cause the package to pull in more dependencies than it would without the documentation. One simple way to ensure this in most cases is to remove all executable permissions from files in `+%_pkgdocdir+`.
+Files marked as documentation must not cause the package
+to pull in more dependencies than it would without the documentation.
+One simple way to ensure this in most cases
+is to remove all executable permissions from files in `+%_pkgdocdir+`.
 
-Files located in `+%_pkgdocdir+` must not affect the runtime of the packaged software. The software must function properly and with unchanged functionality if those files are modified, removed or not installed at all.
+Files located in `+%_pkgdocdir+` must not affect the runtime
+of the packaged software.
+The software must function properly
+and with unchanged functionality
+if those files are modified, removed or not installed at all.
 
-Although license files are documentation, they are treated specially (including using a different tag). Please see xref:LicensingGuidelines.adoc[Licensing Guidelines] for how to handle them.
+Although license files are documentation,
+they are treated specially (including using a different tag).
+Please see xref:LicensingGuidelines.adoc[Licensing Guidelines]
+for how to handle them.
 
 === Separate Documentation Packages
 
-If building documentation requires many additional dependencies then you MAY elect to not build it in the main package and instead create a separate *-doc source package which builds only the documentation. This separately packaged documentation MUST correspond to the version of the packaged software. In other words, if a new release of the software includes changes to the documentation, then the documentation package MUST also be updated. But if the new version of the software does not include documentation changes, then you MAY choose not to update the documentation package.
+If building documentation requires many additional dependencies
+then you MAY elect to not build it in the main package
+and instead create a separate *-doc source package
+which builds only the documentation.
+This separately packaged documentation MUST correspond
+to the version of the packaged software.
+In other words,
+if a new release of the software includes changes to the documentation,
+then the documentation package MUST also be updated.
+But if the new version of the software
+does not include documentation changes,
+then you MAY choose not to update the documentation package.
 
-A comment SHOULD be added near Version tag of the main package to remind maintainers to update the separate *-doc package when needed.
+A comment SHOULD be added near Version tag of the main package
+to remind maintainers to update the separate *-doc package when needed.
 
 [#changelogs]
 == Changelogs
