@@ -1937,16 +1937,36 @@ See xref:AppData.adoc[Packaging:AppData] for the relevant guidelines.
 
 == Macros
 
-Packagers are strongly encouraged to use macros instead of hard-coded directory names (see xref:RPMMacros.adoc[RPMMacros]). However, in situations where the macro is longer than the path it represents, or situations where the packager feels it is cleaner to use the actual path, the packager is permitted to use the actual path instead of the macro. There are several caveats to this approach:
+Packagers are strongly encouraged to use macros
+instead of hard-coded directory names (see xref:RPMMacros.adoc[RPMMacros]).
+However, in situations where the macro is longer than the path it represents,
+or situations where the packager feels it is cleaner to use the actual path,
+the packager is permitted to use the actual path instead of the macro.
+There are several caveats to this approach:
 
-* The package must be consistent. For any given path, within the same spec, use either a hard-coded path or a macro, not a combination of the two.
-* %\{_libdir} must always be used for binary libraries due to multi-lib, you may not substitute a hard-coded path.
+* The package must be consistent.
+For any given path, within the same spec,
+use either a hard-coded path or a macro, not a combination of the two.
+* %\{_libdir} must always be used for binary libraries due to multi-lib,
+you may not substitute a hard-coded path.
 
-Macro forms of system executables SHOULD NOT be used except when there is a need to allow the location of those executables to be configurable. For example, `+rm+` should be used in preference to `+%{__rm}+`, but `+%{__python3}+` is acceptable.
+Macro forms of system executables SHOULD NOT be used
+except when there is a need to allow the location
+of those executables to be configurable.
+For example, `+rm+` should be used in preference to `+%{__rm}+`,
+but `+%{__python3}+` is acceptable.
 
-Having macros in a Source: or Patch: line is a matter of style. Some people enjoy the ready readability of a source line without macros. Others prefer the ease of updating for new versions when macros are used. In all cases, remember to be consistent in your spec file and verify that the URLs you list are valid. spectool (from the rpmdevtools package) can aid you in checking that whether the URL contains macros or not.
+Having macros in a Source: or Patch: line is a matter of style.
+Some people enjoy the ready readability of a source line without macros.
+Others prefer the ease of updating for new versions when macros are used.
+In all cases, remember to be consistent in your spec file
+and verify that the URLs you list are valid.
+spectool (from the rpmdevtools package)
+can aid you in checking that whether the URL contains macros or not.
 
-If you need to determine the actual string when it contains macros, you can use rpm. For example, to determine the actual Source: value, you can run:
+If you need to determine the actual string when it contains macros,
+you can use rpm.
+For example, to determine the actual Source: value, you can run:
 
 ....
 rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
@@ -1954,11 +1974,24 @@ rpm -q --specfile foo.spec --qf "$(grep -i ^Source foo.spec)\n"
 
 === `+%autosetup+`
 
-As an alternative to the usual `+%setup+` macro, the `+%autosetup+` can be used. In addition to the normal %setup tasks, it will apply all defined Patch# items in the spec automatically. It is also capable of handling VCS formatted patch files, but this will require additional BuildRequires, and assumes that _all_ patch files in the spec are formatted for that single VCS type. For this reason, it is not recommended that you specify a VCS with `+%autosetup+`. For more details on proper use of `+%autosetup+`, refer to the https://rpm-software-management.github.io/rpm/manual/autosetup.html[RPM documentation].
+As an alternative to the usual `+%setup+` macro,
+the `+%autosetup+` can be used.
+In addition to the normal %setup tasks,
+it will apply all defined Patch# items in the spec automatically.
+It is also capable of handling VCS formatted patch files,
+but this will require additional BuildRequires,
+and assumes that _all_ patch files in the spec are formatted
+for that single VCS type.
+For this reason, it is not recommended that you specify a VCS
+with `+%autosetup+`.
+For more details on proper use of `+%autosetup+`,
+refer to the
+https://rpm-software-management.github.io/rpm/manual/autosetup.html[RPM documentation].
 
 === Using %\{buildroot} and %\{optflags} vs $RPM_BUILD_ROOT and $RPM_OPT_FLAGS
 
-There are two styles of defining the rpm Build Root and Optimization Flags in a spec file:
+There are two styles of defining the rpm Build Root and Optimization Flags
+in a spec file:
 
 |==========================================
 |           |macro style   |variable style
@@ -1966,24 +1999,48 @@ There are two styles of defining the rpm Build Root and Optimization Flags in a 
 |Opt. Flags |%\{optflags}  |$RPM_OPT_FLAGS
 |==========================================
 
-There is very little value in choosing one style over the other, since they will resolve to the same values in all scenarios. You should pick a style and use it consistently throughout your packaging.
+There is very little value in choosing one style over the other,
+since they will resolve to the same values in all scenarios.
+You should pick a style and use it consistently throughout your packaging.
 
-Mixing the two styles, while valid, is bad from a QA and usability point of view, and should not be done in Fedora packages.
+Mixing the two styles, while valid,
+is bad from a QA and usability point of view,
+and should not be done in Fedora packages.
 
 === Why the %makeinstall macro should not be used
 
-Fedora's RPM includes a `+%makeinstall+` macro but it must *NOT* be used when make install DESTDIR=%\{buildroot} works. %makeinstall is a kludge that can work with Makefiles that don't make use of the DESTDIR variable but it has the following potential issues:
+Fedora's RPM includes a `+%makeinstall+` macro
+but it must *NOT* be used when make install DESTDIR=%\{buildroot} works.
+%makeinstall is a kludge that can work with Makefiles
+that don't make use of the DESTDIR variable
+but it has the following potential issues:
 
-* `+%makeinstall+` overrides a set of Make variables during "make install" and prepends the %\{buildroot} path, i.e. it performs make prefix="%\{buildroot}%\{_prefix}" libdir="%\{buildroot}%\{_libdir} ...".
-* It is error-prone and can have unexpected effects when run against less than perfect Makefiles, e.g., the buildroot path may be included in installed files where variables are substituted at install-time.
-* It can trigger unnecessary and wrong rebuilds when executing "make install", since the Make variables have different values compared with the %build section.
-* If a package contains libtool archives, it can cause broken *.la files to be installed.
+* `+%makeinstall+` overrides a set of Make variables during "make install"
+and prepends the %\{buildroot} path,
+i.e. it performs
+make prefix="%\{buildroot}%\{_prefix}" libdir="%\{buildroot}%\{_libdir} ...".
+* It is error-prone and can have unexpected effects
+when run against less than perfect Makefiles,
+e.g., the buildroot path may be included in installed files
+where variables are substituted at install-time.
+* It can trigger unnecessary and wrong rebuilds when executing "make install",
+since the Make variables have different values compared with the %build section.
+* If a package contains libtool archives,
+it can cause broken *.la files to be installed.
 
-Instead, Fedora packages should use: `+%make_install+` (Note the "_" !), `+make DESTDIR=%{buildroot} install+` or `+make DESTDIR=$RPM_BUILD_ROOT install+`. Those all do the same thing.
+Instead, Fedora packages should use: `+%make_install+` (Note the "_" !),
+`+make DESTDIR=%{buildroot} install+`
+or `+make DESTDIR=$RPM_BUILD_ROOT install+`.
+Those all do the same thing.
 
 === Source RPM Buildtime Macros
 
-All macros in `+Summary:+` and `+%description+` need to be expandable at srpm buildtime. Because SRPMs are built without the package's BuildRequires installed, depending on macros defined outside of the spec file can easily lead to the unexpanded macros showing up in the built SRPM. One way to check is to create a minimal chroot and build the srpm:
+All macros in `+Summary:+` and `+%description+`
+need to be expandable at srpm buildtime.
+Because SRPMs are built without the package's BuildRequires installed,
+depending on macros defined outside of the spec file
+can easily lead to the unexpanded macros showing up in the built SRPM.
+One way to check is to create a minimal chroot and build the srpm:
 
 ....
 mock --init
@@ -1995,23 +2052,41 @@ rpmbuild -bs --nodeps [SRPM]
 rpm -qpiv /builddir/build/SRPMS/[SRPM]
 ....
 
-Check the `+rpm+` output for unexpanded macros (`+%{foo}+`) or missing information (when`+%{?foo}+` is expanded to the empty string). Even easier is to simply avoid macros in `+Summary:+` and `+%description+` unless they are defined in the current spec file.
+Check the `+rpm+` output for unexpanded macros (`+%{foo}+`)
+or missing information (when`+%{?foo}+` is expanded to the empty string).
+Even easier is to simply avoid macros in `+Summary:+` and `+%description+`
+unless they are defined in the current spec file.
 
 === Improper use of %_sourcedir
 
-Packages which use files itemized as Source# files, must refer to those files by their `+Source#+` macro name, and must not use `+$RPM_SOURCE_DIR+` or `+%{sourcedir}+` to refer to those files. See xref:RPM_Source_Dir.adoc[Packaging:RPM_Source_Dir] for full details.
+Packages which use files itemized as Source# files,
+must refer to those files by their `+Source#+` macro name,
+and must not use `+$RPM_SOURCE_DIR+` or `+%{sourcedir}+`
+to refer to those files.
+See xref:RPM_Source_Dir.adoc[Packaging:RPM_Source_Dir] for full details.
 
 === Software Collection Macros
 
-{scl-guidelines} are to be kept to separate packages from mainstream packages similar to how xref:MinGW.adoc[MingW packages] are managed.
+{scl-guidelines} are to be kept to separate packages from mainstream packages
+similar to how xref:MinGW.adoc[MingW packages] are managed.
 
-In the past, SCL macros were allowed to be present inside of mainstream packages if they were not used. Since we're now building SCLs, we are now enforcing a strict separation. Packages *MUST* be updated to restrict SCL macros to only those packages particularly approved as part of an SCL.
+In the past, SCL macros were allowed to be present
+inside of mainstream packages if they were not used.
+Since we're now building SCLs, we are now enforcing a strict separation.
+Packages *MUST* be updated to restrict SCL macros
+to only those packages particularly approved as part of an SCL.
 
 === Packaging of Additional RPM Macros
 
-Additional RPM macros must be stored in %\{_rpmmacrodir}. They must be named using the syntax "macros.$PACKAGE" (e.g. macros.perl).
+Additional RPM macros must be stored in %\{_rpmmacrodir}.
+They must be named using the syntax "macros.$PACKAGE" (e.g. macros.perl).
 
-Normally, these files are packaged in the -devel subpackage, since they are usually only needed for building other packages. However, in some situations, this is not always ideal and packagers are encouraged to use their best judgment when determining the proper package for these files. RPM macro files MUST NOT be marked as `+%config+`.
+Normally, these files are packaged in the -devel subpackage,
+since they are usually only needed for building other packages.
+However, in some situations, this is not always ideal
+and packagers are encouraged to use their best judgment
+when determining the proper package for these files.
+RPM macro files MUST NOT be marked as `+%config+`.
 
 == Scripting inside of spec files
 
