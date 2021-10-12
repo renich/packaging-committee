@@ -1402,11 +1402,26 @@ not installed in a user runtime, e.g. gcc or gdb.
 
 == Requiring Base Package
 
-Subpackages are often extensions for their base package and in that case they should require their base package. It is almost always better to over specify the version, so it is best practice to just use a fully versioned dependency: Requires: %\{name}%\{?_isa} = %\{version}-%\{release}. Devel packages are an example of a package that must require their base packages using a fully versioned dependency. -libs subpackages which only contain shared libraries do not normally need to explicitly depend on %\{name}%\{?_isa} = %\{version}-%\{release}, as they usually do not need the base package to be functional libraries.
+Subpackages are often extensions for their base package
+and in that case they should require their base package.
+It is almost always better to over specify the version,
+so it is best practice to just use a fully versioned dependency:
+Requires: %\{name}%\{?_isa} = %\{version}-%\{release}.
+Devel packages are an example of a package
+that must require their base packages using a fully versioned dependency.
+-libs subpackages which only contain shared libraries
+do not normally need to explicitly depend on
+%\{name}%\{?_isa} = %\{version}-%\{release},
+as they usually do not need the base package to be functional libraries.
 
-If you end up in a situation where the main package depends on the subpackage and the subpackage on the main package you should think carefully about why you don't have everything in the main package.
+If you end up in a situation where the main package depends on the subpackage
+and the subpackage on the main package
+you should think carefully
+about why you don't have everything in the main package.
 
-When a subpackage requires the base package, it must do so using a fully versioned arch-specific (for non-noarch packages) dependency:
+When a subpackage requires the base package,
+it must do so using a fully versioned arch-specific
+(for non-noarch packages) dependency:
 
 ....
 Requires: %{name}%{?_isa} = %{version}-%{release}
