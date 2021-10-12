@@ -1207,14 +1207,22 @@ Thus it is not necessary to use `+%doc+`.
 [#compiler]
 == Compiler
 
-Fedora packages should default to using gcc as the compiler (for all languages that gcc supports) or clang if upstream does not support building with gcc. However, if there is a good technical reason, packagers may choose not to use the default compiler. Examples of valid technical reasons to not use the default compiler, include but are not limited to:
+Fedora packages should default to using gcc as the compiler
+(for all languages that gcc supports)
+or clang if upstream does not support building with gcc.
+However, if there is a good technical reason,
+packagers may choose not to use the default compiler.
+Examples of valid technical reasons to not use the default compiler,
+include but are not limited to:
 
 * The default compiler cannot build a package correctly.
-* The packager needs to disable a compiler feature (e.g. LTO) in order for the default compiler to correctly compile their package.
+* The packager needs to disable a compiler feature (e.g. LTO)
+in order for the default compiler to correctly compile their package.
 * The default compiler takes significantly longer to build a package.
 * The default compiler is missing a feature that would benefit the package.
 
-Packagers choosing to use a non-default compiler should document the reason for this decision in a comment in the spec file.
+Packagers choosing to use a non-default compiler
+should document the reason for this decision in a comment in the spec file.
 
 == Compiler macros
 
