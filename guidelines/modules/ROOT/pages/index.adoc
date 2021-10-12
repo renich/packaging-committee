@@ -2113,13 +2113,22 @@ you need to explicitly add a BuildRequires for Perl or Python.
 
 == %global preferred over %define
 
-Use `+%global+` instead of `+%define+`, unless you really need only locally defined submacros within other macro definitions (a very rare case).
+Use `+%global+` instead of `+%define+`,
+unless you really need only locally defined submacros
+within other macro definitions (a very rare case).
 
-Rationale: The two macro defining statements behave the same when they are at the top level of rpm's nesting level.
+Rationale: The two macro defining statements behave the same
+when they are at the top level of rpm's nesting level.
 
-But when they are used in nested macro expansions (like in `+%{!?foo: ... }+` constructs, `+%define+` theoretically only lasts until the end brace (local scope), while `+%global+` definitions have global scope.
+But when they are used in nested macro expansions
+(like in `+%{!?foo: ... }+` constructs,
+`+%define+` theoretically only lasts until the end brace (local scope),
+while `+%global+` definitions have global scope.
 
-Note that %define and %global differ in more ways than just scope: the body of a %define'd macro is lazily expanded (i.e., when used), but the body of %global is expanded at definition time. It's possible to use %%-escaping to force lazy expansion of %global.
+Note that %define and %global differ in more ways than just scope:
+the body of a %define'd macro is lazily expanded (i.e., when used),
+but the body of %global is expanded at definition time.
+It's possible to use %%-escaping to force lazy expansion of %global.
 
 == Handling Locale Files
 
