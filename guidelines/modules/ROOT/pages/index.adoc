@@ -3124,7 +3124,13 @@ on F28 and newer invoke: `+fgrep '%__brp_' /usr/lib/rpm/redhat/macros+`
 
 == Packaging for EPEL
 
-For the most part, these guidelines and the application-specific guidelines below cover packaging for both Fedora and EPEL. However, there are necessarily some differences. When packaging for EPEL, please also consult https://fedoraproject.org/wiki/EPEL:Packaging[the EPEL packaging guidelines] for additional information.
+For the most part, these guidelines
+and the application-specific guidelines below
+cover packaging for both Fedora and EPEL.
+However, there are necessarily some differences.
+When packaging for EPEL, please also consult
+https://fedoraproject.org/wiki/EPEL:Packaging[the EPEL packaging guidelines]
+for additional information.
 
 == Domain Specific Guidelines
 
