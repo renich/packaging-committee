@@ -2569,9 +2569,14 @@ or to reset to the default value after having set a non-default value.
 
 == Users and Groups
 
-Some packages require or benefit from dedicated runtime user and/or group accounts. Guidelines for handling these cases are in a xref:UsersAndGroups.adoc[separate document].
+Some packages require or benefit from
+dedicated runtime user and/or group accounts.
+Guidelines for handling these cases are in a
+xref:UsersAndGroups.adoc[separate document].
 
-Note that system services packaged for Fedora MUST NOT run as the `+nobody+` user, but MUST instead allocate their own system user.
+Note that system services packaged for Fedora
+MUST NOT run as the `+nobody+` user,
+but MUST instead allocate their own system user.
 
 == Web Applications
 
