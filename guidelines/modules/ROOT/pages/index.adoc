@@ -2977,7 +2977,8 @@ in the Fedora package.
 
 == Cron Files
 
-For details on how to package cron files, refer to: xref:CronFiles.adoc[CronFiles].
+For details on how to package cron files, refer to:
+xref:CronFiles.adoc[CronFiles].
 
 == Security Updates To Resolve Known CVE Issues
 
