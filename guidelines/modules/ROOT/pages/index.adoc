@@ -2814,21 +2814,29 @@ whenever it is practical to do so.
 
 == binfmt.d, sysctl.d and tmpfiles.d
 
-If you install a sysctl configuration snippet foobar.conf into %\{_sysctldir} (/usr/lib/sysctl.d/) you must invoke %sysctl_apply in your %post section:
+If you install a sysctl configuration snippet foobar.conf
+into %\{_sysctldir} (/usr/lib/sysctl.d/)
+you must invoke %sysctl_apply in your %post section:
 
 ....
 %sysctl_apply foobar.conf
 ....
 
-If you install a binfmt configuration snippet waldo.conf into %\{_binfmtdir} (/usr/lib/binfmt.d/) you must invoke %binfmt_apply in your %post section:
+If you install a binfmt configuration snippet waldo.conf
+into %\{_binfmtdir} (/usr/lib/binfmt.d/)
+you must invoke %binfmt_apply in your %post section:
 
 ....
 %binfmt_apply waldo.conf
 ....
 
-These have the effect of making the appropriate changes immediately upon package installation instead of requiring a reboot or manual activation.
+These have the effect of making the appropriate changes
+immediately upon package installation
+instead of requiring a reboot or manual activation.
 
-There are specific guidelines for handling tmpfiles.d configurations and directories (in /run and /run/lock): xref:Tmpfiles.d.adoc[Tmpfiles.d].
+There are specific guidelines for handling tmpfiles.d
+configurations and directories
+(in /run and /run/lock): xref:Tmpfiles.d.adoc[Tmpfiles.d].
 
 [#renaming-or-replacing-existing-packages]
 == Renaming/Replacing or Removing Existing Packages
