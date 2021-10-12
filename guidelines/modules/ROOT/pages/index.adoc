@@ -2999,7 +2999,8 @@ only from the lookaside cache and/or the Fedora git repository.
 [#bootstrapping]
 == Bootstrapping
 
-If your package introduces build time circular dependencies, you should use this macro to bootstrap your package:
+If your package introduces build time circular dependencies,
+you should use this macro to bootstrap your package:
 
 ....
 # When we are bootstrapping, we drop some dependencies, and/or build time tests.
@@ -3035,7 +3036,9 @@ TIP: Since Fedora 31,
      by specifying `+%global __bootstrap %{nil}+`
      in your spec file.
 
-If your package explicitly `+Provides:+` some functionality that is missing when bootstrapped, then that `+Provides:+` should look like:
+If your package explicitly `+Provides:+` some functionality
+that is missing when bootstrapped,
+then that `+Provides:+` should look like:
 
 ....
 %if %{without bootstrap}
@@ -3043,7 +3046,9 @@ Provides: bar(some_functionality)
 %endif
 ....
 
-Please note that usage of pre-built binaries in bootstrap still needs an exception from the Packaging Committee as stated in <<General Exception Policy>>.
+Please note that usage of pre-built binaries
+in bootstrap still needs an exception from the Packaging Committee
+as stated in <<General Exception Policy>>.
 
 == System cryptographic policies
 
