@@ -908,18 +908,29 @@ xref:AutoProvidesAndRequiresFiltering.adoc[Packaging:AutoProvidesAndRequiresFilt
 [#buildrequires]
 == Build-Time Dependencies (BuildRequires)
 
-It is important that your package list all necessary build dependencies using the `+BuildRequires:+` tag. You MAY assume that enough of an environment exists for RPM to function, to build packages and execute basic shell scripts, but you SHOULD NOT assume any other packages are present as RPM dependencies and anything brought into the buildroot by the build system can change over time.
+It is important that your package list all necessary build dependencies
+using the `+BuildRequires:+` tag.
+You MAY assume that enough of an environment exists for RPM to function,
+to build packages and execute basic shell scripts,
+but you SHOULD NOT assume any other packages are present
+as RPM dependencies
+and anything brought into the buildroot by the build system
+can change over time.
 
 === BuildRequires and %\{_isa}
 
-You MUST NOT use arched BuildRequires. The arch ends up in the built SRPM but SRPMs need to be architecture independent. For instance, if you did this:
+You MUST NOT use arched BuildRequires.
+The arch ends up in the built SRPM
+but SRPMs need to be architecture independent.
+For instance, if you did this:
 
 ....
 # Example of what *not* to do
 BuildRequires:  foo%{?_isa} >= 3.3
 ....
 
-Then the SRPM that is built in Fedora would have one of these Requirements depending on what builder the SRPM was created on:
+Then the SRPM that is built in Fedora would have one of these Requirements
+depending on what builder the SRPM was created on:
 
 ....
 foo(x86-32) >= 3.3
@@ -927,11 +938,17 @@ foo(x86-32) >= 3.3
 foo(x86-64) >= 3.3
 ....
 
-This would prevent yum-builddep or similar tools that use the SRPM's requirements from operating correctly.
+This would prevent yum-builddep
+or similar tools that use the SRPM's requirements
+from operating correctly.
 
 === BuildRequires based on pkg-config
 
-Fedora packages which use `+pkg-config+` to build against a library (e.g. 'foo') on which they depend, *SHOULD* express their build dependency correctly as `+pkgconfig(foo)+`. For more information, see xref:PkgConfigBuildRequires.adoc[Packaging:PkgConfigBuildRequires].
+Fedora packages which use `+pkg-config+`
+to build against a library (e.g. 'foo') on which they depend,
+*SHOULD* express their build dependency correctly as `+pkgconfig(foo)+`.
+For more information, see
+xref:PkgConfigBuildRequires.adoc[Packaging:PkgConfigBuildRequires].
 
 == Conditional build-time dependencies
 
