@@ -2312,9 +2312,16 @@ they must be marked as %config(noreplace) in the %files list.
 
 == Timestamps
 
-When adding file copying commands in the spec file, consider using a command that preserves the files' timestamps, e.g., `+cp -p+` or `+install -p+`.
+When adding file copying commands in the spec file,
+consider using a command that preserves the files' timestamps,
+e.g., `+cp -p+` or `+install -p+`.
 
-When downloading sources, patches etc., consider using a client that preserves the upstream timestamps. For example `+wget -N+` or `+curl -R+`. To make the change global for wget, add this to your `+~/.wgetrc+`: `+timestamping = on+`, and for curl, add to your `+~/.curlrc+`: `+-R+`.
+When downloading sources, patches etc.,
+consider using a client that preserves the upstream timestamps.
+For example `+wget -N+` or `+curl -R+`.
+To make the change global for wget,
+add this to your `+~/.wgetrc+`: `+timestamping = on+`,
+and for curl, add to your `+~/.curlrc+`: `+-R+`.
 
 == Parallel make
 
