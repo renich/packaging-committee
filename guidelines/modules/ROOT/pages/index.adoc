@@ -2750,11 +2750,17 @@ equal to that of the most recent version of the third-party package.
 
 == Symlinks
 
-There are two ways of making a symlink, either as a relative link or an absolute link. In Fedora, neither method is required. Packagers should use their best judgement when deciding which method of symlink creation is appropriate.
+There are two ways of making a symlink,
+either as a relative link or an absolute link.
+In Fedora, neither method is required.
+Packagers should use their best judgement
+when deciding which method of symlink creation is appropriate.
 
 === Relative Symlinks
 
-A relative symlink is a symlink which points to a file or directory relative to the position of the symlink. For example, this command would create a relative symlink:
+A relative symlink is a symlink which points to a file or directory
+relative to the position of the symlink.
+For example, this command would create a relative symlink:
 
 ....
 ln -s ../..%{_bindir}/foo %{buildroot}%{_bindir}/bar
@@ -2767,13 +2773,16 @@ Pros:
 Cons:
 
 * Much more complicated to create than absolute symlinks
-* Relative symlinks may break or behave unexpectedly when a part of a filesystem is mounted to a custom location.
+* Relative symlinks may break or behave unexpectedly
+when a part of a filesystem is mounted to a custom location.
 * Relative symlinks may break when bind mounting or symlinking directories.
 * Relative symlinks may make it more difficult to use rpm system macros.
 
 === Absolute Symlinks
 
-An absolute symlink is a symlink which points to an absolute file or directory path. For example, this command would create an absolute symlink:
+An absolute symlink is a symlink which points to an absolute file
+or directory path.
+For example, this command would create an absolute symlink:
 
 ....
 ln -s %{_bindir}/foo %{buildroot}%{_bindir}/bar
@@ -2791,9 +2800,11 @@ Cons:
 
 == Replacing a symlink to a directory or a directory to any type file
 
-In some cases replacing a symlink to a directory requires special handling. Replacing a directory with any type of file always requires special handling.
+In some cases replacing a symlink to a directory requires special handling.
+Replacing a directory with any type of file always requires special handling.
 
-See xref:Directory_Replacement.adoc[Packaging:Directory_Replacement] for information about doing this.
+See xref:Directory_Replacement.adoc[Packaging:Directory_Replacement]
+for information about doing this.
 
 == Test Suites
 
