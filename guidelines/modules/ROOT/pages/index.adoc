@@ -2132,7 +2132,10 @@ It's possible to use %%-escaping to force lazy expansion of %global.
 
 == Handling Locale Files
 
-Translation files may be handled by different programs for different frameworks. Make sure you add BuildRequires: for the correct package or else your package could fail to generate translation files in the buildroot.
+Translation files may be handled by different programs
+for different frameworks.
+Make sure you add BuildRequires: for the correct package
+or else your package could fail to generate translation files in the buildroot.
 
 If the package uses gettext for translations, add
 
@@ -2140,20 +2143,41 @@ If the package uses gettext for translations, add
 BuildRequires: gettext
 ....
 
-For Qt-based packages that use the Linguist tool chain, for the localization utilities add
+For Qt-based packages that use the Linguist tool chain,
+for the localization utilities add
 
 ....
 BuildRequires: qt-devel
 ....
 
-If you have few enough locale files that they can all go into one package, you can use the `+%find_lang+` macro. (If you need to split your package into separate language packs, please see xref:Langpacks.adoc[the langpack guidelines].) This macro will locate all of the them belonging to your package (by name), and put this list in a file. You can then use that file to include all of the locales. `+%find_lang+` should be run in the %install section of your spec file, after all of the files have been installed into the buildroot. The correct syntax for `+%find_lang+` is usually:
+If you have few enough locale files that they can all go into one package,
+you can use the `+%find_lang+` macro.
+(If you need to split your package into separate language packs,
+please see xref:Langpacks.adoc[the langpack guidelines].)
+This macro will locate all of the them belonging to your package (by name),
+and put this list in a file.
+You can then use that file to include all of the locales.
+`+%find_lang+` should be run in the %install section of your spec file,
+after all of the files have been installed into the buildroot.
+The correct syntax for `+%find_lang+` is usually:
 
 ....
 %find_lang %{name}
 ....
 
-In some cases, the application may use a different "name" for its locales. You may have to look at the locale files and see what they are named. If they are named `+myapp.mo+`, then you will need to pass `+myapp+` to `+%find_lang+` instead of `+%{name}+`.
-After `+%find_lang+` is run, it will generate a file in the active directory (by default, the top level of the source dir). This file will be named based on what you passed as the option to the `+%find_lang+` macro. Usually, it will be named `+%{name}.lang+`. You should then use this file in the `+%files+` list to include the locales detected by `+%find_lang+`. To do this, you should include it with the -f parameter to `+%files+`.
+In some cases, the application may use a different "name" for its locales.
+You may have to look at the locale files and see what they are named.
+If they are named `+myapp.mo+`,
+then you will need to pass `+myapp+` to `+%find_lang+` instead of `+%{name}+`.
+After `+%find_lang+` is run,
+it will generate a file in the active directory
+(by default, the top level of the source dir).
+This file will be named based on what you passed as the option
+to the `+%find_lang+` macro.
+Usually, it will be named `+%{name}.lang+`.
+You should then use this file in the `+%files+` list
+to include the locales detected by `+%find_lang+`.
+To do this, you should include it with the -f parameter to `+%files+`.
 
 ....
 %files -f %{name}.lang
@@ -2161,7 +2185,8 @@ After `+%find_lang+` is run, it will generate a file in the active directory (by
 ...
 ....
 
-Note that `+%find_lang+` by default searches for gettext locales, but it can also handle Qt translations, localised manpages and help files.
+Note that `+%find_lang+` by default searches for gettext locales,
+but it can also handle Qt translations, localised manpages and help files.
 
 To process GNOME help files put into `+/usr/share/gnome/help/+` use
 
@@ -2181,7 +2206,8 @@ To process Qt's `+.qm+` binary translation files use
 %find_lang %{name} --with-qt
 ....
 
-To process localised manpages (doesn't include the default, non-localised one), use
+To process localised manpages
+(doesn't include the default, non-localised one), use
 
 ....
 %find_lang %{name} --with-man
@@ -2189,9 +2215,12 @@ To process localised manpages (doesn't include the default, non-localised one), 
 
 To see all the options, run `+/usr/lib/rpm/find-lang.sh+` in the terminal.
 
-Names different from `+%{name}+` (e.g. multiple manpages) must be handled via separate calls to `+%find_lang+`.
+Names different from `+%{name}+` (e.g. multiple manpages)
+must be handled via separate calls to `+%find_lang+`.
 
-Here is an example of proper usage of `+%find_lang+`, in `+foo.spec+` with the "foo" application localised using gettext and man pages named "bar" instead of "foo":
+Here is an example of proper usage of `+%find_lang+`,
+in `+foo.spec+` with the "foo" application localised
+using gettext and man pages named "bar" instead of "foo":
 
 ....
 Name: foo
@@ -2224,10 +2253,13 @@ make DESTDIR=%{buildroot} install
 
 === Why do we need to use %find_lang?
 
-Using `+%find_lang+` helps keep the spec file simple, and helps avoid several other packaging mistakes.
+Using `+%find_lang+` helps keep the spec file simple,
+and helps avoid several other packaging mistakes.
 
-* Packages that use `+%{_datadir}/*+` to grab all the locale files in one line also grab ownership of the locale directories, which is not permitted.
-* Most packages that have locales have lots of locales. Using `+%find_lang+` is much easier in the spec file than having to do:
+* Packages that use `+%{_datadir}/*+` to grab all the locale files in one line
+also grab ownership of the locale directories, which is not permitted.
+* Most packages that have locales have lots of locales.
+Using `+%find_lang+` is much easier in the spec file than having to do:
 
 ....
 %{_datadir}/locale/ar/LC_MESSAGES/%{name}.mo
@@ -2238,9 +2270,14 @@ Using `+%find_lang+` helps keep the spec file simple, and helps avoid several ot
 ...
 ....
 
-* As new locale files appear in later package revisions, `+%find_lang+` will automatically include them when it is run, preventing you from having to update the spec any more than is necessary.
+* As new locale files appear in later package revisions,
+`+%find_lang+` will automatically include them when it is run,
+preventing you from having to update the spec any more than is necessary.
 
-Keep in mind that usage of `+%find_lang+` in packages containing locales is a MUST unless the locale files are broken out into langpacks. In which case, you should follow xref:Langpacks.adoc[the langpack guidelines].
+Keep in mind that usage of `+%find_lang+`
+in packages containing locales is a MUST
+unless the locale files are broken out into langpacks.
+In which case, you should follow xref:Langpacks.adoc[the langpack guidelines].
 
 == Log Files
 
