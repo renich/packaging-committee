@@ -1307,7 +1307,13 @@ until the machine is rebooted, not start on demand and quit on idle.
 
 == Debuginfo packages
 
-Packages should produce useful `+-debuginfo+` packages, or explicitly disable them when it is not possible to generate a useful one but rpmbuild would do it anyway. Whenever a `+-debuginfo+` package is explicitly disabled, an explanation why it was done is required in the specfile. Debuginfo packages are discussed in more detail in a separate document, xref:Debuginfo.adoc[Packaging:Debuginfo].
+Packages should produce useful `+-debuginfo+` packages,
+or explicitly disable them when it is not possible to generate a useful one
+but rpmbuild would do it anyway.
+Whenever a `+-debuginfo+` package is explicitly disabled,
+an explanation why it was done is required in the specfile.
+Debuginfo packages are discussed in more detail in a separate document,
+xref:Debuginfo.adoc[Packaging:Debuginfo].
 
 == Devel Packages
 
