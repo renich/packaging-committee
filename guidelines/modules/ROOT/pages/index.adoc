@@ -2982,7 +2982,10 @@ xref:CronFiles.adoc[CronFiles].
 
 == Security Updates To Resolve Known CVE Issues
 
-If an update to your package resolves a known security concern (at the time of the update) with a Common Vulnerabilities and Exposures (CVE) number assigned to it, you should mention the CVE number in the RPM changelog entry.
+If an update to your package resolves a known security concern
+(at the time of the update)
+with a Common Vulnerabilities and Exposures (CVE) number assigned to it,
+you should mention the CVE number in the RPM changelog entry.
 
 == Build time network access
 
