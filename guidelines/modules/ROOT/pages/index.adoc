@@ -3048,7 +3048,7 @@ as stated in <<General Exception Policy>>.
 Applications which make use the SSL or TLS cryptographic protocols
 MUST follow xref:CryptoPolicies.adoc[Crypto Policies].
 
-== Shebang lines
+== Shebang Lines
 
 When packaging script files,
 where the interpreter to be used is specified in the first line of the script
@@ -3067,14 +3067,14 @@ in `+/usr/bin+`.
 Various checks are also applied to verify that the shebang lines are valid,
 and the build process can fail as a result of these.
 Finally, other language-specific modifications may also be made.
-It is thus generally unnecessary, to manually modify executable scripts
+It is thus generally unnecessary to manually modify executable scripts
 to fix `+env+` usage as long as this functionality is enabled.
 
 If the automatic checks and modifications break a package,
 there are two primary options:
 
-* The packager can elect to fix the shebang lines manually,
-using patches, scripting via sed, or other similar methods.
+* The packager can elect to fix the shebang lines manually
+(using patches, scripting via sed, or other similar methods).
 * The packager can remove the executable permission from the script
 so that the checks and modifications are not made.
 
