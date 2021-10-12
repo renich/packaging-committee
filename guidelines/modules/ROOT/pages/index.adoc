@@ -1447,13 +1447,21 @@ this change might remain unnoticed and cause problems like broken dependencies
 However, if the use of globs is deemed useful by the packager - for example,
 if the `Y` and `Z` parts of a library named `libfoo.so.X.Y.Z` change frequently,
 using something like `libfoo.so.X*` is recommended instead,
-since dependent packages usually don't have to be rebuilt for changes of this kind.
+since dependent packages usually don't have to be rebuilt
+for changes of this kind.
 
 === Downstream .so name versioning
 
-In cases where upstream ships unversioned .so *library* (so this is not needed for plugins, drivers, etc.), the packager *MUST* try to convince upstream to start versioning it.
+In cases where upstream ships unversioned .so *library*
+(so this is not needed for plugins, drivers, etc.),
+the packager *MUST* try to convince upstream to start versioning it.
 
-If that fails due to unwilling or unresposive upstream, the packager may start versioning downstream but this must be done with caution and ideally only in rare cases. We don't want to create a library that could conflict with upstream if they later start providing versioned shared libraries. Under no circumstances should the unversioned library be shipped in Fedora.
+If that fails due to unwilling or unresposive upstream,
+the packager may start versioning downstream
+but this must be done with caution and ideally only in rare cases.
+We don't want to create a library that could conflict with upstream
+if they later start providing versioned shared libraries.
+Under no circumstances should the unversioned library be shipped in Fedora.
 
 For downstream versioning, the name should be composed like this:
 
@@ -1461,27 +1469,46 @@ For downstream versioning, the name should be composed like this:
 libfoobar.so.0.n
 ....
 
-The _n_ should initially be a small integer (for instance, "1"). we use two digits here ("0.n") because the common practice with upstreams is to use only a single digit here. Using multiple digits helps us avoid potential future conflicts. Do not forget to add the SONAME field (see below) to the library.
+The _n_ should initially be a small integer (for instance, "1").
+we use two digits here ("0.n")
+because the common practice with upstreams is to use only a single digit here.
+Using multiple digits helps us avoid potential future conflicts.
+Do not forget to add the SONAME field (see below) to the library.
 
-When new versions of the library are released, you should use an {abi-comparison-tool} to check for ABI differences in the built shared libraries. If it detects any incompatibilities, bump the _n_ number by one.
+When new versions of the library are released,
+you should use an {abi-comparison-tool} to check for ABI differences
+in the built shared libraries.
+If it detects any incompatibilities, bump the _n_ number by one.
 
 ==== SONAME handling
 
-When running an executable linked to shared object with SONAME field, the
-dynamic linker checks for this field instead of filename to determine the
-object with which it should link. This allows developers to simply link against the
-unversioned library symlink and the dynamic linker will link against the
-correct object.
+When running an executable linked to shared object with SONAME field,
+the dynamic linker checks for this field
+instead of filename to determine the object with which it should link.
+This allows developers to simply link against the unversioned library symlink
+and the dynamic linker will link against the correct object.
 
-Keep in mind that although the filename is usually the library's SONAME plus an incrementing minor version there's nothing that intrinsically links these. ldconfig uses the SONAME as the value for a symlink to the actual filename. The dynamic linker then uses that symlink to find the library, disregarding the actual filename. The dynamic linker merely does a simple equality check on the field and does not check for ABI incompatibilities or similar problems. This is the main reason for using an {abi-comparison-tool} and incrementing the SONAME.
+Keep in mind that although the filename is usually the library's SONAME
+plus an incrementing minor version
+there's nothing that intrinsically links these.
+ldconfig uses the SONAME as the value for a symlink to the actual filename.
+The dynamic linker then uses that symlink to find the library,
+disregarding the actual filename.
+The dynamic linker merely does a simple equality check on the field
+and does not check for ABI incompatibilities or similar problems.
+This is the main reason for using an
+{abi-comparison-tool} and incrementing the SONAME.
 
-The SONAME field is written to the shared object by linker, using (at least in case of `+ld+`) the `+-soname SONAME+` flags. This can be passed as an option to `+gcc+` like this:
+The SONAME field is written to the shared object by linker,
+using (at least in case of `+ld+`) the `+-soname SONAME+` flags.
+This can be passed as an option to `+gcc+` like this:
 
 ....
 $ gcc $CFLAGS -Wl,-soname,libfoo.so.0.n -o libfoo.so.0.n
 ....
 
-If you want to check if the SONAME field is set and what value it has, use the `+objdump+` command (from `+binutils+`):
+If you want to check if the SONAME field is set and what value it has,
+use the `+objdump+` command (from `+binutils+`):
 
 ....
 $ objdump -p /path/to/libfoo.so.0.n | grep 'SONAME'
