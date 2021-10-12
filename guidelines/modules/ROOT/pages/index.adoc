@@ -2281,13 +2281,23 @@ In which case, you should follow xref:Langpacks.adoc[the langpack guidelines].
 
 == Log Files
 
-Packages which generate log files should write out their logfiles in a package-specific (and package owned) directory under %\{_localstatedir}/log. Unless the software being packaged rotates its own logs, it must also ship a logrotate config file to rotate its log file(s).
+Packages which generate log files should write out their logfiles
+in a package-specific (and package owned) directory
+under %\{_localstatedir}/log.
+Unless the software being packaged rotates its own logs,
+it must also ship a logrotate config file to rotate its log file(s).
 
 === Logrotate config file
 
-Logrotate config files should be named in a way that matches the daemon/software which is generating the logs, which is usually (though not always) the same name as the package. When unsure, use "%\{name}.conf". These files must be placed in %\{_sysconfdir}/logrotate.d, and should use standard file permissions (0644) and ownership (root:root).
+Logrotate config files should be named in a way that matches
+the daemon/software which is generating the logs,
+which is usually (though not always) the same name as the package.
+When unsure, use "%\{name}.conf".
+These files must be placed in %\{_sysconfdir}/logrotate.d,
+and should use standard file permissions (0644) and ownership (root:root).
 
-Since these are config files, they must be marked as %config(noreplace) in the %files list.
+Since these are config files,
+they must be marked as %config(noreplace) in the %files list.
 
 ==== Example minimal logrotate config file
 
