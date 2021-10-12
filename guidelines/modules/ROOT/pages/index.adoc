@@ -1823,7 +1823,15 @@ unless those files are installed under `+%{_docdir}+`.
 
 == Per-product Configuration
 
-In the Fedora.next world, we will have a set of curated Fedora Products as well as the availability of classic Fedora. Historically, we have maintained a single set of configuration defaults for all Fedora installs but different target use-cases have different needs. Please see the xref:Per-Product_Configuration.adoc[Per-Product Configuration Guidelines] for instructions on how to create packages that need to behave differently between Fedora.next Products.
+In the Fedora.next world,
+we will have a set of curated Fedora Products
+as well as the availability of classic Fedora.
+Historically, we have maintained a single set of configuration defaults
+for all Fedora installs but different target use-cases have different needs.
+Please see the
+xref:Per-Product_Configuration.adoc[Per-Product Configuration Guidelines]
+for instructions on how to create packages
+that need to behave differently between Fedora.next Products.
 
 == Initscripts
 
