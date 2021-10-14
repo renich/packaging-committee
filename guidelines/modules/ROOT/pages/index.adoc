@@ -2422,6 +2422,13 @@ identical files are defined as files which are always identical in
 content, checksum, permissions, and location on the filesystem
 in each package.
 
+One notable type of file that is often shared identically between subpackages
+is the license text.
+There are certain situations where it is required to duplicate the license text
+across multiple %files section within a package.
+For more details, please refer to
+xref:LicensingGuidelines.adoc#subpackage-licensing[Subpackage Licensing].
+
 Directory ownership is a little more complex than file ownership.
 Packages must own all directories they put files in, except for:
 
@@ -2530,20 +2537,6 @@ So the `+perl-A-B+` package needs to own
 /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A
 as well as /usr/lib/perl5/vendor_perl/5.8.8/i386-linux-thread-multi/A/B
 in order to maintain proper ownership.
-
-=== Duplicate Files
-
-A Fedora package must not list a file more than once
-in the spec file's %files listings.
-If you think your package is a valid exception to this,
-please bring it to the attention of the Packaging Committee
-so they can improve on this Guideline.
-
-One notable exception to this rule is around license texts.
-There are certain situations where it is required to duplicate the license text
-across multiple %files section within a package.
-For more details, please refer to
-xref:LicensingGuidelines.adoc#subpackage-licensing[Subpackage Licensing].
 
 === File Permissions
 
