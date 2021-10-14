@@ -50,7 +50,7 @@ https://www.freedesktop.org/software/systemd/man/daemon.html[daemon(8)].
 
 === Naming
 
-Unit files for traditional services have a naming scheme of foobar.service.
+Unit files for traditional services have a naming scheme of `+foobar.service+`.
 When considering what basename to use,
 keep in mind that we'd like to use the same service names for software across distributions.
 We'd also like to ship the `+.service+` files in the upstream packages.
@@ -99,11 +99,9 @@ but "Starts and Stops the Apache Web Server" is a bad one.
 
 ===== Documentation field
 
-Systemd in Fedora 17+ has support for defining documentation in unit files
-via the `Documentation=` field
-(it is ignored in older releases,
-so it is safe to keep one systemd unit file across all branches).
-System administrators will be looking at the contents of the `Documentation=` field
+Systemd has support for defining documentation in unit files
+via the `Documentation=` field.
+System administrators will be looking at the contents of the `+Documentation=+` field
 to determine what the service is,
 how to configure it,
 and where to locate additional documentation relating to the service.
@@ -133,14 +131,14 @@ ExecReload=...
 ....
 
 The `+Type=+` setting is very important.
-For D-Bus services this should be "dbus",
-for traditional services "forking" is usually a good idea,
-for services not offering any interfaces to other services "simple" is best.
-For "one-shot" scripts "oneshot" is ideal,
+For D-Bus services this should be `+dbus+`,
+for traditional services `+forking+` is usually a good idea,
+for services not offering any interfaces to other services `+simple+` is best.
+For "one-shot" scripts `+oneshot+` is ideal,
 often combined with `+RemainAfterExit=+`.
 See https://www.freedesktop.org/software/systemd/man/systemd.service.html[systemd.service(5)]
 for further discussion on the topic.
-Since "simple" is the default type,
+Since `+simple+` is the default type,
 `+.service+` files which would normally set `+Type=simple+`
 may simply omit the `+Type+` line altogether.
 
@@ -184,7 +182,7 @@ and https://www.freedesktop.org/software/systemd/man/systemd.service.html[system
 The `+EnvironmentFiles=+` line in the `+[Service]+` section of `+.service+` files
 is used to support loading environment variables that can be used in unit files.
 For instance,
-if your sysv-initscript used a file in /etc/sysconfig to set command line options,
+if your sysv-initscript used a file in `+/etc/sysconfig+` to set command line options,
 you can use `+EnvironmentFiles=+` like so:
 
 Example:
@@ -203,11 +201,11 @@ in the `+ExecStart=+` lines (and related lines).
 (`+${FOOBAR}+` expands the variable into one word,
 `+$FOOBAR+` splits up the variable value at whitespace into multiple words)
 
-The "-" on the `+EnvironmentFile=+` line
+The `+-+` on the `+EnvironmentFile=+` line
 ensures that no error messages is generated
 if the environment file does not exist.
 Since many of these files were optional in sysvinit,
-you should include the "-" when using this directive.
+you should include the `+-+` when using this directive.
 
 === Fields to avoid
 
@@ -284,10 +282,13 @@ WantedBy=multi-user.target
 
 == Activation
 
-Systemd allows for three forms of activated services: link:#Hardware_activation[#Hardware activation],
-link:#Socket_activation[#Socket activation],
-and link:#DBus_activation[#DBus activation].
+Systemd allows for the following forms of activated services:
+xref:#hardware_activation[Hardware activation],
+xref:#socket_activation[Socket activation],
+xref:#timer_activation[Timer activation],
+and xref:#dbus_activation[DBus activation].
 
+[#hardware_activation]
 === Hardware activation
 
 Hardware activation occurs when a service is installed
@@ -298,6 +299,7 @@ The service itself installs its `+.service+` files in the normal places
 and are installed by the normal xref:Scriptlets.adoc#_systemd[systemd scriptlets]. These services should never be enabled by the package
 as they will be enabled by udev.
 
+[#socket_activation]
 === Socket activation
 
 Socket activation occurs when a service allows systemd to listen for connections to a specific socket
@@ -327,8 +329,8 @@ and the service must autostart.
 
 Note that certain socket activated services
 (notably network listening ones)
-require FESCo approval -
-see xref:DefaultServices.adoc[Packaging:DefaultServices] for details.
+require FESCo approval —
+see xref:DefaultServices.adoc[Default Services] for details.
 Once you have permission,
 you can package the `+.socket+` file
 and use the systemd scriptlets that enable the service by default.
@@ -336,6 +338,7 @@ You need to also check the `+.service+` file
 to make sure it has a `+Wants=+` entry on the `+.socket+` file
 as that ensures that starting the service will also inform systemd of the socket.
 
+[#timer_activation]
 === Timer activation
 
 All packages with timed execution which already depend on systemd
@@ -347,6 +350,7 @@ Packages which do not already depend or require systemd must not use timer units
 but instead depend and have requirement on crontabs,
 to avoid introducing unnecessary new dependencies on systemd directly.
 
+[#dbus_activation]
 === DBus activation
 
 In order to allow parallel startup of a D-Bus service and its consumers
@@ -364,7 +368,7 @@ to redirect the activation to systemd.
 
 Here's an example for a D-Bus bus-activable service.
 The ConsoleKit bus activation file
-/usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service:
+`+/usr/share/dbus-1/system-services/org.freedesktop.ConsoleKit.service+`:
 
 ....
 [D-BUS Service]
@@ -401,25 +405,25 @@ as an intermediary for the real service.
 You can easily implement disabling
 by directing the D-Bus service to an alias name of the real service file
 (in the filesystem this shows up as a symlink
-placed in /etc/systemd/system to the real service file).
-This alias is then controlled via "systemctl enable" and "systemctl disable".
+placed in `+/etc/systemd/system+` to the real service file).
+This alias is then controlled via `+systemctl enable+` and `+systemctl disable+`.
 It is a good idea
 (though technically not necessary)
 to name this alias name after the D-Bus bus name of the service,
-prefixed with "dbus-".
+prefixed with `+dbus-+`.
 Example for Avahi, a service that the admin might need to disable:
 set `+SystemdService=dbus-org.freedesktop.Avahi.service+`
 instead of `+SystemdService=avahi-daemon.service+` in the D-Bus activation file,
 and then make `+dbus-org.freedesktop.Avahi.service+` an optional alias of avahi-daemon.service
 that can be controlled via the `+Alias=+` directive
 in the `+[Install]+` section of the systemd service file.
-This directive is then read by "systemctl enable" and "systemctl disable"
+This directive is then read by `+systemctl enable+` and `+systemctl disable+`
 to create resp. remove a symlink
 to make the service available resp. unavailable under this additional name.
 A full example for the Avahi case:
 
 Here is the D-Bus .service file for Avahi
-(/usr/share/dbus-1/system-services/org.freedesktop.Avahi.service):
+(`+/usr/share/dbus-1/system-services/org.freedesktop.Avahi.service+`):
 
 ....
 [D-BUS Service]
@@ -432,7 +436,7 @@ Exec=/bin/false
 ....
 
 Here is the Avahi systemd unit `+.service+` file
-(/usr/lib/systemd/system/avahi-daemon.service):
+(`+/usr/lib/systemd/system/avahi-daemon.service+`):
 
 ....
 [Unit]
@@ -453,11 +457,11 @@ Alias=dbus-org.freedesktop.Avahi.service
 ....
 
 The `+Alias=+` line ensures
-that the existance of the /etc/systemd/system/dbus-org.freedesktop.Avahi.service symlink
-can be controlled by "systemctl enable" and "systemctl disable".
+that the existance of the `+/etc/systemd/system/dbus-org.freedesktop.Avahi.service+` symlink
+can be controlled by `+systemctl enable+` and `+systemctl disable+`.
 
 Note that the creation/removal of the alias symlinks
-should be done with "systemctl enable" and "systemctl disable" only.
+should be done with `+systemctl enable+` and `+systemctl disable+` only.
 You should not create these symlinks manually.
 
 In general,
@@ -520,31 +524,31 @@ If you package a long-running system service,
 please consider enabling systemd's `+PrivateDevices=+` and `+PrivateNetwork=+` settings for it,
 in order to improve security and minimize the attack surface.
 
-When `+PrivateDevices=yes+` is set in the [Service] section
+When `+PrivateDevices=yes+` is set in the `+[Service]+` section
 of a systemd service unit file,
 the processes run for the service will run in a private file system namespace
-where /dev is replaced by a minimal version
+where `+/dev+` is replaced by a minimal version
 that only includes the device nodes
-/dev/null,
-/dev/zero,
-/dev/full,
-/dev/urandom,
-/dev/random,
-/dev/tty
+`+/dev/null+`,
+`+/dev/zero+`,
+`+/dev/full+`,
+`+/dev/urandom+`,
+`+/dev/random+`,
+`+/dev/tty+`
 as well as the submounts
-/dev/shm,
-/dev/pts,
-/dev/mqueue,
-/dev/hugepages,
-and the /dev/stdout, /dev/stderr, /dev/stdin symlinks.
+`+/dev/shm+`,
+`+/dev/pts+`,
+`+/dev/mqueue+`,
+`+/dev/hugepages+`,
+and the `+/dev/stdout+`, `+/dev/stderr+`, `+/dev/stdin+` symlinks.
 No device nodes for physical devices will be included, however.
 Furthermore, the CAP_MKNOD capability is removed.
-Finally, the "devices" cgroup controller is used
+Finally, the `+devices+` cgroup controller is used
 to ensure that no access to device nodes except the listed ones is possible.
 This is an efficient way to take away physical device access for services,
 thus minimizing the attack surface.
 
-When `+PrivateNetwork=yes+` is set in the [Service] section
+When `+PrivateNetwork=yes+` is set in the `+[Service]+` section
 of a systemd service unit file,
 the processes run for the service will run in a private network namespace
 whith a private loopback network interface,
@@ -553,7 +557,7 @@ Network communication between host and service can not be initiated.
 This is an efficient way to take away network access for services,
 thus minimizing the attack surface.
 
-By default both switches default to "no".
+By default both switches default to `+no+`.
 
 Note that `+PrivateDevices=yes+` should not be used for:
 
@@ -585,23 +589,23 @@ Hence it is safe to enable this option for daemons which just need to resolve th
 
 * This also disconnects the AF_UNIX abstract namespace from the host
 (In case you wonder what this refers to:
-sockets listed in /proc/net/unix that start with an @
+sockets listed in `+/proc/net/unix+` that start with an `+@+`
 are in the abstract namespace,
-those which start in / are in the file system namespace).
+those which start in `+/+` are in the file system namespace).
 This means that services which listen or connect to AF_UNIX sockets in the abstract namespaces might break.
-AF_UNIX sockets in the file system continue to work correctly even with PrivateNetwork?=yes.
+AF_UNIX sockets in the file system continue to work correctly even with `+PrivateNetwork?=yes+`.
 We strongly recommend anyway to stop using abstract namespace AF_UNIX sockets,
 as they bring very little benefit these days.
 If your package uses them
 please consider moving them into the file system
-into a subdirectory in /run (system services)
-or $XDG_RUNTIME_DIR (user services).
+into a subdirectory in `+/run+` (system services)
+or `+$XDG_RUNTIME_DIR+` (user services).
 
 * This also disconnects the AF_NETLINK and AF_AUDIT socket families from the host.
 For services requiring auditing,
 that need to subscribe to network configuration changes,
 or want to subscribe to hardware devices coming and going (udev)
-PrivateNetwork?=yes cannot be used hence.
+`+PrivateNetwork?=yes+` cannot be used hence.
 
 For further details see the
 https://www.freedesktop.org/software/systemd/man/systemd.exec.html[systemd.exec(5)] man page.
@@ -612,8 +616,8 @@ https://www.freedesktop.org/software/systemd/man/systemd.exec.html[systemd.exec(
 
 Packages with systemd unit files *must* put them into `+%{_unitdir}+`
 or `+%{_userunitdir}+`.
-`+%{_unitdir}+` evaluates to /usr/lib/systemd/system on all Fedora systems (F-15+)
-and `+%{_userunitdir}%+` evaluates to /usr/lib/systemd/user.
+`+%{_unitdir}+` evaluates to `+/usr/lib/systemd/system+` on all Fedora systems
+and `+%{_userunitdir}%+` evaluates to `+/usr/lib/systemd/user+`.
 Unit files are architecture independent
 (hence, not `+%{_lib}+`)
 and needed early in the boot process.
@@ -637,7 +641,7 @@ Systemd unit `+.service+` files must not be marked as `+%config+` files.
 
 Information on proper handling of unit files in spec file scriptlets
 can be found here:
-xref:Scriptlets.adoc#_systemd[Packaging:Scriptlets#Systemd].
+xref:Scriptlets.adoc#_systemd[Scriptlets#Systemd].
 
 === Tmpfiles.d
 
@@ -645,7 +649,7 @@ tmpfiles.d is a service provided systemd
 for managing temporary files and directories for daemons.
 For more information on how to use Tmpfiles.d in Fedora Packages,
 please see:
-xref:Tmpfiles.d.adoc[Packaging:Tmpfiles.d].
+xref:Tmpfiles.d.adoc[Tmpfiles.d].
 
 == Why don't we....
 
