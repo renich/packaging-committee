@@ -4,7 +4,7 @@
 This document describes the guidelines for systemd services,
 for use and inclusion in Fedora packages.
 
-=== Definitions
+== Definitions
 
 Since systemd includes some concepts which are extensions of previous concepts,
 the following definitions may be useful:
@@ -34,7 +34,7 @@ A service which activates in response to a message from the D-Bus system bus.
 Unit file::
 The systemd equivalent of a SysV initscript.
 
-=== Unit Files
+== Unit Files
 
 Each package that contains software that wants/needs
 to start a traditional service at boot
@@ -48,7 +48,7 @@ Information for developers on how to integrate systemd support best with their b
 you may find in
 https://www.freedesktop.org/software/systemd/man/daemon.html[daemon(8)].
 
-==== Naming
+=== Naming
 
 Unit files for traditional services have a naming scheme of foobar.service.
 When considering what basename to use,
@@ -80,9 +80,9 @@ that points at `+apache-httpd.service+`.
 Then end users that are used to using `+service httpd+`
 will have it continue to work.
 
-==== Basic format
+=== Basic format
 
-===== [Unit]
+==== [Unit]
 
 Every `+.service+` file must begin with a `+[Unit]+` section:
 
@@ -97,7 +97,7 @@ and must describe the service, and not the `+.service+` file.
 For example, "Apache Web Server" is a good description,
 but "Starts and Stops the Apache Web Server" is a bad one.
 
-====== Documentation field
+===== Documentation field
 
 Systemd in Fedora 17+ has support for defining documentation in unit files
 via the `Documentation=` field
@@ -121,7 +121,7 @@ as a space separated list.
 For details on URI definitions and formatting,
 please refer to the `uri(7)` manpage (`man uri`).
 
-===== [Service]
+==== [Service]
 
 Next, the `+.service+` file must have a `+[Service]+` section:
 
@@ -160,7 +160,7 @@ that synchronously reloads the configuration file here
 due to its asynchronous nature).
 Omit this option if your service does not support reloading.
 
-===== [Install]
+==== [Install]
 
 Finally, the `+.service+` file should have an `+[Install]+` section:
 
@@ -179,7 +179,7 @@ For more information regarding these options
 see https://www.freedesktop.org/software/systemd/man/systemd.unit.html[systemd.unit(5)]
 and https://www.freedesktop.org/software/systemd/man/systemd.service.html[systemd.service(5)].
 
-==== EnvironmentFiles and support for /etc/sysconfig files
+=== EnvironmentFiles and support for /etc/sysconfig files
 
 The `+EnvironmentFiles=+` line in the `+[Service]+` section of `+.service+` files
 is used to support loading environment variables that can be used in unit files.
@@ -209,7 +209,7 @@ if the environment file does not exist.
 Since many of these files were optional in sysvinit,
 you should include the "-" when using this directive.
 
-==== Fields to avoid
+=== Fields to avoid
 
 For most services,
 we do not want to use requirement dependencies in the `+[Unit]+` section,
@@ -265,7 +265,7 @@ The default is the right choice for almost all cases,
 and using the default allows users to change global defaults
 in /etc/systemd/system.conf.
 
-==== Example Unit file
+=== Example Unit file
 
 This is an example systemd unit `+.service+` file for ABRT:
 
@@ -282,13 +282,13 @@ ExecStart=/usr/sbin/abrtd -d -s
 WantedBy=multi-user.target
 ....
 
-=== Activation
+== Activation
 
 Systemd allows for three forms of activated services: link:#Hardware_activation[#Hardware activation],
 link:#Socket_activation[#Socket activation],
 and link:#DBus_activation[#DBus activation].
 
-==== Hardware activation
+=== Hardware activation
 
 Hardware activation occurs when a service is installed
 but only turns on if a certain type of hardware is installed.
@@ -298,7 +298,7 @@ The service itself installs its `+.service+` files in the normal places
 and are installed by the normal xref:Scriptlets.adoc#_systemd[systemd scriptlets]. These services should never be enabled by the package
 as they will be enabled by udev.
 
-==== Socket activation
+=== Socket activation
 
 Socket activation occurs when a service allows systemd to listen for connections to a specific socket
 and, when systemd receives a connection on that socket,
@@ -336,7 +336,7 @@ You need to also check the `+.service+` file
 to make sure it has a `+Wants=+` entry on the `+.socket+` file
 as that ensures that starting the service will also inform systemd of the socket.
 
-==== Timer activation
+=== Timer activation
 
 All packages with timed execution which already depend on systemd
 (for example because they contain systemd units)
@@ -347,7 +347,7 @@ Packages which do not already depend or require systemd must not use timer units
 but instead depend and have requirement on crontabs,
 to avoid introducing unnecessary new dependencies on systemd directly.
 
-==== DBus activation
+=== DBus activation
 
 In order to allow parallel startup of a D-Bus service and its consumers
 it is essential that D-Bus services can be bus activated
@@ -470,7 +470,7 @@ A similar logic like the one shown above should apply.
 See the D-Bus documentation for more information about bus activation:
 https://dbus.freedesktop.org/doc/dbus-specification.html#message-bus-starting-services
 
-=== Automatic restarting
+== Automatic restarting
 
 If you package a long-running service,
 please consider enabling systemd's automatic restart feature for it,
@@ -514,7 +514,7 @@ Please consult the
 https://www.freedesktop.org/software/systemd/man/systemd.service.html[systemd.service(5)] man page
 for more information on the various settings.
 
-=== Private devices and networking
+== Private devices and networking
 
 If you package a long-running system service,
 please consider enabling systemd's `+PrivateDevices=+` and `+PrivateNetwork=+` settings for it,
@@ -647,7 +647,7 @@ For more information on how to use Tmpfiles.d in Fedora Packages,
 please see:
 xref:Tmpfiles.d.adoc[Packaging:Tmpfiles.d].
 
-=== Why don't we....
+== Why don't we....
 
 * Start the service after installation?
 
