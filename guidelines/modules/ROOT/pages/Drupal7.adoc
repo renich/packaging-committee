@@ -65,13 +65,13 @@ See xref:PHP.adoc#Other_Packages[PHP packaging guidelines].
 
 See xref:PHP.adoc#Extensions_Requires[PHP packaging guidelines].
 
-To get a list of required PHP extensions, use https://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)]:
+To get a list of required PHP extensions, use https://github.com/llaville/php-compat-info[PHP_CompatInfo (phpcompatinfo)]:
 
 ....
 phpcompatinfo print --recursive --report=extension unpacked_package_source_directory
 ....
 
-To install https://php5.laurent-laville.org/compatinfo/[PHP_CompatInfo (phpcompatinfo)], run "`+yum install php-bartlett-PHP-CompatInfo+`".
+To install https://github.com/llaville/php-compat-info[PHP_CompatInfo (phpcompatinfo)], run "`+yum install php-bartlett-PHP-CompatInfo+`".
 
 === Requiring a Minimum PHP Version
 

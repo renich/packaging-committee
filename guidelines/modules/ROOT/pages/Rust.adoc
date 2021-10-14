@@ -189,7 +189,7 @@ Since Rust applications are statically linked and contain code from all their de
 the effective license for the subpackage containing the built binary
 must be calculated from the individual licenses of all dependencies.
 
-The `+rust2rpm+` project provides a https://pagure.io/fedora-rust/rust2rpm/blob/master/f/tools/fedora-helper.py[helper script]
+The `+rust2rpm+` project provides a https://pagure.io/fedora-rust/rust2rpm/blob/main/f/tools/fedora-helper.py[helper script]
 that can be used to obtain a list of Licenses of all real crate dependencies,
 excluding dependencies that are only required at build-time or for running tests.
 

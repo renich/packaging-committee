@@ -217,14 +217,14 @@ When packaging such a partial design:
 
 === Bitmap console fonts
 
-* [x] Bitmap console fonts MAY be packaged in a legacy font format, understood by https://www.kbd-project.org/[kbd].
+* [x] Bitmap console fonts MAY be packaged in a legacy font format, understood by https://kbd-project.org/[kbd].
 * [x] Bitmap console fonts MUST be installed in `/lib/kbd/consolefonts/` not `/usr/share/fonts`.
 * [x] Bitmap console font packages SHOULD be named `_<something>_-fonts-console` not `_<something>_-fonts`.
 
 [NOTE]
 ====
 .Console fonts
-As long as https://www.kbd-project.org/[kbd] and https://www.freedesktop.org/software/systemd/man/vconsole.conf.html[systemd-vconsole] can not use the same file formats as the rest of the system, bitmap console fonts are effectively private kbd resources. They will be ignored in the rest of this document. It does not apply to them.
+As long as https://kbd-project.org/[kbd] and https://www.freedesktop.org/software/systemd/man/vconsole.conf.html[systemd-vconsole] can not use the same file formats as the rest of the system, bitmap console fonts are effectively private kbd resources. They will be ignored in the rest of this document. It does not apply to them.
 ====
 
 === Assembling same-family font packages
