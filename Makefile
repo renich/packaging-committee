@@ -13,7 +13,7 @@ serve:
 
 linkcheck:
 	linkchecker http://localhost:8000 --complete --check-extern --no-robots \
-		--ignore-url "www.drupal.org"
+		--ignore-url "drupal.org"
 
 .DEFAULT_GOAL := doc
 .PHONY: doc linkcheck serve
