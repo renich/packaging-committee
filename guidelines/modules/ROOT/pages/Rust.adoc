@@ -23,17 +23,53 @@ or sometimes trimming the `Summary` if the upstream description text is too long
 
 == Package Naming
 
-Packages for Rust crates MUST be named `rust-$crate`.
+=== Library crates
 
-Any library crates that get packaged MUST be published on crates.io,
-since this enforces a certain standard in how crates are packaged and built,
-and also ensures that all crate dependencies are available from crates.io as well.
+Source packages for Rust crates which contain a library with a public API
+MUST be named `rust-$crate`.
 
-Crates that only contain an application -- but no library -- may be packaged
-even if they are not published on crates.io,
-because those packages are leaves and no other Rust packages can depend on them.
+Only library crates that are published on crates.io MAY be packaged for Fedora,
+since this enforces a certain standard of how crates are packaged and built,
+ensures that all the crate's dependencies are available from crates.io as well,
+and that there are no package name collisions
+due to the unique crate names in the crates.io namespace.
 
-Rust applications that are not published to crates.io MUST follow the default xref:Naming.adoc[Naming Guidelines].
+=== Mixed library / application crates
+
+Source packages for Rust crates
+which contain both a library with a public API *and* an application
+MUST be named `rust-$crate`
+(i.e. follow the rules for library crates).
+
+NOTE:   The convention set by `rust2rpm` for the name of the subpackage
+        that contains the application binary (or binaries)
+        is to use the name of the crate itself.
+        However, in some cases,
+        the crate name does not match the name of the built application(s),
+        and in this case the subpackage name SHOULD be adjusted
+        to match expectations.
+
+=== Application-only crates
+
+Packages for application-only crates that are published on crates.io
+MUST NOT drop the `+rust-+` prefix from their source package names,
+because a crate can start to include a public library API at any time,
+in which case the "Mixed library / application crates" rules would apply,
+and the package would need to be renamed to include the `+rust-+` prefix.
+
+Crates that contain only an application but no library interface
+MAY be packaged even if they are not published on crates.io,
+because those packages are leaves
+and cannot be depended on by other Rust crates.
+Such packages MUST follow the default xref:Naming.adoc[Naming Guidelines]
+(i.e. drop the `+rust-+` prefix from the source package name)
+so that they cannot introduce potential source package name collisions
+with crates from the crates.io namespace.
+
+NOTE:   `rust2rpm` does not support generating `.spec` files
+        for packages without a `+rust-+` name prefix yet.
+        In this case, `.spec` files written by `rust2rpm`
+        will need to be manually edited after each update.
 
 == Package sources
 
@@ -151,6 +187,16 @@ BuildRequires:  (crate(clap/default) >= 2.24.1 with crate(clap/default) < 3.0.0)
 * When introducing patches to bump the version of dependencies,
   packagers SHOULD forward these patches to the upstream project
   to keep the divergence between downstream and upstream small over time.
+
+CAUTION:    Some crates are published with additional information
+            encoded into their version string.
+            For example, Rust bindings for native libraries
+            might add a `+x.y.z`-style suffix to indicate
+            which version of the native library is required or supported.
+            Suffixes like these MUST be removed from the crate's `Cargo.toml` file
+            and dropped from the package Version,
+            because they might introduce dependency resolution problems
+            when this suffix leaks into RPM `Provides` metadata.
 
 === Compatibility packages for older crate versions
 
