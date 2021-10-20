@@ -99,7 +99,13 @@ is more likely to result in broader system wide problems.
 [#ordering]
 == Ordering
 
-The scriptlets in %pre and %post are respectively run before and after a package is installed. The scriptlets %preun and %postun are run before and after a package is uninstalled. The scriptlets %pretrans and %posttrans are run at start and end of a transaction. On upgrade, the scripts are run in the following order:
+The scriptlets in %pre and %post are respectively run
+before and after a package is installed.
+The scriptlets %preun and %postun
+are run before and after a package is uninstalled.
+The scriptlets %pretrans and %posttrans
+are run at start and end of a transaction.
+On upgrade, the scripts are run in the following order:
 
 1.  %pretrans of new package
 2.  %pre of new package
@@ -112,14 +118,26 @@ The scriptlets in %pre and %post are respectively run before and after a package
 9.  %preun of old package
 10. (removal of old package)
 11. %postun of old package
-12. %triggerpostun of old package (if it's set off by uninstalling the old package)
-13. %triggerpostun of other packages (if they're set off by uninstalling the old package)
+
+12. %triggerpostun of old package
+(if it's set off by uninstalling the old package)
+
+13. %triggerpostun of other packages
+(if they're set off by uninstalling the old package)
+
 14. %posttrans of new package
 
 [#pretrans]
 === The %pretrans Scriptlet
 
-Note that the `+%pretrans+` scriptlet will, in the particular case of system installation, run before anything at all has been installed. This implies that it cannot have any dependencies at all. For this reason, `+%pretrans+` is best avoided, but if used it MUST (by necessity) be written in Lua. See https://rpm-software-management.github.io/rpm/manual/lua.html for more information.
+Note that the `+%pretrans+` scriptlet will,
+in the particular case of system installation,
+run before anything at all has been installed.
+This implies that it cannot have any dependencies at all.
+For this reason, `+%pretrans+` is best avoided,
+but if used it MUST (by necessity) be written in Lua.
+See https://rpm-software-management.github.io/rpm/manual/lua.html
+for more information.
 
 == Writing Scriptlets
 
@@ -127,31 +145,74 @@ Some tips for writing good scriptlets
 
 === Saving state between scriptlets
 
-Sometimes a scriptlet needs to save some state from an earlier running scriptlet in order to use it at a later running scriptlet. This is especially common when trying to optimize the scriptlets. Examples:
+Sometimes a scriptlet needs to save some state from an earlier running scriptlet
+in order to use it at a later running scriptlet.
+This is especially common when trying to optimize the scriptlets.
+Examples:
 
-* If a `+%posttrans+` needs to de-register some piece of information when upgrading but the file that has that information is removed when the old package is removed the scriptlets need to save that file during `+%pre+` or `+%post+` so that the script in `+%posttrans+` can access it.
-* If we only want the program in `+%posttrans+` to do its work once per-transaction, we may need to write out a flag file so that the `+%posttrans+` knows whether to perform an action.
+* If a `+%posttrans+` needs to de-register some piece of information when upgrading
+but the file that has that information is removed when the old package is removed
+the scriptlets need to save that file during `+%pre+` or `+%post+`
+so that the script in `+%posttrans+` can access it.
 
-To address these issues scriptlets that run earlier need to write out information that is used in `+%posttrans+`. We recommend using a subdirectory of `+%{_localstatedir}/lib/rpm-state/+` for that. For instance, the eclipse plugin scripts touch a file in `+%{_localstatedir}/lib/rpm-state/eclipse/+` when they're installed. The `+%posttrans+` runs a script that checks if that file exists. If it does, it performs its action and then deletes the file. That way the script only performs its action once per transaction.
+* If we only want the program in `+%posttrans+` to do its work once per-transaction,
+we may need to write out a flag file so that the `+%posttrans+`
+knows whether to perform an action.
+
+To address these issues scriptlets that run earlier need to write out information
+that is used in `+%posttrans+`.
+We recommend using a subdirectory of `+%{_localstatedir}/lib/rpm-state/+`
+for that.
+For instance, the eclipse plugin scripts touch a file in
+`+%{_localstatedir}/lib/rpm-state/eclipse/+` when they're installed.
+The `+%posttrans+` runs a script that checks if that file exists.
+If it does, it performs its action and then deletes the file.
+That way the script only performs its action once per transaction.
 
 === Macros
 
-If RPM file triggers are not appropriate, complex scriptlets which are shared between multiple packages MAY be placed in RPM macros. This has two benefits:
+If RPM file triggers are not appropriate,
+complex scriptlets which are shared between multiple packages
+MAY be placed in RPM macros.
+This has two benefits:
 
-* The standard package authors only have to remember the macros, not the complex stuff that it does
+* The standard package authors only have to remember the macros,
+not the complex stuff that it does
+
 * The macros' implementations may change without having to update the package
 
-When writing the macros, the FPC will still want to review the macros (and perhaps include the implementation of the macros in the guideline to show packagers what's happening behind the scenes).
+When writing the macros, the FPC will still want to review the macros
+(and perhaps include the implementation of the macros in the guideline
+to show packagers what's happening behind the scenes).
 
-One principle that the FPC follows is that macros generally don't contain the start of scriptlet tags (for instance, `+%pre+`) because this makes it difficult to do additional work in the scriptlet. This also means that a single macro can not be defined to do things in both `+%pre+` and `+%post+`. Instead, write one macro that performs the actions in `+%pre+` and a separate macro that performs the actions in `+%post+`. This principle makes it so that all spec files can use your macros in the same manner even if they already have a `+%pre+` or `+%post+` defined.
+One principle that the FPC follows
+is that macros generally don't contain the start of scriptlet tags
+(for instance, `+%pre+`)
+because this makes it difficult to do additional work in the scriptlet.
+This also means that a single macro can not be defined to do things in both
+`+%pre+` and `+%post+`.
+Instead, write one macro that performs the actions in `+%pre+`
+and a separate macro that performs the actions in `+%post+`.
+This principle makes it so that all spec files can use your macros
+in the same manner even if they already have a `+%pre+` or `+%post+` defined.
 
-Of course, in the above situation it is better to use RPM file triggers if at all possible.
+Of course, in the above situation
+it is better to use RPM file triggers if at all possible.
 
 == Snippets
 
 === Linker Configuration Files
 
-Packages which place linker configuration files in `+/etc/ld.so.conf.d+` MUST call ldconfig in `+%post+` and `+%postun+` (on all Fedora releases) even if they install no actual libraries. They MUST NOT use the `+%ldconfig+`, `+%ldconfig_post+`, `+%ldconfig_postun+` or `+%ldconfig_scriptlets+` macros to do this, since these macros do not have any effect on Fedora. Instead simply call `+/sbin/ldconfig+` directly in both `+%post+` and `+%postun+` as well as adding the necessary dependencies when necessary:
+Packages which place linker configuration files in `+/etc/ld.so.conf.d+`
+MUST call ldconfig in `+%post+` and `+%postun+` (on all Fedora releases)
+even if they install no actual libraries.
+They MUST NOT use the
+`+%ldconfig+`, `+%ldconfig_post+`,
+`+%ldconfig_postun+` or `+%ldconfig_scriptlets+` macros to do this,
+since these macros do not have any effect on Fedora.
+Instead simply call `+/sbin/ldconfig+` directly in both
+`+%post+` and `+%postun+`
+as well as adding the necessary dependencies when necessary:
 
 ....
 %post -p /sbin/ldconfig
@@ -174,7 +235,13 @@ Requires(postun): /sbin/ldconfig
 [...]
 ....
 
-If the configuration file added to `+/etc/ld.so.conf.d+` specifies a directory into which other packages may install files, and that directory is not located in the directory hierarchy beneath one of `+/lib+`, `+/usr/lib+`, `+/lib64+` or `+/usr/lib64+`, then the package adding the configuration file MUST also include the following file triggers which cause ldconfig to be run automatically when necessary:
+If the configuration file added to `+/etc/ld.so.conf.d+` specifies a directory
+into which other packages may install files,
+and that directory is not located in the directory hierarchy beneath one of
+`+/lib+`, `+/usr/lib+`, `+/lib64+` or `+/usr/lib64+`,
+then the package adding the configuration file
+MUST also include the following file triggers
+which cause ldconfig to be run automatically when necessary:
 
 ....
 %transfiletriggerin -P 2000000 -- DIRECTORIES
@@ -184,7 +251,9 @@ If the configuration file added to `+/etc/ld.so.conf.d+` specifies a directory i
 /sbin/ldconfig
 ....
 
-Replace `+DIRECTORIES+` with the space-separated list of directories which the package adds to the library search path via the configuration files in `+/etc/ld.so.conf.d+`.
+Replace `+DIRECTORIES+` with the space-separated list of directories
+which the package adds to the library search path
+via the configuration files in `+/etc/ld.so.conf.d+`.
 
 === Users and groups
 
@@ -192,9 +261,21 @@ These are discussed on a xref:UsersAndGroups.adoc[separate page]
 
 === GConf
 
-GConf is a configuration scheme currently used by the GNOME desktop. Programs which use it setup default values in a [NAME] .schemas file which is installed under %\{_sysconfdir}/gconf/schemas/[NAME] .schemas. These defaults are then registered with the gconf daemon which monitors the configuration values and alerts applications when values the applications are interested in change. The schema files also provide documentation about what each value in the configuration system means (which gets displayed when you browse the database in the gconf-editor program).
+GConf is a configuration scheme currently used by the GNOME desktop.
+Programs which use it setup default values in a [NAME] .schemas file
+which is installed under %\{_sysconfdir}/gconf/schemas/[NAME] .schemas.
+These defaults are then registered with the gconf daemon
+which monitors the configuration values
+and alerts applications when values the applications are interested in change.
+The schema files also provide documentation
+about what each value in the configuration system means
+(which gets displayed when you browse the database in the gconf-editor program).
 
-For packaging purposes, we have to disable schema installation during build, and also register the values in the [NAME] .schemas file with the gconf daemon on installation and unregister them on removal. Due to the ordering of the scriptlets, this is a four step process.
+For packaging purposes, we have to disable schema installation during build,
+and also register the values in the [NAME] .schemas file
+with the gconf daemon on installation
+and unregister them on removal.
+Due to the ordering of the scriptlets, this is a four step process.
 
 Disabling the GConf installation during the package creation can be done like so:
 
@@ -205,7 +286,9 @@ make install DESTDIR=$RPM_BUILD_ROOT
 ...
 ....
 
-The GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL environment variable suppresses the installation of the schema during the building of the package. An alternative for some packages is to pass a configure flag:
+The GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL environment variable
+suppresses the installation of the schema during the building of the package.
+An alternative for some packages is to pass a configure flag:
 
 ....
 %build
@@ -213,7 +296,11 @@ The GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL environment variable suppresses the in
 ...
 ....
 
-Unfortunately, this configure switch only works if the upstream packager has adapted their Makefile.am to handle it. If the Makefile.am is not configured, this switch won't do anything and you'll need to use the environment variable instead.
+Unfortunately, this configure switch only works
+if the upstream packager has adapted their Makefile.am to handle it.
+If the Makefile.am is not configured,
+this switch won't do anything
+and you'll need to use the environment variable instead.
 
 Here's the second part:
 
@@ -286,7 +373,8 @@ repoquery --whatprovides "/etc/gconf/schemas/*" |sort |uniq |wc -l
 
 === Systemd
 
-Packages containing systemd unit files need to use scriptlets to ensure proper handling of those services.
+Packages containing systemd unit files need to use scriptlets
+to ensure proper handling of those services.
 Services can either be enabled or disabled by default.
 To determine which case your specific service falls into,
 please refer to FESCo's policy xref:DefaultServices.adoc[here].
@@ -297,7 +385,10 @@ Also, the service may not enable itself if it is currently disabled.
 
 ==== Scriptlets
 
-The systemd package provides a set of helper macros to handle systemd scriptlet operations. These macros support systemd "presets", as documented in https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)].
+The systemd package provides a set of helper macros
+to handle systemd scriptlet operations.
+These macros support systemd "presets", as documented in
+https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)].
 
 ....
 BuildRequires: systemd-rpm-macros
@@ -313,18 +404,28 @@ BuildRequires: systemd-rpm-macros
 %systemd_postun_with_restart apache-httpd.service
 ....
 
-Some services do not support being restarted (e.g. D-Bus and various storage daemons). If your service should not be restarted upon upgrade, then use the following `+%postun+` scriptlet instead of the one shown above:
+Some services do not support being restarted
+(e.g. D-Bus and various storage daemons).
+If your service should not be restarted upon upgrade,
+then use the following `+%postun+` scriptlet instead of the one shown above:
 
 ....
 %postun
 %systemd_postun apache-httpd.service
 ....
 
-If your package includes one or more systemd units that need to be enabled by default on package installation, they MUST be covered by the xref:DefaultServices.adoc[Fedora preset policy].
+If your package includes one or more systemd units
+that need to be enabled by default on package installation,
+they MUST be covered by the xref:DefaultServices.adoc[Fedora preset policy].
 
 ===== User units
 
-There are additional macros for user units (those installed under `+%_userunitdir+`) that should be used similarly to those for system units. These enable and disable user units according to presets, and are `+%systemd_user_post+` (to be used in `+%post+`) and `+%systemd_user_preun+` (to be used in `+%preun+`).
+There are additional macros for user units
+(those installed under `+%_userunitdir+`)
+that should be used similarly to those for system units.
+These enable and disable user units according to presets,
+and are `+%systemd_user_post+` (to be used in `+%post+`)
+and `+%systemd_user_preun+` (to be used in `+%preun+`).
 
 ....
 BuildRequires: systemd-rpm-macros
@@ -339,10 +440,19 @@ BuildRequires: systemd-rpm-macros
 
 ===== Dependencies on the systemd package
 
-If package scriptlets call other systemd tools, for example `systemd-tmpfiles`, the package SHOULD declare appropriate dependencies. The `%systemd_requires` macro is a shortcut to require systemd for the `%pre`, `%post`, and `%postun` scriptlets. Note that those dependencies are **not** required for the `%systemd_{post,preun,postun_with_restart,user_post,user_preun}` macros listed above.
+If package scriptlets call other systemd tools, for example `systemd-tmpfiles`,
+the package SHOULD declare appropriate dependencies.
+The `%systemd_requires` macro is a shortcut to require systemd for the
+`%pre`, `%post`, and `%postun` scriptlets.
+Note that those dependencies are **not** required for the
+`%systemd_{post,preun,postun_with_restart,user_post,user_preun}`
+macros listed above.
 
-If the package wants to use systemd tools if they are available, but does not want to declare a dependency, then the `%systemd_ordering`
-macro MAY be used as a weaker form of `%systemd_requires` that only declares an ordering during an RPM transaction.
+If the package wants to use systemd tools if they are available,
+but does not want to declare a dependency,
+then the `%systemd_ordering` macro MAY be used
+as a weaker form of `%systemd_requires`
+that only declares an ordering during an RPM transaction.
 
 ===== Macro details
 
@@ -353,10 +463,21 @@ https://www.freedesktop.org/software/systemd/man/daemon.html[daemon(7)].
 
 === Shells
 
-`+/etc/shells+` is a text file which controls whether an application can be used as a system login shell of users. It contains the set of valid shells which can be used in the system. If you are packaging a new shell, you need to add entries to this file that reference the added shells. See: `+man 5 SHELLS+` for more information.
+`+/etc/shells+` is a text file
+which controls whether an application can be used
+as a system login shell of users.
+It contains the set of valid shells which can be used in the system.
+If you are packaging a new shell,
+you need to add entries to this file that reference the added shells.
+See: `+man 5 SHELLS+` for more information.
 
-As this file can be edited by sysadmins, we need to first determine if relevant lines are already in the file.
-If they don't already exist then we just need to echo the shell's binary path to the file. Since the UsrMove Feature in Fedora 17 made `+/bin+` a symlink to `+/usr/bin+` we need to place both paths into the `+/etc/shells+` file. Here is an example of the scriptlet to package with shell named "foo":
+As this file can be edited by sysadmins,
+we need to first determine if relevant lines are already in the file.
+If they don't already exist
+then we just need to echo the shell's binary path to the file.
+Since the UsrMove Feature in Fedora 17 made `+/bin+` a symlink to `+/usr/bin+`
+we need to place both paths into the `+/etc/shells+` file.
+Here is an example of the scriptlet to package with shell named "foo":
 
 ....
 %post
