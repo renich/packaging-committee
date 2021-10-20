@@ -26,10 +26,10 @@ unless a different language has been specified.
 
 The basic syntax is similar to the %build, %install, and other sections
 of the rpm spec file.
-The scripts support a special flag, -p
+The scripts support a special flag, `+-p+`
 which allows the scriptlet to invoke a single program directly
 rather than having to spawn a shell to invoke the programs.
-(i.e., %post -p /sbin/ldconfig)
+(i.e., `+%post -p /sbin/ldconfig+`)
 
 When scriptlets are called,
 they will be supplied with an argument.
@@ -41,12 +41,12 @@ So for the common case of install, upgrade, and uninstall we have:
 [cols=",,,",]
 |===================================
 | |install |upgrade |uninstall
-|%pretrans |$1 == 1 |$1 == 2 |(N/A)
-|%pre |$1 == 1 |$1 == 2 |(N/A)
-|%post |$1 == 1 |$1 == 2 |(N/A)
-|%preun |(N/A) |$1 == 1 |$1 == 0
-|%postun |(N/A) |$1 == 1 |$1 == 0
-|%posttrans |$1 == 1 |$1 == 1 |(N/A)
+|`+%pretrans+` |`+$1 == 1+` |`+$1 == 2+` |(N/A)
+|`+%pre+` |`+$1 == 1+` |`+$1 == 2+` |(N/A)
+|`+%post+` |`+$1 == 1+` |`+$1 == 2+` |(N/A)
+|`+%preun+` |(N/A) |`+$1 == 1+` |`+$1 == 0+`
+|`+%postun+` |(N/A) |`+$1 == 1+` |`+$1 == 0+`
+|`+%posttrans+` |`+$1 == 1+` |`+$1 == 1+` |(N/A)
 |===================================
 
 Note that these values will vary
@@ -62,7 +62,7 @@ if [ $1 -gt 1 ] ; then
 fi
 ....
 
-...for %pre and %post scripts rather than checking that it equals 2.
+for `+%pre+` and `+%post+` scripts rather than checking that it equals 2.
 
 All scriptlets MUST exit with the zero exit status.
 Because RPM in its default configuration does not execute
@@ -99,36 +99,36 @@ is more likely to result in broader system wide problems.
 [#ordering]
 == Ordering
 
-The scriptlets in %pre and %post are respectively run
+The scriptlets in `+%pre+` and `+%post+` are respectively run
 before and after a package is installed.
-The scriptlets %preun and %postun
+The scriptlets `+%preun+` and `+%postun+`
 are run before and after a package is uninstalled.
-The scriptlets %pretrans and %posttrans
+The scriptlets `+%pretrans+` and `+%posttrans+`
 are run at start and end of a transaction.
 On upgrade, the scripts are run in the following order:
 
-1.  %pretrans of new package
-2.  %pre of new package
+1.  `+%pretrans+` of new package
+2.  `+%pre+` of new package
 3.  (package install)
-4.  %post of new package
-5.  %triggerin of other packages (set off by installing new package)
-6.  %triggerin of new package (if any are true)
-7.  %triggerun of old package (if it's set off by uninstalling the old package)
-8.  %triggerun of other packages (set off by uninstalling old package)
-9.  %preun of old package
+4.  `+%post+` of new package
+5.  `+%triggerin+` of other packages (set off by installing new package)
+6.  `+%triggerin+` of new package (if any are true)
+7.  `+%triggerun+` of old package (if it's set off by uninstalling the old package)
+8.  `+%triggerun+` of other packages (set off by uninstalling old package)
+9.  `+%preun+` of old package
 10. (removal of old package)
-11. %postun of old package
+11. `+%postun+` of old package
 
-12. %triggerpostun of old package
+12. `+%triggerpostun+` of old package
 (if it's set off by uninstalling the old package)
 
-13. %triggerpostun of other packages
+13. `+%triggerpostun+` of other packages
 (if they're set off by uninstalling the old package)
 
-14. %posttrans of new package
+14. `+%posttrans+` of new package
 
 [#pretrans]
-=== The %pretrans Scriptlet
+=== The `+%pretrans+` Scriptlet
 
 Note that the `+%pretrans+` scriptlet will,
 in the particular case of system installation,
@@ -141,7 +141,7 @@ for more information.
 
 == Writing Scriptlets
 
-Some tips for writing good scriptlets
+Here are some tips for writing good scriptlets:
 
 === Saving state between scriptlets
 
@@ -201,6 +201,8 @@ it is better to use RPM file triggers if at all possible.
 
 == Snippets
 
+Some scriptlets to use in specific situations.
+
 === Linker Configuration Files
 
 Packages which place linker configuration files in `+/etc/ld.so.conf.d+`
@@ -257,13 +259,13 @@ via the configuration files in `+/etc/ld.so.conf.d+`.
 
 === Users and groups
 
-These are discussed on a xref:UsersAndGroups.adoc[separate page]
+These are discussed on a xref:UsersAndGroups.adoc[separate page].
 
 === GConf
 
 GConf is a configuration scheme currently used by the GNOME desktop.
-Programs which use it setup default values in a [NAME] .schemas file
-which is installed under %\{_sysconfdir}/gconf/schemas/[NAME] .schemas.
+Programs which use it setup default values in a `+.schemas+` file
+which is installed under `+%{_sysconfdir}/gconf/schemas/[NAME].schemas+`.
 These defaults are then registered with the gconf daemon
 which monitors the configuration values
 and alerts applications when values the applications are interested in change.
@@ -272,7 +274,7 @@ about what each value in the configuration system means
 (which gets displayed when you browse the database in the gconf-editor program).
 
 For packaging purposes, we have to disable schema installation during build,
-and also register the values in the [NAME] .schemas file
+and also register the values in the `+[NAME].schemas+` file
 with the gconf daemon on installation
 and unregister them on removal.
 Due to the ordering of the scriptlets, this is a four step process.
@@ -286,7 +288,7 @@ make install DESTDIR=$RPM_BUILD_ROOT
 ...
 ....
 
-The GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL environment variable
+The `+GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL+` environment variable
 suppresses the installation of the schema during the building of the package.
 An alternative for some packages is to pass a configure flag:
 
@@ -297,8 +299,8 @@ An alternative for some packages is to pass a configure flag:
 ....
 
 Unfortunately, this configure switch only works
-if the upstream packager has adapted their Makefile.am to handle it.
-If the Makefile.am is not configured,
+if the upstream packager has adapted their `+Makefile.am+` file to handle it.
+If the `+Makefile.am+` file is not configured,
 this switch won't do anything
 and you'll need to use the environment variable instead.
 
@@ -317,20 +319,22 @@ Requires(preun): GConf2
 
 In this section we uninstall old schemas during upgrade using one of two macros.
 
-`+%gconf_schema_prepare+` is used for any current GConf schemas. It
-takes care of uninstalling previous versions of schemas that this package
-currently installs. It takes a space separated list of schema names without
-path or suffix that the package installs. Note that behind the scenes, this
-macro works with the `+%post+` scriptlet to only process GConf schemas
-if changes have occurred.
+`+%gconf_schema_prepare+` is used for any current GConf schemas.
+It takes care of uninstalling previous versions of schemas
+that this package currently installs.
+It takes a space separated list of schema names without path or suffix
+that the package installs.
+Note that behind the scenes, this macro works with the `+%post+` scriptlet
+to only process GConf schemas if changes have occurred.
 
-`+%gconf_schema_obsolete+` is used for schemas that this package
-previously provided but no longer does. It will deregister the old schema if
-it is present on the system. Nothing will happen if the old schema is not
-present. This macro takes a space separated list of schemas to uninstall. One
-example of using this might be if the package changed names. If the old schema
-was named `+foo.schemas+` and the new schema is named
-`+foobar.schemas+` you'd use:
+`+%gconf_schema_obsolete+` is used for schemas
+that this package previously provided but no longer does.
+It will deregister the old schema if it is present on the system.
+Nothing will happen if the old schema is not present.
+This macro takes a space separated list of schemas to uninstall.
+One example of using this might be if the package changed names.
+If the old schema was named `+foo.schemas+`
+and the new schema is named `+foobar.schemas+` you'd use:
 
 ....
 %gconf_schema_prepare foobar
@@ -344,10 +348,10 @@ The next section does the processing of the newly installed schemas:
 %gconf_schema_upgrade schema1 schema2
 ....
 
-`+%gconf_schema_upgrade+` takes a space separated list of schemas that
-the package currently installs just like `+%gconf_schema_prepare+`.
-Behind the scenes, it does the actual work of registering the new version of
-the schema and deregistering the old version.
+`+%gconf_schema_upgrade+` takes a space separated list of schemas
+that the package currently installs just like `+%gconf_schema_prepare+`.
+Behind the scenes, it does the actual work of registering the new version
+of the schema and deregistering the old version.
 
 The last section is for unregistering schemas when a package is removed:
 
@@ -356,15 +360,17 @@ The last section is for unregistering schemas when a package is removed:
 %gconf_schema_remove schema1 schema2
 ....
 
-When a package is upgraded rpm invokes the `+%pre+` scriptlet to register
-and deregister the schemas. When a package is uninstalled, the
-`+%preun+` scriptlet is used. `+%gconf_schema_remove+` takes
-the list of schemas that this package currently provides and removes them for us.
+When a package is upgraded rpm invokes the `+%pre+` scriptlet
+to register and deregister the schemas.
+When a package is uninstalled, the `+%preun+` scriptlet is used.
+`+%gconf_schema_remove+` takes the list of schemas
+that this package currently provides and removes them for us.
 
 ==== Rebuilds for changes to macros
 
-When macros change, packages that make use of them have to be rebuilt to
-pick up the changes. This repoquery command can be used to find the schema
+When macros change, packages that make use of them have to be rebuilt
+to pick up the changes.
+This repoquery command can be used to find the schema
 including packages to rebuild:
 
 ....
