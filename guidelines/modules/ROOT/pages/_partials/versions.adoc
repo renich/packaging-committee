@@ -12,6 +12,6 @@ versions, because then those guidelines will be wrong when these macros are
 updated.  In that you instead simply hardcode the version numbers.
 ////
 
-:NEXTVER: 31
-:CURRENTVER: 30
-:PREVVER: 29
+:NEXTVER: 36
+:CURRENTVER: 35
+:PREVVER: 34
