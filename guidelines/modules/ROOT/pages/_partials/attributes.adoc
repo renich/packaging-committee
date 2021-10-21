@@ -1,0 +1,12 @@
+////
+A collection of useful attributes
+
+To use these in a document, just add the following near the top:
+
+:include::{partialsdir}/attributes.adoc[]
+
+////
+:abi-comparison-tool: https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package[ABI comparison tool]
+:packaging-committee: https://pagure.io/packaging-committee[Fedora Packaging Committee]
+:scl-guidelines: https://fedoraproject.org/wiki/User:Toshio/SCL_Guidelines_(draft)[Software Collections]
+:updates-policy: https://docs.fedoraproject.org/en-US/fesco/Updates_Policy/[Updates Policy]

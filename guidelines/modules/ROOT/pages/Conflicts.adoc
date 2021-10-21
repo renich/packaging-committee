@@ -1,9 +1,12 @@
+include::{partialsdir}/attributes.adoc[]
+
 = Conflicts Guidelines
 
 *Author:* https://fedoraproject.org/wiki/TomCallaway[ Tom 'spot' Callaway] +
 *Revision:* 0.07 +
 *Initial Draft:* Tuesday Dec 5, 2006 +
 *Last Revised:* Wednesday Oct 31, 2012 +
+
 
 == Conflicts
 
@@ -172,7 +175,7 @@ xref:EnvironmentModules.adoc[Environment Modules]
 to let the user switch between them.
 If the library is not 100% ABI-compatible get one of the upstreams to rename.
 See xref:#_approaching_upstream[Approaching Upstream] for ideas on persuasion.
-If neither upstream will budge open a ticket for FPC
+If neither upstream will budge open a ticket for the {packaging-committee}
 to evaluate what sort of hoops both packages would need to implement
 to not conflict at runtime.
 
@@ -235,8 +238,8 @@ we should go through the process of determining
 which package has a more valid claim to the name
 and rename the files in the package we're including
 if it doesn't have the more valid claim.
-If you think your situation is unique, please send email to
-fedora-devel-list[at]redhat.com to make your case.
+If you think your situation is unique, please open a ticket
+with the {packaging-committee}.
 
 In the second case,
 where there is no known package to conflict with at this time,
