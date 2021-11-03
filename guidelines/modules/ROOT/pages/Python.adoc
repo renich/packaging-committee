@@ -1266,7 +1266,7 @@ Summary:        %{summary}
 
 
 %check
-%tox / %pytest / %py3_check_import ...
+%tox / %pytest / %pyproject_check_import ...
 
 
 %files -n python3-... -f %{pyproject_files}
