@@ -174,7 +174,7 @@ import paths MUST be declared with the `+goaltipaths+` macro:
 ----
 
 For example, the Go library `+github.com/Sirupsen/logrus+` was renamed
-`+github.com/sirupsen/logrus+` and the documentatuon reflects this new import
+`+github.com/sirupsen/logrus+` and the documentation reflects this new import
 path.
 The packager SHOULD thus request a renaming of his package with a new import
 path and a compatibility import path:
