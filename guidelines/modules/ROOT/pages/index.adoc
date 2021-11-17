@@ -61,7 +61,7 @@ which are not yet reflected here.
 
 The guidelines also to some degree cover packages for EPEL,
 but only when combined with the
-https://fedoraproject.org/wiki/EPEL:Packaging[EPEL packaging guidelines].
+https://docs.fedoraproject.org/en-US/epel/epel-packaging/[EPEL packaging guidelines].
 Fedora packaging changes far more rapidly than EPEL packaging,
 so over time these guidelines will drift further away
 from any particular EPEL release
