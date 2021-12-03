@@ -639,23 +639,28 @@ to be used for this purpose, this exception will be removed.
 === Effect of the UsrMove Fedora Feature
 
 Fedora has merged several directories in `+/+`
-with their counterparts in `+/usr/+`.
+with their counterparts in `+/usr/+`:
 
-/bin
+[cols=",,"]
+|===
+|Path|Merged with|RPM Macro
 
-/usr/bin aka %\{_bindir}
+|`+/bin+`
+|`+/usr/bin+`
+|`+{_bindir}+`
 
-/sbin
+|`+/sbin+`
+|`+/usr/sbin+`
+|`+%{_sbindir}+`
 
-/usr/sbin aka %\{_sbindir}
+|`+/lib64+` or `+/lib+`
+|`+/usr/lib64+` or `+/usr/lib+`
+|`+%{_libdir}+`
 
-/lib64 or /lib
-
-/usr/lib64 or /usr/lib aka %\{_libdir}
-
-/lib
-
-/usr/lib aka %\{_prefix}/lib
+|`+/lib+`
+|`+/usr/lib+`
+|`+%{_prefix}/lib+`
+|===
 
 For example, end users will find that `+/bin/sh+`
 is the same file as `+/usr/bin/sh+`.
@@ -825,9 +830,9 @@ instead of packages.
 Packages SHOULD NOT include file dependencies
 outside of the following directories:
 
-* /usr/bin
-* /usr/sbin
-* /etc
+* `+/usr/bin+`
+* `+/usr/sbin+`
+* `+/etc+`
 
 Please also note that it is not uncommon
 for multiple packages to provide the same directory.
