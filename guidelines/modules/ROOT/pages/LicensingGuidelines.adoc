@@ -25,7 +25,7 @@ but does not provide a copy of the license text (in the source tree, or in some 
 the packager should do their best to point out this confusion to upstream.
 This sometimes occurs when an upstream project's only reference to a license is in a README (where they simply say "licensed under the FOO license"), on their website,
 or when they simply do not check a copy of the license into their Source tree.
-Common licenses that require including their texts with all derivative works include ASL 2.0, EPL, BSD and MIT.
+Common licenses that require including their texts with all derivative works include Apache-2.0, EPL-1.0, EPL-2.0, BSD-3-Clause and most BSD variants, and MIT and most MIT variants.
 Packagers should point out to upstream that by not including a proper full license text,
 they are making it difficult or impossible for anyone to comply with their desired license terms.
 
