@@ -13,8 +13,7 @@ https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Soft
 https://opensource.org/licenses/[OSI]
 and consultation with Red Hat Legal.
 
-If code is multiple licensed, and at least one of the licenses is approved for Fedora,
-that code can be included in Fedora under the approved license(s) (but only under the terms of the approved license(s)).
+The information here provides guidance related to identifying and recording the license for each Fedora package.
 
 == License Text
 
