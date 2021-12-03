@@ -38,8 +38,8 @@ Fedora believes that this risk is minimized by the fact that if the upstream dis
 they can easily remedy this by making full license text available in the source code.
 Packagers who choose to do this should ensure that they have exhausted all attempts to work with upstream to include the license text as part of the source code,
 or at least, to confirm the full license text explicitly with the upstream, as this minimizes the risk on the packager.
-Packagers should also take copies of license texts from reliable and canonical sources
-(such as the Fedora Software Licenses page, the FSF licenses page, or the OSI license list), whenever possible.
+Packagers may also take copies of license texts from reliable and canonical sources
+(such as the original license text from the license steward, Fedora Software Licenses page, the SPDX License List, the FSF licenses page, or the OSI license list), whenever possible.
 
 * Choose not to package that software for Fedora.
 
