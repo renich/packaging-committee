@@ -116,6 +116,21 @@ You can subscribe to the mailing list and view the archives here: https://admin.
 Once a determination is made as to whether it is a good or bad license, the data for the license will need to be added to https://pagure.io/fedora-legal/license-data. 
 Anyone can submit a PR to contribute to this data, please follow the instructions there. 
 
+=== What if a license is on a Fedora list (good or bad), but not on the SPDX License List?
+If a license has been approved for Fedora as a good license, but it is not on the SPDX License List, submit the license to the SPDX-legal team at https://tools.spdx.org/app/submit_new_license/. 
+Make sure to note that it is approved for use in Fedora, what package it was found in Fedora and the other requested information. 
+
+If a license has been determined to be a "bad" license, then there is generally no reason to add it to the SPDX License List. 
+However, it should still be recorded in the Fedora license database.
+
+=== Public Domain
+
+The SPDX License List may already include entries and short ids for public domain dedications, in which case, use the SPDX id. 
+For any public domain dedication that is not represented with an SPDX identifier, follow the same process as for any new license. 
+
+If you believe that a work in Fedora which is marked as being in the Public Domain is actually available under a copyright license,
+please inform us of this fact with details, and we will immediately investigate the claim.
+
 === "Distributable"
 
 In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the `+License:+` field.
@@ -223,10 +238,4 @@ Package spot-utils contains some files under the Python License, but one of the 
 License: Python and (BSD with advertising and QPL)
 ....
 
-== Public Domain
 
-Works which are clearly marked as being in the Public Domain, and for which no evidence is known to contradict this statement,
-are treated in Fedora as being in the Public Domain, on the grounds that the intentions of the original creator are reflected by such a use, even if due to regional issues,
-it may not have been possible for the original creator to fully abandon all of their their copyrights on the work and place it fully into the Public Domain.
-If you believe that a work in Fedora which is marked as being in the Public Domain is actually available under a copyright license,
-please inform us of this fact with details, and we will immediately investigate the claim.
