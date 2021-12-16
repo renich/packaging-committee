@@ -107,6 +107,15 @@ Can use add-ons to create UI and graphs to further explore data.
 Can be used to scan a whole package or set of files for license information. 
 Installed as a full-scale web application with postgres database. Full WEBUI with file exploration capabilities to quickly find and review licenses as they exist in the code. 
 
+=== What if I find a (new) license that is not on any Fedora list (good or bad)?
+Send a link or text of the license and any other relevant information to legal@lists.fedoraproject.org mailing list for a determination as to whether the license is appropriate for Fedora. 
+
+The list is open to any interested subscribers, but is moderated such that only subscribers may directly post. 
+You can subscribe to the mailing list and view the archives here: https://admin.fedoraproject.org/mailman/listinfo/legal
+
+Once a determination is made as to whether it is a good or bad license, the data for the license will need to be added to https://pagure.io/fedora-legal/license-data. 
+Anyone can submit a PR to contribute to this data, please follow the instructions there. 
+
 === "Distributable"
 
 In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the `+License:+` field.
