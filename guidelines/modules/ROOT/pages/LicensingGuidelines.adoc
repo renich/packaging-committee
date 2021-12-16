@@ -102,24 +102,6 @@ then that package can use "Freely redistributable without restriction" as its `+
 
 The `+License:+` field for any firmware that disallows modification should be set to: "Redistributable, no modification permitted".
 
-=== Versioned licenses
-
-Some licenses include the version as part of the Short License Identifier.
-This is only done when multiple versions of the license differ in significant ways (e.g.
-one revision is GPLv2 incompatible, while a later version is not).
-Be careful to ensure that you use the correct Short License Identifier, as shown in the tables on the {fedora-licensing} page.
-
-=== "or later version" licenses
-
-Some licenses state that either the current version of the license or later versions may be used.
-It is important to note when a license states this.
-When a license has an "or later version" clause, we note that by appending a + to the Short License Identifier.
-Please note that there are already special Short License Identifiers for GPLv2+ and LGPLv2+, there is no need to append an additional + for those cases.
-
-=== GPL and LGPL
-
-Since compatibility of code and library linking is especially complex with GPL and LGPL, Fedora packages can no longer simply use "GPL" or "LGPL" in the `+License:+` field.
-Please refer to the {fedora-licensing} page for the acceptable identifiers, and be careful to ensure that you select the correct one.
 
 === Dual Licensing Scenarios
 
