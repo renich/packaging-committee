@@ -88,6 +88,24 @@ For example, licenses that have different versions or options related to later v
 License expressions accommodate when multiple licenses apply, there is a choice of a license, a license and exception, or a combination thereof. 
 See further information below.
 
+=== How do I identify a license? ===
+
+Many licenses look similar to the naked eye, but may still have substantial differences. 
+There are several open source projects that can help detect and identify licenses.
+
+* SPDX-license-diff - https://github.com/spdx/spdx-license-diff - a browser plugin where you can highlight the text of a license and it will look for the closest match to the SPDX License List. 
+This tool is quite fast and implements the SPDX Matching Guidelines. 
+The big advantage here (over SPDX Check License) is it shows you close matches. 
+This is likely the most useful tool in determining if a license matches a license on the SPDX License List. 
+* SPDX Check License - https://tools.spdx.org/app/check_license/ - an online tool where you can paste the text of a license and it will match it against all the license and exceptions on the SPDX License List, fully implementing the SPDX Matching Guidelines. 
+Due to its thoroughness, this tool may take a little time to get an answer (than license-diff) and will simply tell you if there is a match or not.
+* ScanCode - https://github.com/nexB/scancode-toolkit - scanning tool that detects licenses, copyrights, package manifests, and dependencies. 
+Can be used to scan a whole package or set of files for license information. 
+Very lightweight and can be run stand alone on a local workstation or integrated into a larger process. 
+Can use add-ons to create UI and graphs to further explore data. 
+* FOSSology - https://www.fossology.org/ - a license compliance toolkit that, among other things, includes license scanning agents to identify license text. 
+Can be used to scan a whole package or set of files for license information. 
+Installed as a full-scale web application with postgres database. Full WEBUI with file exploration capabilities to quickly find and review licenses as they exist in the code. 
 
 === "Distributable"
 
