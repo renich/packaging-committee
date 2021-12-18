@@ -1,25 +1,27 @@
 = Rust Packaging Guidelines
-:last-reviewed: 2021-01-24
-
-CAUTION: The workflow for Rust packaging on Fedora will be different starting with Fedora 34.
-         Older releases (up until Fedora 33) do not ship source-only packages for Rust crates,
-         but only application packages created via a special build process.
-         In general, the Rust Packaging Guidelines apply to all current Fedora releases,
-         only the build process differs depending on the targeted Fedora release.
+:last-reviewed: 2021-12-18
 
 == rust2rpm
 
 Note that the https://pagure.io/fedora-rust/rust2rpm[*rust2rpm*] tool
 (packaged as `python3-rust2rpm` for Fedora)
-automates most of the steps that are necessary for creating .spec files for Rust crates.
+automates most of the steps that are necessary for creating `+.spec+` files for Rust crates.
 
 It is advisable to try `+rust2rpm $crate+` first,
 and to only modify its output for your needs,
-before attempting to write a .spec file by hand.
+before attempting to write a `+.spec+` file by hand.
+Most of the time, `+rust2rpm+` output can be used almost without modifications.
 
-Most of the time, rust2rpm output can be used almost without modifications,
-except for adding `LICENSE` files with `+%license+` to the appropriate `+%files+` listings,
-or sometimes trimming the `Summary` if the upstream description text is too long.
+However, there are a few common situations
+in which manual edits of the generated `+.spec+` file
+or patches for upstream `+Cargo.toml+` files (with `+rust2rpm -p+`)
+are required, for example:
+
+* trimming a generated `+Summary+` tag that is too long
+* dropping non-linux platform-specific dependencies
+* dropping features that are only supported by nightly builds of the Rust compiler
+* dropping unstable features that require manually overriding compiler flags
+* dropping *unused* optional features with missing dependencies
 
 == Package Naming
 
@@ -127,7 +129,7 @@ These subpackages MUST be named `+rust-%{crate}+$FEATURE-devel+`
 for all features that are present in `Cargo.toml` after patching this file in `+%prep+`.
 
 NOTE: These feature subpackage definitions are automatically correctly generated
-      when using rust2rpm (if necessary, with the `-p` flag to apply any initial changes).
+      when using `+rust2rpm+` (if necessary, with the `-p` flag to apply any initial changes).
 
 The dependency generator then creates `Requires` for all features that a crate depends on.
 For example, a dependency on `syn` with the `visit` and `extra-traits` features
@@ -307,10 +309,10 @@ CAUTION: The build process for Rust packages has evolved over time,
   but this approach was dropped in the Fedora 31 timeframe.
 * From Fedora 31 to Fedora 33, binary packages are built with a special process
   (leveraging koji side tags), using base packages from the relevant stable Fedora release,
-  except for Rust crates, which are included from Rawhide.
-* Starting with Fedora 34, the workflow for building Rust packages will no longer be special --
+  except for Rust crates, which were included from Rawhide.
+* From Fedora 34 onward, the workflow for building Rust packages will no longer be special --
   packages for both library crates *and* applications will be available and built normally,
-  without having to rely on a special procedure for release branches.
+  without having to rely on a different procedure for release branches.
 
 NOTE: Source-only Rust packages were granted a general exception to the
       https://docs.fedoraproject.org/en-US/fesco/Updates_Policy/[Updates policy],
@@ -354,10 +356,6 @@ include::{examplesdir}/rust-ripgrep.spec[]
 Some crates ship both a compiled binary and a reusable library component,
 in this case,
 both the `-devel` subpackage(s) *and* the subpackage containing the binary are built.
-
-When building a package like this for a stable Fedora release (up to and including Fedora 33),
-the .spec file SHOULD be modified to remove all `-devel` subpackages,
-so no dangling broken dependencies on other (unavailable) library crates are introduced.
 
 .rust-yubibomb.spec
 [source]
