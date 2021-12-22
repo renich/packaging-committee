@@ -80,7 +80,7 @@ Each of those License: tags must comply with all applicable guidelines.
 
 === Valid License Short Names
 
-The `+License:+` field for new packages as of the Fedora Linux 36 branch date (2022-02-08) must be filled with the appropriate SPDX License identifier or expression from the SPDX License List and listed as a "Good License" on the {fedora-licensing} page.
+The `+License:+` field for new packages must be filled with the appropriate SPDX License identifier or expression from the "Good License" on the {fedora-licensing} page.
 Note that some licenses may be approved for only certain types of material, e.g., fonts, content, or documentation.
 
 The SPDX License List provides identifiers for each individual license or exception based on a set of matching guidelines. 
