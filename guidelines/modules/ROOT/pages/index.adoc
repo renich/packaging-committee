@@ -431,7 +431,6 @@ of the following bugs to simplify tracking such issues:
 * https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-x86[F-ExcludeArch-x86]
 * https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-x64[F-ExcludeArch-x64]
 * https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-ARM[F-ExcludeArch-ARM]
-* https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-aarch64[F-ExcludeArch-aarch64]
 * https://bugzilla.redhat.com/show_bug.cgi?id=PPCTracker[PPCTracker]
 * https://bugzilla.redhat.com/show_bug.cgi?id=F-ExcludeArch-s390x[F-ExcludeArch-s390x]
 
