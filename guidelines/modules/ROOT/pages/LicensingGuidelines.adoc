@@ -87,10 +87,11 @@ For example, licenses that have different versions or options related to later v
 License expressions accommodate when multiple licenses apply, there is a choice of a license, a license and exception, or a combination thereof. 
 See further information below.
 
-=== How do I identify a license? ===
+=== How do I determine the license? ===
 
-Many licenses look similar to the naked eye, but may still have substantial differences. 
-There are several open source projects that can help detect and identify licenses.
+Before you can fill in the `+License:+` field with the appropriate SPDX license identifier or expression that corresponds with a Fedora "good license", you need to determine what the actual license is. 
+The text of many open source licenses look similar to the naked eye, but may still have substantial differences. 
+There are several open source projects that can help definitively detect licenses.
 
 * SPDX-license-diff - https://github.com/spdx/spdx-license-diff - a browser plugin where you can highlight the text of a license and it will look for the closest match to the SPDX License List. 
 This tool is quite fast and implements the SPDX Matching Guidelines. 
