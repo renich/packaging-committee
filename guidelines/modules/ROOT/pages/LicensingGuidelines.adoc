@@ -13,7 +13,7 @@ https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Soft
 https://opensource.org/licenses/[OSI]
 and consultation with Red Hat Legal.
 
-The information here provides guidance related to identifying and recording the license for each Fedora package.
+The information here provides guidance related on how to populate the `+License:+` field of spec files for Fedora packages.
 
 == License Text
 
@@ -84,7 +84,7 @@ Note that some licenses may be approved for only certain types of material, e.g.
 
 The SPDX License List provides identifiers for each individual license or exception based on a set of matching guidelines. 
 For example, licenses that have different versions or options related to later versions have specific identifiers. 
-License expressions accommodate when multiple licenses apply, there is a choice of a license, a license and exception, or a combination thereof. 
+SPDX license expressions cover situations where multiple licenses apply to a package, where there is a choice of a license, and where licenses are coupled with exceptions or additional permissions. 
 See further information below.
 
 === How do I determine the license? ===
@@ -125,7 +125,7 @@ However, it should still be recorded in the Fedora license database.
 
 === Public Domain
 
-The SPDX License List may already include entries and short ids for public domain dedications, in which case, use the SPDX id. 
+The SPDX License List may already include entries and short ids for specific forms of public domain dedications, in which case, use the SPDX id. 
 For any public domain dedication that is not represented with an SPDX identifier, follow the same process as for any new license. 
 
 If you believe that a work in Fedora which is marked as being in the Public Domain is actually available under a copyright license,
