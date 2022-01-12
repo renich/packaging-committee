@@ -144,7 +144,7 @@ then that package can use "Freely redistributable without restriction" as its `+
 
 The `+License:+` field for any firmware that disallows modification should be set to: "Redistributable, no modification permitted".
 
-===Composite License Expressions
+=== Composite License Expressions
 Often a single license can be used to represent the licensing terms for a package, but there are situations 
 where a single license identifier is not sufficient. 
 Some licenses may apply with an exception or additional permissions. 
@@ -153,7 +153,7 @@ Another example is when a set of licenses apply to a package (e.g., LGPL-2.1-onl
 In these cases, SPDX License Expressions made by the use of the "WITH", "OR", and "AND" operators can be 
 used in the '+License:+' field  as further described below (and in the SPDX Specification). 
 
-====License Exceptions
+==== License Exceptions
 
 If your package is licensed under a license and also applies an exception or additional 
 permission, the '+License:+' field must reflect this using "WITH" as a separator. 
