@@ -153,6 +153,18 @@ Another example is when a set of licenses apply to a package (e.g., LGPL-2.1-onl
 In these cases, SPDX License Expressions made by the use of the "WITH", "OR", and "AND" operators can be 
 used in the '+License:+' field  as further described below (and in the SPDX Specification). 
 
+====License Exceptions
+
+If your package is licensed under a license and also applies an exception or additional 
+permission, the '+License:+' field must reflect this using "WITH" as a separator. 
+
+Example: Package bison is licensed under GNU General Public License v2 or later with 
+the Bison exception. The package spec must have:
+
+....
+License: GPL-2.0-or-later WITH Bison-exception-2.2
+....
+
 ==== Dual Licensing Scenarios
 
 If your package is licensed under a choice or two (or three, etc.) licenses, the '+License:+' field must 
