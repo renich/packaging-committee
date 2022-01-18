@@ -65,6 +65,7 @@
 ** xref:Tcl.adoc[Tcl/Tk extensions]
 
 * Other Domain-specific Guidelines
+** xref:BLAS_LAPACK.adoc[BLAS/LAPACK]
 ** xref:CronFiles.adoc[CronFiles]
 ** xref:Drupal7.adoc[Drupal7]
 ** xref:Emacs.adoc[Emacs]

@@ -3147,6 +3147,7 @@ Some applications, languages and build systems
 have specific guidelines written for them, located on their own pages:
 
 * xref:Ada.adoc[Ada]
+* xref:BLAS_LAPACK.adoc[BLAS/LAPACK]
 * xref:C_and_C++.adoc[C and {cpp}]
 * xref:CMake.adoc[CMake]
 * xref:D.adoc[D]
