@@ -1467,7 +1467,7 @@ In cases where upstream ships unversioned .so *library*
 (so this is not needed for plugins, drivers, etc.),
 the packager *MUST* try to convince upstream to start versioning it.
 
-If that fails due to unwilling or unresposive upstream,
+If that fails due to unwilling or unresponsive upstream,
 the packager may start versioning downstream
 but this must be done with caution and ideally only in rare cases.
 We don't want to create a library that could conflict with upstream
