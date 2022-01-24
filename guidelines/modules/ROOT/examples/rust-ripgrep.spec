@@ -16,7 +16,7 @@ Source:         %{crates_source}
 # Initial patched metadata
 # * No simd
 # * No jemalloc
-Patch0:         ripgrep-fix-metadata.diff
+Patch:          ripgrep-fix-metadata.diff
 
 ExclusiveArch:  %{rust_arches}
 

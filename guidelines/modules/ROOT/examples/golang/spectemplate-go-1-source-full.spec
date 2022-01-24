@@ -79,8 +79,8 @@ Name:    %{goname}
 Version: 
 Release: 1%{?dist}
 Summary: 
-URL:	   %{gourl}
-Source0: %{gosource}
+URL:     %{gourl}
+Source:  %{gosource}
 %description
 %{common_description}
 

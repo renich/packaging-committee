@@ -7,7 +7,7 @@ Summary:        Example python module
 
 License:        MIT
 URL:            https://pypi.python.org/pypi/example
-Source0:        %{pypi_source}
+Source:         %{pypi_source}
 
 BuildArch:      noarch
 

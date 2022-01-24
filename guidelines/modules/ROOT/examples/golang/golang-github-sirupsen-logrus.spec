@@ -18,7 +18,7 @@ Release:        1%{?dist}
 Summary:        Structured logger for Go
 License:        MIT
 URL:            %{gourl}
-Source0:        %{gosource}
+Source:         %{gosource}
 
 BuildRequires: golang(golang.org/x/crypto/ssh/terminal)
 BuildRequires: golang(github.com/stretchr/testify/assert)

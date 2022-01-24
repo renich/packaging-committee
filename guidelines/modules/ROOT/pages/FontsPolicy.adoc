@@ -433,7 +433,7 @@ Then package sources are declared the usual way.
 .Source declarations
 [source,RPMSpec]
 ----
-Source0:
+Source:
 Source10: [number]-%{fontpkgname}.conf
 ----
 

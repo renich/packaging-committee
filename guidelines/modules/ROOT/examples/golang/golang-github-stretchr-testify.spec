@@ -21,7 +21,7 @@ Release:        1%{?dist}
 Summary:        Tools for testifying that your code will behave as you intend
 License:        BSD
 URL:            %{gourl}
-Source0:        %{gosource}
+Source:         %{gosource}
 
 BuildRequires: golang(github.com/davecgh/go-spew/spew)
 BuildRequires: golang(github.com/pmezard/go-difflib/difflib)

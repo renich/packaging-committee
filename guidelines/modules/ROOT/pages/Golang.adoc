@@ -485,7 +485,7 @@ Release:   1%{?dist}
 Summary:
 License:
 URL:       %{gourl}
-Source0:   %{gosource}
+Source:    %{gosource}
 ----
 
 You can replace them with manual definitions.

@@ -148,7 +148,7 @@ Summary:       __SUMMARY__
 Group:         Applications/Publishing
 License:       GPLv2+
 URL:           https://drupal.org/project/%{module}
-Source0:       https://ftp.drupal.org/files/projects/%{module}-7.x-%{version}.tar.gz
+Source:        https://ftp.drupal.org/files/projects/%{module}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
 
 BuildArch:     noarch
@@ -204,7 +204,7 @@ Summary:       __SUMMARY__
 Group:         Applications/Publishing
 License:       GPLv2+
 URL:           https://drupal.org/project/%{theme}
-Source0:       https://ftp.drupal.org/files/projects/%{theme}-7.x-%{version}.tar.gz
+Source:        https://ftp.drupal.org/files/projects/%{theme}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
 
 BuildArch:     noarch

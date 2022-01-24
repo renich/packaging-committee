@@ -26,7 +26,7 @@ Summary:        An implementation of JOSE standards (JWE, JWS, JWT) in Go
 # json/ is BSD
 License:        ASL 2.0 and BSD
 URL:            %{gourl}
-Source0:        %{gosource}
+Source:         %{gosource}
 
 BuildRequires: golang(golang.org/x/crypto/ed25519)
 BuildRequires: golang(golang.org/x/crypto/pbkdf2)

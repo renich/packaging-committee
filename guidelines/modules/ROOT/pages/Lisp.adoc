@@ -50,7 +50,7 @@ Summary:        # see normal package guidelines (SNPG)
 Group:          # SNPG
 License:        # SNPG
 URL:            # SNPG
-Source0:        # SNPG
+Source:         # SNPG
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:   common-lisp-controller

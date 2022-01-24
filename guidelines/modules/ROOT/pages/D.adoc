@@ -63,7 +63,7 @@ Summary:        Does foo in D
 Group:          Development/Libraries
 License:        LGPLv2+
 URL:            https://anywhere.com/
-Source0:        https://anywhere.com/%{name}-%{version}.tar.bz2
+Source:         https://anywhere.com/%{name}-%{version}.tar.bz2
 BuildRequires:  ldc
 Requires:       tango
 

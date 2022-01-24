@@ -2657,7 +2657,7 @@ For example:
 
 ....
 # https://bugzilla.gnome.org/show_bug.cgi?id=12345
-Patch0: gnome-panel-fix-frobnicator.patch
+Patch: gnome-panel-fix-frobnicator.patch
 ....
 
 The above is perfectly acceptable;
@@ -2667,7 +2667,7 @@ a brief comment about what the patch does above can be helpful:
 ....
 # Don't crash with frobnicator applet
 # https://bugzilla.gnome.org/show_bug.cgi?id=12345
-Patch0: gnome-panel-fix-frobnicator.patch
+Patch: gnome-panel-fix-frobnicator.patch
 ....
 
 Sending patches upstream and adding this comment
@@ -2682,12 +2682,12 @@ You can indicate that you have sent the patch upstream and any known status:
 
 ....
 # Sent upstream via email 20080407
-Patch0: foobar-fix-the-bar.patch
+Patch: foobar-fix-the-bar.patch
 ....
 
 ....
 # Upstream has applied this in SVN trunk
-Patch0: foobar-fix-the-baz.patch
+Patch: foobar-fix-the-baz.patch
 ....
 
 ==== Fedora-specific (or rejected upstream) patches
@@ -2696,7 +2696,7 @@ It may be that some patches truly are Fedora-specific; in that case, say so:
 
 ....
 # This patch is temporary until we land the long term System.loadLibrary fix in OpenJDK
-Patch0: jna-jni-path.patch
+Patch: jna-jni-path.patch
 ....
 
 === Applying Patches

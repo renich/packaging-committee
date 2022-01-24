@@ -29,7 +29,7 @@ Summary:        Google Cloud client libraries for Go
 # Upstream license specification: Apache-2.0
 License:        ASL 2.0
 URL:            %{gourl}
-Source0:        %{gosource}
+Source:         %{gosource}
 
 %if %{without bootstrap}
 BuildRequires:  golang(github.com/golang/mock/gomock)

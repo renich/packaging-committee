@@ -7,9 +7,9 @@ This is done to ensure that Fedora SRPMS are properly generated. If a Source# it
 *Incorrect Use:*
 
 ....
-Source1: php.conf
-Source2: php.ini
-Source3: macros.php
+Source: php.conf
+Source: php.ini
+Source: macros.php
 
 ...
 

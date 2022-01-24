@@ -8,7 +8,7 @@ Summary:        OCaml library for fooing bars
 
 License:        LGPL+
 URL:            https://www.example.com/foolib
-Source0:        https://www.example.com/foolib-1.2.3.tar.gz
+Source:         https://www.example.com/foolib-1.2.3.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  ocaml, ocaml-findlib-devel

@@ -412,7 +412,7 @@ Release: 3%{?dist}
 Group: Development/Languages
 License: ASL 2.0 and MIT
 URL: https://incubator.apache.org/deltacloud
-Source0: https://rubygems.org/gems/%{name}-%{version}.gem
+Source:  https://rubygems.org/gems/%{name}-%{version}.gem
 Requires: rubygem-haml
 #...
 Requires(post):   chkconfig

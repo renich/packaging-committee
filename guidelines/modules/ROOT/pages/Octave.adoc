@@ -29,7 +29,7 @@ The following macros are defined in /etc/rpm/macros.octave in the octave 3.4.0 (
 # Run an octave command - quietly with no startup files
 %octave_cmd()
 
-# Build Source0 into a package tar file in a temporary location
+# Build Source into a package tar file in a temporary location
 %octave_pkg_build
 
 # Install a package.  We use the octave pkg install command to install the
@@ -92,7 +92,7 @@ Summary:        Image processing for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
 URL:            https://octave.sourceforge.io/image/
-Source0:        https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
+Source:         https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 
 BuildRequires:  octave-devel
 
@@ -153,7 +153,7 @@ Summary:        Actuarial functions for Octave
 Group:          Applications/Engineering
 License:        GPLv2+
 URL:            https://octave.sourceforge.io
-Source0:        https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
+Source:         https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  octave-devel

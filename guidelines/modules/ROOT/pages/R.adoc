@@ -41,7 +41,7 @@ Summary:          Adds foo functionality for R
 
 License:          GPLv2+
 URL:              https://CRAN.R-project.org/package=%{packname}
-Source0:          %{url}&version=%{version}#/%{packname}_%{version}.tar.gz
+Source:           %{url}&version=%{version}#/%{packname}_%{version}.tar.gz
 
 BuildRequires:    R-devel
 BuildRequires:    tex(latex)

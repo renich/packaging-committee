@@ -47,7 +47,7 @@ Summary:        An example python module
 
 License:        MIT
 URL:            https://pypi.python.org/pypi/%{srcname}
-Source0:        %pypi_source
+Source:         %pypi_source
 
 BuildArch:      noarch
 
@@ -202,7 +202,7 @@ Summary:        An example python module
 
 License:        MIT
 URL:            https://pypi.python.org/pypi/%{srcname}
-Source0:        %pypi_source
+Source:         %pypi_source
 
 BuildArch:      noarch
 
