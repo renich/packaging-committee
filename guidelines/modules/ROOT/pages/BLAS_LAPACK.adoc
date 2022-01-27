@@ -4,7 +4,7 @@
 == Introduction
 
 BLAS (Basic Linear Algebra Subprograms) and LAPACK (Linear Algebra PACKage)
-are routines that provide standard building blocks for performing a wide range of linear algebra operations operations.
+are routines that provide standard building blocks for performing a wide range of linear algebra operations.
 There are stable reference implementations from https://netlib.org/[Netlib] written in Fortran,
 with C interfaces available (called CBLAS and LAPACKE respectively),
 as well as several optimized implementations providing fast subsets of these APIs.
