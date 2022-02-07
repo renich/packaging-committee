@@ -1457,7 +1457,7 @@ this change might remain unnoticed and cause problems like broken dependencies
 
 However, if the use of globs is deemed useful by the packager - for example,
 if the `Y` and `Z` parts of a library named `libfoo.so.X.Y.Z` change frequently,
-using something like `libfoo.so.X*` is recommended instead,
+using something like `libfoo.so.X{,.*}` is recommended instead,
 since dependent packages usually don't have to be rebuilt
 for changes of this kind.
 
