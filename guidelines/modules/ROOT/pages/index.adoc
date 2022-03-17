@@ -1214,6 +1214,8 @@ Note also that files installed in `+%{_mandir}+`
 are automatically marked by RPM as documentation.
 Thus it is not necessary to use `+%doc+`.
 
+For localised manpages, use `+%find_lang --with-man+` 
+as described in <<handling_locale_files>>.
 
 [#compiler]
 == Compiler
@@ -2144,6 +2146,7 @@ the body of a %define'd macro is lazily expanded (i.e., when used),
 but the body of %global is expanded at definition time.
 It's possible to use %%-escaping to force lazy expansion of %global.
 
+[#handling_locale_files]
 == Handling Locale Files
 
 Translation files may be handled by different programs
