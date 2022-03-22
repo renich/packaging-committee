@@ -407,7 +407,7 @@ The following macros are defined for you in all supported Fedora and EPEL releas
 
 |`+%{py3_shebang_flags}+`
 |`s`
-|The default set of flags for Python shebangs. Redefine or undefine this to change the set. Used by `+%py3_shebang_fix+`.
+|The default set of flags for Python shebangs. Redefine this to change the set. Used by `+%py3_shebang_fix+`.
 
 |`+%py3_shebang_fix …+`
 |(Python script)
