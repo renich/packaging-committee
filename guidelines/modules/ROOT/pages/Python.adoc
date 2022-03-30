@@ -1178,7 +1178,7 @@ the extra is Recommended from the main package.
 [source,spec]
 ----
 Name:           python-pello
-Version:        1.0.2
+Version:        1.0.3
 Release:        1%{?dist}
 Summary:        Example Python library
 
