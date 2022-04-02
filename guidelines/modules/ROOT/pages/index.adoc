@@ -752,8 +752,10 @@ and for some scripting languages such as Perl.
 Automatically determined dependencies MUST NOT be duplicated
 by manual dependencies.
 
-Build dependencies, however,
-cannot be automatically determined and MUST be explicitly listed.
+Build dependencies, however, MUST be explicitly listed,
+unless you are using an automatic build dependency generator
+(e.g. xref:Rust.adoc#_buildrequires[Rust] or
+xref:Python.adoc#_build_time_dependency_generator[Python]).
 Refer to the <<buildrequires>>.
 
 Versioned dependencies (build-time or runtime) SHOULD ONLY be used
