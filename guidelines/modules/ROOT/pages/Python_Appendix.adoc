@@ -7,7 +7,7 @@ Here are some additional Python-related guidelines, moved here in order to keep 
 == Python 2 packages
 
 If your package needs to build for Python 2 only,
-follow the xref:_201xPython.adoc[201x-era Python guidelines],
+follow the xref:Python_201x.adoc[201x-era Python guidelines],
 except substitute 3 for 2.
 For example instead of `+%{python3_sitearch}+`,
 use `+%{python2_sitearch}+`.
