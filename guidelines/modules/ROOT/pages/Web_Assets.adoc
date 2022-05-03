@@ -1,3 +1,5 @@
+= Web Assets
+
 == Scope
 
 *Web Assets* are any static content that are shipped intact to web browsers, usually by web applications. These might be user interface frameworks, Flash video players, CSS frameworks, icon libraries, or lots of other possibilities.
