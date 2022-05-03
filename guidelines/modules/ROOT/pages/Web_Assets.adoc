@@ -1,4 +1,4 @@
-= Web Assets
+= Web Assets Packaging Guidelines
 
 == Scope
 

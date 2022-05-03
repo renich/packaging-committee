@@ -1,4 +1,4 @@
-== Fedora Cron Job Files
+= Fedora Cron Job Files
 
 This document describes the guidelines for packaging cron job files in Fedora.
 

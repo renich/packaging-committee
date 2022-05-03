@@ -1,4 +1,4 @@
-== $RPM_SOURCE_DIR or %\{_sourcedir}
+= $RPM_SOURCE_DIR or %\{_sourcedir}
 
 Packages which use files itemized as Source# files, must refer to those files by their Source# macro name, and must not use $RPM_SOURCE_DIR or %\{sourcedir} to refer to those files.
 
