@@ -168,7 +168,7 @@ License: GPL-2.0-or-later WITH Bison-exception-2.2
 
 ==== Dual Licensing Scenarios
 
-If your package is licensed under a choice or two (or three, etc.) licenses, the '+License:+' field must 
+If your package is licensed under a choice or two (or three, etc.) licenses and both licenses are allowed for Fedora, the '+License:+' field must 
 reflect this by using "OR" as a separator.
 Note that this only applies when the contents of the package are actually under a dual license,
 and not when the package contains items under multiple, distinct, and independent licenses.
@@ -180,6 +180,10 @@ The package spec must have:
 ....
 License: MPL-1.1 OR GPL-2.0-or-later
 ....
+
+If your package is licensed under a known choice of two licenses and one is an allowed license and one is a not-allowed license, then the '+License:+' field must reflect the allowed license only. 
+You are encouraged to include a comment memorializing the upstream licensing choice.
+
 
 ==== Multiple Licensing Scenarios
 
