@@ -7,11 +7,12 @@
 
 The goal of the Fedora Project is to work with the Linux community to create a complete, general purpose operating system exclusively from Free and Open Source software.
 
-All software in Fedora must be under licenses in the {fedora-licensing-list}.
+All software in Fedora must be under allowed licenses in the {fedora-licensing-list}.
 This list is based on the licenses approved by the
 https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Software Foundation],
 https://opensource.org/licenses/[OSI]
 and consultation with Red Hat Legal.
+For more details on the criteria for allowed and not-allowed licenses, see LINK
 
 The information here provides guidance related on how to populate the `+License:+` field of spec files for Fedora packages.
 
@@ -79,8 +80,8 @@ Each of those License: tags must comply with all applicable guidelines.
 
 === Valid License Short Names
 
-The `+License:+` field for new packages must be filled with the appropriate SPDX License identifier or expression from the "Good License" on the {fedora-licensing} page.
-Note that some licenses may be approved for only certain types of material, e.g., fonts, content, or documentation.
+The `+License:+` field for new packages must be filled with the appropriate SPDX License identifier or expression from the list of allowed licenses on the {fedora-licensing} page.
+Note that some licenses may be allowed for only certain types of material, e.g., fonts, content, or documentation.
 
 The SPDX License List provides identifiers for each individual license or exception based on a set of matching guidelines. 
 For example, licenses that have different versions or options related to later versions have specific identifiers. 
@@ -107,7 +108,7 @@ Can use add-ons to create UI and graphs to further explore data.
 Can be used to scan a whole package or set of files for license information. 
 Installed as a full-scale web application with postgres database. Full WEBUI with file exploration capabilities to quickly find and review licenses as they exist in the code. 
 
-=== What if I find a (new) license that is not on any Fedora list (good or bad)?
+=== What if I find a (new) license that is not on any Fedora list (allowed or not-allowed)?
 Send a link or text of the license and any other relevant information to legal@lists.fedoraproject.org mailing list for a determination as to whether the license is appropriate for Fedora. 
 
 The list is open to any interested subscribers, but is moderated such that only subscribers may directly post. 
