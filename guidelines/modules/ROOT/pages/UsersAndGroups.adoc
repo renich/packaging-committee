@@ -253,6 +253,7 @@ games,12,https://src.fedoraproject.org/rpms/setup[setup],
 ftp,14,https://src.fedoraproject.org/rpms/setup[setup],
 rpc,32,https://src.fedoraproject.org/rpms/rpcbind[rpcbind],
 gdm,42,https://src.fedoraproject.org/rpms/gdm[gdm],
+ceph,167,https://src.fedoraproject.org/rpms/ceph[ceph-common],
 nobody,65534,https://src.fedoraproject.org/rpms/setup[setup],
 ,===
 
@@ -287,5 +288,6 @@ lock,54,https://src.fedoraproject.org/rpms/setup[setup],
 audio,63,https://src.fedoraproject.org/rpms/setup[setup],
 users,100,https://src.fedoraproject.org/rpms/setup[setup],
 mock,135,https://src.fedoraproject.org/rpms/mock[mock],
+ceph,167,https://src.fedoraproject.org/rpms/ceph[ceph-common],
 nobody,65534,https://src.fedoraproject.org/rpms/setup[setup],
 ,===
