@@ -226,6 +226,7 @@ Some examples (both good and worse):
 |`+PyYAML+` |`+python3-pyyaml+` |`+pyyaml+` |`+yaml+`
 |`+python-ldap+` |`+python3-ldap+` |`+python-ldap+` |`+ldap+`, `+ldif+`, etc.
 |`+python-pillow+` |`+python3-pillow+` |`+pillow+` |`+PIL+`
+|`+python-jupyter-client+` |`+python3-jupyter-client+` |`+jupyter-client+` |`+jupyter_client+`
 |===
 
 Elsewhere in this text,
