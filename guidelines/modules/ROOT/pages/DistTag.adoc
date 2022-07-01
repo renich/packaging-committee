@@ -31,8 +31,9 @@ For reference purposes only, these are some possible values for `+%{dist}+`. Not
 [cols=",",options="header",]
 |==================================================================================
 |OS |+%{?dist}+ tag
-|RHEL 6 (all variants) |`.el6`
 |RHEL 7 (all variants) |`.el7`
+|RHEL 8 (all variants) |`.el8`
+|RHEL 9 (all variants) |`.el9`
 |Fedora {PREVVER} |`.fc{PREVVER}`
 |Fedora {CURRENTVER} |`.fc{CURRENTVER}`
 |Fedora {NEXTVER} |`.fc{NEXTVER}`
