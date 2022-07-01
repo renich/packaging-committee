@@ -29,6 +29,21 @@ Java API documentation MUST be placed into a sub-package called `+%{name}-javado
 
 Packages MUST follow the standard Fedora xref:Versioning.adoc[package versioning guidelines].
 
+== Architecture support
+
+The system JDK / JRE might not be available on all architectures
+that are supported by any given Fedora release.
+
+For this reason, all Java packages MUST contain an `+ExclusiveArch+` tag:
+
+* Packages that build only `+noarch+` sub-packages
+  MUST use `+ExclusiveArch: %{java_arches} noarch+`.
+* Packages that include architecture-dependent build artifacts (i.e. <<JNI>> modules)
+  MUST use `+ExclusiveArch: %{java_arches}+`.
+
+The `+%{java_arches}+` macro contains a list of all the architectures
+where the system JRE / JDK is available and is defined on all Fedora releases.
+
 == Pre-built dependencies
 
 Packages MUST follow the standard Fedora xref:what-can-be-packaged.adoc#prebuilt-binaries-or-libraries[dependency bundling guidelines].
