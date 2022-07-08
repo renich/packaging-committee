@@ -73,11 +73,7 @@ Maintainers should be aware that the contents of the `+License:+` field are unde
 but maintainers must make every possible effort to be accurate when filling the `+License:+` field.
 
 The License: field refers to the licenses of the contents of the *_binary_* rpm.
-When in doubt, ask.
-
-If a source package generates multiple binary packages, the License: field may differ between them if necessary.
-This implies that a single spec may have multiple per-subpackage License: tags.
-Each of those License: tags must comply with all applicable guidelines.
+For more information on this see LINK.
 
 === Valid License Short Names
 
@@ -88,28 +84,27 @@ The SPDX License List provides identifiers for each individual license or except
 For example, licenses that have different versions or options related to later versions have specific identifiers. 
 SPDX license expressions cover situations where multiple licenses apply to a package, where there is a choice of a license, and where licenses are coupled with exceptions or additional permissions. 
 
-For more information on what to do if you find a license that is not on the Fedora list, does not have a corresponding SPDX license identifier or expression or other process questions, see LINK.
+For more information on what to do if you find a license that is not on the Fedora list, 
+does not have a corresponding SPDX license identifier or expression or other process questions, see LINK.
 
 === Public Domain
 
 The SPDX License List may already include entries and short ids for specific forms of public domain dedications, in which case, use the SPDX id. 
 For any public domain dedication that is not represented with an SPDX identifier, follow the same process as for any new license. 
 
-If you believe that a work in Fedora which is marked as being in the Public Domain is actually available under a copyright license,
-please inform us of this fact with details, and we will immediately investigate the claim.
-
 === "Distributable"
 
 In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the `+License:+` field.
 In virtually all of these cases, this was not correct.
 Fedora no longer permits packages to use "Distributable" as a valid License.
-If your package contains content which is freely redistributable without restrictions,
-but does not contain any license other than explicit permission from the content owner/creator,
-then that package can use "Freely redistributable without restriction" as its `+License:+` identifier.
+
 
 === Firmware
 
-The `+License:+` field for any firmware that disallows modification should be set to: "Redistributable, no modification permitted".
+The `+License:+` field for any firmware with a license that that meets the allowed-for-firmware criteria 
+should be set to: "Redistributable, no modification permitted".
+This is the one exception to using SPDX identifiers in the License: field. 
+This may later be addressed in a different way.
 
 === Composite License Expressions
 Often a single license can be used to represent the licensing terms for a package, but there are situations 
