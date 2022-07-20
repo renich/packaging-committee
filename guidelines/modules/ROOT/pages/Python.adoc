@@ -1413,6 +1413,14 @@ A string identifying the architecture/platform.
 This corresponds to the `+MULTIARCH+`
 https://docs.python.org/3/library/sysconfig.html[sysconfig] variable.
 
+[#python3_cache_tag]
+* `+%{python3_cache_tag}+` (e.g. `+cpython-311+`)
++
+Part of the bytecode cache filename that identifies the interpreter.
+This corresponds to the
+https://docs.python.org/3/library/sys.html#sys.implementation[`+sys.implementation.cache_tag+`]
+value.
+
 === Build macros
 
 The “pyproject macros” are most useful
