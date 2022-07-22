@@ -8,7 +8,7 @@
 The goal of the Fedora Project is to work with the Linux community to create a complete, 
 general purpose operating system exclusively from free and open source software.
 
-All software in Fedora must be under licenses that meet https://docs.stg.fedoraproject.org/en-US/legal/license-approval/[Fedora License Approval].
+All software in Fedora must be under licenses that has been determined to be https://docs.stg.fedoraproject.org/en-US/legal/license-approval/[allowed for Fedora].
 This criteria is based on the licenses approved by the
 https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Software Foundation],
 https://opensource.org/licenses/[OSI]
@@ -73,19 +73,21 @@ Maintainers should be aware that the contents of the `+License:+` field are unde
 but maintainers must make every possible effort to be accurate when filling the `+License:+` field.
 
 The License: field refers to the licenses of the contents of the *_binary_* rpm.
-For more information on this see LINK.
+For more information on this, see https://docs.stg.fedoraproject.org/en-US/legal/license-field/[License: field in Spec file policy and examples].
 
 === Valid License Short Names
 
-The `+License:+` field for new packages must be filled with the appropriate SPDX License identifier or expression from the list of allowed licenses on the {fedora-licensing} page.
+The `+License:+` field for new packages must be filled with the appropriate SPDX license identifier or 
+expression from the list of https://docs.stg.fedoraproject.org/en-US/legal/allowed-licenses/[allowed licenses for Fedora.
 Note that some licenses may be allowed for only certain types of material, e.g., fonts, content, or documentation.
 
 The SPDX License List provides identifiers for each individual license or exception based on a set of matching guidelines. 
 For example, licenses that have different versions or options related to later versions have specific identifiers. 
-SPDX license expressions cover situations where multiple licenses apply to a package, where there is a choice of a license, and where licenses are coupled with exceptions or additional permissions. 
+SPDX license expressions cover situations where multiple licenses apply to a package, where there is a choice 
+of a license, and where licenses are coupled with exceptions or additional permissions. 
 
 For more information on what to do if you find a license that is not on the Fedora list, 
-does not have a corresponding SPDX license identifier or expression or other process questions, see LINK.
+does not have a corresponding SPDX license identifier or expression, or other process questions, see https://docs.stg.fedoraproject.org/en-US/legal/license-review-process/[License Review Process].
 
 === Public Domain
 
