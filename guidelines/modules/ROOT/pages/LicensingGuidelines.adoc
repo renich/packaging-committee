@@ -8,17 +8,17 @@
 The goal of the Fedora Project is to work with the Linux community to create a complete, 
 general purpose operating system exclusively from free and open source software.
 
-All software in Fedora must be under licenses that meet the criteria LINK for Fedora.
+All software in Fedora must be under licenses that meet https://docs.stg.fedoraproject.org/en-US/legal/license-approval/[Fedora License Approval].
 This criteria is based on the licenses approved by the
 https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Software Foundation],
 https://opensource.org/licenses/[OSI]
 and consultation with Red Hat Legal.
 
 For more details on the criteria for allowed and not-allowed licenses, questions related to process, 
-or other helpful guidance related to Fedora licensing, see LINK
+or other helpful guidance related to Fedora licensing, see https://docs.stg.fedoraproject.org/en-US/legal/[Licensing in Fedora].
 
-The information here provides guidance on how to populate the `+License:+` field of spec files 
-for Fedora packages.
+The information here provides guidance on how to add license text in `+%license+` and how to populate the `+License:+` field of 
+spec files for Fedora packages.
 
 == License Text
 
