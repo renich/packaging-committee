@@ -90,11 +90,6 @@ For more information on what to do if you find a license that is not on the Fedo
 does not have a corresponding SPDX license identifier or expression, or other process questions, see https://docs.stg.fedoraproject.org/en-US/legal/license-review-process/[License Review Process].
 
 
-=== "Distributable"
-
-In the past, Fedora (and Red Hat Linux) packages have used "Distributable" in the `+License:+` field.
-In virtually all of these cases, this was not correct.
-Fedora no longer permits packages to use "Distributable" as a valid License.
 
 
 === Firmware
