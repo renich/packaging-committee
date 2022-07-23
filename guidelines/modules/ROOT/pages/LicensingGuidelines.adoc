@@ -92,12 +92,6 @@ does not have a corresponding SPDX license identifier or expression, or other pr
 
 
 
-=== Firmware
-
-The `+License:+` field for any firmware with a license that that meets the allowed-for-firmware criteria 
-should be set to: "Redistributable, no modification permitted".
-This is the one exception to using SPDX identifiers in the License: field. 
-This may later be addressed in a different way.
 
 === Composite License Expressions
 Often a single license can be used to represent the licensing terms for a package, but there are situations 
