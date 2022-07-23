@@ -89,10 +89,6 @@ of a license, and where licenses are coupled with exceptions or additional permi
 For more information on what to do if you find a license that is not on the Fedora list, 
 does not have a corresponding SPDX license identifier or expression, or other process questions, see https://docs.stg.fedoraproject.org/en-US/legal/license-review-process/[License Review Process].
 
-=== Public Domain
-
-The SPDX License List may already include entries and short ids for specific forms of public domain dedications, in which case, use the SPDX id. 
-For any public domain dedication that is not represented with an SPDX identifier, follow the same process as for any new license. 
 
 === "Distributable"
 
