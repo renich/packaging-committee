@@ -3,7 +3,8 @@
 
 == License tag
 
-See https://docs.stg.fedoraproject.org/en-US/legal/license-field/#_perl_packages[License: field in Spec file] guidance specific to Perl.
+See https://docs.fedoraproject.org/en-US/legal/license-field/#_perl_packages[License: field in Spec file] guidance specific to Perl.
+
 == Directory Ownership
 
 As specified in the xref:index.adoc#_file_and_directory_ownership[general Packaging Guidelines], Perl packages are expected to share ownership of certain directories.
