@@ -233,16 +233,8 @@ All rust packages MUST have `+ExclusiveArch: %{rust_arches}+`.
 
 == License for binary packages
 
-Since Rust applications are statically linked and contain code from all their dependencies,
-the effective license for the subpackage containing the built binary
-must be calculated from the individual licenses of all dependencies.
-
-The `+rust2rpm+` project provides a https://pagure.io/fedora-rust/rust2rpm/blob/main/f/tools/fedora-helper.py[helper script]
-that can be used to obtain a list of Licenses of all real crate dependencies,
-excluding dependencies that are only required at build-time or for running tests.
-
-Both the list of individual licenses *and* the `License` tag with the effective license
-MUST be included in the subpackage that contains the statically linked binary.
+See https://docs.fedoraproject.org/en-US/legal/license-field/#_rust_packages[License: field in Spec file] guidance specific to Rust.
+ 
 
 == Miscellaneous
 
