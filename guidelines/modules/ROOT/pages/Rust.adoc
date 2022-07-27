@@ -233,7 +233,7 @@ All rust packages MUST have `+ExclusiveArch: %{rust_arches}+`.
 
 == License for binary packages
 
-See https://docs.fedoraproject.org/en-US/legal/license-field/#_rust_packages[License: field in Spec file] guidance specific to Rust.
+See https://docs.fedoraproject.org/en-US/legal/license-field.adoc[License: field in Spec file] guidance specific to Rust.
  
 
 == Miscellaneous
