@@ -111,8 +111,8 @@ can be found xref:Versioning.adoc[here].
 
 == Licensing
 
-You should review
-https://fedoraproject.org/wiki/Licensing:Main
+You should review the information regarding 
+https://docs.fedoraproject.org/en-US/legal/license-approval/[licenses determined to be allowed in Fedora] 
 and the xref:LicensingGuidelines.adoc[Licensing Guidelines]
 to ensure that your package is licensed appropriately
 and that the license is properly indicated.
