@@ -15,7 +15,7 @@ https://www.gnu.org/philosophy/license-list.html#GPLCompatibleLicenses[Free Soft
 https://opensource.org/licenses/[OSI]
 and consultation with Red Hat Legal.
 
-For more details on the criteria for allowed and not-allowed licenses, processed related to licensing, 
+For more details on the criteria for allowed and not-allowed licenses, processes related to licensing, 
 or other guidance related to Fedora licensing, 
 see https://docs.fedoraproject.org/en-US/legal/[Licensing in Fedora].
 
