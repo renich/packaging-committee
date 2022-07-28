@@ -1,7 +1,4 @@
 = Licensing Guidelines
-:url-fedora-licensing: https://fedoraproject.org/wiki/Licensing
-:fedora-licensing-list: {url-fedora-licensing}#SoftwareLicenses[Fedora licensing list]
-:fedora-licensing: {url-fedora-licensing}[Fedora Licensing]
 
 == Fedora Licensing
 
@@ -17,7 +14,7 @@ and consultation with Red Hat Legal.
 
 For more details on the criteria for allowed and not-allowed licenses, processes related to licensing, 
 or other guidance related to Fedora licensing, 
-see https://docs.fedoraproject.org/en-US/legal/[Licensing in Fedora].
+see xref:legal::index.adoc[Licensing in Fedora].
 
 The information here provides guidance on how to add license text in `+%license+` 
 and how to populate the `+License:+` field of 
@@ -78,12 +75,12 @@ but maintainers must make every possible effort to be accurate when filling the 
 
 The `License:` field refers to the licenses of the contents of the *_binary_* rpm.
 
-This policy and examples can be found at https://docs.fedoraproject.org/en-US/legal/license-field/[License: field in spec file].
+This policy and examples can be found at xref:legal::license-field.adoc/[License: field in spec file].
 
 === Valid License Short Names
 
 The `+License:+` field for new packages as of July 2022 must be filled with the appropriate SPDX license identifier or 
-expression from the list of https://docs.fedoraproject.org/en-US/legal/allowed-licenses/[allowed licenses] for Fedora.
+expression from the list of xref:legal::allowed-licenses.adoc/[allowed licenses] for Fedora.
 Note that some licenses may be allowed for only certain types of material, e.g., fonts, content, or documentation.
 
 The https://spdx.org/licenses/[SPDX License List] provides identifiers for each individual license 
@@ -91,12 +88,12 @@ or exception based on a set of matching guidelines.
 SPDX license expressions cover situations where multiple licenses apply to a package, where there is a choice 
 of a license, and where licenses are coupled with exceptions or additional permissions. 
 
-https://docs.fedoraproject.org/en-US/legal/license-field/[License: field in Spec file] contains examples 
+xref:legal::license-field.adoc/[License: field in Spec file] contains examples 
 and further explanations for using SPDX expressions in the `License:` field.
 
 For more information on what to do if you find a license that is not on the Fedora list, 
 does not have a corresponding SPDX license identifier or expression, or other process questions, 
-see https://docs.fedoraproject.org/en-US/legal/license-review-process/[License Review Process].
+see xref:legal::license-review-process.adoc/[License Review Process].
 
 
 
