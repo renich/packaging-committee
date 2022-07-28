@@ -3,7 +3,7 @@
 
 == License tag
 
-See https://docs.fedoraproject.org/en-US/legal/license-field/#_perl_packages[License: field in Spec file] guidance specific to Perl.
+See https://docs.fedoraproject.org/en-US/legal/license-field/#_perl_packages[Licensing guidelines specific to Perl].
 
 == Directory Ownership
 
