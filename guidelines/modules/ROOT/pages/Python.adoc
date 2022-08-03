@@ -1129,7 +1129,7 @@ that they are nuisance in Fedora,
 where the linter is not pinned to an exact version.
 Furthermore, some of these tools take a long time
 to adapt to new Python versions,
-preventing early testing with Aplha and Beta releases of Python.
+preventing early testing with Alpha and Beta releases of Python.
 And they are just not needed: wrongly formatted code is not important enough
 for the Fedora packager to bug the upstream about it.
 Making such an issue break a package build is entirely unreasonable.
