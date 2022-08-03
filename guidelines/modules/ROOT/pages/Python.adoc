@@ -408,7 +408,7 @@ and imports package `+foo+` from there, you will need to compile `+foo+` with:
 Each Python package *MUST* include _Package Distribution Metadata_
 conforming to https://packaging.python.org/specifications/[PyPA specifications]
 (specifically,
-https://packaging.python.org/specifications/recording-installed-packages/[Recording installed distributons]).
+https://packaging.python.org/specifications/recording-installed-packages/[Recording installed projects]).
 
 The metadata *SHOULD* be included
 in the same subpackage as the main importable module,
