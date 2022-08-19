@@ -39,6 +39,7 @@
 
 * Programming Languages
 ** xref:Ada.adoc[Ada]
+** xref:Ansible_collections.adoc[Ansible Collections]
 ** xref:C_and_C++.adoc[C and {cpp}]
 ** xref:D.adoc[D]
 ** xref:Fortran.adoc[Fortran]

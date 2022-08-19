@@ -1,0 +1,254 @@
+= Ansible Collection Packaging Guidelines
+:last-reviewed: 2022-08-18
+:toc:
+
+== Forward
+
+Ansible collections are packaged units of Ansible content,
+including modules and other types of plugins.
+Most Ansible Plugins are written in Python or Powershell.
+
+Some collections are also included in Ansible Community's `+ansible+`
+collection bundle, which is packaged in Fedora.
+This package depends on `+ansible-core+`, which contains the core engine and
+CLI programs (e.g. `+ansible+`, `+ansible-playbook+`).
+The `+ansible+` package has a different release cycle than individual collections,
+and it may contain older versions of the individual components.
+`+ansible+` installs collections in a different namespace and is parallel
+installable with individual collections.
+The Ansible engine searches for collections in the standalone collections
+directory first.
+
+See https://fedoraproject.org/wiki/Changes/Ansible5[Changes/Ansible5]
+for more information about the split between `+ansible+` and `+ansible-core+`.
+
+== Naming
+
+Collection packages MUST be named `+ansible-collection-NAMESPACE-NAME+`.
+For example, the `+community.general+` collection is named
+`+ansible-collection-community-general+`.
+
+Currently, all collection specfiles must have the following boilerplate:
+
+[source,RPMSpec]
+----
+%global collection_namespace NAMESPACE
+%global collection_name NAME
+----
+
+This is required for packaging macros to work properly, but this may be changed
+in the future.
+
+== Collection Source
+
+Collection source code MUST be downloaded from the collection's respective
+Git forge/other SCM repository.
+While the tarballs published to Ansible Galaxy contain all of the
+collection's Python/Powershell source code as well as some development files,
+they do not include the `+galaxy.yml+` build configuration
+and development files (e.g. unit tests) that the author may choose to remove.
+Note that the community Collection Guidelines require collections to tag releases
+in a public SCM repository.
+
+Collection packages SHOULD use the `+%ansible_collection_url+` macro
+as the package's `+URL:+` field.
+This points to the collection's homepage on Ansible Galaxy.
+
+
+== Dependencies
+
+Collections MUST have `+BuildRequires: +ansible-packaging+`.
+`+ansible-packaging+` provides macros and a dependency generator for packaging
+Ansible Collections.
+It also pulls in `+ansible-core+`,
+so `+BuildRequires: ansible-core+` shouldn't be added manually.
+
+The dependency generator will generate the appropriate dependency on the Ansible engine.
+This ensures compatibility with Fedora 35
+which contains the classic `+ansible+` 2.9 package (instead of the collections bundle)
+and `+ansible-core+`. Both versions of the Ansible engine support collections,
+but they are not parallel installable.
+Packages MUST NOT manually `+Require+` `+ansible-core+` or `+ansible+`,
+unless they are known to require a specific version,
+in which case the appropriate constraints should be used.
+
+The dependency generator also handles inter-collection dependencies.
+
+== Build and Installation
+
+To build the collection artifact,
+packages MUST use `+%ansible_collection_build+` in `+%build+`.
+`+%ansible_collection_install+` MUST be used in `+%install+` to install the
+artifact.
+
+The `+%ansible_collection_files+` macro MUST be used in `%files` to refer to
+the collection.
+Note that this is not a macro that is passed to `+%files -f+`.
+It needs to be on its own line under `+%files+`.
+
+== Unit Tests
+
+As per xref:index.adoc#_test_suites[the general Fedora Packaging Guidelines],
+collection packages SHOULD run upstream unit tests in `+%check+` if practical.
+Integration tests are impossible to run in the rpm environment.
+In order to run unit tests, collections MUST `+BuildRequire+`
+`+ansible-packaging+`, which pulls in the necessary dependencies.
+Collections may have other testing dependencies,
+which are usually specified in `+tests/unit/requirements.txt+`.
+The `+%ansible_test_unit+` macro MUST be used to run tests.
+
+[NOTE]
+.EPEL Compatibility
+====
+It is currently impossible to run unit tests on EPEL 8 and 9.
+
+ansible-core in RHEL 8.6 is built against python38. In c8s and the next RHEL
+8 minor release, it will be built against python39. The testing dependencies
+are not yet packaged for either Python version in EPEL 8.
+
+ansible-test in RHEL 9.0 still needs python3-mock, but this
+requirement has been removed in CentOS 9 Stream.
+
+The rest of these guidelines are applicable to EPEL 8 and 9,
+and `+ansible-packaging+` itself is available there.
+====
+
+== Unnecessary Files
+
+By default, collections ship with all of the files in the repository root,
+unless they are manually excluded.
+Therefore, many collections contain development files that are unwanted by users.
+
+Packagers SHOULD exclude these files, which SHOULD be done by patching the
+collection's `+galaxy.yml+` to add these files to the `+build_ignore+`
+configuration.
+These files SHOULD NOT be removed with `+rm+`.
+See the https://docs.ansible.com/ansible/latest/dev_guide/collections_galaxy_meta.html#collection-galaxy-metadata-structure[Ansible documentation]
+for more information on the `+galaxy.yml+` syntax.
+
+Common development files include:
+
+* The `+tests+` directory containing unit and integration tests
+* SCM configuration such as `+.gitignore+` and `+.keep+` files
+* The `+.azure-pipelines+` and `+.github+` directories that contain CI configuration
+
+These files often have to be removed downstream, as there are some unresolved
+issues with pushing these changes to upstream community collections. These
+issues are mostly related to the way Ansible Community compiles the `+ansible+`
+bundle and are irrelevant in the Fedora context.
+
+== Shebangs
+
+Ansible plugins are not executable. However, many of them have `+#!/usr/bin/python+`
+shebangs for legacy reasons.
+These shebangs MUST be removed for the following reasons:
+
+1. Non-executable files shouldn't have shebangs
+2. Keeping the shebangs results in an unnecessary dependency
+on `+python-unversioned-command+`.
+
+`+%py3_shebang_fix+` MUST NOT be used, as it will break compatibility
+with certain Ansible target nodes.
+It won't fix the non-executable file issue, either.
+
+Shebangs can be removed with:
+
+[source,bash]
+----
+find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
+----
+
+
+== Documentation and License Files
+
+License files and documentation for collections are installed to the
+collection's directory in `+/usr/share/ansible+`, by default.
+Packagers MAY choose to either
+mark the license and documentation files in this directory with `+%license+`
+and `+%doc+`
+or to add the correct paths to `+build_ignore+` in `+galaxy.yml+` and
+install them into the standard directories.
+Packages should avoid duplicating these files in both places.
+
+Note that some multi-licensed collections store licenses in a `+LICENSES+`
+directory. This whole directory MUST be marked with `+%license+`.
+
+Refer to the xref:legal::index.adoc[Legal docs] for the rules about
+allowed licenses and determining the `+License:+` field.
+
+
+== Example Specfile
+
+[source,RPMSpec]
+----
+# Only run tests where the dependencies are available
+%if %{defined fedora}
+%bcond_without tests
+%else
+%bcond_with tests
+%endif
+
+%global collection_namespace community
+%global collection_name rabbitmq
+
+Name:           ansible-collection-%{collection_namespace}-%{collection_name}
+Version:        1.2.2
+Release:        1%{?dist}
+Summary:        RabbitMQ collection for Ansible
+
+# plugins/module_utils/_version.py: Python Software Foundation License version 2
+License:        GPL-3.0-or-later and PSF-2.0
+URL:            %{ansible_collection_url}
+Source0:        https://github.com/ansible-collections/community.rabbitmq/archive/%{version}/%{name}-%{version}.tar.gz
+
+BuildRequires:  ansible-packaging
+%if %{with tests}
+BuildRequires:  ansible-packaging-tests
+# Collection specific test dependency
+BuildRequires:  glibc-all-langpacks
+%endif
+
+BuildArch:      noarch
+
+%description
+%{summary}.
+
+
+%prep
+%autosetup -n community.rabbitmq-%{version}
+find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
+cat >> galaxy.yml << EOF
+build_ignore:
+  # Remove unnecessary development files from the built package.
+  - tests
+  - .azure-pipelines
+  - .gitignore
+  # Licenses and docs are installed with %%doc and %%license
+  - PSF-license.txt
+  - COPYING
+  - README.md
+  - CHANGELOG.rst
+EOF
+
+
+%build
+%ansible_collection_build
+
+
+%install
+%ansible_collection_install
+
+
+%if %{with tests}
+%check
+%ansible_test_unit
+%endif
+
+
+%files
+%license COPYING PSF-license.txt
+%doc README.md CHANGELOG.rst
+%{ansible_collection_files}
+
+%changelog
+----
