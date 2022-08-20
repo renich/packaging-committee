@@ -10,7 +10,10 @@ Most Ansible Plugins are written in Python or Powershell.
 
 Some collections are also included in Ansible Community's `+ansible+`
 collection bundle, which is packaged in Fedora.
-This package depends on `+ansible-core+`, which contains the core engine and
+All collections, whether or not they are included in the `+ansible+` package,
+MAY be packaged in Fedora.
+
+`+ansible+` depends on `+ansible-core+`, which contains the core engine and
 CLI programs (e.g. `+ansible+`, `+ansible-playbook+`).
 The `+ansible+` package has a different release cycle than individual collections,
 and it may contain older versions of the individual components.
