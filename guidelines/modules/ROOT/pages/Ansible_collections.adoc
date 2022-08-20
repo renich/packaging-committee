@@ -203,6 +203,9 @@ Summary:        RabbitMQ collection for Ansible
 License:        GPL-3.0-or-later and PSF-2.0
 URL:            %{ansible_collection_url}
 Source0:        https://github.com/ansible-collections/community.rabbitmq/archive/%{version}/%{name}-%{version}.tar.gz
+# Patch galaxy.yml to exclude unnecessary files from the built collection.
+# This is a downstream only patch.
+Patch0:         build_ignore.patch
 
 BuildRequires:  ansible-packaging
 %if %{with tests}
@@ -218,7 +221,7 @@ BuildArch:      noarch
 
 
 %prep
-%autosetup -n community.rabbitmq-%{version}
+%autosetup -n community.rabbitmq-%{version} -p1
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 cat >> galaxy.yml << EOF
 build_ignore:
@@ -254,4 +257,28 @@ EOF
 %{ansible_collection_files}
 
 %changelog
+----
+
+build_ignore.patch:
+
+[source, patch]
+----
+diff --git a/galaxy.yml b/galaxy.yml
+index 0b37162..acd029a 100644
+--- a/galaxy.yml
++++ b/galaxy.yml
+@@ -13,3 +13,13 @@ repository: https://github.com/ansible-collections/community.rabbitmq
+ documentation: https://docs.ansible.com/ansible/latest/collections/community/rabbitmq/
+ homepage: https://github.com/ansible-collections/community.rabbitmq
+ issues: https://github.com/ansible-collections/community.rabbitmq/issues
++build_ignore:
++  # Remove unnecessary development files from the built package.
++  - tests
++  - .azure-pipelines
++  - .gitignore
++  # Licenses and docs are installed with %%doc and %%license
++  - PSF-license.txt
++  - COPYING
++  - README.md
++  - CHANGELOG.rst
 ----
