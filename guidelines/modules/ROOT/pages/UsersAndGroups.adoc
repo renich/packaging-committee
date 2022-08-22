@@ -145,11 +145,14 @@ u     munge  -   "Runs Uid 'N' Gid Emporium"  /run/munge      /sbin/nologin
 ```
 
 In the specfile, add a BuildRequires for systemd-rpm-macros, install the sysusers file,
- and use the `%sysusers_create_compat` macro to consume it in the `%pre` section
-(in this example the sysusers config file is `Source3` of the specfile):
+ use the `%sysusers_create_compat` macro to consume it in the `%pre` section
+(in this example the sysusers config file is `Source3` of the specfile), and the
+`%sysusers_requires_compat` macro to specify the runtime dependencies for the `%pre`
+section:
 ```
 [...]
 BuildRequires:  systemd-rpm-macros
+%{?sysusers_requires_compat}
 
 [...]
 %install
