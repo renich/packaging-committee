@@ -37,6 +37,12 @@ MAY be packaged even if they are not published on crates.io,
 because those packages are leaves
 and cannot be depended on by other Rust crates.
 
+Complex projects with multiple components (i.e. bindings for other languages),
+which cannot be packaged from sources that are published on crates.io alone,
+MAY include subpackages for their Rust library interface
+(`+rust-$crate-devel+`, `+rust-$crate+feature-devel+`, etc.)
+ONLY if this crate is also published on crates.io under the same name.
+
 == Package Naming
 
 === Library crates
