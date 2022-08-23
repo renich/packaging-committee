@@ -289,28 +289,21 @@ the `Cargo.toml` file MUST be patched to remove them, for example:
  
 ----
 
-== Notes on the build process
+== Update process
 
-CAUTION: The build process for Rust packages has evolved over time,
-         especially for binary packages.
-         Packages for source-only library crates were historically only built on Rawhide,
-         but will also start being available on stable branches starting with Fedora 34.
+Source-only Rust packages were granted a general exception to the
+https://docs.fedoraproject.org/en-US/fesco/Updates_Policy/[Updates policy],
+so they can be freely updated in release branches in addition to rawhide
+(announced in the corresponding FESCo ticket:
+https://pagure.io/fesco/issue/2474[F34 System-Wide Change: Rust Crate Packages For Release Branches]).
 
-* Originally, binary packages for stable releases were built using Modularity,
-  leveraging its buildroot-only packages filtering capabilities,
-  but this approach was dropped in the Fedora 31 timeframe.
-* From Fedora 31 to Fedora 33, binary packages are built with a special process
-  (leveraging koji side tags), using base packages from the relevant stable Fedora release,
-  except for Rust crates, which were included from Rawhide.
-* From Fedora 34 onward, the workflow for building Rust packages will no longer be special --
-  packages for both library crates *and* applications will be available and built normally,
-  without having to rely on a different procedure for release branches.
+If possible, packages for Rust library crates SHOULD be updated
+to the same version across all currently supported branches of Fedora.
+Exceptions for this rule might be:
 
-NOTE: Source-only Rust packages were granted a general exception to the
-      https://docs.fedoraproject.org/en-US/fesco/Updates_Policy/[Updates policy],
-      so they can be freely updated in release branches in addition to rawhide
-      (announced in the corresponding FESCo ticket:
-      https://pagure.io/fesco/issue/2474[F34 System-Wide Change: Rust Crate Packages For Release Branches]).
+* system dependencies are too old on older branches (for example, `+libgit2+`)
+* pushing API-incompatible versions would result in broken packages on stable
+  branches (for example, packages for the `+gtk-rs+` project crates)
 
 == Examples
 
