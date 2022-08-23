@@ -1,5 +1,5 @@
 = Rust Packaging Guidelines
-:last-reviewed: 2021-12-18
+:last-reviewed: 2022-08-23
 
 == rust2rpm
 
