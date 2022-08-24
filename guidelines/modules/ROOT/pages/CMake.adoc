@@ -41,6 +41,7 @@ you most likely would replace `+%cmake+` with `+%cmake_kf5+`
 that defines multiple KDE-related variables (shipped in `+kf5+` package).
 
 It is rarely necessary (but permissible) to use or alter these:
+
 NOTE: All macros starting with double underscore is meant to be private,
 NOT stable and likely to be removed in the future.
 
@@ -120,5 +121,6 @@ in this case `+INSTALL(TARGETS ...)+` must be used
 in combination with changing the `+OUTPUT_NAME+` property.
 
 CMake has good documentation in two places:
+
 * https://cmake.org/documentation/
 * https://gitlab.kitware.com/cmake/community/wikis/Home
