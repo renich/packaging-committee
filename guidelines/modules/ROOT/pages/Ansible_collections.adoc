@@ -109,10 +109,9 @@ packages MUST use `+%ansible_collection_build+` in `+%build+`.
 `+%ansible_collection_install+` MUST be used in `+%install+` to install the
 artifact.
 
-The `+%ansible_collection_files+` macro MUST be used in `%files` to refer to
+Packagers SHOULD use `+%files -f %{ansible_collection_filelist}+` to install
 the collection.
-Note that this is not a macro that is passed to `+%files -f+`.
-It needs to be on its own line under `+%files+`.
+The `+%{ansible_collection_filelist}+` is populated by `+%ansible_collection_install+`.
 
 == Unit Tests
 
