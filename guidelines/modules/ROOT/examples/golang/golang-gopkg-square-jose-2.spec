@@ -23,8 +23,8 @@ Release:        1%{?dist}
 Summary:        An implementation of JOSE standards (JWE, JWS, JWT) in Go
 # Detected licences
 # - *No copyright* Apache License (v2.0) at 'LICENSE'
-# json/ is BSD
-License:        ASL 2.0 and BSD
+# json/ is BSD-3-Clause
+License:        Apache-2.0-or-later AND BSD-3-Clause
 URL:            %{gourl}
 Source:         %{gosource}
 

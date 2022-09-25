@@ -9,8 +9,7 @@ Version:        12.1.1
 Release:        1%{?dist}
 Summary:        Line oriented search tool using Rust's regex library
 
-# Upstream license specification: Unlicense OR MIT
-License:        Unlicense or MIT
+License:        Unlicense OR MIT
 URL:            https://crates.io/crates/ripgrep
 Source:         %{crates_source}
 # Initial patched metadata
@@ -31,12 +30,12 @@ support on Windows, macOS and Linux.}
 
 %package     -n %{crate}
 Summary:        %{summary}
-# * ASL 2.0 or Boost
-# * ASL 2.0 or MIT
+# * Apache-2.0-or-later or BSL-1.0
+# * Apache-2.0-or-later or MIT
 # * MIT
-# * MIT or ASL 2.0
+# * MIT or Apache-2.0-or-later
 # * Unlicense or MIT
-License:        MIT and (Boost or ASL 2.0)
+License:        MIT and (BSL-1.0 OR Apache-2.0-or-later)
 
 %description -n %{crate} %{_description}
 

@@ -463,7 +463,7 @@ Version:        1.0.0
 Release:        1%{?dist}
 Summary:        MinGW compiled example library
 
-License:        LGPLv2+
+License:        LGPL-2.1-or-later
 URL:            https://fedoraproject.org
 Source:         https://fedoraproject.org/example-%{version}.tar.bz2
 

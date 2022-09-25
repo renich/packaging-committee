@@ -47,7 +47,7 @@ Release:        1%{?dist}
 Summary:        Journal for Sugar
 
 Group:          Sugar/Activities
-License:        GPLv2+
+License:        GPL-2.0-or-later
 URL:            http://wiki.laptop.org/go/Journal
 Source:         journal-activity-%{version}.tar.bz2
 Source1:        sugar-journal-checkout.sh

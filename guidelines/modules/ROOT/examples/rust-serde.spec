@@ -11,7 +11,7 @@ Release:        1%{?dist}
 Summary:        Generic serialization/deserialization framework
 
 # Upstream license specification: MIT OR Apache-2.0
-License:        MIT or ASL 2.0
+License:        MIT OR Apache-2.0-or-later
 URL:            https://crates.io/crates/serde
 Source:         %{crates_source}
 

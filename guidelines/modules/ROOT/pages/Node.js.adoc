@@ -299,7 +299,7 @@ Version:        5.1.1
 Release:        1%{?dist}
 Summary:        Tap-producing test harness for Node.js and browsers
 
-License:        MIT and ICS
+License:        MIT AND ISC
 URL:            https://github.com/substack/tape
 Source0:        https://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
 Source1:        %{npm_name}-%{version}-nm-prod.tgz

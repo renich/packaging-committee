@@ -38,7 +38,7 @@ Summary:    %{plugin_human_name} plugin for WordPress
 Group:      Applications/Publishing
 # According to https://plugins.trac.wordpress.org/ all plugins are licensed
 # under the GPL unless otherwise stated in the plugin source.
-License:    GPLv3+
+License:    GPL-3.0-or-later
 URL:        https://wordpress.org/plugins/%{plugin_name}/
 Source:     https://downloads.wordpress.org/plugin/%{plugin_name}.%{version}.zip
 BuildRoot:  %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
@@ -57,7 +57,7 @@ Summary:    %{plugin_human_name} plugin for WordPress MU
 Group:      Applications/Publishing
 # According to https://plugins.trac.wordpress.org/ all plugins are licensed
 # under the GPL unless otherwise stated in the plugin source.
-License:    GPLv3+
+License:    GPL-3.0-or-later
 Requires:   wordpress-mu
 BuildArch:  noarch
 

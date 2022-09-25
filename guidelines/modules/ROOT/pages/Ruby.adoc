@@ -410,7 +410,7 @@ Name: deltacloud-core
 Version: 0.3.0
 Release: 3%{?dist}
 Group: Development/Languages
-License: ASL 2.0 and MIT
+License: Apache-2.0 AND MIT
 URL: https://incubator.apache.org/deltacloud
 Source:  https://rubygems.org/gems/%{name}-%{version}.gem
 Requires: rubygem-haml

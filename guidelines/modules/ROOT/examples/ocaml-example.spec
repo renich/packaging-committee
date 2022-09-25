@@ -6,7 +6,7 @@ Version:        1.2.3
 Release:        1%{?dist}
 Summary:        OCaml library for fooing bars
 
-License:        LGPL+
+License:        LGPL-2.1-or-later
 URL:            https://www.example.com/foolib
 Source:         https://www.example.com/foolib-1.2.3.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)

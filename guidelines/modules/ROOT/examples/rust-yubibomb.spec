@@ -8,8 +8,7 @@ Version:        0.2.1
 Release:        1%{?dist}
 Summary:        Rust command line tool that prints out a 6-digit random number
 
-# Upstream license specification: GPL-3.0
-License:        GPLv3
+License:        GPL-3.0-only
 URL:            https://crates.io/crates/yubibomb
 Source:         %{crates_source}
 
