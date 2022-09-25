@@ -60,11 +60,15 @@ This points to the collection's homepage on Ansible Galaxy.
 
 == Dependencies
 
+=== Buildtime
+
 Collections MUST have `+BuildRequires: +ansible-packaging+`.
 `+ansible-packaging+` provides macros and a dependency generator for packaging
 Ansible Collections.
 It also pulls in `+ansible-core+`,
 so `+BuildRequires: ansible-core+` shouldn't be added manually.
+
+=== Runtime
 
 The dependency generator will generate the appropriate dependency on the Ansible engine.
 This ensures compatibility with Fedora 35
@@ -76,6 +80,37 @@ unless they are known to require a specific version,
 in which case the appropriate constraints should be used.
 
 The dependency generator also handles inter-collection dependencies.
+
+Ansible collections may contain various plugins that have
+various external dependencies.
+The Ansible dev guide
+https://docs.ansible.com/ansible/latest/dev_guide/developing_modules_best_practices.html#importing-and-using-shared-code[mandates]
+that plugins fail cleanly if these dependencies.
+Therefore, collection packages SHOULD weakly depend on these external libraries,
+i.e. use Recommends instead of Requires.
+
+Module dependencies are only needed on the target node,
+not the controller node.
+Therefore, collection packages SHOULD NOT depend on these dependencies at all,
+weakly or strongly.
+Users are responsible for installing these dependencies on the target host.
+Modules that are intended to be used with `+delegate_to: localhost+` are an
+exception to this rule.
+
+The situation is a bit different for controller plugins, such as
+filter plugins, lookup plugins, connection plugins, and inventory plugins.
+Collections MAY add `+Recommends+` for these dependencies.
+However, packagers should use discretion when adding any type of dependency
+and only do so when it is required for
+the central functionality of the collection.
+For instance, it makes sense for `+ansible-collection-community-docker+`
+to Recommend python3-docker.
+On the other hand, it wouldn't make sense for the larger, more general
+ansible-collection-community-general collection to Recommend `+python3-redis+`
+for the `+redis+` lookup plugin.
+This guidelines seeks to prevent ballooning collection packages.
+`+ansible-core+` and `+ansible+` follows this same principal.
+
 
 == Build and Installation
 
