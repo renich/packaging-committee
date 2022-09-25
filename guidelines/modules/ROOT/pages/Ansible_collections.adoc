@@ -215,18 +215,16 @@ allowed licenses and determining the `+License:+` field.
 %bcond_with tests
 %endif
 
-%global collection_namespace community
-%global collection_name rabbitmq
-
-Name:           ansible-collection-%{collection_namespace}-%{collection_name}
+Name:           ansible-collection-community-rabbitmq
 Version:        1.2.2
 Release:        1%{?dist}
 Summary:        RabbitMQ collection for Ansible
 
 # plugins/module_utils/_version.py: Python Software Foundation License version 2
 License:        GPL-3.0-or-later and PSF-2.0
-URL:            %{ansible_collection_url}
-Source0:        https://github.com/ansible-collections/community.rabbitmq/archive/%{version}/%{name}-%{version}.tar.gz
+URL:            %{ansible_collection_url community rabbitmq}
+%global forgeurl https://github.com/ansible-collections/community.rabbitmq
+Source0:        %{fogeurl}/archive/%{version}/%{name}-%{version}.tar.gz
 # Patch galaxy.yml to exclude unnecessary files from the built collection.
 # This is a downstream only patch.
 Patch0:         build_ignore.patch
@@ -247,18 +245,6 @@ BuildArch:      noarch
 %prep
 %autosetup -n community.rabbitmq-%{version} -p1
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
-cat >> galaxy.yml << EOF
-build_ignore:
-  # Remove unnecessary development files from the built package.
-  - tests
-  - .azure-pipelines
-  - .gitignore
-  # Licenses and docs are installed with %%doc and %%license
-  - PSF-license.txt
-  - COPYING
-  - README.md
-  - CHANGELOG.rst
-EOF
 
 
 %build
@@ -275,10 +261,9 @@ EOF
 %endif
 
 
-%files
+%files -f %{ansible_collection_filelist}
 %license COPYING PSF-license.txt
 %doc README.md CHANGELOG.rst
-%{ansible_collection_files}
 
 %changelog
 ----
