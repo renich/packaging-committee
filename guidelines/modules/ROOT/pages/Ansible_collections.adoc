@@ -31,16 +31,6 @@ Collection packages MUST be named `+ansible-collection-NAMESPACE-NAME+`.
 For example, the `+community.general+` collection is named
 `+ansible-collection-community-general+`.
 
-Currently, all collection specfiles must have the following boilerplate:
-
-[source,RPMSpec]
-----
-%global collection_namespace NAMESPACE
-%global collection_name NAME
-----
-
-This is required for packaging macros to work properly, but this may be changed
-in the future.
 
 == Collection Source
 
