@@ -39,7 +39,6 @@
 
 * Programming Languages
 ** xref:Ada.adoc[Ada]
-** xref:Ansible_collections.adoc[Ansible Collections]
 ** xref:C_and_C++.adoc[C and {cpp}]
 ** xref:D.adoc[D]
 ** xref:Fortran.adoc[Fortran]
@@ -66,6 +65,7 @@
 ** xref:Tcl.adoc[Tcl/Tk extensions]
 
 * Other Domain-specific Guidelines
+** xref:Ansible_collections.adoc[Ansible Collections]
 ** xref:BLAS_LAPACK.adoc[BLAS/LAPACK]
 ** xref:CronFiles.adoc[CronFiles]
 ** xref:Drupal7.adoc[Drupal7]
