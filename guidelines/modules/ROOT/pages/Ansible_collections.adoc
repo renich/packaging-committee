@@ -43,8 +43,8 @@ and development files (e.g. unit tests) that the author may choose to remove.
 Note that the community Collection Guidelines require collections to tag releases
 in a public SCM repository.
 
-Collection packages SHOULD use the `+%ansible_collection_url+` macro
-as the package's `+URL:+` field.
+Collection packages SHOULD use `+%{ansible_collection_url NAMESPACE NAME}+`
+as the package's `+URL:+`.
 This points to the collection's homepage on Ansible Galaxy.
 
 
