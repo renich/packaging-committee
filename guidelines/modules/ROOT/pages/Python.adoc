@@ -1587,7 +1587,8 @@ to ensure the packaged versions of modules are imported.
 * `+%pyproject_check_import+`
 +
 Imports all public modules found by
-<<pyproject_save_files,the `+%pyproject_save_files+` macro>>.
+<<pyproject_save_files,the `+%pyproject_save_files+` macro>> whose names match
+any of the provided `+MODNAME+` globs.
 +
 This macro needs to be used with `+%pyproject_save_files+`
 (use `+%py3_check_import+` in other cases).
