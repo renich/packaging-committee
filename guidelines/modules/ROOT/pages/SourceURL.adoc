@@ -24,13 +24,6 @@ it's best to use the one that is smallest in size.
 This ensures the smallest source rpm to save space on the mirrors and downloads of source RPM packages.
 ======
 
-
-There are several cases where upstream is not providing the source to you in an upstream tarball.
-In these cases you must document how to generate the tarball used in the rpm,
-either through a spec file comment or a script included as a separate `Source:`.
-
-Here are some specific examples:
-
 == Using Forges (Hosted Revision Control)
 
 Any software publishing website, permitting the download of source archives via normalized URLs,
