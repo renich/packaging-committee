@@ -48,7 +48,7 @@ When those changes result in a different naming or structure of the source archi
 the source file needs to be uploaded to the build system before rebuilding existing spec files.
 That is the main drawback of using `+%{forgemeta}+`.
 
-The following examples are taken from the `redhat-rpm-templates` package, that provides their latest version.
+The following examples show how to use the Forge macros in various situations.
 
 === Release Example
 
