@@ -5,9 +5,9 @@ For the Fedora packager, this means that sources used to build a package should 
 To help reviewers and QA scripts verify this,
 the packager needs to indicate where a reviewer can find the source that was used to make the rpm.
 
-The most common case is where upstream distributes source as a tar.gz, tar.bz2 or zip archive
+The most common case is where upstream distributes source as a `tar.gz`, `tar.bz2` or `zip` archive
 that we can download from an upstream website.
-In these cases you must use a full URL to the package in the SourceX: line.
+In these cases you must use a full URL to the package in the `Source:` line.
 For example:
 
 ....
@@ -27,7 +27,7 @@ This ensures the smallest source rpm to save space on the mirrors and downloads 
 
 There are several cases where upstream is not providing the source to you in an upstream tarball.
 In these cases you must document how to generate the tarball used in the rpm,
-either through a spec file comment or a script included as a separate SourceX:.
+either through a spec file comment or a script included as a separate `Source:`.
 
 Here are some specific examples:
 
@@ -145,7 +145,7 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 == Python Packages (pypi)
 
 As PyPI has moved to storing files in directories which change depending on the file being stored,
-it is rather unpleasant to use in a Source: URL.
+it is rather unpleasant to use in a `Source:` URL.
 Instead, files.pythonhosted.org can be used trough the `+%{pypi_source}+` macro.
 
 ....
@@ -162,9 +162,9 @@ For packages hosted on sourceforge, use
 Source: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 ....
 
-changing ".tar.gz" to whatever matches the upstream distribution.
-Note that we are using downloads.sourceforge.net instead of an arbitrarily chosen mirror.
-You may use the package name/package version instead of the %\{name} and %\{version} macros, of course.
+changing `.tar.gz` to whatever matches the upstream distribution.
+Note that we are using `downloads.sourceforge.net` instead of an arbitrarily chosen mirror.
+You may use the package name/package version instead of the `+%{name}+` and `+%{version}+` macros, of course.
 
 Please note that the correct url is `+downloads.sourceforge.net+`, and *NOT* `+download.sourceforge.net+`.
 
@@ -218,25 +218,25 @@ Source:  https://gitlab.com/OWNER/PROJECT/-/archive/%{commit}/%{name}-%{shortcom
 ....
 
 If the release corresponds to a git tag with a sane numeric version,
-you must use that version to populate the Version: tag in the spec file.
+you must use that version to populate the `Version:` tag in the spec file.
 If it does not, look at the source code to see if a version is indicated there,
 and use that value.
-If no numeric version is indicated in the code, you may set Version to 0,
+If no numeric version is indicated in the code, you may set `Version` to 0,
 and treat the package as a "pre-release" package
-(and make use of the %\{shortcommit} macro).
+(and make use of the `+%{shortcommit}+` macro).
 See xref:Versioning.adoc#_prerelease_versions[Prerelease versions] for details.
 
 Alternately, if you are using a specific revision that is either a pre-release revision or a post-release revision,
 you must follow the "snapshot" guidelines.
 They are documented here: xref:Versioning.adoc#_snapshots[Snapshots].
-You can substitute %\{shortcommit} for the git hash in %\{checkout} in that section.
+You can substitute `+%{shortcommit}+` for the git hash in `+%{checkout}+` in that section.
 
 === Git Tags
 
 https://git-scm.com/docs/git-tag[Git tags] represent a particular code point that upstream deems important;
 and are typically used to mark release points.
 
-Bitbucket uses the %\{shortcommit} identifier as part of the archive directory structure;
+Bitbucket uses the `+%{shortcommit}+` identifier as part of the archive directory structure;
 regardless of whether you use git tag or Commit Revision to retrieve it.
 This is shown in the %prep section example.
 
@@ -256,8 +256,8 @@ Source:  https://gitlab.com/OWNER/PROJECT/-/archive/%{gittag}/%{name}-%{version}
 
 == Using %\{version}
 
-Using %\{version} in the SourceX: makes it easier for you to bump the version of a package,
-because most of the time you do not need to edit SourceX: when editing the spec file for the new package.
+Using `+%{version}+` in the `Source:` makes it easier for you to bump the version of a package,
+because most of the time you do not need to edit `Source:` when editing the spec file for the new package.
 
 == Troublesome URLs
 
@@ -269,15 +269,15 @@ One workaround for many cases is to construct a URL where the tarball is listed 
 Source: https://example.com/foo/1.0/download.cgi#/%{name}-%{version}.tar.gz
 ....
 
-rpm will then use %\{name}-%\{version}.tar.gz as the tarball name.
+rpm will then use `+%{name}-%{version}.tar.gz+` as the tarball name.
 If you use `+spectool -g foo.spec+` to download the tarball,
 it will rename the tarball for you.
 
 Sometimes this does not work because the upstream cgi tries to parse the fragment
 or because you need to login or fill in a form to access the tarball.
-In these cases, you have to put just the tarball's filename into the Source: tag.
+In these cases, you have to put just the tarball's filename into the `Source:` tag.
 To make clear where you got the tarball,
-you should leave notes in comments above the Source: line
+you should leave notes in comments above the `Source:` line
 to explain the situation to reviewers and future packagers.
 For example:
 
