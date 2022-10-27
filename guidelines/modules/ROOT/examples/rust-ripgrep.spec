@@ -17,8 +17,6 @@ Source:         %{crates_source}
 # * No jemalloc
 Patch:          ripgrep-fix-metadata.diff
 
-ExclusiveArch:  %{rust_arches}
-
 BuildRequires:  rust-packaging
 
 %global _description %{expand:

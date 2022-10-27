@@ -15,7 +15,6 @@ License:        MIT OR Apache-2.0-or-later
 URL:            https://crates.io/crates/serde
 Source:         %{crates_source}
 
-ExclusiveArch:  %{rust_arches}
 %if %{__cargo_skip_build}
 BuildArch:      noarch
 %endif

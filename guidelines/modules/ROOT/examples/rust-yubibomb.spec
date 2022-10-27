@@ -12,7 +12,6 @@ License:        GPL-3.0-only
 URL:            https://crates.io/crates/yubibomb
 Source:         %{crates_source}
 
-ExclusiveArch:  %{rust_arches}
 %if %{__cargo_skip_build}
 BuildArch:      noarch
 %endif
