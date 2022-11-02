@@ -431,14 +431,28 @@ Most binaries contain debugging symbols when the package gets built. To split th
 
 The `+%{?mingw_debug_package}+` line must be placed after the `+%description tag+`. Otherwise spectool and other RPM tools may fail to function
 
-== Executables (EXEs)
+== File listing
+
+The MinGW packages are intended to allow developers to compile and test the
+Windows support of their applications. It is furthermore expected that
+developers will build Windows installers (MSIs) for their applications using
+the MinGW package content.
+
+Thus the Fedora MinGW package file listing must include content needed to
+satisfy either build/test usage or the creation of Windows installers.
+
+=== Executables (EXEs)
 
 Most libraries also provide executables. These can include executables which can be used to test or showcase the library in question (for example gtk3-demo.exe in mingw-gtk3).
 Other examples are helper executables which are used by the library itself internally (for example gspawn-win32-helper.exe in mingw-glib2).
 
-Executables which are required for proper functionality of the libraries must be packaged in the matching mingw32/mingw64 subpackage. All other executables are discouraged, but may be packaged in optional (dependent) subpackages at a packager's discretion.
+Executables which are required for proper functionality of the libraries must be
+packaged in the matching mingw32/mingw64 subpackage. Other optional executables
+targetted at end users should be packaged (for example certtool.exe in GNUTLS).
+Executables targetted at developers are discouraged, but may be packaged in
+optional (dependent) subpackages at a packager's discretion.
 
-== Files which are already part of native packages
+=== Files which are already part of native packages
 
 There are various types of files which are simply duplicates of equivalent files found in Fedora native packages. These files should not be packaged in the MinGW package.
 The following files don't need to be packaged in the MinGW package when their native counterpart already contains them:
@@ -448,6 +462,10 @@ The following files don't need to be packaged in the MinGW package when their na
 * Generic documentation (`+%{mingw32_docdir}+` / `+%{mingw64_docdir}+`)
 * Autoconf files (`+%{mingw32_datadir}/aclocal+` / `+%{mingw64_datadir}/aclocal+`)
 * gtk-doc files (`+%{mingw32_datadir}/gtk-doc+` / `+%{mingw64_datadir}/gtk-doc+`)
+
+Note, generic Documentation aimed at end users, as opposed to developers,
+should be included where it is likely that application developers will want
+to bundle it with their Windows installers.
 
 == Example Specfile
 
