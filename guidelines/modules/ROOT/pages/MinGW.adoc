@@ -202,8 +202,7 @@ Generic macros:
 
 [cols=",,",]
 |==================================================================================================================================================
-|Macro |Available in +
-mingw-filesystem |Explanation
+|Macro |Available in mingw-filesystem |Explanation
 |mingw_cmake |>= 95 |Call the 'cmake' binary for all the configured targets
 |mingw_cmake_kde4 |>= 95 |Call the 'cmake' binary for all the configured targets with KDE4 specific parameters set
 |mingw_configure |>= 95 |Call the configure command for all the configured targets
@@ -223,8 +222,7 @@ Win32 specific macros:
 
 [cols=",,,",]
 |===================================================================================================================================================
-|Macro |Available in +
-mingw32-filesystem | Value |Explanation
+|Macro |Available in mingw32-filesystem | Value |Explanation
 |mingw32_ar |>= 95 |i686-w64-mingw32-ar |cross compiler 'ar' binary
 |mingw32_cc |>= 95 |i686-w64-mingw32-gcc |cross compiler 'gcc' binary
 |mingw32_cflags |>= 95 |-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 |Default compiler flags for C/C++ binaries
@@ -249,8 +247,7 @@ Win64 specific macros:
 
 [cols=",,,",]
 |===================================================================================================================================================
-|Macro |Available in +
-mingw64-filesystem | Value |Explanation
+|Macro |Available in mingw64-filesystem | Value |Explanation
 |mingw64_ar |>= 95 |x86_64-w64-mingw32-ar |cross compiler 'ar' binary
 |mingw64_cc |>= 95 |x86_64-w64-mingw32-gcc |cross compiler 'gcc' binary
 |mingw64_cflags |>= 95 |-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions --param=ssp-buffer-size=4 |Default compiler flags for C/C++ binaries
