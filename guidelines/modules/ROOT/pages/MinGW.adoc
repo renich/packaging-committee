@@ -373,12 +373,14 @@ All binary packages should depend on `+mingw32-filesystem+` or `+mingw64-filesys
 
 All specfiles should BuildRequire at least one of these (depending on the targets for which you want to build):
 
-`+BuildRequires:  mingw32-filesystem >= minimum-version+` +
-`+BuildRequires:  mingw64-filesystem >= minimum-version+`
+`+BuildRequires:  mingw32-filesystem+` +
+`+BuildRequires:  mingw64-filesystem+`
 
 and any other BuildRequires that they need.
 
-The `+minimum-version+` must be at least 95 or any later version which provides the functionality you need
+Most mingw RPM macros can be assumed to exist in all non-EOL Fedora releases.
+If the package does, however, rely on a newly introduced macro, a versioned
+dependancy on the `+mingw-XX-filesystem+` packages should be used.
 
 == Build architecture
 
@@ -463,14 +465,14 @@ Source:         https://fedoraproject.org/example-%{version}.tar.bz2
 
 BuildArch:      noarch
 
-BuildRequires:  mingw32-filesystem >= 113
+BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw32-binutils
 BuildRequires:  mingw32-gettext
 BuildRequires:  mingw32-win-iconv
 BuildRequires:  mingw32-zlib
 
-BuildRequires:  mingw64-filesystem >= 113
+BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-gettext
