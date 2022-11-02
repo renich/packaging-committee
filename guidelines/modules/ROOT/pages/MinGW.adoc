@@ -560,30 +560,30 @@ to bundle it with their Windows installers.
 ....
 %{?mingw_package_header}
 
-Name:           mingw-example
-Version:        1.0.0
-Release:        1%{?dist}
-Summary:        MinGW compiled example library
+Name: mingw-example
+Version: 1.0.0
+Release: 1%{?dist}
+Summary: MinGW compiled example library
 
-License:        LGPL-2.1-or-later
-URL:            https://fedoraproject.org
-Source:         https://fedoraproject.org/example-%{version}.tar.bz2
+License: LGPL-2.1-or-later
+URL: https://fedoraproject.org
+Source: https://fedoraproject.org/example-%{version}.tar.bz2
 
-BuildArch:      noarch
+BuildArch: noarch
 
-BuildRequires:  mingw32-filesystem
-BuildRequires:  mingw32-gcc
-BuildRequires:  mingw32-binutils
-BuildRequires:  mingw32-gettext
-BuildRequires:  mingw32-win-iconv
-BuildRequires:  mingw32-zlib
+BuildRequires: mingw32-filesystem
+BuildRequires: mingw32-gcc
+BuildRequires: mingw32-binutils
+BuildRequires: mingw32-gettext
+BuildRequires: mingw32-win-iconv
+BuildRequires: mingw32-zlib
 
-BuildRequires:  mingw64-filesystem
-BuildRequires:  mingw64-gcc
-BuildRequires:  mingw64-binutils
-BuildRequires:  mingw64-gettext
-BuildRequires:  mingw64-win-iconv
-BuildRequires:  mingw64-zlib
+BuildRequires: mingw64-filesystem
+BuildRequires: mingw64-gcc
+BuildRequires: mingw64-binutils
+BuildRequires: mingw64-gettext
+BuildRequires: mingw64-win-iconv
+BuildRequires: mingw64-zlib
 
 
 %description
@@ -596,28 +596,28 @@ MinGW compiled example library.
 
 # Win32
 %package -n mingw32-example
-Summary:       MinGW compiled example library for the Win32 target
+Summary: MinGW compiled example library for the Win32 target
 
 %description -n mingw32-example
 MinGW compiled example library for the Win32 target.
 
 %package -n mingw32-example-static
-Summary:       Static version of the MinGW Win32 compiled example library
-Requires:      mingw32-example = %{version}-%{release}
+Summary: Static version of the MinGW Win32 compiled example library
+Requires: mingw32-example = %{version}-%{release}
 
 %description -n mingw32-example-static
 Static version of the MinGW Win32 compiled example library.
 
 # Win64
 %package -n mingw64-example
-Summary:       MinGW compiled example library for the Win64 target
+Summary: MinGW compiled example library for the Win64 target
 
 %description -n mingw64-example
 MinGW compiled example library for the Win64 target.
 
 %package -n mingw64-example-static
-Summary:       Static version of the MinGW Win64 compiled example library
-Requires:      mingw64-example = %{version}-%{release}
+Summary: Static version of the MinGW Win64 compiled example library
+Requires: mingw64-example = %{version}-%{release}
 
 %description -n mingw64-example-static
 Static version of the MinGW Win64 compiled example library.
