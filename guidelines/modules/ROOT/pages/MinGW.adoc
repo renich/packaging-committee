@@ -115,67 +115,75 @@ for the targets:
 
 == Filesystem layout
 
-`+[root]+` +
-`+  |+` +
-`+  +- etc+` +
-`+  |   |+` +
-`+  |   +- rpm+` +
-`+  |       |+` +
-`+  |       +- macros.mingw+` +
-`+  |       +- macros.mingw32+` +
-`+  |       +- macros.mingw64+` +
-`+  |+` +
-`+  +- usr+` +
-`+      |+` +
-`+      +- bin   - Links to MinGW cross compiler toolchain+` +
-`+      |   |+` +
-`+      |   +- i686-w64-mingw32-cpp+` +
-`+      |   +- i686-w64-mingw32-gcc+` +
-`+      |   +- i686-w64-mingw32-g+++` +
-`+      |   +- x86_64-w64-mingw32-cpp+` +
-`+      |   +- x86_64-w64-mingw32-gcc+` +
-`+      |   +- x86_64-w64-mingw32-g+++` +
-`+      |   +- ... etc..+` +
-`+      |+` +
-`+      +- lib+` +
-`+      |   |+` +
-`+      |   +- rpm+` +
-`+      |       |+` +
-`+      |       +- mingw-find-debuginfo.sh - extract debug information from Win32 and Win64 binaries+` +
-`+      |       +- mingw-find-lang.sh - generates per-target file lists containing translations+` +
-`+      |       +- mingw-find-provides.sh - extra DLL names+` +
-`+      |       +- mingw-find-requires.sh - discover required DLL names+` +
-`+      |+` +
-`+      +- i686-w64-mingw32  - root of mingw toolchain and binaries for the Win32 target - see next diagram+` +
-`+      +- x86_64-w64-mingw32  - root of mingw toolchain and binaries for the Win64 target - see next diagram+`
+Integration into the main root filesystem layout is as follows:
 
-`+/usr/i686-w64-mingw32+` +
-`+/usr/x86_64-w64-mingw32+` +
-`+  |+` +
-`+  +- bin  - Binutils toolchain binaries for the target+` +
-`+  |   |+` +
-`+  |   +- ar+` +
-`+  |   +- as+` +
-`+  |   +- dlltool+` +
-`+  |   +- ld+` +
-`+  |   +- ... etc ...+` +
-`+  |+` +
-`+  +- lib  - Binutils toolchain support libraries / files for the target+` +
-`+  |+` +
-`+  +- sys-root  - root for cross compiled MinGW binaries+` +
-`+      |+` +
-`+      +- mingw+` +
-`+          |+` +
-`+          +- bin     - cross-compiled MinGW binaries & runtime DLL parts+` +
-`+          +- etc     - configuration files+` +
-`+          +- include - include files for cross compiled MinGW libs+` +
-`+          +- lib     - cross-compiled static MinGW libraries & linktime DLL parts+` +
-`+          |   |+` +
-`+          |   +- pkgconfig  - pkg-config definitions for libraries+` +
-`+          |+` +
-`+          +- share+` +
-`+              |+` +
-`+              +- man+`
+....
+[root]
+  |
+  +- etc
+  |   |
+  |   +- rpm
+  |       |
+  |       +- macros.mingw
+  |       +- macros.mingw32
+  |       +- macros.mingw64
+  |
+  +- usr
+      |
+      +- bin   - Links to MinGW cross compiler toolchain
+      |   |
+      |   +- i686-w64-mingw32-cpp
+      |   +- i686-w64-mingw32-gcc
+      |   +- i686-w64-mingw32-g++
+      |   +- x86_64-w64-mingw32-cpp
+      |   +- x86_64-w64-mingw32-gcc
+      |   +- x86_64-w64-mingw32-g++
+      |   +- ... etc..
+      |
+      +- lib
+      |   |
+      |   +- rpm
+      |       |
+      |       +- mingw-find-debuginfo.sh - extract debug information from Win32 and Win64 binaries
+      |       +- mingw-find-lang.sh - generates per-target file lists containing translations
+      |       +- mingw-find-provides.sh - extra DLL names
+      |       +- mingw-find-requires.sh - discover required DLL names
+      |
+      +- i686-w64-mingw32  - root of mingw toolchain and binaries for the Win32 target - see next diagram
+      +- x86_64-w64-mingw32  - root of mingw toolchain and binaries for the Win64 target - see next diagram+`
+....
+
+The bulk of the packaged content is located under the respective MinGW root,
+one of `+/usr/i686-w64-mingw32+` + `+/usr/x86_64-w64-mingw32+`:
+
+....
+[mingw-root]
+  |
+  +- bin  - Binutils toolchain binaries for the target
+  |   |
+  |   +- ar
+  |   +- as
+  |   +- dlltool
+  |   +- ld
+  |   +- ... etc ...
+  |
+  +- lib  - Binutils toolchain support libraries / files for the target
+  |
+  +- sys-root  - root for cross compiled MinGW binaries
+      |
+      +- mingw
+          |
+          +- bin     - cross-compiled MinGW binaries & runtime DLL parts
+          +- etc     - configuration files
+          +- include - include files for cross compiled MinGW libs
+          +- lib     - cross-compiled static MinGW libraries & linktime DLL parts
+          |   |
+          |   +- pkgconfig  - pkg-config definitions for libraries
+          |
+          +- share
+              |
+              +- man
+....
 
 == Filenames of the cross-compilers and binutils
 
