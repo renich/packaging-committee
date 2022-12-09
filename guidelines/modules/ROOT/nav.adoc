@@ -51,6 +51,7 @@
 *** xref:java-packaging-howto::index.adoc[Java Packaging HOWTO]
 ** xref:JavaScript.adoc[JavaScript]
 ** xref:Lisp.adoc[Lisp]
+** xref:Lua.adoc[Lua]
 ** xref:Mono.adoc[Mono]
 ** xref:Node.js.adoc[Node.js]
 ** xref:OCaml.adoc[OCaml]
