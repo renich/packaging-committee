@@ -109,10 +109,6 @@ For EPEL, define the following macros at the top of your spec file:
 To make the package pull the correct runtime dependencies, declare them like this:
 
 ...
-%if 0%{?fedora} >= 16 || 0%{?rhel} >= 7
-Requires: lua(abi) = %{lua_version}
-%else
 Requires: lua >= %{lua_version}
 Requires: lua <  %{lua: os.setlocale('C'); print(string.sub(_VERSION, 5) + 0.1)}
-%endif
 ...
