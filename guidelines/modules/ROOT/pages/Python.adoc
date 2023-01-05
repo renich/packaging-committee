@@ -1167,6 +1167,7 @@ When using sources from PyPI,
 you can use the <<pypi_source,the `+%pypi_source+` macro>>
 to generate the proper URL.
 
+[[_version_warning]]
 WARNING: Some Python packages use metadata from `git`
 (or a similar version control system)
 to construct their version string,
@@ -1829,6 +1830,13 @@ See <<Machine-readable-provides>> for more details.
 * `+%global _python_no_extras_requires 1+`
 +
 If defined, <<Automatic Requires for extras>> will not be generated.
+
+[#_python_dist_allow_version_zero]
+* `+%global _python_dist_allow_version_zero 1+`
++
+From Fedora Linux 38 on, it is no longer possible to build a Python package with version 0
+to prevent <<_version_warning,an accidental loss of the actual version information>>.
+If defined, the macro will allow to build such package.
 
 === Deprecated Macros
 
