@@ -148,7 +148,7 @@ One common way to disable a test for mock but enable it locally is to use a `+_w
 
 ....
 %check
-%{?!_with_network_tests: rm t/roster.t }
+%{!?_with_network_tests: rm t/roster.t }
 ./Build test
 ....
 
