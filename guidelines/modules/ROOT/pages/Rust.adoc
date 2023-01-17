@@ -107,7 +107,7 @@ All Rust packages MUST have `+BuildRequires: rust-packaging+`.
 NOTE: As stated in the general xref:index.adoc#bundling[Packaging Guidelines],
       packages MUST be built against system libraries, if that is possible.
       For Rust, this means that packages MUST NOT use dependencies from a "vendor tarball"
-      (e.g. crated by running `+cargo vendor+`),
+      (e.g. created by running `+cargo vendor+`),
       but package all library dependencies separately.
 
 However, two common reasons that can make building a package
