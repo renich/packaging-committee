@@ -240,7 +240,7 @@ NOTE: When introducing a compatibility package, the packager SHOULD check
 
 == License for binary packages
 
-See xref:legal::license-field.adoc[License: field in Spec file] guidance specific to Rust.
+See xref:legal::license-field.adoc#_rust_packages[License: field in Spec file] guidance specific to Rust.
  
 
 == Miscellaneous
