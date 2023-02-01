@@ -1,5 +1,4 @@
 = Packaging Guidelines for MinGW Cross Compilers
-:toc:
  
 == Introduction
 

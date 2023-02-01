@@ -1,6 +1,5 @@
 = Ansible Collection Packaging Guidelines
 :last-reviewed: 2022-09-25
-:toc:
 
 == Forward
 

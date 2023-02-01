@@ -1,6 +1,5 @@
 = Golang Packaging Guidelines
 :last-reviewed: 2019-06-19
-:toc:
 
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.

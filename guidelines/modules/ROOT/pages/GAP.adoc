@@ -1,5 +1,4 @@
 = GAP Packaging Guidelines
-:toc:
 
 This document describes the conventions and customs surrounding the proper packaging of https://gap-system.org/[GAP] add-on packages in Fedora. Throughout this document, we use the word _add-on_ to substitute for GAP upstream's use of the word _package_, to avoid confusion with RPM packages.
 

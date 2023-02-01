@@ -1,7 +1,6 @@
 = Automatic Filtering of Provides and Requires
 
 :last-reviewed: 2019-04-04
-:toc:
 
 == Summary
 

@@ -3,7 +3,6 @@
 :packaging-committee: https://pagure.io/packaging-committee[Fedora Packaging Committee]
 :scl-guidelines: https://fedoraproject.org/wiki/User:Toshio/SCL_Guidelines_(draft)[Software Collections]
 :updates-policy: https://docs.fedoraproject.org/en-US/fesco/Updates_Policy/[Updates Policy]
-:toc: macro
 
 The Packaging Guidelines are a collection of common issues
 and the severity that should be placed on them.
@@ -43,8 +42,6 @@ by many members of the Packaging Committee.
 
 Report issues with these guidelines, including typos,
 https://pagure.io/packaging-committee[here].
-
-toc::[]
 
 == Applicability
 

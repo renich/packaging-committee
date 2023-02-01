@@ -1,6 +1,5 @@
 = Java Packaging Guidelines
 :last-reviewed: 2022-07-01
-:toc:
 
 This page represents Fedora guidelines
 for packaging libraries and applications

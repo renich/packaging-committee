@@ -1,7 +1,6 @@
 :last-reviewed: 2020-07-18
 
 = CMake Packaging Guidelines
-:toc:
 
 This document provides best practices for the usage of
 https://cmake.org/[the CMake build system]

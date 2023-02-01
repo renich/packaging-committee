@@ -1,6 +1,4 @@
 = Fonts
-:toc:
-:toclevels: 4
 
 == Foreword
 

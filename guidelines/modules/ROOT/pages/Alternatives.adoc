@@ -1,7 +1,6 @@
 = Alternatives
 
 :last-reviewed: 2019-04-04
-:toc:
 
 Alternatives provide means for parallel installation of packages
 which provide the same functionality by maintaining sets of symlinks

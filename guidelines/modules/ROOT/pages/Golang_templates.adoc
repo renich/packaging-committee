@@ -1,6 +1,5 @@
 = Additional annotated templates
 :last-reviewed: 2019-03-22
-:toc:
 
 == Minimal source package
 

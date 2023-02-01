@@ -1,6 +1,5 @@
 = Packaging Guidelines for AppData Files
 :last-reviewed: 2021-01-18
-:toc:
 
 If a package contains a GUI application,
 then it SHOULD install a `+.metainfo.xml+` file

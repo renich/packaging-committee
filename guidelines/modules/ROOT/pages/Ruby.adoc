@@ -1,5 +1,4 @@
 = Ruby Packaging Guidelines
-:toc:
 
 NOTE: *JRuby Gems*:
 Although Fedora has fully functioning JRuby

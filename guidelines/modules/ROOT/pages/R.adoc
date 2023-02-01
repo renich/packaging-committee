@@ -1,5 +1,4 @@
 = R Packaging Guidelines
-:toc:
 
 == What is R?
 

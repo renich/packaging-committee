@@ -2,7 +2,6 @@
 :packaging-committee: https://fedoraproject.org/wiki/Packaging_Committee[Packaging Committee]
 :legal-team: https://fedoraproject.org/wiki/Legal:Main[Legal Team]
 :kernel-team: https://fedoraproject.org/wiki/Kernel[Kernel Team]
-:toc:
 
 Not everything can be packaged in Fedora. Most things considered to be "free software" or "open source software" are permitted, but definitions of these are not always consistent and Fedora has a few specific requirements and exceptions. This is an overview of some specific requirements and exceptions, but it is not intended to be exhaustive. If questions arise, the {packaging-committee} and the {legal-team} are the primary places to receive answers.
 

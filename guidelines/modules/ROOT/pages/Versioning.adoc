@@ -1,7 +1,6 @@
 include::{partialsdir}/versions.adoc[]
 
 = Versioning Guidelines
-:toc:
 
 Fedora's package versioning scheme
 encompasses both the `+Version:+`

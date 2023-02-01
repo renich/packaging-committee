@@ -1,5 +1,4 @@
 = Default Services
-:toc:
 
 == What is a Service?
 

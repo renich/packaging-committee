@@ -1,6 +1,5 @@
 = Advanced uses cases
 :last-reviewed: 2019-06-19
-:toc:
 
 == Shipping additional files
 

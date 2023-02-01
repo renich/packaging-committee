@@ -1,6 +1,5 @@
 = Additional Python Guidelines
 :last-reviewed: 2020-01-01
-:toc:
 
 Here are some additional Python-related guidelines, moved here in order to keep the main page manageable.
 

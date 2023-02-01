@@ -1,5 +1,4 @@
 = Naming Guidelines
-:toc:
 
 [NOTE]
 .Versioning guidelines have moved

@@ -1,5 +1,4 @@
 = Scriptlets
-:toc:
 
 RPM spec files have several sections
 which allow packages to run code on installation and removal.

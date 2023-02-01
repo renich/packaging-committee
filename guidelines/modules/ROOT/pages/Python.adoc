@@ -1,6 +1,5 @@
 = Python Packaging Guidelines
 :last-reviewed: 2021-06-04
-:toc:
 
 ////
 

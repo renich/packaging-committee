@@ -1,5 +1,4 @@
 = Perl Packaging Guidelines
-:toc:
 
 == License tag
 
