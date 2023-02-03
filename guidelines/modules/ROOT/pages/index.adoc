@@ -40,6 +40,10 @@ though they were originally based on many other documents.
 They have been significantly modified over the years
 by many members of the Packaging Committee.
 
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY
+in these guidelines are to be interpreted as described in
+https://www.rfc-editor.org/rfc/rfc2119[RFC 2119].
+
 Report issues with these guidelines, including typos,
 https://pagure.io/packaging-committee[here].
 
