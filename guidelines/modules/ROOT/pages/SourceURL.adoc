@@ -200,10 +200,10 @@ Once the commit hash and git tag are known, you can define them in your spec fil
 For the source tarball, you can use the following syntax:
 
 ....
-Source:  https://github.com/OWNER/PROJECT/archive/%{commit}/%{name}-%{shortcommit}.tar.gz         [GitHub]
-Source:  https://bitbucket.org/OWNER/PROJECT/get/%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz  [BitBucket]
-Source:  https://gitlab.com/OWNER/PROJECT/-/archive/%{commit}/%{name}-%{shortcommit}.tar.gz       [GitLab]
-Source:  https://sr.ht/~OWNER/PROJECT/archive/%{shortcommit}.tar.gz                               [Sourcehut]
+Source:  https://github.com/OWNER/PROJECT/archive/%{commit}/%{name}-%{shortcommit}.tar.gz          [GitHub]
+Source:  https://bitbucket.org/OWNER/PROJECT/get/%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz   [BitBucket]
+Source:  https://gitlab.com/OWNER/PROJECT/-/archive/%{commit}/%{name}-%{shortcommit}.tar.gz        [GitLab]
+Source:  https://git.sr.ht/~OWNER/PROJECT/archive/%{shortcommit}.tar.gz#/PROJECT-%{version}.tar.gz [Sourcehut]
 ...
 
 %prep
@@ -242,7 +242,7 @@ For the source tarball, you can use the following syntax:
 Source:  https://github.com/OWNER/PROJECT/archive/%{gittag}/%{name}-%{version}.tar.gz          [GitHub]
 Source:  https://bitbucket.org/OWNER/PROJECT/get/%{gittag}.tar.gz#/%{name}-%{version}.tar.gz   [BitBucket]
 Source:  https://gitlab.com/OWNER/PROJECT/-/archive/%{gittag}/%{name}-%{version}.tar.gz        [GitLab]
-Source:  https://sr.ht/~OWNER/PROJECT/archive/%{version}.tar.gz                                [Sourcehut]
+Source:  https://git.sr.ht/~OWNER/PROJECT/archive/%{version}.tar.gz#/PROJECT-%{version}.tar.gz [Sourcehut]
 ...
 
 %prep
