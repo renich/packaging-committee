@@ -2923,7 +2923,7 @@ the new package should make the change transparent to end users
 to the extent applicable.
 
 If a package is being renamed without any functional changes,
-or is a compatible enough replacement to an existing package
+or is a compatible-enough replacement to an existing package
 (where "enough" means that it includes only changes of magnitude
 that are commonly found in version upgrade changes),
 provide clean upgrade paths and compatibility with:
@@ -2952,10 +2952,14 @@ use only the `+Obsoletes:+` line from the above example.
 
 CAUTION: *Take `+%{?dist}+` into account*:
 When deciding what $obsEVR should be,
-remember that it needs to be higher than the previous `Release:`
-with `+%{?dist}+` expanded.
-Example: if the package previously had `+Release: 4%{?dist}+`
-the release in $obsEVR should be at least 5.
+remember that it needs to be higher than the previous `Release:`,
+including the `+%{?dist}+` suffix.
+Example: if the package previously had the release tag of `+-4.fcNN+`,
+the release specified in $obsEVR should be at least 5.
+
+NOTE: If the replaced package uses `rpmautospec`,
+either look at the built package (e.g. in koji) to find the actual release tag of the latest build,
+or use `+rpmautospec calculate-release+` to calculate just the release number.
 
 If retired packages need to be removed from end user machines
 because they cause dependency issues which interfere with upgrades
@@ -2972,14 +2976,15 @@ If the obsoleted package had an Epoch set,
 it must be preserved in both the `+Provides:+` and `+Obsoletes:+`.
 For example, assume foo being renamed to bar,
 bar is compatible with foo,
-and the last foo package release being foo-1.0-3%\{?dist} with Epoch: 2.
+and the last foo package release being `+foo-1.0-3.fcNN+` with `+Epoch: 2+`.
 The following should be added to bar
 (and similarly for all subpackages as applicable):
 
 [source, rpm-spec]
 ----
 Provides: foo = 2:%{version}-%{release}
-Obsoletes: foo <= 2:1.0-4   # Important: We set the Obsoletes release to 4 to be higher than the previous Release: 3%{?dist}
+# Important: We set the Obsoletes release to 4 to be higher than the last build of foo
+Obsoletes: foo < 2:1.0-4
 ----
 
 Explicit `+Provides:+` need to be aware of whether
