@@ -14,6 +14,7 @@
 * xref:Initial_Service_Setup.adoc[Initial Service Setup]
 * xref:Langpacks.adoc[Language Packs]
 * xref:LicensingGuidelines.adoc[Licensing]
+* xref:manual-changelog.adoc[Manual Changelog]
 * xref:Naming.adoc[Naming]
 * xref:PatchUpstreamStatus.adoc[Patch Status]
 * xref:Per-Product_Configuration.adoc[Per-Product Configuration]

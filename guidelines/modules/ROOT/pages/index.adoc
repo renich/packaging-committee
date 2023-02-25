@@ -1096,133 +1096,101 @@ to remind maintainers to update the separate *-doc package when needed.
 [#changelogs]
 == Changelogs
 
-_Every time_ you make changes, that is,
-whenever you increment the E-V-R of a package,
-add a changelog entry.
-This is important not only to have an idea about the history of a package,
-but also to enable users, fellow packagers, and QA people
-to easily spot the changes that you make.
+The changelog describes the changes to the package that are relevant
+to the users of the package. This includes new upstream versions, important
+changes to how the package is built, rebuilds, and other changes affecting the outcome.
+Changes which are only relevant to packagers should not be mentioned in the
+changelog. This includes spec file cleanups, build error fixes or workarounds,
+and other changes which don't have an effect on content of the binary packages.
+
+The changelog **should** be generated automatically from git commit logs
+using the `+%autochangelog+` macro:
+
+[source, rpm-spec]
+----
+%changelog
+%autochangelog
+----
+
+The commit subject (the first line of the commit message)
+and optionally some additional lines
+are used to generate the changelog text.
+The commit author name and email address and the commit timestamp
+are also used in changelog entry.
+
+The text in the the commit message which will become part of the changelog
+should should provide a brief summary of the changes relevant for the user.
+The commit message may contain additional information that is relevant
+to packagers.
 
 If a particular change is related to a Bugzilla bug,
 include the bug ID in the changelog entry for easy reference, e.g.
 
-[source, rpm-spec]
+[source]
 ----
-%changelog
-* Wed Jun 14 2003 Joe Packager <joe at gmail.com> - 1.0-2
-- Added README file (#42).
+Add README file (rhbz#1000042)
 ----
 
-You must use one of the following formats:
+If a particular commit fixes a CVE, this information should be included too.
 
-[source, rpm-spec]
-----
-%changelog
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> - 0.6-4
-- And fix the link syntax.
-----
-
-[source, rpm-spec]
-----
-%changelog
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com> 0.6-4
-- And fix the link syntax.
-----
-
-[source, rpm-spec]
-----
-%changelog
-* Fri Jun 23 2006 Jesse Keating <jkeating@redhat.com>
-- 0.6-4
-- And fix the link syntax.
-----
-
-Changelog entries should provide a brief summary
-of the changes done to the package between releases,
-including noting updating to a new version,
-adding a patch, fixing other spec sections,
-note bugs fixed, and CVE's if any.
-They must never simply contain an entire copy of the source CHANGELOG entries.
 The intent is to give the user a hint as to what changed
 in a package update without overwhelming them with the technical details.
-Links to upstream changelogs can be entered
+They must never simply contain an entire copy of the source CHANGELOG entries.
+Links to upstream NEWS files or changelogs can be entered
 for those who want additional information.
-If you wish to "scramble" or "obfuscate" your email address in the changelog,
-you may do so, provided that it is still understandable by humans.
 
-=== Multiple Changelog Entries per Release
+See https://docs.pagure.org/fedora-infra.rpmautospec/autochangelog.html[autochangelog documentation]
+for the details of how the changelog is generated from git commit messages,
+and how to create multi-line entries or skip entries for certain commits.
 
-In some situations, it may be useful for packagers
-to have multiple changelog entries in the spec file,
-but not increment the release field for each one.
-There are two supported methods for doing this:
+Packagers **may** alternatively use a manual changelog instead of the `+%autochangelog+` macro.
+This is described in xref:manual-changelog.adoc[Manual Changelog].
 
-==== Updating and replacing the existing date line
+=== Example
 
-In this situation, you have added this changelog entry,
-but have not built the package yet:
+The packager updates package to version 1.0 and creates a commit
 
-[source, rpm-spec]
+[console]
 ----
-%changelog
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description
-----
+$ git show
+commit 0000000000001234567890ABCDEF000000000000
+Author: Joe Packager <joe@example.com>
+Date:   Wed Jun 14 2003
 
-The next day, you make additional changes to the spec,
-and need to add a new changelog line,
-then you would update the existing date line for 1.0-1,
-and append any new notes, making the changelog look like this:
+    Version 1.0
 
-[source, rpm-spec]
-----
-%changelog
-* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description
-- Add a patch to fix compilation problems on F15
-----
+    ... (rhbz#1000024)
+    - Also fixes the slowdown reported in rhbz#1000025
+    - Upstream changelog: https://example.com/package/NEWS.html#v1.0
 
-Please remember that this is only acceptable if 1.0-1 has not yet been built.
+    Whitespace in the spec file has been cleaned up.
 
-You can do this any number of times,
-until you actually build 1.0-1 in the buildsystem.
-Once you've done that,
-you must change the E-V-R and any new entries should be added
-as described in <<changelogs>>.
-
-==== Repeat the old version release with a new entry
-
-In this situation, you have added this changelog entry,
-but have not built the package yet:
-
-[source, rpm-spec]
-----
-%changelog
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description
+diff --git package.spec package.spec
+index 5c77064c03..efcd53a61c 100644
+--- package.spec
++++ package.spec
+@@ -1,5 +1,5 @@
+ Name:           package
+-Version:        0.1
++Version:        0.2
+ Release:        %autorelease
+...
 ----
 
-The next day, you make additional changes to the spec,
-and need to add a new changelog line.
-Now, you can add an additional changelog item with the new date,
-but the same Version-Release, so your new changelog looks like this:
+When the package is built, an appropriate changelog entry will be generated.
+It can be previewed with `rpmautospec generate-chagengelog`:
 
-[source, rpm-spec]
+[console]
 ----
-%changelog
-* Nov 13 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Add a patch to fix compilation problems on F15
-
-* Nov 12 2010 Toshio Kuratomi <toshio_fedoraproject.org> - 1.0-1
-- Fix spelling errors in package description
+$ rpmautospec generate-changelog
+* Wed Jun 14 2003 Joe Packager <joe@example.com> - 0.2-1
+- Version 1.0 (rhbz#1000024)
+- Also fixes the slowdown reported in rhbz#1000025
+- Upstream changelog: https://example.com/package/NEWS.html#v1.0
 ----
 
-Please remember that this is only acceptable if 1.0-1 has not yet been built.
+Note that the sentence about whitespace is not included in the changelog.
 
-You can do this any number of times,
-until you actually build 1.0-1 in the buildsystem.
-Once you've done that, you must change the E-V-R
-and any new entries should be added as described in <<changelogs>>.
 
 == Manpages
 
