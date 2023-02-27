@@ -838,12 +838,15 @@ supported in RPM.
 
 RPM gives you the ability to depend on arbitrary files or directories
 instead of packages.
-Packages SHOULD NOT include file dependencies
-outside of the following directories:
+Packages MAY include such dependencies for paths inside one of the following directories:
 
 * `+/usr/bin+`
 * `+/usr/sbin+`
 * `+/etc+`
+
+They also MAY depend on paths listed in an explicit `Provides:`.
+They SHOULD NOT include dependencies on other paths
+as that requires additional repository metadata to be downloaded.
 
 Please also note that it is not uncommon
 for multiple packages to provide the same directory.
