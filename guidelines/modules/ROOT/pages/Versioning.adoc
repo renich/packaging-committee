@@ -264,7 +264,7 @@ $ rpmdev-vercmp 2~almost^post 2.0.1
 
 | 5.2a   | 5.2a          | 1%{?dist}     | Upstream introduced a letter to indicate a patch release. You trust upstream to use letters in alphabetical order, so it's OK to use the version as is.
 
-| 5.2b   | 5.2b          | 1%{?dist}     |
+| 5.2b   | 5.2b          | 1%{?dist}     | Another patch release after 5.2 - this is not a beta.
 
 | 5.2b.1 | 5.2b.1        | 1%{?dist}     | Even this is OK as long as the sequence increases.
 
