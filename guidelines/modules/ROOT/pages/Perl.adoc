@@ -47,7 +47,7 @@ It is recommended to include explicit dependencies for core modules, because the
 
 === Versioned MODULE_COMPAT_ Requires or `+perl-libs+`
 
-Packages with Perl modules installed in %{perl_vendorarch}, %{perl_vendorlib}, %{perl_privlib} or %{perl_archlib} will automatically gain dependency on `+perl-libs+` for pure Perl modules or a dependency on `+perl(:MODULE_COMPAT_<perl_version>)+` for libraries with compiled code. The dependency is handled by `+perl-generators+`.
+Packages with Perl modules installed in %\{perl_vendorarch}, %\{perl_vendorlib}, %\{perl_privlib} or %\{perl_archlib} will automatically gain dependency on `+perl-libs+` for pure Perl modules or a dependency on `+perl(:MODULE_COMPAT_<perl_version>)+` for libraries with compiled code. The dependency is handled by `+perl-generators+`.
 
 Packages that require the Perl interpreter or `+libperl.so+` but do not install modules to the aforementioned directories or explicitly link to `+libperl.so.<perl_version>+` need to handle the dependency manually.
 

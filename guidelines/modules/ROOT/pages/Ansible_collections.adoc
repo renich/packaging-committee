@@ -350,7 +350,7 @@ This macro simply runs `+ansible-galaxy collection build+`.
 
 This macro pulls out the collection namespace, name, and version from `+galaxy.yml+`
 and then uses it to run `+ansible-galaxy collection install+`.
-After that, it writes out `+%{ansible_collection_filelist}` based on the
+After that, it writes out `+%{ansible_collection_filelist}+` based on the
 metadata it previously extracted
 
 
