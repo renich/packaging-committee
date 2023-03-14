@@ -103,8 +103,7 @@ collision.
 
 Packages that ship Go code in `+%{goipath}+` should be named
 `+%{goname}-devel+`.
-If your source package is already named `+%{goname}+`, that is easily achieved
-with:
+If your source package is already named `+%{goname}+` then:
 
 [source,RPMSpec]
 ----
@@ -114,6 +113,9 @@ with:
 […]
 %files devel -f devel.file-list
 ----
+
+This has been automated by the `+%{gopkg}+` and `+%{gopdevelkg}+` macros
+described in the <<Package metadata>> section below.
 
 ==== In a another kind of source package
 
