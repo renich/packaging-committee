@@ -43,7 +43,8 @@ Perform this fixing in `+%prep+`.
 
 === Source packages (src.rpm)
 
-* Golang source packages MUST be named after their main import path.
+* Golang source packages dedicated to providing code MUST be named after their
+  main import path.
   This
   process is automated by the `+%{goname}+` macro.
   This macro will remove any capitalization, "go" keywords, and any duplication in
