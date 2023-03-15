@@ -617,7 +617,7 @@ or a macro should be used to get the version.
 Packages *SHOULD NOT* have an explicit runtime dependency on `+python3+`.
 
 Instead of depending on `+python3+`,
-packges have an automatic dependency on `+python(abi) = 3.X+`
+packages have an automatic dependency on `+python(abi) = 3.X+`
 when they install files to `+%{python3_sitelib}+` or `+%{python3_sitearch}+`,
 or they have an automatic dependency on `+/usr/bin/python3+`
 if they have executable Python scripts,
