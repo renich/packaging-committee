@@ -370,20 +370,6 @@ In this case the full N-V-R could be e.g. `pkg-1.1.0.20210105.SP1_CP1-1.fc{CURRE
 
 In this case the full N-V-R could be e.g. `pkg-1.0.1.security1^20210301gabc0202-1.fc{CURRENTVER}`.
 
-== Only an old branch needs a change
-
-Sometimes, an older branch needs a fix, but the newer branches are fine.
-For example, both F{PREVVER} and F{CURRENTVER} are built from the same dist-git commit,
-and only F{PREVVER} needs a fix.
-If only F{PREVVER} was changed, its `Release` would increase
-and thus the E-V-R for F{PREVVER} would sort higher than E-V-R in F{CURRENTVER}.
-To avoid this situation, rebuild the package also in the later branches,
-possibly with just an empty commit to make `%autorelease` bump the release.
-
-If the package does not use `%autorelease`,
-you **may** rebuild just the older branch,
-see <<Rebuilds in older branches using `<minorbump>`>>.
-
 [#traditional-versioning]
 == Traditional versioning with part of the upstream version information in the Release field
 
