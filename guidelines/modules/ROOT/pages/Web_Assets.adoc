@@ -53,7 +53,7 @@ All HTTP daemons in the distribution should make `+%{_webassetdir}+` available i
 Therefore, if the `+fabulous-web-icons+` package ships an icon as `+%{_webassetdir}/fabulous-web-icons/important.png+`, you can include it in a web application with the following HTML:
 
 ....
-&lt;img src="/.sysassets/fabulous-web-icons/important.png"&gt;
+<img src="/.sysassets/fabulous-web-icons/important.png">
 ....
 
 Regardless, web applications may want to make subdirectories of `+%{_webassetdir}+` available under their own directory via aliases or symlinks for compatibility purposes or to eliminate needless deviation from upstream.
