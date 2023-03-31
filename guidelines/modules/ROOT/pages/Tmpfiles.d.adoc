@@ -35,7 +35,8 @@ Information on other options is available on the https://www.freedesktop.org/sof
 
 In the spec file, the packager needs to install the tmpfiles.d conf file into the `+%{_tmpfilesdir}+` directory and also make sure the directory is included in the rpm.
 
-....
+[source, rpm-spec]
+----
 # For the _tmpfilesdir macro.
 BuildRequires: systemd-rpm-macros
 
@@ -62,7 +63,7 @@ chmod 0644 %{buildroot}/run/%{name}.pid
 %dir /run/%{name}/
 %verify(not size mtime md5) /run/%{name}.pid
 %{_tmpfilesdir}/%{name}.conf
-....
+----
 
 `+%{_tmpfilesdir}+` expands to `+%{_prefix}/lib/tmpfiles.d+` which is the location that the package's default tmpfile creation scripts should install into. `+%{_tmpfilesdir}/%{name}.conf+` is *not* marked as a `+%config+` file because it is not supposed to be edited by administrators. Administrators can override the package's `+%{name}.conf+` by placing an identically named file in `+/etc/tmpfiles.d/+`, but this should very rarely be needed.
 
