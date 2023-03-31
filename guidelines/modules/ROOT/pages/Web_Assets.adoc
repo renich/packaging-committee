@@ -4,11 +4,11 @@
 
 *Web Assets* are any static content that are shipped intact to web browsers, usually by web applications. These might be user interface frameworks, Flash video players, CSS frameworks, icon libraries, or lots of other possibilities.
 
-If your package is primarily or solely shipped to a browser and not used locally, and is not JavaScript, it probably falls under these guidelines. JavaScript packages must follow the Packaging:JavaScript[JavaScript guidelines] in addition to these guidelines.
+If your package is primarily or solely shipped to a browser and not used locally, and is not JavaScript, it probably falls under these guidelines. JavaScript packages must follow the xref:JavaScript.adoc[JavaScript guidelines] in addition to these guidelines.
 
 == Rationale
 
-There are lots of little bits shipped to browsers that aren't just JavaScript that typically have been bundled along with web applications up to this point. Packaging:JavaScript#Rationale[There are a lot of good reasons why we shouldn't bundle JavaScript this way], so it only follows that we should fix it for the rest of that kind of stuff too.
+There are lots of little bits shipped to browsers that aren't just JavaScript that typically have been bundled along with web applications up to this point. xref:JavaScript.adoc#_bundling_of_other_libraries[There are a lot of good reasons why we shouldn't bundle JavaScript this way], so it only follows that we should fix it for the rest of that kind of stuff too.
 
 == BuildRequires
 
@@ -60,7 +60,7 @@ Regardless, web applications may want to make subdirectories of `+%{_webassetdir
 
 == Content Guidelines
 
-Web Assets must follow the general guidelines for Packaging:Guidelines#CodeVsContent[content], unless stated otherwise in this document.
+Web Assets must follow the general guidelines for xref:WhatCanBePackaged.adoc[what can be packaged], unless stated otherwise in this document.
 
 == CSS
 
@@ -70,13 +70,13 @@ Pure CSS frameworks can be included as-is. CSS frameworks that use an alternativ
 
 Flash files (which typically use the `+.swf+` extension) must follow the general and licensing guidelines for code, not content, and must be built from source using a toolchain available in Fedora.
 
-The Flash software needs to be compiled by a free software toolchain, such as `+swfc+`. Packaging:Guidelines#No_inclusion_of_pre-built_binaries_or_libraries[Pre-built `+.swf+` files *must not* be included in Fedora packages.] That compilation must be performed as part of the build process for the package.
+The Flash software needs to be compiled by a free software toolchain, such as `+swfc+`. xref:WhatCanBePackaged.adoc#prebuilt-binaries-or-libraries[Pre-built `+.swf+` files *must not* be included in Fedora packages.] That compilation must be performed as part of the build process for the package.
 
 If the flash software is not compilable using the toolchains inside of Fedora then the flash software cannot be shipped. In some cases you may be able to patch out use of the flash software (for instance, if it's a fallback in case the browser doesn't support HTML5) or you may have to give up on packaging the software until the flash software toolchain is enhanced to allow building.
 
 == Java applets
 
-Java applets should follow the general and licensing guidelines for code, not content. Additionally, they should follow the Packaging:Java[Java guidelines], with the exception that the actual `+.jar+` file for the Java applet should be installed into a subdirectory of `+%{_webassetdir}+`.
+Java applets should follow the general and licensing guidelines for code, not content. Additionally, they should follow the xref:Java.adoc[Java guidelines], with the exception that the actual `+.jar+` file for the Java applet should be installed into a subdirectory of `+%{_webassetdir}+`.
 
 == Images
 
