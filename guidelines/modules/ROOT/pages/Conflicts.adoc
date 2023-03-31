@@ -60,9 +60,10 @@ above the `+Conflicts:+` field:
 
 *Example:*
 
-....
+[source, rpm-spec]
+----
 Conflicts: unrar < 2.0
-....
+----
 
 If the software links to the libraries of another package,
 it must use `+Requires:+` instead of `+Conflicts:+` to mark that dependency.
@@ -98,19 +99,21 @@ between the files in the new package and the original package.
 Where the new package depends on the original package,
 this can be resolved with a versioned Requires:
 
-....
+[source, rpm-spec]
+----
 # In the new package's spec file:
 Requires: original-package > EVR_BEFORE_SPLIT
-....
+----
 
 If the new package should be installable
 independently of whether the original package is installed,
 a versioned conflict is allowed:
 
-....
+[source, rpm-spec]
+----
 # In the new package's spec file:
 Conflicts: original-package <= EVR_BEFORE_SPLIT
-....
+----
 
 In both of these cases,
 the new version of the original package should be updated
