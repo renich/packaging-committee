@@ -28,25 +28,28 @@ so it only follows that we should fix it for the rest of that kind of stuff too.
 To ensure the presence of the necessary RPM macros,
 all packages that provide web assets must have:
 
-....
+[source, rpm-spec]
+----
 BuildRequires:  web-assets-devel
-....
+----
 
 == Requires
 
 To ensure the availability of the necessary directories,
 all packages that provide web assets must have:
 
-....
+[source, rpm-spec]
+----
 Requires:  web-assets-filesystem
-....
+----
 
 Web application packages that ship configuration files for Apache HTTPd
 should ensure that the httpd configuration is installed as well:
 
-....
+[source, rpm-spec]
+----
 Requires:  web-assets-httpd
-....
+----
 
 == RPM Macros
 
