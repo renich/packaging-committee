@@ -83,7 +83,8 @@ Using %ghost for this purpose allows using globs and generated file lists.
 
 Example from antlr.spec:
 
-....
+[source, rpm-spec]
+----
 Requires(post): %{_sbindir}/update-alternatives
 Requires(postun): %{_sbindir}/update-alternatives
 ...
@@ -104,12 +105,13 @@ fi
 ...
 %ghost %{_bindir}/antlr
 %{_bindir}/antlr-java
-....
+----
 
 And a more complex example of alternatives invocation from sendmail.spec,
 slightly edited:
 
-....
+[source, rpm-spec]
+----
 Requires(post): %{_sbindir}/update-alternatives
 Requires(postun): %{_sbindir}/update-alternatives
 Requires(preun): %{_sbindir}/update-alternatives
@@ -185,4 +187,4 @@ fi
 %{_mandir}/man5/aliases.sendmail.5.gz
 
 %attr(0755,root,root) %{_initrddir}/sendmail
-....
+----
