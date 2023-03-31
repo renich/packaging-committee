@@ -58,10 +58,11 @@ and that list contains `+libfoo.so+`
 you'll have to use `+libfoo\\.so+` to escape the ("`+.+`").
 Example:
 
-....
+[source, rpm-spec]
+----
 %global to_exclude libfoo\\.so
 %global __requires_exclude_from ^%{_datadir}/%{to_exclude}$
-....
+----
 
 === Preventing files/directories from being scanned for deps (pre-scan filtering)
 
@@ -72,14 +73,15 @@ These macros should be defined with a regular expression
 that matches all of the directories or files.
 For instance:
 
-....
+[source, rpm-spec]
+----
 # Do not check any files in docdir for requires
 %global __requires_exclude_from ^%{_docdir}/.*$
 
 # Do not check .so files in an application-specific library directory
 # or any files in the application's data directory for provides
 %global __provides_exclude_from ^(%{_libdir}/%{name}/.*\\.so.*|%{_datadir}/myapp/.*)$
-....
+----
 
 Note that this macro replaces the `+%filter_provides_in+` macro
 from the old filtering guidelines but it does not do the same thing.
@@ -110,14 +112,15 @@ matches the regular expression
 then it will be filtered out of the requires or provides.
 For example:
 
-....
+[source, rpm-spec]
+----
 # This might be useful if plugins are being picked up by the dependency generator
 %global __provides_exclude ^libfoo-plugin\\.so.*$
 
 # Something like this could be used to prevent excess deps from an
 # example python script in %doc
 %global __requires_exclude ^/usr/bin/python$
-....
+----
 
 These macros serves a similar purpose to the old
 `+%filter_from_provides+` macro
@@ -138,9 +141,10 @@ you still have the option to use the macros listed above.
 
 Perl extension modules can be filtered using this macro:
 
-....
+[source, rpm-spec]
+----
 %{?perl_default_filter}
-....
+----
 
 Essentially, this filters dependencies arising from `+%doc+` files,
 from non-Linux-related modules,
@@ -151,14 +155,15 @@ then define your filters first and call `+%perl_default_filter+` afterwards.
 The default filter macro will preserve the filters you previously defined.
 For example:
 
-....
+[source, rpm-spec]
+----
 # Filter all provides from some directory
 %global __provides_exclude_from %{_libexecdir}/autoinst
 # Filter some specific requires by name
 %global __requires_exclude ^perl\\((autotest|basetest)
 # All of the default filters
 %{?perl_default_filter}
-....
+----
 
 == Examples
 
@@ -173,9 +178,10 @@ and as such must not be exposed globally by RPM.
 
 To filter this out, we could use:
 
-....
+[source, rpm-spec]
+----
 %global __provides_exclude_from ^%{_libdir}/purple-2/.*\\.so$
-....
+----
 
 === Private Libraries
 
@@ -211,13 +217,14 @@ so your regex needs to capture both.
 +
 * Add the excludes to the spec file for both requires and provides:
 
-....
+[source, rpm-spec]
+----
 [...]
 %global _privatelibs libprivate[.]so.*
 %global __provides_exclude ^(%{_privatelibs})$
 %global __requires_exclude ^(%{_privatelibs})$
 [...]
-....
+----
 
 You can take a look at a
 https://lists.fedoraproject.org/pipermail/devel/2012-June/169190.html[more complex example]
@@ -235,10 +242,11 @@ e.g. to ensure an arch-specific `perl-*` package won't provide
 or require things that it shouldn't,
 we could use an invocation as such:
 
-....
+[source, rpm-spec]
+----
 # we don't want to provide private Perl extension libs
 %{?perl_default_filter}
-....
+----
 
 === `+%{_docdir}+` filtering
 
@@ -247,11 +255,12 @@ to either "provide" or "require" anything.
 We can prevent this from happening
 by preventing anything under `+%{_docdir}+` from being scanned:
 
-....
+[source, rpm-spec]
+----
 # we don't want to either provide or require anything from _docdir, per policy
 %global __provides_exclude_from ^%{_docdir}/.*$
 %global __requires_exclude_from ^%{_docdir}/.*$
-....
+----
 
 == Additional Information
 
