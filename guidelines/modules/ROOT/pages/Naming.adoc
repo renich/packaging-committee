@@ -391,6 +391,13 @@ Some upstream projects may use `+module+` as a
 prefix, and this should be accounted for and
 replaced accordingly in the package name.
 
+=== OBS Studio plugins
+
+Packages of OBS Studio plugins SHOULD begin
+with the prefix `+obs-studio-plugin-+`.
+In particular, this prefix SHOULD NOT be pluralized
+(i.e., it SHOULD NOT be `+obs-studio-plugins+`).
+
 === OCaml modules
 
 OCaml modules, libraries and syntax extensions
