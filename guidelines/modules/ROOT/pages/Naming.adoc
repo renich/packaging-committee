@@ -328,6 +328,15 @@ with the prefix `+gnome-shell-extension-+`.
 In particular, this prefix SHOULD NOT be pluralized
 (i.e., it SHOULD NOT be `+gnome-shell-extensions+`).
 
+=== GStreamer plugins
+
+Packages that extend GStreamer SHOULD begin
+with the prefix `+gstreamer1-plugin-+`.
+In particular, this prefix SHOULD NOT be pluralized
+(i.e., it SHOULD NOT be `+gstreamer1-plugins+`)
+unless it is a collection of plugins
+(i.e., `+gstreamer1-plugins-good+`).
+
 === LibreOffice extensions
 
 Packages of LibreOffice extensions
