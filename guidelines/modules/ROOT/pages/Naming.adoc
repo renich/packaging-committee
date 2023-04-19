@@ -381,6 +381,16 @@ Some examples:
 |=============================================
 
 
+=== NGINX modules
+
+Packages of NGINX modules SHOULD begin
+with the prefix `+nginx-mod-+`.
+In particular, this prefix SHOULD NOT be pluralized
+(i.e., it SHOULD NOT be `+nginx-mods+`).
+Some upstream projects may use `+module+` as a
+prefix, and this should be accounted for and
+replaced accordingly in the package name.
+
 === OCaml modules
 
 OCaml modules, libraries and syntax extensions
