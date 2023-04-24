@@ -105,23 +105,25 @@ replaced by `+%mingw_find_lang+`. This causes all translation filelists to be
 split in per-target filelists. For example: when a spec file contains something
 like this:
 
-....
+[source, rpm-spec]
+----
  %install
  <snip>
  %mingw_find_lang foo
-....
+----
 
 then one file per mingw target will get created named `+mingw32-foo.lang+`,
 `+mingw64-foo.lang+`, and `+ucrt64-foo.lang+`. These file lists can be
 included in the %files section for the targets:
 
-....
+[source, rpm-spec]
+----
  %files -n mingw32-foo -f mingw32-foo.lang
  <snip>
  %files -n mingw64-foo -f mingw64-foo.lang
  <snip>
  %files -n ucrt64-foo -f ucrt64-foo.lang
-....
+----
 
 == Filesystem layout
 
@@ -209,27 +211,29 @@ guidelines.
 The MinGW cross-compilers and binutils which generate i686 binaries for Windows
 with the MSVCRT runtime are named:
 
-....
+[source, rpm-spec]
+----
  %{_bindir}/i686-w64-mingw32-gcc
  %{_bindir}/i686-w64-mingw32-g++
  %{_bindir}/i686-w64-mingw32-ld
  %{_bindir}/i686-w64-mingw32-as
  %{_bindir}/i686-w64-mingw32-strip
  etc.
-....
+----
 
 The same binaries are present in
 `+%{_prefix}/i686-w64-mingw32/bin+` without any prefix in the
 name, i.e.,
 
-....
+[source, rpm-spec]
+----
  %{_prefix}/i686-w64-mingw32/bin/gcc
  %{_prefix}/i686-w64-mingw32/bin/g++
  %{_prefix}/i686-w64-mingw32/bin/ld
  %{_prefix}/i686-w64-mingw32/bin/as
  %{_prefix}/i686-w64-mingw32/bin/strip
  etc.
-....
+----
 
 The same also applies for the x86_64 target with both MSVCRT
 and UCRT runtimes. The target with MSVCRT uses 'x86_64-w64-mingw32'
@@ -245,21 +249,24 @@ because MinGW requires a root filesystem location.
 
 The location for Win32 target with MSVCRT runtime is provided by the macro:
 
-....
+[source, rpm-spec]
+----
  %{mingw32_sysroot}   %{_prefix}/i686-w64-mingw32/sys-root
-....
+----
 
 The Win64 target with MSVCRT runtime is provided by the macro:
 
-....
+[source, rpm-spec]
+----
  %{mingw64_sysroot}   %{_prefix}/x86_64-w64-mingw32/sys-root
-....
+----
 
 The Win64 target with UCRT runtime is provided by the macro:
 
-....
+[source, rpm-spec]
+----
  %{ucrt64_sysroot}   %{_prefix}/x86_64-w64-mingw32ucrt/sys-root
-....
+----
 
 
 
@@ -450,7 +457,8 @@ are packages which have to be built once for a static version and once for a
 shared version. Such packages can add a custom suffix to the build directory
 used. Say you've got something like below:
 
-....
+[source, rpm-spec]
+----
  mkdir build_shared
  pushd build_shared
  %{mingw32_configure} --enable-shared
@@ -459,14 +467,15 @@ used. Say you've got something like below:
  pushd build_static
  %{mingw32_configure} --enable-static
  popd
-....
+----
 
 This can be rewritten to something like this:
 
-....
+[source, rpm-spec]
+----
  MINGW_BUILDDIR_SUFFIX=shared %mingw_configure --enable-shared
  MINGW_BUILDDIR_SUFFIX=static %mingw_configure --enable-static
-....
+----
 
 Most packages used the command `+make %{?_smp_mflags}+` to build the package.
 In the MinGW cross compiler framework you have to use
@@ -502,9 +511,10 @@ form 'mingw32(foo.dll)' should be used for Win32 binaries and the form
 Correct dependency generation is done automatically. Packagers should start
 their spec files with this line:
 
-....
+[source, rpm-spec]
+----
  %{?mingw_package_header}
-....
+----
 
 All binary packages should depend on `+mingw32-filesystem+` or
 `+mingw64-filesystem+` (depending on the files in the package).
@@ -512,8 +522,11 @@ All binary packages should depend on `+mingw32-filesystem+` or
 All specfiles should BuildRequire at least one of these (depending on the
 targets for which you want to build):
 
-`+BuildRequires:  mingw32-filesystem+` +
-`+BuildRequires:  mingw64-filesystem+`
+[source, rpm-spec]
+----
+ BuildRequires:  mingw32-filesystem
+ BuildRequires:  mingw64-filesystem
+----
 
 and any other BuildRequires that they need.
 
@@ -525,7 +538,10 @@ dependancy on the `+mingw-XX-filesystem+` packages should be used.
 
 All packages should have:
 
-`+BuildArch: noarch+`
+[source, rpm-spec]
+----
+ BuildArch: noarch
+----
 
 unless they contain Fedora native executables.
 
@@ -538,10 +554,11 @@ Because of the peculiarity of Windows, DLLs are stored in the
 `+%{mingw32_libdir}+` directory. For example, for a library called `+foo+`
 there would be:
 
-....
+[source, rpm-spec]
+----
  %{mingw32_bindir}/foo.dll
  %{mingw32_libdir}/foo.dll.a
-....
+----
 
 The `+foo.dll+` file is the main library, `+foo.dll.a+` is a stub linked to
 applications so they can find the library at runtime. All of these files are
@@ -562,9 +579,10 @@ explicitly in the `+%files+` section in order to catch this during RPM builds.
 Libraries and executables should be stripped. This is done correctly and
 automatically if the spec file starts with this line:
 
-....
+[source, rpm-spec]
+----
  %{?mingw_package_header}
-....
+----
 
 === Debuginfo subpackage
 
@@ -572,11 +590,12 @@ Most binaries contain debugging symbols when the package gets built. To split
 the debugging symbols to a separate debuginfo package (as is done with native
 Fedora packages) the spec file must include these lines:
 
-....
+[source, rpm-spec]
+----
  %{?mingw_package_header}
  [...]
  %{?mingw_debug_package}
-....
+----
 
 The `+%{?mingw_debug_package}+` line must be placed after the
 `+%description tag+`. Otherwise spectool and other RPM tools may fail to
@@ -625,7 +644,8 @@ to bundle it with their Windows installers.
 
 == Example Specfile
 
-....
+[source, rpm-spec]
+----
 %{?mingw_package_header}
 
 Name: mingw-example
@@ -740,4 +760,4 @@ find %{buildroot} -name "*.la" -delete
 %changelog
 * Sun Apr 15 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 1.0.0-1
 - Initial release
-....
+----
