@@ -422,8 +422,8 @@ Now, the macros extract the collection namespace from the `galaxy.yml`.
 ----
 
 The ansible-packaging macros previously required
-packagers to manually set `+%collection_namespace+` in specfiles.
-Now, the macros extract the collection namespace from the `galaxy.yml`.
+packagers to manually set `+%collection_name+` in specfiles.
+Now, the macros extract the collection name from the `galaxy.yml`.
 
 
 [#ansible_collection_files]
