@@ -101,7 +101,7 @@ but it doesn't make sense for the larger, more general
 ansible-collection-community-general collection to Recommend `+python3-redis+`
 for the `+redis+` lookup plugin.
 This guideline seeks to prevent ballooning collection packages.
-`+ansible-core+` and `+ansible+` follow this same principal.
+`+ansible-core+` and `+ansible+` follow this same principle.
 
 
 == Build and Installation
