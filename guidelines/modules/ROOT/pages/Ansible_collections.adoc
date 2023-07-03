@@ -132,12 +132,8 @@ The `+%ansible_test_unit+` macro MUST be used to run tests.
 ====
 It is currently impossible to run unit tests on EPEL 8 and 9.
 
-ansible-core in RHEL 8.6 is built against python38. In c8s and the next RHEL
-8 minor release, it will be built against python39. The testing dependencies
-are not yet packaged for either Python version in EPEL 8.
-
-ansible-test in RHEL 9.0 still needs python3-mock, but this
-requirement has been removed in CentOS 9 Stream.
+ansible-core in RHEL 8 and 9 are built against alternative python stacks for
+which the necessary test dependencies are not available.
 
 The rest of these guidelines are applicable to EPEL 8 and 9,
 and `+ansible-packaging+` itself is available there.
