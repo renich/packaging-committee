@@ -1808,7 +1808,7 @@ similar to the Python string prefixes:
 
 [source,spec]
 ----
-%if v"%{python3_version}" > v"3.8"
+%if v"0%{?python3_version}" > v"3.8"
 ...
 %endif
 ----
