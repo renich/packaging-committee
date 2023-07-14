@@ -319,6 +319,7 @@ For example:[[manual_br]]
 [source,bash]
 ----
  export GOPATH=/home/user/go
+ export GO111MODULE=off
  export goipath="github.com/sirupsen/logrus"
  go get $goipath
  (sort -u | xargs -I{} echo "BuildRequires:  golang({})") <<< "$(
