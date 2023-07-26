@@ -27,7 +27,7 @@ Release:        1%{?dist}
 Summary:        Google Cloud client libraries for Go
 
 # Upstream license specification: Apache-2.0
-License:        Apache-2.0-or-later
+License:        Apache-2.0
 URL:            %{gourl}
 Source:         %{gosource}
 

@@ -19,7 +19,7 @@ Features include:
 Name:           %{goname}
 Release:        1%{?dist}
 Summary:        Tools for testifying that your code will behave as you intend
-License:        BSD
+License:        MIT
 URL:            %{gourl}
 Source:         %{gosource}
 
