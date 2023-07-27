@@ -97,9 +97,9 @@ If a subpackage is dependent
 upon a base package
 (where a base package is defined as a resulting binary package
 from the same source RPM
-which contains the appropriate license texts as %license),
+which contains the appropriate license texts as `+%license+`),
 it is not necessary for that subpackage
-to also include those license texts as %license.
+to also include those license texts as `+%license+`.
 
 However, if a subpackage is independent of any base package
 (it does not require it, either implicitly or explicitly),
