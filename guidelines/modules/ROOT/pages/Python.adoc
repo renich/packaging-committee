@@ -1842,12 +1842,12 @@ similar to the Python string prefixes:
 
 [NOTE]
 ====
-As a workaround for compatibility with RPM releases before 4.16 (Fedora 33),
+As a workaround for compatibility with RPM releases up to 4.16 (EPEL 9),
 `+%{python3_version_nodots}+` can be compared as an integers:
 
 [source,spec]
 ----
-%if %{python3_version_nodots} > 38
+%if 0%{?python3_version_nodots} > 39
 ...
 %endif
 ----
