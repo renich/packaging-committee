@@ -428,6 +428,9 @@ then use the following `+%postun+` scriptlet instead:
 %systemd_postun apache-httpd.service
 ....
 
+Those macros accept multiple unit name arguments.
+It is better to use a single invocation to reduce the number of calls.
+
 If your package includes one or more systemd units
 that need to be enabled by default on package installation,
 they MUST be covered by the xref:DefaultServices.adoc[Fedora preset policy].
