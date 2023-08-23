@@ -412,7 +412,16 @@ BuildRequires: systemd-rpm-macros
 Some services do not support being restarted
 (e.g. D-Bus and various storage daemons).
 If your service should not be restarted upon upgrade,
+but should be reloaded instead,
 then use the following `+%postun+` scriptlet instead of the one shown above:
+
+....
+%postun
+%systemd_postun_with_reload apache-httpd.service
+....
+
+If your service should not be restarted or reloaded,
+then use the following `+%postun+` scriptlet instead:
 
 ....
 %postun
@@ -441,7 +450,16 @@ BuildRequires: systemd-rpm-macros
 
 %preun
 %systemd_user_preun %{name}.service
+
+%postun
+%systemd_user_postun_with_restart %{name}.service
+%systemd_user_postun_with_reload %{name}.service
+%systemd_user_postun %{name}.service
 ....
+
+Macros `+%systemd_user_postun_with_restart+` and `+%systemd_user_postun_with_reload+`
+iterate over the running user manager instances
+and request the restart and reload operations for the specified units in each one.
 
 ===== Dependencies on the systemd package
 
