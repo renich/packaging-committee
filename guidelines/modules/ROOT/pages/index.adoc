@@ -2134,10 +2134,10 @@ to get some information about the build environment.
 In order to simplify the dependency graph,
 spec files should only use the following languages for this purpose:
 
-* Python
-* Perl
-* Standard programs used in shell programing, for instance gawk or sed
-* Lua (as supported by the native lua interpreter in rpm)
+* Python
+* Perl
+* Standard programs used in shell programing, for instance gawk or sed
+* Lua (as supported by the native lua interpreter in rpm)
 
 Additionally,
 if your package cannot build without a specific scripting language
