@@ -2129,7 +2129,8 @@ RPM macro files MUST NOT be marked as `+%config+`.
 == Scripting Inside of Specfiles
 
 Sometimes it is necessary to write a short script (perhaps a one-liner)
-that is executed in the %prep, %build, or %install sections of a spec file
+that is executed in the
+`+%prep+`, `+%build+`, or `+%install+` sections of a spec file
 to get some information about the build environment.
 In order to simplify the dependency graph,
 spec files should only use the following languages for this purpose:
