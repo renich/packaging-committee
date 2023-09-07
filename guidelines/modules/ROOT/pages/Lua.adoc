@@ -18,7 +18,7 @@ to examine the `+.rockspec+` specification as a guide in writing your spec file.
 Some packages require compilation of C programs, but others may be pure Lua. Both
 will have very similar install locations.
 
-...
+....
 Summary:        Lua integration with libev
 Name:           lua-ev
 License:        MIT
@@ -70,11 +70,11 @@ lua -e 'ev = require "ev"; print(ev.version())'
 
 * Wed Nov 16 2022 Benson Muite <benson_muite@emailplus.org> - 1.5-1
 - Initial release
-...
+....
 
 == Naming
 
-Lua add-on packages generally follow the naming scheme of `+lua-modulename`
+Lua add-on packages generally follow the naming scheme of `+lua-modulename+`
 -- e.g. `+lua-filesystem+`, `+lua-lpeg+`, `+lua-moonscript+`. If the module name
 makes it clear that it is an add-on for Lua, though, the module name
 itself is sufficient. e.g. `+lutok+`.
@@ -84,8 +84,8 @@ but it might not be seen as unambiguous enough.
 
 == Macros
 
-Starting with Fedora 24, the following macros for packaging lua extensions are provided
-by the `+lua-devel+` package:
+The following macros for packaging lua extensions are provided by the
+`+lua-devel+` package:
 
 [%header,cols=2*]
 |===
@@ -98,17 +98,17 @@ by the `+lua-devel+` package:
 
 For EPEL, define the following macros at the top of your spec file:
 
-...
+....
 %{!?lua_version: %global lua_version %{lua: print(string.sub(_VERSION, 5))}}
 # for compiled modules
 %{!?lua_libdir: %global lua_libdir %{_libdir}/lua/%{lua_version}}
 # for arch-independent modules
 %{!?lua_pkgdir: %global lua_pkgdir %{_datadir}/lua/%{lua_version}}
-...
+....
 
 To make the package pull the correct runtime dependencies, declare them like this:
 
-...
+....
 Requires: lua >= %{lua_version}
 Requires: lua <  %{lua: os.setlocale('C'); print(string.sub(_VERSION, 5) + 0.1)}
-...
+....
