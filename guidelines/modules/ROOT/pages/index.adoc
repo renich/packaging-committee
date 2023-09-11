@@ -843,13 +843,6 @@ to express the dependency on that directory existing,
 not on any other functionality of any other package
 that might provide that directory.
 
-When declaring file and directory dependencies,
-xref:RPMMacros.adoc#macros_installation[installation path macros] like `+%{_bindir}+`
-MUST NOT be used.
-`+%{_bindir}+` of the package that provides `+sometool+`
-may be different from `+%{_bindir}+` of a package that requires `+sometool+`.
-In such case, `+BuildRequires: %{_bindir}/sometool+` does not work as expected.
-
 === Explicit Requires
 
 Explicit Requires are Requires added manually by the packager in the spec file.

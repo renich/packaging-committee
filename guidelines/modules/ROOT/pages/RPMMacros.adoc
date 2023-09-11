@@ -31,7 +31,7 @@ $ rpm --define "test Hello, World!" --eval "%{test}"
 Hello, World!
 ....
 
-[#macros_installation]
+
 == Macros for paths set and used by build systems
 
 The macros for build system invocations
