@@ -123,7 +123,7 @@ The `+%{optflags}+` macro contains flags that determine `CFLAGS`, `CXXFLAGS`,
 `FFLAGS`, etc. -- the `+%{__global_cflags}+` macro evaluates to the same string.
 
 The current definitions of these values
-can be found in the `redhat-rpm-macros` package, in the {build-flags}.
+can be found in the `redhat-rpm-config` package, in the {build-flags}.
 
 ....
 $ rpm --eval "%{optflags}"
