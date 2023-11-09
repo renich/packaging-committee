@@ -183,7 +183,7 @@ associated with that library or service.
 
 Packages SHOULD be installable independently whenever this is technically feasible,
 but they MUST specify dependencies of correct type on other packages if necessary,
-see <<Dependency types>> below.
+see <<Dependency Types>> below.
 
 Desktop applications MUST NOT depend on other desktop applications
 unless strictly required.
