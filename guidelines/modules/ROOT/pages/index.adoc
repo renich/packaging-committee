@@ -845,8 +845,8 @@ Packages MAY include such dependencies for paths inside one of the following dir
 * `+/etc+`
 
 They also MAY depend on paths listed in an explicit `Provides:`.
-They SHOULD NOT include dependencies on other paths
-as that requires additional repository metadata to be downloaded.
+They MUST NOT include dependencies on other paths,
+as that would require downloading of additional repository metadata to be enabled.
 
 Please also note that it is not uncommon
 for multiple packages to provide the same directory.
