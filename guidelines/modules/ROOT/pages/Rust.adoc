@@ -24,7 +24,7 @@ specific to the different ways in which projects can be set up:
   which are often not separately published on https://crates.io[crates.io]
 * link:#_python_projects[Python projects] with a "native" component implemented in Rust:
   usually built with https://github.com/PyO3/setuptools-rust[setuptools_rust] or https://github.com/PyO3/maturin[maturin]
-* link:_mixed_rust_cc_projects[mixed Rust / C/C++ projects] where parts of the project are implemented in Rust:
+* link:#_mixed_rust_cc_projects[mixed Rust / C/C++ projects] where parts of the project are implemented in Rust:
   either built by wrapping cargo,
   or by utilizing https://mesonbuild.com/Rust.html[meson]’s limited support
   for directly building Rust code
