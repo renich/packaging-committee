@@ -6,7 +6,7 @@ Subpackages that exist solely to contain additional language translations or con
 
 The langpack ecosystem does not need any procedural logic in the form of plugins. Instead it takes advantage of the weak and rich dependency features provided by RPM. The necessary dependencies are computed by the package manager (DNF or PackageKit) so it is essential to include the following `+Supplements:+` tag relation in the langpack package definition in the spec file:
 
-`+Supplements: (%{name} = %{version}-%{release} and langpacks-+``+)+`
+`+Supplements: (%{name} = %{version}-%{release} and langpacks-<locale>)+`
 
 == Example
 
