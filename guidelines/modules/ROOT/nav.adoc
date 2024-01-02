@@ -12,6 +12,7 @@
 * xref:Directory_Replacement.adoc[Directory Replacement]
 * xref:DistTag.adoc[Dist Tag]
 * xref:Initial_Service_Setup.adoc[Initial Service Setup]
+* xref:KDEPackaging.adoc[KDE Packaging Guidelines]
 * xref:Langpacks.adoc[Language Packs]
 * xref:LicensingGuidelines.adoc[Licensing]
 * xref:manual-changelog.adoc[Manual Changelog]
