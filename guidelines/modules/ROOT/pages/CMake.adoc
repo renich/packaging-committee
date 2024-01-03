@@ -37,8 +37,8 @@ Runs the tests that are defined with `+add_test()+`
 in project (using `+%__ctest+`).
 
 When packaging KDE software,
-you most likely would replace `+%cmake+` with `+%cmake_kf5+`
-that defines multiple KDE-related variables (shipped in `+kf5+` package).
+you most likely would replace `+%cmake+` with either `+%cmake_kf5+`
+or `+%cmake_kf6+`. For more information, see xref:KDEPackaging.adoc[KDE Packaging Guidelines].
 
 It is rarely necessary (but permissible) to use or alter these:
 
