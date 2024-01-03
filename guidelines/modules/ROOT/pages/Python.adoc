@@ -1264,7 +1264,7 @@ Recommends:     python3-pello+color
 %pyproject_install
 
 # Here, "pello" is the name of the importable module.
-%pyproject_save_files pello
+%pyproject_save_files -l pello
 
 
 %check
@@ -1522,6 +1522,17 @@ To prevent Shell from expanding the globs, put them in `+''+`,
 e.g. `+%pyproject_save_files '*pytest'+`.
 As mentioned in the <<Explicit lists>> section,
 expressions like `+%pyproject_save_files '*'+` are not acceptable.
++
+The macro has these options:
++
+** `+-l+`: Declare that a missing license should terminate the build.
+Packagers are encouraged to use this flag
+when the `%license file` is not manually listed in `%files`
+to avoid accidentally losing the file in a future version.
+** `+-L+`: Explicitly disable the check for a missing license file.
+When the `%license` file is manually listed in `%files`,
+packagers can use this flag to ensure future compatibility
+in case the `-l` behavior eventually becomes a default.
 
 [#pyproject_files]
 * `+%{pyproject_files}+`
