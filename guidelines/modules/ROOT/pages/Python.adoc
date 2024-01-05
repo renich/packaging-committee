@@ -1209,7 +1209,7 @@ The following is a viable spec file
 for a Python library called `+Pello+`
 that follows packaging best practices.
 
-Note that the project name `+Pello+` <<Canonical-project-name,normalizes>>
+Note that the project name `+Pello+` <<Canonical project name,normalizes>>
 to the lowercase `+pello+`.
 The example spec shows where each variant is typically used.
 
