@@ -789,8 +789,8 @@ If the functionality should be available by default for users,
 `Recommends` SHOULD be used,
 and `Suggests` otherwise.
 Alternatively, the reverse dependencies
-`Supplements` or `Enhances
- may be used in the other package.
+`Supplements` or `Enhances`
+may be used in the other package.
 See xref:WeakDependencies.adoc[Packaging:WeakDependencies]
 for guidelines on using those dependency types.
 
