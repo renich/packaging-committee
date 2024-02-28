@@ -1870,7 +1870,7 @@ and systemd-managed services are xref:Systemd.adoc[here].
 If a package contains a GUI application,
 then it needs to also include a properly installed .desktop file.
 For the purposes of these guidelines,
-a GUI application is defined as any application which draws an X window
+a GUI application is defined as any application which draws a window
 and runs from within that window.
 Installed .desktop files MUST follow the
 https://standards.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html[desktop-entry-spec],
