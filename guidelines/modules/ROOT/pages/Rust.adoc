@@ -496,8 +496,20 @@ in which passing these flags or arguments is necessary:
   (including `%cargo_license` and `%cargo_license_summary`).
 
 Note that the `-n` flag should only be used in exceptional circumstances,
+for example when enabling a different backend than the one enabled by default,
 and *MUST NOT* be used to avoid missing dependencies
 that are part of the `"default"` feature set of a crate.
+
+When passing any of the `-a` or `-n` flags or an `-f` argument
+to a `%cargo_build` and / or `%cargo_install` macro,
+the same flags MUST also be passed
+to `%cargo_license` and `%cargo_license_summary` (if present).
+Otherwise, the list of generated licenses and the generated license summary
+will not match what is used when the application or library is compiled.
+
+It is recommended to set these flags in a `rust2rpm.toml` config file
+which causes the flags to be injected into generated spec files automatically,
+whereever necessary.
 
 === Dynamically generated `BuildRequires` for crate dependencies
 
