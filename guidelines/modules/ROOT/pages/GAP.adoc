@@ -5,7 +5,7 @@ Throughout this document, we use the word _add-on_ to substitute for GAP upstrea
 
 == Naming
 
-The main GAP package and its attendant libraries and help system are in packages named gap, gap-libs, gap-core, gap-online-help, gap-devel, gap-vim, and libgap.
+The main GAP package and its attendant libraries and help system are in packages named gap, gap-libs, gap-core, gap-online-help, gap-rpm-macros, gap-devel, gap-vim, and libgap.
 To distinguish add-on packages from these core packages, add-ons MUST have names of the form gap-pkg-foo.
 For example, the FGA add-on is named gap-pkg-fga.
 
@@ -98,19 +98,6 @@ For special cases, two optional arguments can be given:
 Since GAP documentation MUST be installed under `+%{gap_libdir}/pkg+` or `+%{gap_archdir}/pkg+` for the builtin documentation browser to find it, such documentation SHOULD NOT be duplicated with `+%doc+`.
 However, the documentation SHOULD still be marked as such so that documentation-free installs work as expected.
 Most add-ons SHOULD include `+%docdir+` declarations in the `+%files+` section of the spec file; e.g., `+%docdir %{gap_libdir}/pkg/%{pkgname}/doc+` and `+%docdir %{gap_libdir}/pkg/%{pkgname}/htm+`.
-
-== Architecture
-
-Fedora now encourages packagers to https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval[not build packages for i686].
-For that reason, noarch GAP add-ons MUST include these tags:
-....
-BuildArch:      noarch
-ExclusiveArch:  %{gap_arches} noarch
-....
-Architecture-specific GAP add-ons MUST instead include this tag:
-....
-ExclusiveArch:  %{gap_arches}
-....
 
 == Other RPM macros
 
