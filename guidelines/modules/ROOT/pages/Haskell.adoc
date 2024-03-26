@@ -279,6 +279,8 @@ Since GHC assumes static versions of libraries are installed they need to be in 
 
 Executables in Bin and BinLib packages should be statically linked for portability.
 
+Due to how GHC links shared libraries using `+--no-as-needed+` they generate a lot of rpmlint `+E: undefined-non-weak-symbol+` errors, this is unfortunately currently expected (see these https://gitlab.haskell.org/ghc/ghc/-/issues/17157[upstream] https://gitlab.haskell.org/ghc/ghc/-/issues/23216[issues]).
+
 == RPM Macros
 
 The templates all have buildrequires for ghc-rpm-macros, which provides https://src.fedoraproject.org/rpms/ghc-rpm-macros/blob/master/f/macros.ghc[macros.ghc] to assist with packaging Haskell Cabal packages.
