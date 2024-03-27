@@ -230,10 +230,10 @@ BuildRequires:  ghc-rpm-macros
 
 The main commonly used macros are:
 
-* %ghc_bin_build
-* %ghc_lib_build
-* %ghc_bin_install
-* %ghc_lib_install
+* `+%ghc_bin_build+`
+* `+%ghc_lib_build+`
+* `+%ghc_bin_install+`
+* `+%ghc_lib_install+`
 
 They are used in the templates
 and explained in more detail below.
