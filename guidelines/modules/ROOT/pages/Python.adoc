@@ -845,7 +845,7 @@ from either the main package or another extras subpackage.
 
 Note that removing extras is discouraged in
 https://setuptools.readthedocs.io/en/latest/userguide/dependency_management.html#optional-dependencies[setuptools documentation]
-(see the final paragraph of the linked section).
+(see the _Tip_ box near the end of the _Optional dependencies_ section).
 
 ==== Automatic Requires for extras
 
