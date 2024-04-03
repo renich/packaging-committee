@@ -1386,8 +1386,7 @@ If a directory is given, all `+.py+` files in it are fixed, recursively.
 (So, if you need to fix shebangs in files not named `+*.py+`,
 you need to list each file separately or use a Shell glob,
 such as `+%{buildroot}%{_libexecdir}/mytool/*+`.)
-Existing flags are preserved and `+%{py3_shebang_flags}+` are added
-(if not there already).
+Existing flags are preserved and `+%{py3_shebang_flags}+` are added.
 +
 For example,
 `+#! /usr/bin/env python+` will be changed to `+#! /usr/bin/python3 -s+`
