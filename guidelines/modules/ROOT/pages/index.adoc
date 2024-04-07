@@ -683,40 +683,21 @@ So an rpm which specified:
 
 would be able to satisfy a file dependency for `+/bin/sh+`
 but not for `+/usr/bin/sh+`.
-As a packager you may need to pay attention
-to where other packages expect to find your files.
-Things that history has placed into
-`+/bin+`, `+/sbin+`, `+/lib+`, or `+/lib64+`
-should be listed in the `+%files+` section as being in those directories.
-Things that history placed in
-`+/usr/bin+`, `+/usr/sbin+`, etc,
-should be listed in the `+%files+` section as being in
-`+%{_bindir}+`, `+%{_sbindir}+`, etc.
-If you feel that there is some historical confusion
-as to which directory a program is placed in,
-you can use a Virtual Provides to list the alternate path.
+Packages **must** use the real filesystem paths in the `+%files+` section.
+If other packages have dependencies on a different path
+that resolves to the same file,
+and it is not convenient to update them to the new path,
+packages **may** use a virtual `+Provides+` to list the alternate path.
+
 For instance:
 
 [source, rpm-spec]
 ----
-Provides: %{_sbindir}/ifconfig
+Provides: /sbin/ifconfig
 [...]
 %files
-/sbin/ifconfig
+%{_sbindir}/ifconfig
 ----
-
-If you are a packager who uses file dependencies
-to Require the proper dependencies
-then you may need to make sure that the file dependencies
-are pointing to the location that the packager of that file specified to rpm.
-Here's an example of doing this:
-
-....
-$ rpm -ql $(rpm -qf /usr/sbin/ifconfig)|grep sbin/ifconfig
-/sbin/ifconfig
-....
-
-So you'd want to use `+Requires: /sbin/ifconfig+` in your spec file.
 
 == Use `+rpmlint+`
 
