@@ -1499,6 +1499,8 @@ Multiple comma separated values can be given, for example:
 ----
 %pyproject_buildrequires -e %{toxenv}-unit,%{toxenv}-integration
 ----
+** Additional arguments are treated as paths to `+requirements.txt+` that are
+added on top of these dependencies
 
 [#pyproject_wheel]
 * `+%pyproject_wheel+`
