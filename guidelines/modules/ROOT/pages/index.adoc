@@ -1623,6 +1623,8 @@ When the contents of subpackages, including the `+-devel+` package,
 are actually architecture-independent, they may still be marked noarch.
 Since the base package for a header library typically has no `+%files+` list,
 this may result in an arched package that builds only noarch rpms.
+This may require adding `+%global debug_package %{nil}+` to the spec file in
+order to avoid empty `+debugsourcefiles.list+` issues.
 
 === Statically Linking Executables
 
