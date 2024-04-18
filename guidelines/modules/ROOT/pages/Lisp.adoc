@@ -66,8 +66,6 @@ Requires(preun): common-lisp-controller
 %build
 
 %install
-%{__rm} -rf %{buildroot}
-
 # Replace @NAME@ below with the Common Lisp library name, which may be different from the
 # package name if it is not already prefixed with "cl-".
 
@@ -89,9 +87,6 @@ done
 
 %preun
 /usr/sbin/unregister-common-lisp-source @NAME@
-
-%clean
-%{__rm} -rf %{buildroot}
 
 %files
 %doc
