@@ -35,9 +35,9 @@ Libraries should depend on the common-lisp-controller package.
 Lisp source should be installed in %\{_datadir}/common-lisp/source/.
 The package should own that directory. The parent directories are owned by the common-lisp-controller package.
 A symlink to the asdf system definition file should be created from %\{_datadir}/common-lisp/systems/.asd to %\{_datadir}/common-lisp/source//.asd (this target directory is also owned by common-lisp-controller).
-The %post section should call "%\{_sbindir}/register-common-lisp-source ".
-The %preun section should call "%\{_sbindir}/unregister-common-lisp-source "
-These scripts are provided by common-lisp-controller.
+The %post section should call `+register-common-lisp-source+`.
+The %preun section should call `+unregister-common-lisp-source+`.
+These scripts are provided by `+common-lisp-controller+`.
 
 === Spec file template
 
@@ -83,10 +83,10 @@ for asd in *.asd; do
 done
 
 %post
-/usr/sbin/register-common-lisp-source @NAME@
+register-common-lisp-source @NAME@
 
 %preun
-/usr/sbin/unregister-common-lisp-source @NAME@
+unregister-common-lisp-source @NAME@
 
 %files
 %doc
@@ -116,12 +116,12 @@ Common Lisp implementations should depend on the common-lisp-controller package.
 
 Common Lisp implementations should install a script in %\{_libdir}/common-lisp/bin/.sh that supports a single command on the command line: "install-clc". This should load %\{_datadir}/common-lisp/source/common-lisp-controller/common-lisp-controller.lisp, call (common-lisp-controller:init-common-lisp-controller-v4 ) and then save the resulting image as default for the system.
 
-The %post section should call "%\{_sbindir}/register-common-lisp-implementation ".
-The %preun section should call "%\{_sbindir}/unregister-common-lisp-implementation "
+The %post section should call `+register-common-lisp-implementation+`.
+The %preun section should call `+unregister-common-lisp-implementation+`.
 
-These scripts, and the %\{_libdir}/common-lisp/bin directory are provided and owned by the common-lisp-controller package.
+These scripts, and the `+%{_libdir}/common-lisp/bin+` directory are provided and owned by the common-lisp-controller package.
 
-All implementations should be modified to load common-lisp-controller's %\{_sysconfdir}/lisp-config.lisp on startup.
+All implementations should be modified to load common-lisp-controller's `+%{_sysconfdir}/lisp-config.lisp+` on startup.
 
 == Further reading
 

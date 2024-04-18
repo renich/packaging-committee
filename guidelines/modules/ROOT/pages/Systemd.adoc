@@ -198,8 +198,8 @@ Example:
 [Service]
 Type=forking
 EnvironmentFile=-/etc/sysconfig/httpd
-ExecStart=/usr/sbin/httpd $OPTIONS
-ExecReload=/usr/sbin/httpd $OPTIONS -k restart
+ExecStart=httpd $OPTIONS
+ExecReload=httpd $OPTIONS -k restart
 ....
 
 You may then refer to variables set in the `+/etc/sysconfig/httpd+` file
@@ -283,7 +283,7 @@ Description=ABRT Automated Bug Reporting Tool
 [Service]
 Type=dbus
 BusName=com.redhat.abrt
-ExecStart=/usr/sbin/abrtd -d -s
+ExecStart=abrtd -d -s
 
 [Install]
 WantedBy=multi-user.target
@@ -383,7 +383,7 @@ The ConsoleKit bus activation file
 ....
 [D-BUS Service]
 Name=org.freedesktop.ConsoleKit
-Exec=/usr/sbin/console-kit-daemon --no-daemon
+Exec=console-kit-daemon --no-daemon
 User=root
 SystemdService=console-kit-daemon.service
 ....
@@ -398,7 +398,7 @@ Description=Console Manager
 [Service]
 Type=dbus
 BusName=org.freedesktop.ConsoleKit
-ExecStart=/usr/sbin/console-kit-daemon --no-daemon
+ExecStart=console-kit-daemon --no-daemon
 ....
 
 As you can see `+SystemdService=+` is used in the D-Bus activation file
@@ -442,7 +442,7 @@ SystemdService=dbus-org.freedesktop.Avahi.service
 
 # This service should not be bus activated if systemd isn't running,
 # so that activation won't conflict with the init script startup.
-Exec=/bin/false
+Exec=false
 ....
 
 Here is the Avahi systemd unit `+.service+` file
@@ -456,8 +456,8 @@ Requires=avahi-daemon.socket
 [Service]
 Type=dbus
 BusName=org.freedesktop.Avahi
-ExecStart=/usr/sbin/avahi-daemon -s
-ExecReload=/usr/sbin/avahi-daemon -r
+ExecStart=avahi-daemon -s
+ExecReload=avahi-daemon -r
 NotifyAccess=main
 
 [Install]

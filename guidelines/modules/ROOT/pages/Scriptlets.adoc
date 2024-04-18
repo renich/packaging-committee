@@ -211,7 +211,7 @@ They MUST NOT use the
 `+%ldconfig+`, `+%ldconfig_post+`,
 `+%ldconfig_postun+` or `+%ldconfig_scriptlets+` macros to do this,
 since these macros do not have any effect on Fedora.
-Instead simply call `+/sbin/ldconfig+` directly in both
+Instead simply call `+ldconfig+` directly in both
 `+%post+` and `+%postun+`
 as well as adding the necessary dependencies when necessary:
 
@@ -228,11 +228,11 @@ Requires(postun): /sbin/ldconfig
 [...]
 %post
 [...]
-/sbin/ldconfig
+ldconfig
 [...]
 %postun
 [...]
-/sbin/ldconfig
+ldconfig
 [...]
 ....
 
@@ -246,10 +246,10 @@ which cause ldconfig to be run automatically when necessary:
 
 ....
 %transfiletriggerin -P 2000000 -- DIRECTORIES
-/sbin/ldconfig
+ldconfig
 
 %transfiletriggerpostun -P 2000000 -- DIRECTORIES
-/sbin/ldconfig
+ldconfig
 ....
 
 Replace `+DIRECTORIES+` with the space-separated list of directories

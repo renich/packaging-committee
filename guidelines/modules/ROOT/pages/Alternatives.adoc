@@ -93,12 +93,12 @@ Requires(postun): %{_sbindir}/update-alternatives
 touch %{buildroot}%{_bindir}/antlr
 
 %post
-%{_sbindir}/update-alternatives --install %{_bindir}/antlr \
+update-alternatives --install %{_bindir}/antlr \
   %{name} %{_bindir}/antlr-java 10
 
 %postun
 if [ $1 -eq 0 ] ; then
-  %{_sbindir}/update-alternatives --remove %{name} %{_bindir}/antlr-java
+  update-alternatives --remove %{name} %{_bindir}/antlr-java
 fi
 ...
 %files
@@ -137,13 +137,13 @@ touch %{buildroot}%{_mandir}/man8/sendmail.8
 %postun
 if [ "$1" -ge "1" ]; then
     if [ "`+readlink %{_sysconfdir}/alternatives/mta+`" == "%{_sbindir}/sendmail.sendmail" ]; then
-        %{_sbindir}/alternatives --set mta %{_sbindir}/sendmail.sendmail
+        alternatives --set mta %{_sbindir}/sendmail.sendmail
     fi
 fi
 
 %post
 # Set up the alternatives files for MTAs.
-%{_sbindir}/update-alternatives --install %{_sbindir}/sendmail mta %{_sbindir}/sendmail.sendmail 90 \
+update-alternatives --install %{_sbindir}/sendmail mta %{_sbindir}/sendmail.sendmail 90 \
     --slave %{_bindir}/mailq mta-mailq %{_bindir}/mailq.sendmail \
     --slave %{_bindir}/newaliases mta-newaliases %{_bindir}/newaliases.sendmail \
     --slave %{_bindir}/rmail mta-rmail %{_bindir}/rmail.sendmail \
@@ -158,7 +158,7 @@ fi
 
 %preun
 if [ $1 = 0 ]; then
-    %{_sbindir}/update-alternatives --remove mta %{_sbindir}/sendmail.sendmail
+    update-alternatives --remove mta %{_sbindir}/sendmail.sendmail
 fi
 ...
 
