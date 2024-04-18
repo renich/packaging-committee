@@ -55,7 +55,6 @@ The following table lists macros which are widely used in fedora `.spec` files.
 | +%{_bindir}+         | +%{_exec_prefix}+/bin       | default: `/usr/bin`
 | +%{_libdir}+         | +%{_exec_prefix}/%{_lib}+   | default: `+/usr/%{_lib}+`
 | +%{_libexecdir}+     | +%{_exec_prefix}+/libexec   | default: `/usr/libexec`
-| +%{_sbindir}+        | +%{_exec_prefix}+/sbin      | default: `/usr/sbin`
 | +%{_datadir}+        | +%{_datarootdir}+           | default: `/usr/share`
 | +%{_infodir}+        | +%{_datarootdir}+/info      | default: `/usr/share/info`
 | +%{_mandir}+         | +%{_datarootdir}+/man       | default: `/usr/share/man`
@@ -75,6 +74,7 @@ and there might be cases where they are still needed.
 | macro                | definition                   | comment
 | +%{_datarootdir}+    | +%{_prefix}/share+           | default: `/usr/share`
 | +%{_var}+            | /var                         |
+| +%{_sbindir}+        | same as +%{_bindir}+         | historically `/usr/sbin`, now `/usr/bin`, provided for compatibility
 | +%{_tmppath}+        | +%{_var}/tmp+                | default: `/var/tmp`
 | +%{_usr}+            | /usr                         |
 | +%{_usrsrc}+         | +%{_usr}/src+                | default: `/usr/src`

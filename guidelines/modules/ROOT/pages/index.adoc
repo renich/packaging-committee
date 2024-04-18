@@ -641,10 +641,10 @@ as long as package as a whole also supports Chromium.
 If Chrome in the future allows a more standard directory
 to be used for this purpose, this exception will be removed.
 
-=== Effect of the UsrMove Fedora Feature
+=== Merged file system layout
 
-Fedora has merged several directories in `+/+`
-with their counterparts in `+/usr/+`:
+Fedora has merged several directories that historically used to be
+separate.
 
 [cols=",,"]
 |===
@@ -655,8 +655,12 @@ with their counterparts in `+/usr/+`:
 |`+{_bindir}+`
 
 |`+/sbin+`
+|`+/usr/bin+`
+|`+%{_bindir}+`
+
 |`+/usr/sbin+`
-|`+%{_sbindir}+`
+|`+/usr/bin+`
+|`+%{_bindir}+`
 
 |`+/lib64+` or `+/lib+`
 |`+/usr/lib64+` or `+/usr/lib+`
@@ -667,8 +671,9 @@ with their counterparts in `+/usr/+`:
 |`+%{_prefix}/lib+`
 |===
 
-For example, end users will find that `+/bin/sh+`
-is the same file as `+/usr/bin/sh+`.
+For example, end users will find that
+`+/bin/sh+` is the same file as `+/usr/bin/sh+`,
+and `+/usr/sbin/sendmail+` is the the same as `+/usr/bin/sendmail+`.
 
 However,
 rpm file dependencies don't work according to what's on the filesystem,
@@ -696,7 +701,7 @@ For instance:
 Provides: /sbin/ifconfig
 [...]
 %files
-%{_sbindir}/ifconfig
+%{_bindir}/ifconfig
 ----
 
 == Use `+rpmlint+`
@@ -825,7 +830,6 @@ instead of packages.
 Packages MAY include such dependencies for paths inside one of the following directories:
 
 * `+/usr/bin+`
-* `+/usr/sbin+`
 * `+/etc+`
 
 They also MAY depend on paths listed in an explicit `Provides:`.
