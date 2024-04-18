@@ -20,7 +20,7 @@ then a custom crontab file should be added to /etc/cron.d
 (with 0640 permissions).
 In this case, the cron job file (the script)
 must be placed in an appropriate system location
-(e.g. %\{_sbindir}, %\{_libexecdir}), and NOT in /etc/cron.d.
+(e.g. %\{_bindir}, %\{_libexecdir}), and NOT in /etc/cron.d.
 
 Both cron job files and crontab definition files
 installed in any of these directories
@@ -53,7 +53,7 @@ specified in /etc/cron.d/example
 # |  |  |  |  |
 # *  *  *  *  * user-name  command to be executed
 
-0 */2 * * * root /usr/sbin/example
+0 */2 * * * root /usr/bin/example
 ....
 
 == Cron job file names

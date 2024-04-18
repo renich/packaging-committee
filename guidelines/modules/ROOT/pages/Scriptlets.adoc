@@ -28,7 +28,7 @@ of the rpm spec file.
 The scripts support a special flag, `+-p+`
 which allows the scriptlet to invoke a single program directly
 rather than having to spawn a shell to invoke the programs.
-(i.e., `+%post -p /sbin/ldconfig+`)
+(i.e., `+%post -p /usr/bin/ldconfig+`)
 
 When scriptlets are called,
 they will be supplied with an argument.
@@ -216,15 +216,15 @@ Instead simply call `+ldconfig+` directly in both
 as well as adding the necessary dependencies when necessary:
 
 ....
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig
+%post -p /usr/bin/ldconfig
+%postun -p /usr/bin/ldconfig
 ....
 
 or, as part of existing `+%post+` or `+%postun+` scriptlets:
 
 ....
-Requires(post): /sbin/ldconfig
-Requires(postun): /sbin/ldconfig
+Requires(post): /usr/bin/ldconfig
+Requires(postun): /usr/bin/ldconfig
 [...]
 %post
 [...]

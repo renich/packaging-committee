@@ -37,7 +37,7 @@ If a non-root user would gain value by switching between the variants
 then alternatives *MUST NOT* be used.
 
 A good example of using alternatives are the various MTAs
-which all provide `+/usr/sbin/sendmail+` with similar command line arguments.
+which all provide `+/usr/bin/sendmail+` with similar command line arguments.
 
 Bad examples of using alternatives include:
 
@@ -61,10 +61,10 @@ are example packages using environment-modules for this purpose.
 If a package is using alternatives,
 the files which would otherwise conflict MUST be installed
 with an appropriate suffix
-(for example: `+%{_sbindir}/sendmail.postfix+`
-instead of `+%{_sbindir}/sendmail+`),
+(for example: `+%{_bindir}/sendmail.postfix+`
+instead of `+%{_bindir}/sendmail+`),
 the original locations MUST be touched
-(for example: `+touch %{_sbindir}/sendmail+`),
+(for example: `+touch %{_bindir}/sendmail+`),
 the links set up by alternatives MUST be listed as %ghost in the file list
 and proper Requires: MUST be added, like in the examples below.
 
@@ -85,8 +85,8 @@ Example from antlr.spec:
 
 [source, rpm-spec]
 ----
-Requires(post): %{_sbindir}/update-alternatives
-Requires(postun): %{_sbindir}/update-alternatives
+Requires(post): %{_bindir}/update-alternatives
+Requires(postun): %{_bindir}/update-alternatives
 ...
 %install
 ...
@@ -112,15 +112,15 @@ slightly edited:
 
 [source, rpm-spec]
 ----
-Requires(post): %{_sbindir}/update-alternatives
-Requires(postun): %{_sbindir}/update-alternatives
-Requires(preun): %{_sbindir}/update-alternatives
+Requires(post): %{_bindir}/update-alternatives
+Requires(postun): %{_bindir}/update-alternatives
+Requires(preun): %{_bindir}/update-alternatives
 ...
 %install
 ...
 # rename files for alternative usage
-mv %{buildroot}%{_sbindir}/sendmail %{buildroot}%{_sbindir}/sendmail.sendmail
-touch %{buildroot}%{_sbindir}/sendmail
+mv %{buildroot}%{_bindir}/sendmail %{buildroot}%{_bindir}/sendmail.sendmail
+touch %{buildroot}%{_bindir}/sendmail
 for i in mailq newaliases rmail; do
     mv %{buildroot}%{_bindir}/$i %{buildroot}%{_bindir}/$i.sendmail
     touch %{buildroot}%{_bindir}/$i
@@ -136,14 +136,14 @@ touch %{buildroot}%{_mandir}/man8/sendmail.8
 
 %postun
 if [ "$1" -ge "1" ]; then
-    if [ "`+readlink %{_sysconfdir}/alternatives/mta+`" == "%{_sbindir}/sendmail.sendmail" ]; then
-        alternatives --set mta %{_sbindir}/sendmail.sendmail
+    if [ "`+readlink %{_sysconfdir}/alternatives/mta+`" == "%{_bindir}/sendmail.sendmail" ]; then
+        %{_bindir}/alternatives --set mta %{_bindir}/sendmail.sendmail
     fi
 fi
 
 %post
 # Set up the alternatives files for MTAs.
-update-alternatives --install %{_sbindir}/sendmail mta %{_sbindir}/sendmail.sendmail 90 \
+update-alternatives --install %{_bindir}/sendmail mta %{_bindir}/sendmail.sendmail 90 \
     --slave %{_bindir}/mailq mta-mailq %{_bindir}/mailq.sendmail \
     --slave %{_bindir}/newaliases mta-newaliases %{_bindir}/newaliases.sendmail \
     --slave %{_bindir}/rmail mta-rmail %{_bindir}/rmail.sendmail \
@@ -158,13 +158,13 @@ update-alternatives --install %{_sbindir}/sendmail mta %{_sbindir}/sendmail.send
 
 %preun
 if [ $1 = 0 ]; then
-    update-alternatives --remove mta %{_sbindir}/sendmail.sendmail
+    update-alternatives --remove mta %{_bindir}/sendmail.sendmail
 fi
 ...
 
 %files
 ...
-%ghost %{_sbindir}/sendmail
+%ghost %{_bindir}/sendmail
 %ghost %{_bindir}/mailq
 %ghost %{_bindir}/newaliases
 %ghost %{_bindir}/rmail
@@ -175,7 +175,7 @@ fi
 %ghost %{_mandir}/man1/newaliases.1.gz
 %ghost %{_mandir}/man5/aliases.5.gz
 
-%{_sbindir}/sendmail.sendmail
+%{_bindir}/sendmail.sendmail
 %{_bindir}/mailq.sendmail
 %{_bindir}/newaliases.sendmail
 %{_bindir}/rmail.sendmail
