@@ -729,7 +729,7 @@ the upstream sources for the package.
 In most cases this SHOULD be a complete URL to the upstream tarball.
 For special cases, please see the
 xref:SourceURL.adoc[SourceURL Guidelines].
-* URLs in the `+URL:+` and `+Source:+` tags
+* URLs in the `+URL:+`, `+Source:+` and `+Patch:+` tags
 SHOULD require authentication of the server whenever possible.
 This typically means writing `+https:+` instead of `+http:+` or `+ftp:+`.
 
