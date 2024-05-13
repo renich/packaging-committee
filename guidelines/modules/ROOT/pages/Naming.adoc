@@ -265,40 +265,16 @@ SDL_ttf (TrueType font rendering support for SDL, relies on SDL)
 === emacs components
 
 Packages of emacs add-on components
-(code that adds additional functionality to emacs compatible editors)
-have their own naming scheme.
-It is often the case that a component will add functionality
-to several different compatible editors,
-such as GNU Emacs and XEmacs
-(and possibly development versions of these editors).
-The package name SHOULD take into account the upstream name
-of the emacs component.
-
-Where a component adds functionality to more than one emacs compatible editor,
-the package name SHOULD be of the form `+emacs-common-$NAME+`.
-In this case,
-the main package SHOULD contain only files common
-to all emacs compatible editors,
-and the code specific to each SHOULD be placed
-in a subpackage reflecting the specific editor `+$EDITOR-$NAME+`
-e.g., `+xemacs-$NAME+`, `+emacs-$NAME+`
-(the latter being the package specific to GNU Emacs).
-An example of this scheme can be found in the package
-`+emacs-common-muse+`.
-
-Where a component is designed to add functionality
-to only a single emacs compatible editor,
-the main package name SHOULD reflect this
-by being called `+$EDITOR-$NAME+`.
-An example of this situation can be found in the package
-`+emacs-auctex+`, which is built only for GNU Emacs.
+(code that adds additional functionality to emacs)
+SHOULD have a name that takes into account the upstream name
+of the emacs component by being called `+emacs-$NAME+`.
 
 *Examples:*
 
 ....
-emacs-common-muse (muse component for all emacs compatible editors)
-xemacs-muse (muse component subpackage that provides XEmacs specific files)
-emacs-autex (autex component only for GNU Emacs)
+emacs-auctex (auctex component for GNU Emacs)
+emacs-deferred (deferred component for GNU Emacs)
+emacs-flycheck (flycheck component for GNU Emacs)
 ....
 
 === Erlang modules
