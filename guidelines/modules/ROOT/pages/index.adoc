@@ -3200,6 +3200,17 @@ invoke:
 
  rpmbuild --eval '%dump' |& grep ': __brp_'
 
+=== Removal of common sources of build irreproducibility
+
+One of the BRP scripts that is invoked by default is
+`+%__os_install_post_build_reproducibility+`.
+Its purpose is to normalize installed files
+by removing unwanted embedded metadata that is dependent on the build environment
+and may cause different builds from the same sources to be irreproducible.
+
+See `/usr/lib/rpm/macros.d/macros.build-reproducibility`
+for details about how it can be configured.
+
 == Packaging for EPEL
 
 For the most part, these guidelines
