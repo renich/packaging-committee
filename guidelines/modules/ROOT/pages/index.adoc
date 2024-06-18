@@ -3179,7 +3179,7 @@ All packages SHOULD always be subject to all the BRP scripts,
 but sometimes it is necessary for a package to opt-out of certain ones.
 It is possible to disable any BRP script
 simply by defining the corresponding variable to `+%{nil}+`.
-For example, to disable the brp-python-bytecompile script:
+For example, to disable the `+brp-python-bytecompile+` script:
 
 [source, rpm-spec]
 ----
@@ -3193,7 +3193,12 @@ in an accompanying comment.
 For a list of the BRP scripts run by default,
 invoke:
 
- fgrep '%__brp_' /usr/lib/rpm/redhat/macros
+ sed -r -n '/^%.?__os_install_post/,/%.?nil/p' /usr/lib/rpm/redhat/macros
+
+For a list of all BRP scripts,
+invoke:
+
+ rpmbuild --eval '%dump' |& grep ': __brp_'
 
 == Packaging for EPEL
 
