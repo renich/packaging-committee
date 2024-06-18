@@ -424,6 +424,9 @@ Note that this *does disable* the compilation of files in `+/usr/lib(64)?/python
 
 == Byte compilation reproducibility
 
+This subsection only applies to Fedora <= 40, ELN, and EPEL.
+In later Fedora releases, this is implemented automatically.
+
 For two Python files with the exact same content and metadata,
 byte compilation might produce different results.
 The resulting `.pyc` files are functionally identical but are not bit-by-bit identical.
@@ -434,7 +437,7 @@ take a look at https://bugzilla.redhat.com/show_bug.cgi?id=1686078#c2[this Bugzi
 
 This inconvenience might cause a problem in Koji where noarch packages built as a part of an arch build might be rejected because they have different content.
 
-To workaround this issue,
+To work around this issue,
 BuildRequire marshalparser `BuildRequires: /usr/bin/marshalparser`
 (a tool that makes `.pyc` files more reproducible)
 and instruct it to process the `.pyc` files in certain paths by setting the `+%py_reproducible_pyc_path+` macro:
