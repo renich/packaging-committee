@@ -1666,6 +1666,8 @@ The macro also takes `+-i+`/`+-f+`/`+-F+` arguments
 for `+%python_extras_subpkg+` below,
 but if they are not given, a filelist written by `+%pyproject_install+` is used.
 +
+Similarly, the `+-a+`/`+-A+` flags are passed to `+%python_extras_subpkg+`.
++
 This macro generates all the subpackage definition sections
 (`+%package+` including the `+Summary+` and `+Requires+` on the base package,
 `+%description+` and, by default, `+%files+`).
@@ -1715,6 +1717,10 @@ Conflicts with `+-i+` and `+-F+`.
 ** `+-F+`: Skip the %files section entirely
 (if the packager wants to construct it manually).
 Conflicts with `+-i+` and `+-f+`.
+** `+-a+`: Include `+BuildArch: noarch+` in the package definition,
+to be used only when the package is archful,
+but the “base” package passed to `+-n+` is not.
+** `+-A+`: Explicitly disables `+-a+` (does nothing at the moment).
 --
 +
 As with `+%pyproject_extras_subpkg+`:
