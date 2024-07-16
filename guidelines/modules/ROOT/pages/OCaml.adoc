@@ -65,13 +65,11 @@ The `.o` files are not needed. [From a private email from Alain Frisch]
 
 === `-doc` subpackage
 
-If the documentation files are very large they may be placed in a
-separate `-doc` subpackage, as per normal Fedora guidelines.
+If the documentation files are very large they may be placed in a separate `-doc` subpackage, as per normal Fedora guidelines.
 
 === `-data` subpackage
 
-If the package contains excessively large data files, they may
-be placed in a separate `-data` subpackage, as per normal Fedora guidelines.
+If the package contains excessively large data files, they may be placed in a separate `-data` subpackage, as per normal Fedora guidelines.
 
 === `Requires` and `Provides`
 
