@@ -104,9 +104,11 @@ if you need help or wish to help out.
 
 *Every* package that uses Python (at runtime and/or build time)
 and/or installs Python modules
-*MUST* explicitly include `+BuildRequires: python3-devel+`
-in its `+.spec+` file,
+*MUST* explicitly BuildRequire `+python3-devel+`,
 even if Python is not actually invoked during build time.
+Such package *MUST* include `+BuildRequires: python3-devel+` in its `+.spec+` file
+or use <<pyproject_buildrequires,the `+%pyproject_buildrequires+` macro>>
+in the `+%generate_buildrequires+` section.
 
 If the package uses an alternate Python interpreter instead of `+python3+`
 (e.g. `+pypy+`, `+jython+`, `+python2.7+`),
