@@ -998,6 +998,8 @@ Packages can contain additional translated summary/description
 for supported Non-English languages,
 if available.
 
+The Summary tag value SHOULD NOT end in a period.
+
 === Trademarks in Summary or Description
 
 Packagers should be careful how they use trademarks
