@@ -1365,21 +1365,26 @@ it must go into the base package.
 If upstream versions the shared library file at a future point,
 packagers must be careful to move to the versioned layout described above.
 
+=== Unversioned Shared Objects
+
 As an additional complication,
-some software generates unversioned shared objects
+some software generates xref:Unversioned_shared_objects.
+adoc[unversioned shared objects]
 which are not intended to be used as system libraries.
-These files are usually plugins or modular functionality
-specific to an application,
-and are not located in the ld library paths or cache.
-This means that they are not located directly in /usr/lib or /usr/lib64,
-or in a directory listed as a library path in /etc/ld.so.conf
-(or an /etc/ld.so.conf.d/config file).
-Usually, these unversioned shared objects can be found
-in a dedicated subdirectory under /usr/lib or /usr/lib64
-(e.g. /usr/lib/purple-2/ is the plugin directory
-used for libpurple applications).
-In these cases,
-the unversioned shared objects do not need to be placed in a -devel package.
+These files are usually plugins or modular functionality specific to an application,
+and are not to be located in the ld library paths or cache.
+These types of unversioned shared objects
+do not need to go into a -devel package.
+They are only loaded at runtime
+and should be included in a private directory of the main package.
+
+For specific details
+about how to deal with these types of DSOs,
+please see xref:Unversioned_shared_objects.
+adoc[unversioned shared objects]
+for detailed guidance.
+
+=== Exceptions
 
 There are some notable exceptions to this packaging model, specifically:
 
