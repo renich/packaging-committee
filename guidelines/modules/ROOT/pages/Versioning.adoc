@@ -169,6 +169,8 @@ One of the following formats should be used for the snapshot information field:
 * `+<date><scm><revision>+`
 * `+<number>.<revision>+`
 * `+<number>.<scm><revision>+`
+* `+<scm><date>.<revision>`
+* `+<scm><number>.<revision>`
 
 Where `+<scm>+` is a short string
 identifying the source code control system upstream uses
