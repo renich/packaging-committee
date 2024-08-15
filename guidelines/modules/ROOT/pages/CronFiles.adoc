@@ -29,7 +29,7 @@ so that they can easily be modified by the local system administrator.
 
 == Cron Job file
 
-An typical cron job file is just an script like
+A typical cron job file is just a script like
 
 ....
 #!/bin/sh
