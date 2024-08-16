@@ -20,8 +20,8 @@ and the link:../ReviewGuidelines/[Review Guidelines].
   The right macro to use depends on what build tools the package uses.
 ** For packages that are built with Gnatmake or GPRbuild but without Comfignat
    there are the macros
-   +++<var>Gnatmake_optflags</var>+++
-   and +++<var>GPRbuild_optflags</var>+++,
+   +++<var>Gnatmake_flags</var>+++
+   and +++<var>GPRbuild_flags</var>+++,
    which contain builder, compiler and linker flags.
 ** In case a package’s build system invokes the underlying GNAT tools
    without using Gnatmake or GPRbuild,
