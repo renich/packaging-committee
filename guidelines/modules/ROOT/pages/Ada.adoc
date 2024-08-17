@@ -52,7 +52,7 @@ the macro +++<var>make_install</var>+++ (*not* +++<var>makeinstall</var>+++)
 is recommended.
 * The macro +++<var>GNAT_arches</var>+++ expands to a list of architectures
 where GNAT packages are available in Fedora.
-Starting with Fedora 18, when there is a need to prevent attempts
+When there is a need to prevent attempts
 to build an Ada package on secondary architectures
 where GNAT has not been bootstrapped,
 this *MUST* be done with “`+ExclusiveArch: %{GNAT_arches}+`”.
