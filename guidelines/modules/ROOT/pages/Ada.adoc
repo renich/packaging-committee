@@ -179,6 +179,10 @@ The name of the library *MUST* be included
 either in the name of each project file
 or in the name of the subdirectory where the project files are placed.
 
+Packages that use GPRinstall in the installation phase
+can use the macro +++<var>GPRinstall_flags</var>+++
+to pass the correct pathnames and other parameters to GPRinstall.
+
 == Rpmlint and Ada packages
 
 Rpmlint is a program that checks packages for common problems.
