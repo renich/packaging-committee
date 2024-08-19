@@ -2878,29 +2878,7 @@ If the source code of the package provides a test suite,
 it should be executed in the `+%check+` section,
 whenever it is practical to do so.
 
-== binfmt.d, sysctl.d and tmpfiles.d
-
-If you install a sysctl configuration snippet foobar.conf
-into %\{_sysctldir} (/usr/lib/sysctl.d/)
-you must invoke %sysctl_apply in your %post section:
-
-[source, rpm-spec]
-----
-%sysctl_apply foobar.conf
-----
-
-If you install a binfmt configuration snippet waldo.conf
-into %\{_binfmtdir} (/usr/lib/binfmt.d/)
-you must invoke %binfmt_apply in your %post section:
-
-[source, rpm-spec]
-----
-%binfmt_apply waldo.conf
-----
-
-These have the effect of making the appropriate changes
-immediately upon package installation
-instead of requiring a reboot or manual activation.
+== tmpfiles.d
 
 There are specific guidelines for handling tmpfiles.d
 configurations and directories
