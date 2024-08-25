@@ -1,5 +1,9 @@
 = Perl Packaging Guidelines
 
+== Module package naming
+
+See xref:Naming.adoc#_perl_modules[Packaging Guidelines: Naming: Perl modules].
+
 == License tag
 
 See https://docs.fedoraproject.org/en-US/legal/license-field/#_perl_packages[Licensing guidelines specific to Perl].
