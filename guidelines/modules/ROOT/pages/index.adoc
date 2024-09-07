@@ -439,8 +439,8 @@ of the following bugs to simplify tracking such issues:
 
 === Noarch with Unported Dependencies
 
-Sometimes you are working on a noarch package
-that can only run in locations that a different,
+Sometimes, you are working on a noarch package
+that can only run in locations that a different
 arched package builds on.
 This is common for packages written in a scripting language
 which depend on the language's interpreter package, for instance.
