@@ -1109,7 +1109,7 @@ The commit author name and email address and the commit timestamp
 are also used in changelog entry.
 
 The text in the the commit message which will become part of the changelog
-should should provide a brief summary of the changes relevant for the user.
+should provide a brief summary of the changes relevant for the user.
 The commit message may contain additional information that is relevant
 to packagers.
 
@@ -1316,7 +1316,7 @@ until the machine is rebooted, not start on demand and quit on idle.
 == Debuginfo Packages
 
 Packages should produce useful `+-debuginfo+` packages,
-or explicitly disable them when it is not possible to generate a useful one
+or explicitly disable them when it is not possible to generate a useful one,
 but rpmbuild would do it anyway.
 Whenever a `+-debuginfo+` package is explicitly disabled,
 an explanation why it was done is required in the specfile.
