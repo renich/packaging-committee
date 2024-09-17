@@ -6,7 +6,7 @@ In Fedora there are policies for the usage of cryptographic protocols such as TL
 
 === New crypto libraries
 
-New crypto libraries must comply with the crypto policies to enter Fedora, unless an exception has been granted by Fedora packaging committee, after consulting with Fedora security team.
+New crypto libraries must comply with the crypto policies to enter Fedora, unless an exception has been granted by Fedora packaging committee, after consulting with https://lists.fedoraproject.org/admin/lists/crypto-team.lists.fedoraproject.org/[Fedora crypto team].
 
 === C/C++ applications
 
