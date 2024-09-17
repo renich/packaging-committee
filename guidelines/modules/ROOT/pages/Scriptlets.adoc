@@ -469,7 +469,7 @@ and request the restart and reload operations for the specified units in each on
 If package scriptlets call other systemd tools, for example `systemd-tmpfiles`,
 the package SHOULD declare appropriate dependencies.
 The `+%{?systemd_requires}+` macro is a shortcut to require systemd for the
-`%pre`, `%post`, and `%postun` scriptlets.
+`%post`, `%preun`, and `%postun` scriptlets.
 Note that those dependencies are **not** required for the
 `%systemd_{post,preun,postun_with_restart,user_post,user_preun}`
 macros listed above.
