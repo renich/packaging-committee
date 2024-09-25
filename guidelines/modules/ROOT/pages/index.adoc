@@ -2185,11 +2185,11 @@ BuildRequires: gettext
 ----
 
 For Qt-based packages that use the Linguist tool chain,
-for the localization utilities add
+for the localization utilities add the appropriate qtX-linguist package
 
 [source, rpm-spec]
 ----
-BuildRequires: qt-devel
+BuildRequires: qt6-linguist
 ----
 
 If you have few enough locale files that they can all go into one package,
