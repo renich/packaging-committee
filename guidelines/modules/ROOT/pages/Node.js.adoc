@@ -68,7 +68,10 @@ Native (binary) packages must omit `+noarch+` and list only `+%{nodejs_arches}+`
 
 == Bundled Licenses
 
-The licenses of the bundled Node.js modules need to be in the spec file.  If you are using our bundling script they will be listed in <package>-<version>-bundled-licenses.txt.  It is recommended that you include <package>-<version>-bundled-licenses.txt in your rpm
+The licenses of the bundled Node.js modules need to be in the spec file.
+If you are using our bundling script,
+they will be listed in `+<package>-<version>-bundled-licenses.txt+`.
+It is recommended that you include `+<package>-<version>-bundled-licenses.txt+` in the rpm.
 
 Each time you update your package, you need to verify the bundled licenses against
 https://fedoraproject.org/wiki/Licensing:Main#Software_License_List[Fedoras Software License List].
@@ -76,7 +79,8 @@ Note that precompiled/minimized JavaScript may be packaged,
 but the requirement to verify the licenses also applies to it,
 see the :xref:JavaScript.adoc[JavaScript guidelines].
 
-List all unique licenses on the License: line of your spec file.  https://fedoraproject.org/wiki/Licensing:FAQ?rd=Licensing/FAQ#How_should_I_handle_multiple_licensing_situations.3F[Separate each license with the word "and"]
+List all unique licenses on the License: line of your spec file.
+https://docs.fedoraproject.org/en-US/legal/license-field/#_basic_rule[Separate each license with the word "and"].
 
 ....
 License:  <license1> and <license2> and <license3>
@@ -91,7 +95,7 @@ cp %{SOURCE3} .
 %license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
 ....
 
-If you have further questions refer to the https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/[Fedora Licensing Guidelines]
+If you have further questions refer to the https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/[Fedora Licensing Guidelines].
 
 == Using tarballs from the npm registry
 
