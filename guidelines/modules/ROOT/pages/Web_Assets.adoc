@@ -103,7 +103,12 @@ Pure CSS frameworks can be included as-is.
 CSS frameworks that use an alternative language that compiles to CSS,
 such as https://lesscss.org/[LESS],
 must compile to CSS as part of the build process.
-It is not acceptable to include pre-compiled CSS in Fedora packages.
+
+Packages containing CSS should make the best effort to regenerate any precompiled/minimized CSS wherever possible,
+as this leads to more maintainable packages.
+Where this would result in a significant hardship,
+the bundled pregenerated CSS may be shipped with a specfile comment explaining the decision.
+This does not eliminate the requirement to validate licenses of bundled content.
 
 == Flash
 

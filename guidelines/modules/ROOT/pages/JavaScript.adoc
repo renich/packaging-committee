@@ -20,6 +20,12 @@ Node.js xref:Node.js.adoc[have their own guidelines],
 and software like GNOME which embeds JavaScript for extensions
 have their own directories and policies as well.
 
+Packages containing JavaScript should make the best effort to regenerate any precompiled/minimized JS wherever possible,
+as this leads to more maintainable packages.
+Where this would result in a significant hardship,
+the bundled pregenerated JS may be shipped with a specfile comment explaining the decision.
+This does not eliminate the requirement to validate licenses of bundled code.
+
 == Naming Guidelines
 
 The name of a JavaScript library package MUST start with
