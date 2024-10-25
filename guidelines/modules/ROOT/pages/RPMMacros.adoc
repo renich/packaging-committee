@@ -45,7 +45,7 @@ by looking at `/usr/lib/rpm/platform/*/macros` for the respective platform.
 
 The following table lists macros which are widely used in fedora `.spec` files.
 
-[cols="20%m,30%m,50%",options="header"]
+[cols="32%m,28%m,40%",options="header"]
 |=================================
 | macro                | definition                  | comment
 | +%{_sysconfdir}+     | /etc                        |
@@ -69,7 +69,7 @@ Some seldomly used macros are listed below for completeness.
 Old `.spec` files might still use them,
 and there might be cases where they are still needed.
 
-[cols="20%m,30%m,50%",options="header"]
+[cols="32%m,28%m,40%",options="header"]
 |=================================
 | macro                | definition                   | comment
 | +%{_datarootdir}+    | +%{_prefix}/share+           | default: `/usr/share`
@@ -95,7 +95,7 @@ It is used for setting `DESTDIR` in the package's `%install` step.
 The other macros are usually only used outside `.spec` files.
 For example, they are set by `fedpkg` to override the default directories.
 
-[cols="20%m,60%m,20%",options="header"]
+[cols="25%m,60%m,15%",options="header"]
 |=================================
 | macro                | definition                   | comment
 | +%{buildroot}+       | +%{_buildrootdir}/%{name}-%{version}-%{release}.%{_arch}+ | same as `$BUILDROOT`
