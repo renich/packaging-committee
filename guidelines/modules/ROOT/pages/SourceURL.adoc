@@ -139,10 +139,11 @@ tar -czvf libfoo-$VERSION-nopatents.tar.gz libfoo-$VERSION
 
 As PyPI has moved to storing files in directories which change depending on the file being stored,
 it is rather unpleasant to use in a `Source:` URL.
-Instead, files.pythonhosted.org can be used trough the `+%{pypi_source}+` macro.
+Instead, files.pythonhosted.org can be used trough the `+%{pypi_source}+` macro,
+followed by the project name.
 
 ....
-Source: %{pypi_source}
+Source: %{pypi_source foo}
 ....
 
 See more about the macro in the xref:Python.adoc#_source_files_from_pypi[Python guidelines].
