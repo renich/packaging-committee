@@ -1485,7 +1485,7 @@ run-time requirements are included by default).
 Cannot be used with `+-R+`.
 ** `+-g GROUP+`: Include dependencies specified in the given dependency group
 (https://www.python.org/dev/peps/pep-0735/[PEP 735]).
-** `+-p`: Read run-time dependencies from pyproject.toml [project] table.
+** `+-p+`: Read run-time dependencies from pyproject.toml [project] table.
 This reads also the [optional-dependencies] for the given <<Extras,extra>>.
 Cannot be used with `+-R+`.
 ** `+-t+`: Include dependencies for the default _tox_ environment.
