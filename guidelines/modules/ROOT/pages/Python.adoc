@@ -1125,12 +1125,15 @@ is using an <<Extras,extra>> like `+[test]+`, `+[testing]+` or `+[dev]+`.
 In this case, upstream’s instructions to install test dependencies
 might look like `+$ pip install -e.[test]+`.
 
+Another way to specify test dependencies is using a dedicated dependency group
+(https://www.python.org/dev/peps/pep-0735/[PEP 735]).
+
 Projects using `+tox+` usually specify test dependencies
 in a `+tox+`-specific format:
 a https://tox.readthedocs.io/en/latest/config.html#conf-requires[requires]
 key in the configuration.
 
-These two forms are handled by
+These three forms are handled by
 the <<pyproject_buildrequires,`+%pyproject_buildrequires+` macro>>.
 
 If upstream does not use either form,
@@ -1144,7 +1147,7 @@ BuildRequires: python3dist(pytest)
 ----
 
 If you need to do this,
-consider asking upstream to add a `+[test]+` extra.
+consider asking upstream to add a `+[test]+` extra or a `test` dependency group.
 
 === Linters
 
@@ -1324,7 +1327,7 @@ Summary:        %{summary}
 
 
 %generate_buildrequires
-%pyproject_buildrequires -x... / -t
+%pyproject_buildrequires -x... / -g... / -t
 
 
 %build
@@ -1480,6 +1483,8 @@ The macro has these options:
 run-time requirements are included by default).
 ** `+-x EXTRA+`: Include dependencies given by the given <<Extras,extra>>.
 Cannot be used with `+-R+`.
+** `+-g GROUP+`: Include dependencies specified in the given dependency group
+(https://www.python.org/dev/peps/pep-0735/[PEP 735]).
 ** `+-p`: Read run-time dependencies from pyproject.toml [project] table.
 This reads also the [optional-dependencies] for the given <<Extras,extra>>.
 Cannot be used with `+-R+`.
