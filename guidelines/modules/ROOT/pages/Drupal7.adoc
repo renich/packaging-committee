@@ -146,7 +146,7 @@ Release:       1%{?dist}
 Summary:       __SUMMARY__
 
 Group:         Applications/Publishing
-License:       GPLv2+
+License:       GPL-2.0-or-later
 URL:           https://drupal.org/project/%{module}
 Source:        https://ftp.drupal.org/files/projects/%{module}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
@@ -202,7 +202,7 @@ Release:       1%{?dist}
 Summary:       __SUMMARY__
 
 Group:         Applications/Publishing
-License:       GPLv2+
+License:       GPL-2.0-or-later
 URL:           https://drupal.org/project/%{theme}
 Source:        https://ftp.drupal.org/files/projects/%{theme}-7.x-%{version}.tar.gz
 Source1:       %{name}-RPM-README.txt
