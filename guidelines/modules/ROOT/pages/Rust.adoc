@@ -105,7 +105,7 @@ which in turn are covered by different license terms.
 This needs to be taken into account
 by maintaining a separate `License` tag
 for the subpackage that contains these binaries.
-More information about `License` tags is available from the link:[Fedora Legal docs].
+More information about `License` tags is available from the https://docs.fedoraproject.org/en-US/legal/license-field/[Fedora Legal docs].
 
 The `cargo-rpm-macros` package provides two RPM macros
 that help with filling the `License` tag correctly:
