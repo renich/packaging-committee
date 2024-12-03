@@ -74,7 +74,7 @@ they will be listed in `+<package>-<version>-bundled-licenses.txt+`.
 It is recommended that you include `+<package>-<version>-bundled-licenses.txt+` in the rpm.
 
 Each time you update your package, you need to verify the bundled licenses against
-https://fedoraproject.org/wiki/Licensing:Main#Software_License_List[Fedoras Software License List].
+https://docs.fedoraproject.org/en-US/legal/allowed-licenses/[Fedoras Software License List].
 Note that precompiled/minimized JavaScript may be packaged,
 but the requirement to verify the licenses also applies to it,
 see the :xref:JavaScript.adoc[JavaScript guidelines].
@@ -83,7 +83,7 @@ List all unique licenses on the License: line of your spec file.
 https://docs.fedoraproject.org/en-US/legal/license-field/#_basic_rule[Separate each license with the word "and"].
 
 ....
-License:  <license1> and <license2> and <license3>
+License:  <license1> AND <license2> AND <license3>
 ...
 Source3:        %{npm_name}-%{version}-bundled-licenses.txt
 ...
