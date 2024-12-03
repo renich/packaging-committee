@@ -23,7 +23,7 @@ Lastly, <<Rationale>> provides some help, in case a third party attempts to conf
 
 === Legal
 
-* [x] Font files MUST comply with our https://fedoraproject.org/wiki/Licensing:Main?rd=Licensing#Font_Licenses[licensing rules].
+* [x] Font files MUST comply with our https://docs.fedoraproject.org/en-US/legal/license-approval/#_licenses_allowed_for_fonts.
 * [x] Trademark uses MUST be authorized by their owners,
 ** trademarks may occur in font naming or font content (logos…).
 * [x] Registered names or trademarks MUST NOT prevent downstream modifications,
@@ -385,7 +385,7 @@ Those identifiers are followed by variables, containing:
 [source,rpm-spec]
 ----
 %global foundry           SIL
-%global fontlicense       OFL
+%global fontlicense       OFL-1.1
 %global fontlicenses      OFL.txt
 %global fontdocs          *.txt
 %global fontdocsex        %{fontlicenses}
