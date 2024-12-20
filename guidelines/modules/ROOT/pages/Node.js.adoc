@@ -349,7 +349,7 @@ cp -pr node_modules node_modules_prod \
 mkdir -p %{buildroot}%{nodejs_sitelib}/tape/bin
 install -p -D -m0755 bin/tape %{buildroot}%{nodejs_sitelib}/tape/bin/tape
 mkdir -p %{buildroot}%{_bindir}
-ln -sf %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
+ln -sr %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
 
 %check
 %{__nodejs} -e 'require("./")'
