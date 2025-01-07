@@ -81,5 +81,6 @@
 ** xref:MPI.adoc[MPI]
 ** xref:ShellCompletions.adoc[Shell Completions]
 ** xref:SugarActivityGuidelines.adoc[Sugar activities]
+** xref:Tree-sitter.adoc[Tree-sitter parsers]
 ** xref:Web_Assets.adoc[Web Assets]
 ** xref:WordPress_plugin_packaging_guidelines.adoc[WordPress extensions]
