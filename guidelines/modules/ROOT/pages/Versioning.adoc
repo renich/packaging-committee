@@ -155,7 +155,7 @@ instead.
 Snapshots (a version taken from the upstream source control system not associated with a release),
 **must** contain a snapshot information field after a caret (`+^+`).
 The first part of the field ensures proper sorting.
-That field may either the date in eight-digit "YYYYMMDD" format,
+That field may either be the date in eight-digit "YYYYMMDD" format,
 which specifies the last modification of the source code,
 or a number.
 The packager **may** include up to 17 characters of additional information after the date,
@@ -169,8 +169,8 @@ One of the following formats should be used for the snapshot information field:
 * `+<date><scm><revision>+`
 * `+<number>.<revision>+`
 * `+<number>.<scm><revision>+`
-* `+<scm><date>.<revision>`
-* `+<scm><number>.<revision>`
+* `+<scm><date>.<revision>+`
+* `+<scm><number>.<revision>+`
 
 Where `+<scm>+` is a short string
 identifying the source code control system upstream uses
