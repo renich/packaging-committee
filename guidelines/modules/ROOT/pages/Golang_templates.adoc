@@ -4,7 +4,7 @@
 == Minimal source package
 
 .spectemplate-go-0-source-minimal.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-0-source-minimal.spec[]
 ----
@@ -12,7 +12,7 @@ include::{examplesdir}/golang/spectemplate-go-0-source-minimal.spec[]
 == Full source package
 
 .spectemplate-go-1-source-full.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-1-source-full.spec[]
 ----
@@ -20,7 +20,7 @@ include::{examplesdir}/golang/spectemplate-go-1-source-full.spec[]
 == Minimal alternative import path
 
 .spectemplate-go-2-alternative-import-path-minimal.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-2-alternative-import-path-minimal.spec[]
 ----
@@ -28,7 +28,7 @@ include::{examplesdir}/golang/spectemplate-go-2-alternative-import-path-minimal.
 == Full alternative import path
 
 .spectemplate-go-3-alternative-import-path-full.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-3-alternative-import-path-full.spec[]
 ----
@@ -36,7 +36,7 @@ include::{examplesdir}/golang/spectemplate-go-3-alternative-import-path-full.spe
 == Minimal binary
 
 .spectemplate-go-4-binary-minimal.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-4-binary-minimal.spec[]
 ----
@@ -44,7 +44,7 @@ include::{examplesdir}/golang/spectemplate-go-4-binary-minimal.spec[]
 == Full binary
 
 .spectemplate-go-5-binary-full.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-5-binary-full.spec[]
 ----
@@ -52,7 +52,7 @@ include::{examplesdir}/golang/spectemplate-go-5-binary-full.spec[]
 == Multi package
 
 .spectemplate-go-6-multi.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-6-multi.spec[]
 ----
@@ -60,7 +60,7 @@ include::{examplesdir}/golang/spectemplate-go-6-multi.spec[]
 == Manual package (deprecated)
 
 .spectemplate-go-7-manual.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/spectemplate-go-7-manual.spec[]
 ----
