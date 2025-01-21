@@ -135,14 +135,34 @@ In these cases, apply only the `+groupadd+` parts of the below recipes.
 
 === Dynamic allocation
 
-To create users and groups in packages using dynamic allocation, do the following:
+To create system users and groups in packages using dynamic allocation,
+the package shall install a `sysusers.d/<package-name>.conf` file.
+If it is not provided by the upstream,
+the maintainer *should* provide one either as a separate `+Source+`
+or otherwise create it during the package build.
 
-Create a `<package-name>.sysusers` file with the user definition and add it to the specfile as a source.
-For example for the `munge` package, this file contains:
+For example for the `munge` package, this file may contain:
 ```
 #Type Name   ID  GECOS                        Home directory  Shell
-u     munge  -   "Runs Uid 'N' Gid Emporium"  /run/munge      /sbin/nologin
+u     munge  -   "Runs Uid 'N' Gid Emporium"  /run/munge      -
 ```
+
+(The shell is not specified, so the default of `nologin` shall be used.)
+
+When a package with a sysusers.d file is built,
+a virtual `Provides` for `+user(…)+` and `+group(…)+` is automatically generated.
+When `rpm` installs a package with such `Provides`,
+it shall create the users and groups according to those definitions.
+
+Use `+rpm -q --qf='[%{SYSUSERS}\n]' …+` to view the definitions of users and groups
+decoded from the virtual `Provides`.
+
+=== Creation of users and groups with scriptlets
+
+For Fedora releases before 42,
+manual creation of users and groups is required.
+
+The sysusers file must be a separate `Source` file.
 
 In the specfile, add a BuildRequires for systemd-rpm-macros, install the sysusers file,
  use the `%sysusers_create_compat` macro to consume it in the `%pre` section
@@ -168,6 +188,11 @@ install -p -D -m 0644 %{SOURCE3} %{buildroot}%{_sysusersdir}/munge.conf
 [...]
 ```
 
+This form is compatible with Fedora 42+,
+and the same spec file may be used for older and newer releases.
+In F42+, the `%sysusers_requires_compat` and `%sysusers_create_compat`
+macros will evaluate as empty.
+
 === Soft static allocation
 
 To allocate a UID and/or GID,
@@ -188,9 +213,22 @@ or the one used by other distributions).
 We will try to accommodate on a first-come-first serve basis
 if the UID/GID is available from within the Fedora system UID/GID range.
 
-To create users and groups in packages with an allocated UID/GID, add a sysusers file
-that specifies the ID for the given user and/or group and follow the same steps as in
-the dynamic allocation section above.
+To create users and groups in packages with an allocated UID/GID,
+follow the steps in the dynamic allocation section above,
+but add the UID or GID in the `ID` column.
+
+=== Sharing of users or groups between packages
+
+The package that provides the definition of the user or group account
+has automatically-generated virtual `Provides`.
+Other packages which want to ensure that users or groups exist,
+*may* use `Requires` on the user or group names.
+
+For example, `+Requires: user(mock)+` or `+Requires: group(man)+`.
+
+`rpm` automatically creates weak dependencies (`Recommends`)
+for packages which contain files owned by users and groups.
+In the future, those depencencies will be changed to `Requires`.
 
 === List of statically allocated UID/GID and corresponding package
 
