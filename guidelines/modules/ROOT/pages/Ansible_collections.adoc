@@ -204,7 +204,7 @@ allowed licenses and determining the `+License:+` field.
 
 == Example Specfile
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 # Only run tests where the dependencies are available
 %if %{defined fedora}
@@ -302,7 +302,7 @@ Here is a short breakdown of exactly what each macro included in
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 URL:            %{ansible_collection_url NAMESPACE NAME}
 ----
@@ -324,7 +324,7 @@ See the link:#legacy_macros[Legacy Macros] section for more information.
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %build
 %ansible_collection_build
@@ -338,7 +338,7 @@ This macro simply runs `+ansible-galaxy collection build+`.
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %install
 %ansible_collection_install
@@ -355,7 +355,7 @@ metadata it previously extracted
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %check
 %ansible_test_unit
@@ -371,7 +371,7 @@ script runs ansible-test units with the provided arguments.
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %files -f %{ansible_collection_filelist}
 %doc ...
@@ -397,7 +397,7 @@ Packagers are expected to use `+%ansible_collection_install+` and
 ===== `+%{collection_namepsace}+`
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global collection_namespace NAMESPACE
 ----
@@ -412,7 +412,7 @@ Now, the macros extract the collection namespace from the `galaxy.yml`.
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global collection_name NAME
 ----
@@ -427,7 +427,7 @@ Now, the macros extract the collection name from the `galaxy.yml`.
 
 *Usage:*
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %files
 %doc ...

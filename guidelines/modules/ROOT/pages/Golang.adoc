@@ -16,7 +16,7 @@ In Golang, packages are referenced by full URLs. Since this URL is
 referenced in several places throughout the rpmspec, set the
 base import path as a global define at the top of the spec file
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global goipath     github.com/kr/pretty
 ----
@@ -105,7 +105,7 @@ Packages that ship Go code in `+%{goipath}+` should be named
 `+%{goname}-devel+`.
 If your source package is already named `+%{goname}+` then:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %package devel
 […]
@@ -122,7 +122,7 @@ described in the <<Package metadata>> section below.
 If your source package is named something other than `+%{goname}+`, you SHOULD
 use:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %package -n %{goname}-devel
 […]
@@ -136,7 +136,7 @@ use:
 And, finally, if you wish to split the project Go code in multiple packages,
 you can compute the corresponding names with:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global goname1 %gorpmname importpath1
 […]
@@ -171,7 +171,7 @@ changed (but please make sure with upstream).
 The new import path SHOULD be reflected in `+%{goipath}+` and compatibility
 import paths MUST be declared with the `+goaltipaths+` macro:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 # A space-separated list of import paths to simulate.
 %global goaltipaths
@@ -183,7 +183,7 @@ path.
 The packager SHOULD thus request a renaming of his package with a new import
 path and a compatibility import path:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global goipath     github.com/sirupsen/logrus
 %global goaltipaths github.com/Sirupsen/logrus
@@ -214,7 +214,7 @@ Of course these package MUST NOT be noarch.
 For example we can create the package bbolt that will contain the binary
 of the same name:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %package -n bbolt
 […]
@@ -238,7 +238,7 @@ the release number yourself.
 
 You first specify either a Version, tag or commit in the header.
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 Version:
 %global tag
@@ -301,7 +301,7 @@ These provides are automatically deduced from import paths.
 Binary builds that include these imports will use them in BuildRequires,
 for example:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 BuildRequires: golang(github.com/gorilla/context)
 ----
@@ -347,7 +347,7 @@ BuildRequires:  golang(golang.org/x/crypto/ssh/terminal)
 If automatic buildrequires are available on your build target, you can use
 the `+%go_generate_buildrequires+` macro in `+%generate_buildrequires+`:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %generate_buildrequires
 %go_generate_buildrequires
@@ -443,7 +443,7 @@ Most of the computed variables are both overridable and optional.
 Now we can add the remaining elements of the preamble. First, we can define a
 multiline description block shared between subpackages:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global common_description %{expand:
 cmux is a generic Go library to multiplex connections based on their payload.
@@ -488,7 +488,7 @@ these should not be provided.
 
 We can declare the usual rpm headers, using the values computed by `+%gometa+`:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 Name:      %{goname}
 # If not set before
@@ -512,7 +512,7 @@ maintenance-intensive discrepancies in the distribution.
 If they are not automatically generated, you can now add the dependencies needed
 for package building and unit testings:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 BuildRequires:  golang(github.com/stretchr/testify/assert)
 BuildRequires:  golang(github.com/stretchr/testify/require)
@@ -525,7 +525,7 @@ See <<manual_br,this section>> on how to get the BuildRequires list manually.
 
 Now add the main package description:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %description
 %{common_description}
@@ -591,7 +591,7 @@ xref:Golang_advanced.adoc#_dealing_with_cyclic_dependencies[Dealing with cyclic 
 
 If BuildRequires generator are supported, you can now add them to your build:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %generate_buildrequires
 %go_generate_buildrequires
@@ -609,7 +609,7 @@ put those in `+cmd+` subdirectories named after the command that will be built,
 which is what we will document here, but it is not a general rule. Sometimes the
 whole `+%goipath+` builds as a single binary.
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 for cmd in cmd/* ; do
   %gobuild -o %{gobuilddir}/bin/$(basename $cmd) %{goipath}/$cmd
@@ -633,7 +633,7 @@ If you only need to install Go devel subpackages without compat, use:
 For binaries, we simply create the `+%{_bindir}+` directory in the buildroot
 and install the commands as executable in it:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 install -m 0755 -vd                     %{buildroot}%{_bindir}
 install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
@@ -683,7 +683,7 @@ the necessary license and documentation files:
 Binaries are usually shipped in the main package. This package MUST include
 legal files and documentation associated with those binaries.
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %files
 %license LICENSE
@@ -696,7 +696,7 @@ legal files and documentation associated with those binaries.
 === Simple source package
 
 .golang-github-stretchr-testify.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/golang-github-stretchr-testify.spec[]
 ----
@@ -704,7 +704,7 @@ include::{examplesdir}/golang/golang-github-stretchr-testify.spec[]
 === Handling package renames
 
 .golang-github-sirupsen-logrus.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/golang-github-sirupsen-logrus.spec[]
 ----
@@ -712,7 +712,7 @@ include::{examplesdir}/golang/golang-github-sirupsen-logrus.spec[]
 === Simple binary package
 
 .golang-github-boltdb-bolt.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/golang-gopkg-square-jose-2.spec[]
 ----

@@ -17,7 +17,7 @@ the following macros in the preamble:
 
 For example, if you have glide files to ship:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global gosupfiles glide.yaml glide.lock
 ----
@@ -28,7 +28,7 @@ Use `+%godevelheader+` to add specific subpackage declarations. For example, you
 might want to require the main package containing the binaries, or
 Obsoletes/Provides another package in case of renaming.
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global godevelheader %{expand:
 Requires:
@@ -138,7 +138,7 @@ into a separate devel subpackage to resolve our cyclic dependency graph.
 
 To achieve this, we use multiple `+goipaths+` in the preamble:
 
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 %global goipaths0       cloud.google.com/go
 %global goipathsex0     cloud.google.com/go/compute
@@ -290,7 +290,7 @@ depend separately on `+golang-cloud-google-compute-devel+`.
 Here is the full example:
 
 .golang-cloud-google-go.spec
-[source,RPMSpec]
+[source,rpm-spec]
 ----
 include::{examplesdir}/golang/golang-cloud-google-go.spec[]
 ----
