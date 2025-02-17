@@ -78,11 +78,10 @@ the split packaging SHOULD be preferred.
 
 == BuildRequires and Requires
 
-Java packages MUST BuildRequire their respective build system:
+Java packages MUST BuildRequire their respective build system (or a versioned binding thereof):
 
-* `+BuildRequires: maven-local+` for packages built with Maven
-* `+BuildRequires: ant+` for packages built with ant
-* `+BuildRequires: java-devel+` for packages built with javac
+* `+BuildRequires: maven-local+` or `+maven-local-openjdk${N}+` for packages built with Maven
+* `+BuildRequires: javapackages-local+` or `+javapackages-local-openjdk${N}+` for packages not built with Maven
 
 Java applications or their dependencies MUST have `+Requires+` on:
 
