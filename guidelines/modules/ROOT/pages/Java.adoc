@@ -83,14 +83,11 @@ Java packages MUST BuildRequire their respective build system (or a versioned bi
 * `+BuildRequires: maven-local+` or `+maven-local-openjdk${N}+` for packages built with Maven
 * `+BuildRequires: javapackages-local+` or `+javapackages-local-openjdk${N}+` for packages not built with Maven
 
-Java applications or their dependencies MUST have `+Requires+` on:
+Java applications SHOULD have `+Requires+` on an appropriate Java runtime package:
 
-* `+java-headless+` or `+java-headless >= 1:minimal_required_version+`
-* `+javapackages-filesystem+`
-
-If a `+java-headless+` requirement is insufficient,
-then the package MUST have `+Requires+` for
-`+java+` or `+java >= 1:minimal_required_version+`.
+* `+java-headless+` for applications not requiring graphical interface
+* `+java+` for applications requiring graphical interface
+* `+java-devel+` for applications requiring additional content related to Java development
 
 == Javadoc installation
 
