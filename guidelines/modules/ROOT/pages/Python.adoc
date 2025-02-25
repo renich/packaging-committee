@@ -1547,6 +1547,12 @@ to avoid accidentally losing the file in a future version.
 When the `%license` file is manually listed in `%files`,
 packagers can use this flag to ensure future compatibility
 in case the `-l` behavior eventually becomes a default.
+** `+-M+`: Do not list any modules.
+When the package has no Python modules in it
+or when you need to list the modules in `+%files+` manually,
+this option allows to save just the non-module files
+(such as the `+.dist-info+` metadata directory).
+This option cannot be combined with `MODNAME`s.
 
 [#pyproject_files]
 * `+%{pyproject_files}+`
