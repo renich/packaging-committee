@@ -1175,7 +1175,7 @@ index 5c77064c03..efcd53a61c 100644
 ----
 
 When the package is built, an appropriate changelog entry will be generated.
-It can be previewed with `rpmautospec generate-chagengelog`:
+It can be previewed with `rpmautospec generate-changelog`:
 
 [console]
 ----
