@@ -123,10 +123,10 @@ Some things to watch out for:
 
 ....
 %prep
-%setup -qc
+%autosetup -N -c
 mv %{srcname}-%{version} python2
 pushd python2
-%patch0 -p1 -b .testfix
+%autopatch -p1
 
 find -name '*.txt' | xargs chmod -x
 # copy common doc files to top dir

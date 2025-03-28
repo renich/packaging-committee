@@ -319,12 +319,13 @@ Patch1: oldpatch.patch
 Patch2: ngpatch.patch
 ...
 %prep
+%autosetup -N
 ...
 %if 0%{?fedora} < 35
 tar xf %{SOURCE1}
-%patch1 -p1
+%patch 1 -p1
 %else
 tar xf %{SOURCE2}
-%patch2 -p1
+%patch 2 -p1
 %endif
 ```
