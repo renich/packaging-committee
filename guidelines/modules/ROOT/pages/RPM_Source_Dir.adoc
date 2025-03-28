@@ -1,13 +1,13 @@
-= $RPM_SOURCE_DIR or %\{_sourcedir}
+= `+$RPM_SOURCE_DIR+` or `+%{_sourcedir}+`
 
-Packages which use files itemized as Source# files,
-must refer to those files by their Source# macro name,
-and must not use $RPM_SOURCE_DIR or %\{_sourcedir} to refer to those files.
+Packages which use files itemized as `+Source#+` files,
+must refer to those files by their `+%{SOURCE#}+` macro name,
+and must not use `+$RPM_SOURCE_DIR+` or `+%{_sourcedir}+` to refer to those files.
 
 This is done to ensure that Fedora SRPMS are properly generated.
-If a Source# item is renamed,
+If a `+Source#+` item is renamed,
 a spec which refers to its old name may succeed locally
-(because the file is still in %\{_sourcedir} along with the new file),
+(because the file is still in `+%{_sourcedir}+` along with the new file),
 but the proper file will not be included in the SRPM.
 
 *Incorrect Use:*
@@ -41,7 +41,7 @@ sed -e "s/@PHP_APIVER@/%{apiver}/;s/@PHP_ZENDVER@/%{zendver}/;s/@PHP_PDOVER@/%{p
 === Exceptions
 
 When there is an available list of supplementary source files,
-it is permissible to use this list in conjunction with %\{_sourcedir}
+it is permissible to use this list in conjunction with `+%{_sourcedir}+`
 to simplify operations on those supplementary source files.
 
 An example of this from the kde-l10n package:
@@ -53,7 +53,7 @@ for i in $(cat %{SOURCE1000}) ; do
 done
 ....
 
-where Source1000: subdirs-kde-l10n is a list provided by upstream of all the languages supported,
-and there are ~50 SourceN: tags, which can vary from version from version,
-but match the languages listed in Source1000,
+where `+Source1000: subdirs-kde-l10n+` is a list provided by upstream of all the languages supported,
+and there are ~50 `+SourceN:+` tags, which can vary from version from version,
+but match the languages listed in `+Source1000+`,
 for the tarballs provided by upstream.
