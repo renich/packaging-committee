@@ -136,7 +136,7 @@ touch %{buildroot}%{_mandir}/man8/sendmail.8
 
 %postun
 if [ "$1" -ge "1" ]; then
-    if [ "`+readlink %{_sysconfdir}/alternatives/mta+`" == "%{_bindir}/sendmail.sendmail" ]; then
+    if [ "`readlink %{_sysconfdir}/alternatives/mta`" == "%{_bindir}/sendmail.sendmail" ]; then
         %{_bindir}/alternatives --set mta %{_bindir}/sendmail.sendmail
     fi
 fi
