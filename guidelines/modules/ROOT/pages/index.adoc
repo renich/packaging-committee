@@ -494,7 +494,7 @@ from being used to apply patches
 when some of those patches apply only to certain architectures.
 The best solution is to write patches
 which simply work on all architectures.
-If that is not possible, then simply use `+%setup+`
+If that is not possible, then simply use `+%autosetup -N+`
 and to use the `+%patch+` macro to apply each patch
 using `+%ifarch+` or `+%ifnarch+` as appropriate.
 For example:
@@ -502,9 +502,9 @@ For example:
 [source, rpm-spec]
 ----
 %prep
-%setup -q
+%autosetup -N
 %ifarch s390x
-%patch0 -p1
+%patch 0 -p1
 %endif
 ----
 

@@ -283,11 +283,9 @@ A sample spec for building gems would look like this:
 
 ....
 %prep
-%setup -q -n  %{gem_name}-%{version}
+%autosetup -p1 -n  %{gem_name}-%{version}
 
 # Modify the gemspec if necessary
-# Also apply patches to code if necessary
-%patch0 -p1
 
 %build
 # Create the gem as gem install only works on a gem file
