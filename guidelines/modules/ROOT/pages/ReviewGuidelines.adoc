@@ -10,7 +10,7 @@ whenever items are unclear,
 and if in doubt,
 ask on the https://lists.fedoraproject.org/admin/lists/packaging.lists.fedoraproject.org/[Fedora packaging list] .
 
-== Package Review Process
+== Package Review Exceptions
 
 Contributors and reviewers
 MUST follow the https://docs.fedoraproject.org/en-US/package-maintainers/Package_Review_Process/[Package Review Process],
@@ -30,6 +30,28 @@ with the following exceptions:
   (as required by https://fedoraproject.org/wiki/EPEL/GuidelinesAndPolicies#Policy[EPEL policy])
   to provide a subpackage that exists in Fedora
   but does not exist (or is not shipped) in RHEL.
+
+== Relaxed rules for existing components
+
+Some guidelines that apply to "new" packages
+do not need to be applied when reviewing packages
+that are only _"added"_ to the distribution
+in the sense that the name of the _source package_ is "new"
+but the component was already available
+from an existing package, i.e. when
+
+* renaming an existing package,
+* moving a subcomponent from an existing package
+  into a separate source package,
+* adding an alternative version ("compat package")
+  of an existing package, or
+* adding an EPEL-only alternative version
+  of an existing package.
+
+For example, it is allowed for a _"new"_ package like this
+to depend on packages marked as `+deprecated()+`
+because no _actually new_ component
+will depend on the deprecated package.
 
 == Things To Check On Review
 
