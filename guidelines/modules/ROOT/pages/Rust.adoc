@@ -770,7 +770,7 @@ but _not_ published on https://crates.io[crates.io].
 
 https://pagure.io/fedora-rust/rust2rpm[rust2rpm]
 has basic support for generating spec files for this type of package
-by running `rust2rpm path/to/Cargo.toml` in unpacked upstream sources.
+by running `rust2rpm --path path/to/Cargo.toml` in unpacked upstream sources.
 
 Packages that fall into this category *MUST NOT* ship crate sources in `%{cargo_registry}`,
 i.e. they cannot ship `-devel` subpackages
@@ -812,7 +812,7 @@ but not published on https://crates.io[crates.io].
 
 https://pagure.io/fedora-rust/rust2rpm[rust2rpm]
 has basic support for generating spec files for this type of package
-by running `rust2rpm path/to/Cargo.toml` in unpacked upstream sources,
+by running `rust2rpm --path path/to/Cargo.toml` in unpacked upstream sources,
 (where `./Cargo.toml` must be the path to the "workspace root",
 i.e. the `Cargo.toml` file that contains the `[workspace]` table).
 
