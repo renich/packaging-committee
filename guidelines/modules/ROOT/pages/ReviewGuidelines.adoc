@@ -10,11 +10,15 @@ whenever items are unclear,
 and if in doubt,
 ask on the https://lists.fedoraproject.org/admin/lists/packaging.lists.fedoraproject.org/[Fedora packaging list] .
 
-== Package Review Exceptions
+== Package Review Guidelines
 
 Contributors and reviewers
 MUST follow the https://docs.fedoraproject.org/en-US/package-maintainers/Package_Review_Process/[Package Review Process],
-with the following exceptions:
+with the exceptions listed in the next section
+
+== Package Review Exceptions
+
+The following exceptions apply to the review process linked above
 
 * FPC grants an explicit exemption from the process,
   as indicated https://fedoraproject.org/wiki/Packaging_Committee#Review_Process_Exemption_Procedure[here].
