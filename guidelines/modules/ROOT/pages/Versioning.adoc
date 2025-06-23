@@ -72,7 +72,7 @@ Release: %autorelease
 ----
 
 As described in
-https://docs.pagure.org/fedora-infra.rpmautospec/autorelease.html[%autorelease documentation],
+https://fedora-infra.github.io/rpmautospec-docs/autorelease.html[%autorelease documentation],
 the build machinery will
 replace the macro with the number of builds since the last commit that changed the `+Version+` field,
 suffixed with the `%{?dist}` tag.
