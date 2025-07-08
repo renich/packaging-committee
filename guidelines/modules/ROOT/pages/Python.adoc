@@ -33,17 +33,15 @@ This version of Python Packaging Guidelines
 is in effect since 2021
 and represents a major rewrite and paradigm shift.
 Not all packages are updated to reflect this.
-Older guidelines are still being kept up to date,
-and existing packages *MAY* use them instead of this document:
+Older guidelines are kept as a historical reference,
+but new packages *MUST NOT* use them.
+Existing packages *MUST* migrate to the current Python guidelines:
 
 * xref:Python_201x.adoc[“201x-era” Python packaging guidelines]
-(Packages using these usually use the
+(Packages using these usually use the deprecated
 <<py3_install,`+%py3_install+`>>
 or <<py3_install_wheel,`+%py3_install_wheel+` macro>>
 or call `+setup.py install+`.)
-
-* xref:Python_Appendix.adoc#_python_2_packages[Python 2 appendix]
-Note that Python 2 packages require a FESCo exception.
 
 ////
 NOTE: A summary of changes from the older guidelines

@@ -3,9 +3,9 @@
 
 [IMPORTANT]
 ====
-These guidelines are being replaced by xref:Python.adoc[a newer version].
+These guidelines were replaced by xref:Python.adoc[a newer version].
 
-You are free to use either version of the Python Packaging Guidelines.
+They exist as a historical reference for packages that don't follow the new guidelines yet.
 ====
 
 == Python Version Support
