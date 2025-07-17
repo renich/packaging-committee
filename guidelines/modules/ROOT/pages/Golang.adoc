@@ -7,7 +7,7 @@ is automated by an extensive use of macros.
 == go2rpm
 
 https://gitlab.com/fedora/sigs/go/go2rpm[go2rpm] is tool that automates many of these steps.
-It is advisable to try `+go2rpm import_path+` first
+It is advisable to try `+go2rpm --name NAME --profile vendor IMPORT_PATH+` first
 before attempting to write a SPEC by hand.
 
 == Import Path
