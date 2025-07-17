@@ -26,17 +26,11 @@ value.
 
 [NOTE]
 ====
-*Take the time to identify it accurately.* Changing it later will be
-inconvenient.
+*Take the time to identify it accurately.*
 
 * it may differ from the repository URL;
 * generally, the correct value will be the one used by the project in its
-  documentation, coding examples, and build assertions;
-* use the gopkg import path for all code states when a project uses it.
-
-If upstream confused itself after multiple forks and renamings, you will need
-to fix references to past names in the Go source files, unit tests included.
-Perform this fixing in `+%prep+`.
+  `+go.mod+` file;
 ====
 
 == Naming
