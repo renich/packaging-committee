@@ -4,6 +4,19 @@
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.
 
+
+[NOTE]
+====
+:vendored-change: https://fedoraproject.org/wiki/Changes/GolangPackagesVendoredByDefault
+
+The xref:Golang_old.adoc[previous version] of these Guidelines
+involved creating separate `+-devel+` packages containing the Go source code
+for each library dependency.
+As of {vendored-change}[Changes/GolangPackagesVendoredByDefault],
+new Go packages MUST be built with vendored dependencies,
+as outlined in the current version of the Guidelines.
+====
+
 == go2rpm
 
 https://gitlab.com/fedora/sigs/go/go2rpm[go2rpm] is tool that automates many of these steps.
