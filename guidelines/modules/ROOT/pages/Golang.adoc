@@ -119,78 +119,20 @@ Packages MUST have `+BuildRequires: go-rpm-macros+`.
 
 This is automated by the `+%gometa+` macro.
 
-
-=== Automatic Dependency Generation
-
-Most of the `+golang-*+` packages are source code only.
-The `+*-devel+` sub-package that includes the source code should explicitly have
-provides for the golang imports that it includes.
-These provides are automatically deduced from import paths.
-
-Binary builds that include these imports will use them in BuildRequires,
-for example:
-
-[source,rpm-spec]
-----
-BuildRequires: golang(github.com/gorilla/context)
-----
+// TODO: go-vendor-tools
 
 ===  Bundled or unbundled
 
-At the moment golang projects packaged in Fedora SHOULD be unbundled by
-default. It means projects are built from dependencies packaged in Fedora.
-
-For some project it can be reasonable to build from bundled dependencies.
-Every bundling needs a proper justification.
+// TODO: Update
 
 
 === BuildRequires
 
-The BuildRequires of the project contains the dependencies needed by unit tests
-and binaries.
-
-You can gather them manually with `golist`.
-For example:[[manual_br]]
-
-[source,bash]
-----
- export GOPATH=/home/user/go
- export GO111MODULE=off
- export goipath="github.com/sirupsen/logrus"
- go get $goipath
- (sort -u | xargs -I{} echo "BuildRequires:  golang({})") <<< "$(
-  golist --imported --package-path $goipath --skip-self
-  golist --imported --package-path $goipath --skip-self --tests
- )"
-----
-
-outputs:
-
-[source]
-----
-BuildRequires:  golang(github.com/stretchr/testify/assert)
-BuildRequires:  golang(github.com/stretchr/testify/require)
-BuildRequires:  golang(golang.org/x/crypto/ssh/terminal)
-----
-
-If automatic buildrequires are available on your build target, you can use
-the `+%go_generate_buildrequires+` macro in `+%generate_buildrequires+`:
-
-[source,rpm-spec]
-----
-%generate_buildrequires
-%go_generate_buildrequires
-----
-
-This macro leverages `+golist+` to gather build dependencies and tests
-dependencies from the package source.
+// TODO: Update
 
 == Testing
 
 You MUST run unit tests.
-Due to the nature of Go development, especially the lack of use of semantic
-versioning, API breakages are frequent.These need to be detected early and dealt
-with upstream.
 
 Some tests may be disabled, especially the following kinds of unit tests are
 incompatible with a secure build environment such as mock:
@@ -294,49 +236,7 @@ packaging
 
 Most of the computed variables are both overridable and optional.
 
-Now we can add the remaining elements of the preamble. First, we can define a
-multiline description block shared between subpackages:
-
-[source,rpm-spec]
-----
-%global common_description %{expand:
-cmux is a generic Go library to multiplex connections based on their payload.
-Using cmux, you can serve gRPC, SSH, HTTPS, HTTP, Go RPC, and pretty much any
-other protocol on the same TCP listener.}
-----
-
-This description MUST stay within 80 characters per line.
-
-[NOTE]
-====
-If you need specific devel summary and description, you can also define:
-
-- `+%global godevelsummary+`
-- `+%global godeveldescription+`
-====
-
-Then we MUST specify the license files that will be added to the devel
-subpackages:
-
-`+%global golicenses+`: A space-separated list of shell globs matching the
-project license files.
-
-And the possible documentation that SHOULD be included:
-
-`+%global godocs+`:  A space-separated list of shell globs matching the project
-documentation files. The Go rpm macros will pick up “.md” files by default
-without this.
-
-[NOTE]
-====
-You can also exclude files from `+%golicense+` and `+%godocs+` with:
-
-- `+%global golicensesex+`
-- `+%global godocsex+`
-
-For example you might want to exclude `+INSTALL*+` files from `+%godocs+` as
-these should not be provided.
-====
+Now we can add the remaining elements of the preamble.
 
 === Source package metadata: `+%{goname}+`, `+%{gourl}+` and `+%{gosource}+`
 
@@ -363,93 +263,25 @@ maintenance-intensive discrepancies in the distribution.
 
 === BuildRequires
 
-If they are not automatically generated, you can now add the dependencies needed
-for package building and unit testings:
+// TODO: go-vendor-tools
 
-[source,rpm-spec]
-----
-BuildRequires:  golang(github.com/stretchr/testify/assert)
-BuildRequires:  golang(github.com/stretchr/testify/require)
-BuildRequires:  golang(golang.org/x/crypto/ssh/terminal)
-----
-
-See <<manual_br,this section>> on how to get the BuildRequires list manually.
-
-=== Description
-
-Now add the main package description:
-
-[source,rpm-spec]
-----
-%description
-%{common_description}
-----
-
-=== Package metadata
-
-The process of declaring Go code packages has been automated with the
-`+%{gopkg}+` macro. It will automatically generate a `+%package+` and
-`+%description+` for all primary import paths and compatibility ones.
-
- %gopkg
-
-If you only need to generate Go devel subpackages without compat, use:
-
- %godevelpkg
-
-If necessary, you can then define one or multiple Go packages that will
-contain the binaries being built. See the previous <<Go binary packages>>
-section.
-
-=== %prep: `+%goprep+` , removing vendoring
+=== %prep: `+%goprep+`
 
 `+%goprep+` unpacks the Go source archives and creates the project “GOPATH” tree
-used in the rest of the spec file. It removes vendored (bundled) code:
-use the `+-k+` flag if you wish to keep this vendored code, and deal with the
-consequences in the rest of the spec.
+used in the rest of the spec file. It removes vendored (bundled) code in the
+upstream archive.
+// TODO: Link to section on security updates
+Projects SHOULD regenerate vendored sources using `+go_vendor_tools+`
+even if projects include a vendor directory.
+This makes it easier to apply security updates.
+Use the `+-k+` flag if you wish to keep any `+vendor+` directory included in
+the upstream sourcess.
 
  %goprep
 
-`+%goprep+` only performs basic vendoring detection. It will miss inventive ways
-to vendor code. Remove manually missed vendor code after the `+%goprep+` line.
-
-`+%goprep+` will not fix upstream sources for you. Since all the macro calls
-that follow `+%goprep+` assume clean problem-free sources, you need to correct
-them just after the `+%goprep+` line:
-
-* replace calls to deprecated import paths with their correct value
-* patch code problems
-* remove dead code (some upstreams deliberately ship broken source code in
-  the hope someone will get around to fix it)
-
-[NOTE]
-====
-You SHOULD send fixes and problem reports upstream. Any patch used
-SHOULD contain a link to an upstream bug report or merge request. At minimum,
-a comment SHOULD be added to explain the patch rationale.
-====
-
-When you package an import path, that participates in a dependency loop, you
-need bootstrapping to manage the initial builds:
-https://docs.fedoraproject.org/en-US/packaging-guidelines/#bootstrapping
-For Go code, that means your bootstrap section should:
-
-* remove unit tests that import other parts of the loop
-* remove code that imports other parts of the loop
-
-Sometimes one can resolve dependency loops just by splitting specific
-subdirectories in a separate -devel subpackage. See also
-xref:Golang_advanced.adoc#_dealing_with_cyclic_dependencies[Dealing with cyclic dependencies].
-
 === Automatic BuildRequires
 
-If BuildRequires generator are supported, you can now add them to your build:
-
-[source,rpm-spec]
-----
-%generate_buildrequires
-%go_generate_buildrequires
-----
+// TODO: go-vendor-tools
 
 === Packaging a binary: the %build section
 
@@ -471,20 +303,8 @@ done
 ----
 
 === Installing the packages
-==== Source package installation
 
-If you package a library, `+%gopkginstall+` will perform installation steps
-for all primary import paths and compatibility ones.
-
- %gopkginstall
-
-If you only need to install Go devel subpackages without compat, use:
-
- %godevelinstall
-
-==== Binary package installation
-
-For binaries, we simply create the `+%{_bindir}+` directory in the buildroot
+We simply create the `+%{_bindir}+` directory in the buildroot
 and install the commands as executable in it:
 
 [source,rpm-spec]
@@ -493,20 +313,15 @@ install -m 0755 -vd                     %{buildroot}%{_bindir}
 install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 ----
 
-[NOTE]
-====
-Be wary of command names which might already exist in Fedora. If you have
-any doubt, you can check if the command is already provided in Fedora:
 
-[source,shell]
-----
-dnf whatprovides --disablerepo="*" --enablerepo=rawhide "/usr/bin/$cmd"
-----
+=== Installing and checking license files
 
-If this is the case, use your best judgment to rename the command.
-====
+// TODO: %go_vendor_license_install and %go_vendor_license_check
 
 
+// TODO: We want to consider getting rid of %gocheck or rewriting it.
+// See discussion in
+// https://gitlab.com/fedora/sigs/go/go2rpm/-/merge_requests/22#note_2626091103.
 === Running the unit tests: `+%gocheck+`
 
 As said before, you MUST run unit tests in `+%check+`:
@@ -525,67 +340,24 @@ flags to do so:
 Remember to document why a test has been disabled.
 
 === %files declaration
-==== When shipping source code
-
-The `+%gopkgfiles+` will process the file list produced in `+%install+` and add
-the necessary license and documentation files:
-
- %gopkgfiles
-
-==== When shipping binaries
 
 Binaries are usually shipped in the main package. This package MUST include
 legal files and documentation associated with those binaries.
 
+// TODO: Explain vendor/modules.txt and bundled provides.
 [source,rpm-spec]
 ----
-%files
-%license LICENSE
-%doc cmd/foo/README.md
-%{_bindir}/*
+%files -f %{go_vendor_files}
+%license vendor/modules.txt
+%doc README.md
+%{_bindir}/NAME
 ----
 
 == Examples
 
-=== Simple source package
 
-.golang-github-stretchr-testify.spec
-[source,rpm-spec]
-----
-include::{examplesdir}/golang/golang-github-stretchr-testify.spec[]
-----
-
-=== Handling package renames
-
-.golang-github-sirupsen-logrus.spec
-[source,rpm-spec]
-----
-include::{examplesdir}/golang/golang-github-sirupsen-logrus.spec[]
-----
-
-=== Simple binary package
-
-.golang-github-boltdb-bolt.spec
-[source,rpm-spec]
-----
-include::{examplesdir}/golang/golang-gopkg-square-jose-2.spec[]
-----
+// TODO: Updated examples
 
 == Additional resources
 
-=== Advanced uses cases
-
-** xref:Golang_advanced.adoc#_shipping_additional_files[Shipping additional files]
-** xref:Golang_advanced.adoc#_additional_header_declarations[Additional header declarations]
-** xref:Golang_advanced.adoc#_dealing_with_cyclic_dependencie[Dealing with cyclic dependencies]
-
-=== Additional annotated templates
-
-** xref:Golang_templates.adoc#_minimal_source_package[Minimal source package]
-** xref:Golang_templates.adoc#_full_source_package[Full source package]
-** xref:Golang_templates.adoc#_minimal_alternative_import_path[Minimal alternative import path]
-** xref:Golang_templates.adoc#_full_alternative_import_path[Full alternative import path]
-** xref:Golang_templates.adoc#_minimal_binary[Minimal binary]
-** xref:Golang_templates.adoc#_full_binary[Full binary]
-** xref:Golang_templates.adoc#_multi_package[Multi package]
-** xref:Golang_templates.adoc#_manual_package_deprecated[Manual package (deprecated)]
+// TODO: Include links to go-vendor-tools documentations and other rewsources.
