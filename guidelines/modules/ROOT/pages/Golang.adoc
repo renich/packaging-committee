@@ -205,6 +205,8 @@ However, you SHOULD also report the problem upstream. Remember to trace in a
 comment why each check was disabled, with links to eventual upstream problem
 reports.
 
+// TODO(gotmax23): Consider more thoroughly refactoring of this section.
+// This should be written like a Guidelines document, not a tutorial.
 == Walkthrough
 
 This chapter will present a typical Go spec file step by step, with comments
@@ -214,27 +216,50 @@ and explanations.
 
 ==== Usual case
 
+// TODO(gotmax23): The forge macros remain coupled with the Go macros.
+// Some people have "opinions" about that.
+// Go packagers are used to them and go2rpm relies on the forge macros
+// integration when generating specfiles and downloading sources.
+// It makes sense to use them since there is no Go package registry; it's just
+// git (and the Go Proxy on top of it).
+// I added this NOTE here, but it should probably be moved to the bottom if
+// it's kept at all.
+// At least, detailed documentation about the different forge macros should
+// probably be moved somewhere else.
+[NOTE]
+====
+Historically, all Go packages have used a custom flavor of the Forge macros
+that handles versioning and sets up the appropriate `+$GOPATH+` structure
+for Go packages.
+// Link to the gomodulesmode of the guidelines
+Packages that enable Go modules mode and don't use `+%gocheck+` may opt-out of
+using `+%gometa+` and `+%goprep+` and handle `+Source+` definitions and
+`+%autosetup+` invocations manually.
+====
+
 A Go package is identified by its import path. A Go spec file will therefore
 start with the `+%{goipath}+` declaration. Don't get it wrong, it will control
 the behaviour of the rest of the spec file.
 
- %global goipath    google.golang.org/api
+ %global goipath    github.com/docker/docker
 
 If your package is hosted on a forge like GitHub, GitLab, Bitbucket or Pagure,
 the hosting of the Go package will be automatically deduced from this variable
 (typically by prefixing it with \https://). If that is not the case, you need
 to declare explicitly the hosting URL with the `+%{forgeurl}+` macro
 
- %global forgeurl    https://github.com/google/google-api-go-client
+ %global forgeurl    https://github.com/moby/moby
 
-The `+%{forgeurl}+` declaration is followed by either `+Version+`, `+commit+` or
-`+tag+`. Use the combination that matches your use-case.
+The `+%{forgeurl}+` declaration is followed by either `+Version+`, `+%commit+` or
+`+%tag+`. Use the combination that matches your use-case.
 
- %global commit     2dc3ad4d67ba9a37200c5702d36687a940df1111
+ Version:             28.0.0
+
 
 [NOTE]
 ====
-You can also define `+date+` to override the mtime of the Source archive.
+You MUST set `+%date+` in the `+YYYYMMDD+` format that corresponds to the commit
+when using the `+%commit+` macro.
 ====
 
 Now that we have all the required variables, the `+%gometa+` macro can be run
