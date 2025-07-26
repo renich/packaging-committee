@@ -54,53 +54,22 @@ value.
 ====
 
 == Naming
+:rename-policy: xref:index.adoc#renaming-or-replacing-existing-packages
 
 New Golang library packages are no longer allowed,
 so all Golang packages are user-facing applications that MUST be named
-according to the standard Naming Guidelines.
+according to the standard xref:Naming.adoc[Naming Guidelines].
 In particular, vendored Go packages MUST NOT have a `+golang-+` prefix,
 unless that is part of the upstream name of the project.
 
-== Versioning
-
-Many Go libraries do not use package versions or have regular releases and
-are instead maintained in public version control.
-In this case, follow the standard Fedora version conventions. This means that
-often Go packages will have a version number of `+0+` and a release number like
-`+0.10.20190319git27435c6+`.
-
-Most of this process is automated by macros so that you don't have to specify
-the release number yourself.
-
-You first specify either a Version, tag or commit in the header.
-
-[source,rpm-spec]
-----
-Version:
-%global tag
-%global commit
-----
-
-Then use the `+%gometa+` macro:
-
- %gometa
-
-The `+%gometa+` macro will automatically process the `+%{?dist}+` tag of the
-`+Release+` field to take into account the commit if any.
-
-[NOTE]
-====
-*Commits vs releases*
-
-You SHOULD package releases in priority.
-Please reward the projects that make an effort to identify stable code states.
-Only fall back to commits when the project does not release, when the release is
-more than six months old, or if
-you absolutely need one of the changes of a later commit.
-In the later cases please inform the project politely of the reason you needed
-to give up on their official releases.
-Promoting releases is a way to limit incompatible commit hell.
-====
+This also applies to existing packages.
+When converting a package with a `+golang-+` prefix to use vendored dependencies
+that was created under the old guidelines,
+the package MUST go through the {rename-policy}[package rename process].
+This guideline seeks to create a clear separation between packages created under
+the old approach and the new vendored method
+and to avoid cases where `+-devel+` subpackages are removed from existing `+golang-+`
+packages and then merged back to stable branches.
 
 == Go Language Architectures
 
