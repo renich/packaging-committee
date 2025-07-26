@@ -89,6 +89,79 @@ instead of `+ExclusiveArch: %{golang_arches}+`.
 `+%{golang_arches_future}+` includes the same architectures as
 `+{golang_arches}+` sans `+%ix86+`.
 
+== Go compiler flags
+
+:macros-go-compilers: https://gitlab.com/fedora/sigs/go/go-rpm-macros/-/blob/main/rpm/macros.d/macros.go-compilers-golang?ref_type=heads
+
+=== Preserve compiler flags
+
+Packages MUST preserve the Fedora golang compiler flags
+by using the `+%gobuild+` macro or by passing the appropriate `+%gobuild_*flags+` macros to an upstream build script.
+
+[source, rpm-spec]
+----
+# Using %gobuild
+%gobuild -o %{gobuilddir}/bin/%{name} %{goipath}
+
+# Using a simple upstream build script
+%make_build BUILD_OPTS=%{gobuild_baseflags_shescaped}
+
+# Using an upstream build script that provides separate options for ldflags
+%make_build \
+  BUILD_OPTS=%{gobuild_baseflags_shescaped} \
+  GO_LDFLAGS=%{gobuild_ldflags_shescaped}
+----
+
+See the inline comments in {macros-go-compilers}[macros.go-compilers-golang]
+for more information on passing the compiler flags to an upstream build script.
+
+[TIP]
+====
+It is recommended to use the `+%gobuild+` macro if possible.
+Some upstream build scripts may not provide a proper way to pass
+additional flags to the compiler or have other issues that can be a source of bugs.
+When using `+%gobuild+`, make sure to set the appropriate linker flags and build tags
+as described below.
+====
+
+=== Passing additional flags
+
+Go supports passing additional linker flags
+(for example, to enable `+--version+` functionality)
+and build tags for conditional compilation.
+When using an upstream build script, these may be set automatically.
+Otherwise, you can set them manually.
+
+==== Linker flags
+
+In some cases, it may be necessary to pass additional flags to the Go linker.
+This can be accomplished by setting the `+$GO_LDFLAGS+` environment variable
+which will then be read by the macros.
+
+[source, rpm-spec]
+----
+# The correct value to pass to -X differs between projects; this is an example.
+GO_LDFLAGS="-X %{goipath}/internal.Version=%{version}"
+----
+
+Packages MUST NOT set Go linker flags using the `+$LDFLAGS+` environment variable.
+This is supported for backwards compatibility, but it is deprecated.
+`+$LDFLAGS+` should only be used for passing C linker flags.
+
+==== Build tags
+
+Go supports build tags to conditionally include or exclude code from the build.
+To pass build tags to the Go compiler, set `+$GO_BUILDTAGS+` to a
+space-separated list of tags.
+
+[source, rpm-spec]
+----
+# These tags are just examples. Each project has its own.
+GO_BUILDTAGS="systemd selinux"
+----
+
+Packages MUST NOT set Go tags using the `+$BUILDTAGS+` environment variable.
+
 == Dependencies
 
 Packages MUST have `+BuildRequires: go-rpm-macros+`.
