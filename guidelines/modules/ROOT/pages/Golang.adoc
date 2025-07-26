@@ -170,14 +170,37 @@ This is automated by the `+%gometa+` macro.
 
 // TODO: go-vendor-tools
 
-===  Bundled or unbundled
+=== Vendored dependencies
 
-// TODO: Update
+:gvt-security: https://fedora.gitlab.io/sigs/go/go-vendor-tools/scenarios/#security-updates
 
+Packages MUST vendor their Go module dependencies.
+Packagers SHOULD use the `+go_vendor_archive+` command from Go Vendor Tools to
+generate a reproducible vendor archive.
+Packages that do not use Go Vendor Tools must include a script or other
+standardized, documented procedure to download sources with
+`go mod vendor` and reproducibly produce a tarball.
+Packagers SHOULD regenerate vendor archives themselves,
+even if upstreams include a vendor directory in their upstream sources.
+// TODO: Potentially link to further guidelines about security updates.
+This allows for easier {gvt-security}[security updates using Go Vendor Tools].
 
-=== BuildRequires
+=== Bundled provides
+:go_mod_vendor.attr: https://gitlab.com/fedora/sigs/go/go-rpm-macros/-/blob/main/rpm/fileattrs/go_mod_vendor.attr?ref_type=heads
 
-// TODO: Update
+Packages MUST include `+bundled()+` Provides for all vendored Go modules.
+This is handled automatically by a dependency generator.
+Simply mark the `+vendor/modules.txt+` file with `+%license+` in `+%files+`,
+and then the generator will scan the file and create the `+bundled()+` Provides.
+
+[source, rpm-spec]
+----
+%license vendor/modules.txt
+----
+
+== Licensing
+
+// TODO
 
 == Testing
 
