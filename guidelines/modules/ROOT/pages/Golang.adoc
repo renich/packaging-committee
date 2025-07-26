@@ -253,7 +253,7 @@ using `+%gometa+` and `+%goprep+` and handle `+Source+` definitions and
 
 A Go package is identified by its import path. A Go spec file will therefore
 start with the `+%{goipath}+` declaration. Don't get it wrong, it will control
-the behaviour of the rest of the spec file.
+the behavior of the rest of the spec file.
 
  %global goipath    github.com/docker/docker
 
@@ -347,7 +347,7 @@ Projects SHOULD regenerate vendored sources using `+go_vendor_tools+`
 even if projects include a vendor directory.
 This makes it easier to apply security updates.
 Use the `+-k+` flag if you wish to keep any `+vendor+` directory included in
-the upstream sourcess.
+the upstream sources.
 
  %goprep
 
@@ -432,4 +432,5 @@ legal files and documentation associated with those binaries.
 
 == Additional resources
 
-// TODO: Include links to go-vendor-tools documentations and other rewsources.
+// TODO: Include links to go-vendor-tools documentations and other resources.
+- {gvt}[Go Vendor Tools documentation]
