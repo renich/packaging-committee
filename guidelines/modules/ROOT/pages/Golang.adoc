@@ -19,9 +19,16 @@ as outlined in the current version of the Guidelines.
 
 == go2rpm
 
-https://gitlab.com/fedora/sigs/go/go2rpm[go2rpm] is tool that automates many of these steps.
+https://gitlab.com/fedora/sigs/go/go2rpm[go2rpm] is a tool that automates many of these steps.
 It is advisable to try `+go2rpm --name NAME --profile vendor IMPORT_PATH+` first
 before attempting to write a SPEC by hand.
+go2rpm will generate a Guidelines-compliant spec file,
+download the upstream sources,
+create a vendor archive using `+go_vendor_archive+` from Go Vendor Tools
+and then use `+go_vendor_license+` to
+scan the upstream sources and vendored dependencies for license files,
+prompt the user for any licenses it could not detect,
+and then generate a cumulative SPDX expression.
 
 == Import Path
 
