@@ -111,23 +111,23 @@ For example, they are set by `fedpkg` to override the default directories.
 
 == Macros providing compiler and linker flags
 
-The default build flags for binaries on fedora are also available via macros.
+The default build flags for binaries on fedora are available via macros.
 They are used by the build system macros to setup the build environment,
 so it is usually not necessary to use them directly --
 except, for example, when doing bare bones compilation with `gcc` directly.
 
-The set of flags listed below reflects the current state of fedora 28
+The set of flags listed below reflects the current state of fedora 42
 on a `x86_64` machine, as defined in the file `/usr/lib/rpm/redhat/macros`.
 
 The `+%{optflags}+` macro contains flags that determine `CFLAGS`, `CXXFLAGS`,
-`FFLAGS`, etc. -- the `+%{__global_cflags}+` macro evaluates to the same string.
+`FFLAGS`, etc.
 
 The current definitions of these values
 can be found in the `redhat-rpm-config` package, in the {build-flags}.
 
 ....
 $ rpm --eval "%{optflags}"
--O2 -g -pipe -Wall -Werror=format-security -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -grecord-gcc-switches -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1 -m64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection
+-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wno-complain-wrong-lang -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer
 ....
 
 The value of the `LDFLAGS` environment variable set by build systems
@@ -135,6 +135,6 @@ is determined by the `+%{build_ldflags}+` macro:
 
 ....
 $ rpm -E "%{build_ldflags}"
--Wl,-z,relro  -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld
+-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1
 ....
 
