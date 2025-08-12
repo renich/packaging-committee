@@ -1,5 +1,11 @@
 = Golang Packaging Guidelines
 :last-reviewed: 2025-07-17
+:gvt: https://fedora.gitlab.io/sigs/go/go-vendor-tools/
+
+////
+XXX: This document is a WIP and being updated according to
+https://gitlab.com/fedora/sigs/go/go-vendor-tools/-/issues/76
+////
 
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.
