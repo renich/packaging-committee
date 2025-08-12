@@ -2,10 +2,11 @@
 :last-reviewed: 2025-07-17
 :gvt: https://fedora.gitlab.io/sigs/go/go-vendor-tools/
 
-////
+[CAUTION]
+====
 XXX: This document is a WIP and being updated according to
 https://gitlab.com/fedora/sigs/go/go-vendor-tools/-/issues/76
-////
+====
 
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.
@@ -438,7 +439,7 @@ and explanations.
 // probably be moved somewhere else.
 [NOTE]
 ====
-Historically, all Go packages have used a custom flavor of the Forge macros
+Historically, Go packages have used a custom flavor of the Forge macros
 that handles versioning and sets up the appropriate `+$GOPATH+` structure
 for Go packages.
 // Link to the gomodulesmode of the guidelines
@@ -466,6 +467,8 @@ The `+%{forgeurl}+` declaration is followed by either `+Version+`, `+%commit+` o
  Version:             28.0.0
 
 
+// TODO: Update go2rpm template.
+// See https://gitlab.com/fedora/sigs/go/go2rpm/-/merge_requests/25/commits.
 [NOTE]
 ====
 You MUST set `+%date+` in the `+YYYYMMDD+` format that corresponds to the commit
