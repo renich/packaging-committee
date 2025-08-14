@@ -35,6 +35,14 @@ The following exceptions apply to the review process linked above
   to provide a subpackage that exists in Fedora
   but does not exist (or is not shipped) in RHEL.
 
+.Exemptions which have been explicitly granted:
+
+* fXX-backgrounds
+(https://pagure.io/packaging-committee/issue/1479[ticket]):
+This package doesn't follow the usual naming conventions
+for versioned packages,
+but a new one is created per Fedora release.
+
 == Relaxed rules for existing components
 
 Some guidelines that apply to "new" packages
