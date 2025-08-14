@@ -1294,6 +1294,10 @@ Adding to and overriding or filtering parts of these flags is permitted
 if there's a good reason to do so;
 the rationale for doing so must be documented in the specfile.
 
+Packages SHOULD avoid editing the 'CFLAGS' etc. environment variables by hand,
+and instead use methods for compiler flags manipulation described in
+https://src.fedoraproject.org/rpms/redhat-rpm-config/blob/rawhide/f/buildflags.md[this documentation]
+
 There are certain, security related flags that are commonly allowed.
 These flags may degrade performance slightly
 but the increased security can be worthwhile for some programs.
