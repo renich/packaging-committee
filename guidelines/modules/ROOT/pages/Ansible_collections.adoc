@@ -298,7 +298,7 @@ Here is a short breakdown of exactly what each macro included in
 
 
 [#ansible_collection_url]
-===== `+%ansible_collection_url+`
+=== `+%ansible_collection_url+`
 
 *Usage:*
 
@@ -320,7 +320,7 @@ See the link:#legacy_macros[Legacy Macros] section for more information.
 
 [#ansible_collection_build]
 
-===== `+%ansible_collection_build+`
+=== `+%ansible_collection_build+`
 
 *Usage:*
 
@@ -334,7 +334,7 @@ This macro simply runs `+ansible-galaxy collection build+`.
 
 
 [#ansible_collection_install]
-===== `+%ansible_collection_install+`
+=== `+%ansible_collection_install+`
 
 *Usage:*
 
@@ -351,7 +351,7 @@ metadata it previously extracted
 
 
 [#ansible_test_unit]
-===== `+%ansible_test_unit+`
+=== `+%ansible_test_unit+`
 
 *Usage:*
 
@@ -367,7 +367,7 @@ script runs ansible-test units with the provided arguments.
 
 
 [#ansible_collection_filelist]
-===== `+%{ansible_collection_filelist}+`
+=== `+%{ansible_collection_filelist}+`
 
 *Usage:*
 
@@ -394,7 +394,7 @@ Packagers are expected to use `+%ansible_collection_install+` and
 === Legacy macros
 
 [#collection_namespace]
-===== `+%{collection_namepsace}+`
+==== `+%{collection_namepsace}+`
 *Usage:*
 
 [source,rpm-spec]
@@ -408,7 +408,7 @@ Now, the macros extract the collection namespace from the `galaxy.yml`.
 
 
 [#collection_name]
-===== `+%{collection_name}+`
+==== `+%{collection_name}+`
 
 *Usage:*
 
@@ -423,7 +423,7 @@ Now, the macros extract the collection name from the `galaxy.yml`.
 
 
 [#ansible_collection_files]
-===== `+%{ansible_collection_files}+`
+==== `+%{ansible_collection_files}+`
 
 *Usage:*
 
