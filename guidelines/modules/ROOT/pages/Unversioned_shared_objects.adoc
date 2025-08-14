@@ -1,3 +1,5 @@
+include::{partialsdir}/attributes.adoc[]
+
 = Unversioned Dynamic Shared Objects
 
 The standard policy
@@ -59,17 +61,17 @@ and are a special exception.
 Drivers have the following requirements:
 
 * The DSO ``SHOULD`` be located in a private directory in /usr/lib[64]
-(i.e. ``%{_libdir}/%{name}/driver``)
+(i.e. `+%{_libdir}/%{name}/driver+`)
 
 * The directory ``SHOULD`` be added to the loader path using a ``ld.conf.d`` configuration
-(i.e. ``%{_sysconfdir}/ld.conf.d/%{name}.conf`` definition)
+(i.e. `+%{_sysconfdir}/ld.conf.d/%{name}.conf+` definition)
 
 Vulkan Layers are loaded by configuration as defined by the Vulkan Loader specification.
 
 Layers have the following requirements:
 
 * The DSO ``MUST`` be located in a private directory in /usr/lib[64]
-(i.e. ``%{_libdir}/%{name}/layer``)
+(i.e. `+%{_libdir}/%{name}/layer+`)
 and loaded by configuration
 
 === OpenXR
@@ -87,17 +89,17 @@ OpenXR Runtimes are loaded by configuration as defined by the OpenXR Loader spec
 Runtimes have the following requirements:
 
 * The DSO ``MUST`` be located in a private directory in /usr/lib[64]
-(i.e. ``%{_libdir}/%{name}/runtime``)
+(i.e. `+%{_libdir}/%{name}/runtime+`)
 
 * The directory ``SHOULD`` be added to the loader path using a ``ld.conf.d`` configuration
-(i.e. ``%{_sysconfdir}/ld.conf.d/%{name}.conf``definition)
+(i.e. `+%{_sysconfdir}/ld.conf.d/%{name}.conf+` definition)
 
 OpenXR Layers are loaded by configuration as defined by the OpenXR Loader specification.
 
 Layers have the following requirements:
 
 * The DSO ``MUST`` be located in a private directory in /usr/lib[64]
-(i.e. ``%{_libdir}/%{name}/layer``)
+(i.e. `+%{_libdir}/%{name}/layer+`)
 and loaded by configuration
 
 === Other Cases
