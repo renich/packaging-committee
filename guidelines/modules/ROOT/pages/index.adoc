@@ -1155,7 +1155,6 @@ This is described in xref:manual-changelog.adoc[Manual Changelog].
 
 The packager updates package to version 1.0 and creates a commit
 
-[console]
 ----
 $ git show
 commit 0000000000001234567890ABCDEF000000000000
@@ -1185,7 +1184,6 @@ index 5c77064c03..efcd53a61c 100644
 When the package is built, an appropriate changelog entry will be generated.
 It can be previewed with `rpmautospec generate-changelog`:
 
-[console]
 ----
 $ rpmautospec generate-changelog
 * Wed Jun 14 2003 Joe Packager <joe@example.com> - 0.2-1
