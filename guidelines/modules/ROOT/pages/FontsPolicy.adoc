@@ -366,7 +366,7 @@ URL:
 Then it declares elements, that will be shared by all the packaged font families. Here, we only process one of those, but the block will be at the same place in the other patterns.
 
 [horizontal]
-%\{foundry}:: an optional upstream identifier, when upstream publishes multiple font families, with consistent QA rules. Font families released by the same upstream will usually play well with one another. Marking them as such helps users choose good font package sets.
+%\{foundry}:: an optional upstream identifier, when upstream publishes multiple font families, with consistent QA rules. Font families released by the same upstream will usually play well with one another. Marking them as such helps users choose good font package sets.  If there is no registered foundry, the name or brandname of the typographer can be used instead provided it enables distinguishing the font.
 * for example, the https://fontlibrary.org/[Open Font Library] identifier is `oflb`.
 %\{fontlicense}:: the identifier of the font family license, according to our licensing rules.
 
