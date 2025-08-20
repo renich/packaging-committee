@@ -9,7 +9,7 @@ https://gitlab.com/fedora/sigs/go/go-vendor-tools/-/issues/76
 ====
 
 This document details best practices for packaging Golang packages. Most of it
-is automated by an extensive use of macros.
+is automated by macros.
 
 
 [NOTE]
