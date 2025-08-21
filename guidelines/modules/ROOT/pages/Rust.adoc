@@ -407,7 +407,7 @@ This happens automatically when using rust2rpm version 25 or newer.
 === Package sources
 
 Projects from https://crates.io[crates.io] *MUST* be packaged from the sources
-that are published there (i.e. by using the `%{crates_source}` macro).
+that are published there (i.e. by using the `+%{crates_source}+` macro).
 
 If the sources published on https://crates.io[crates.io]
 do not contain all files that are necessary for creating the package
@@ -460,10 +460,10 @@ is almost entirely automated with several RPM macros:
   This macro *MUST* be called in the `%install` scriptlet
   for crates that provide a library interface.
   It runs `cargo package` and installs the resulting directory tree
-  into `%{buildroot}/%{crate_instdir}`
-  (i.e. `%{buildroot}/%{cargo_registry}/%{crate}-%{version}/`).
+  into `+%{buildroot}/%{crate_instdir}+`
+  (i.e. `+%{buildroot}/%{cargo_registry}/%{crate}-%{version}/+`).
   For crates that provide `bin` targets,
-  it installs all built executables into `%{buildroot}/%{_bindir}`.
+  it installs all built executables into `+%{buildroot}/%{_bindir}+`.
   If any built executables need to be installed in a different location,
   they can be moved after calling `%cargo_install`,
   or `%cargo_install` can be replaced
@@ -622,7 +622,7 @@ will be present in all packages for Rust crates with a library interface.
 The cargo-rpm-macros package includes RPM generators
 for automatically generating `Provides` and `Requires`
 for Rust crates that comply with the Packaging Guidelines
-(i.e. install their files into the correct location, `%{crate_instdir}`).
+(i.e. install their files into the correct location, `+%{crate_instdir}+`).
 
 It is recommended to verify
 that the generated `Provides` and `Requires` are sane - for example,
@@ -630,10 +630,10 @@ the following `Provides` and `Requires`
 must be present to ensure correct inter-subpackage dependencies:
 
 * the main `rust-$crate-devel` subpackage
-  *MUST* provide `crate($crate) = %{version}`
+  *MUST* provide `+crate($crate) = %{version}+`
 * the `rust-$crate+$feature-devel` subpackages
-  *MUST* provide `crate($crate/$feature) = %{version}`
-  and require `crate($crate) = %{version}` (i.e. `rust-$crate-devel`)
+  *MUST* provide `+crate($crate/$feature) = %{version}+`
+  and require `+crate($crate) = %{version}+` (i.e. `rust-$crate-devel`)
 
 Additionally, dependencies on external Rust crates must be as expected:
 
@@ -772,13 +772,13 @@ https://pagure.io/fedora-rust/rust2rpm[rust2rpm]
 has basic support for generating spec files for this type of package
 by running `rust2rpm --path path/to/Cargo.toml` in unpacked upstream sources.
 
-Packages that fall into this category *MUST NOT* ship crate sources in `%{cargo_registry}`,
+Packages that fall into this category *MUST NOT* ship crate sources in `+%{cargo_registry}+`,
 i.e. they cannot ship `-devel` subpackages
 that contain crate sources or have subpackages
-that have virtual provides for `crate(...) = %{version}`.
+that have virtual provides for `+crate(...) = %{version}+`.
 
 To prevent the `+%cargo_install+` macro
-from installing library sources into `%{cargo_registry}`,
+from installing library sources into `+%{cargo_registry}+`,
 the `%cargo_install_lib` macro can be defined to `0`.
 When using rust2rpm with a path to a Cargo.toml file
 this macro definition is injected automatically.
@@ -795,7 +795,7 @@ i.e. they *MUST NOT* use a `rust-` prefix for the source package name.
 
 The generic guidelines for
 https://docs.fedoraproject.org/en-US/packaging-guidelines/SourceURL/[referencing sources] apply.
-Notably, the `%{crates_source}` macro cannot be used for packages like this.
+Notably, the `+%{crates_source}+` macro cannot be used for packages like this.
 
 == Rust applications (cargo workspace projects)
 
@@ -817,9 +817,9 @@ by running `rust2rpm --path path/to/Cargo.toml` in unpacked upstream sources,
 i.e. the `Cargo.toml` file that contains the `[workspace]` table).
 
 Packages that fall into this category
-*MUST NOT* ship crate sources in `%{cargo_registry}`,
+*MUST NOT* ship crate sources in `+%{cargo_registry}+`,
 i.e. they cannot ship `-devel` subpackages that contain crate sources
-or have any subpackages that have virtual provides for `crate(...) = %{version}`.
+or have any subpackages that have virtual provides for `+crate(...) = %{version}+`.
 
 === Package naming
 

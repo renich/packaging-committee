@@ -42,14 +42,14 @@ You must use one of the following formats:
 If you wish to "scramble" or "obfuscate" your email address in the changelog,
 you may do so, provided that it is still understandable by humans.
 
-=== Multiple Changelog Entries per Release
+== Multiple Changelog Entries per Release
 
 In some situations, it may be useful for packagers
 to have multiple changelog entries in the spec file,
 but not increment the release field for each one.
 There are two supported methods for doing this:
 
-=== Updating and replacing the existing date line
+== Updating and replacing the existing date line
 
 In this situation, you have added this changelog entry,
 but have not built the package yet:
@@ -83,7 +83,7 @@ you must change the E-V-R and any new entries should be added
 as described in
 xref:index.adoc#changelogs[Changelogs].
 
-=== Repeat the old version release with a new entry
+== Repeat the old version release with a new entry
 
 In this situation, you have added this changelog entry,
 but have not built the package yet:

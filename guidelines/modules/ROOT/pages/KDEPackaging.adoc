@@ -49,16 +49,16 @@ For Plasma 5, the following macros can simply have their version number changed 
 [cols="20%m,30%m,50%",options="header"]
 |=================================
 | macro                | definition                  | comment
-| +%{_kf6_prefix}+     | %{_prefix}                  |
-| +%{_kf6_archdatadir}+| %{_qt6_archdatadir}         | default: `/usr/lib64/qt6`
+| +%{_kf6_prefix}+     | +%{_prefix}+                |
+| +%{_kf6_archdatadir}+| +%{_qt6_archdatadir}+       | default: `/usr/lib64/qt6`
 | +%{_kf6_bindir}+     | +%{_kf6_prefix}+/bin        |
 | +%{_kf6_datadir}+    | +%{_datadir}+               | default: `/usr/share`
 | +%{_kf6_includedir}+ | +%{_includedir}+/KF6        | default: `/usr/include/KF6`
 | +%{_kf6_libdir}+     | +%{_exec_prefix}/%{_lib}+   | default: `+/usr/%{_lib}+`
 | +%{_kf6_libexecdir}+ | +%{_libexecdir}+/kf6        | default: `/usr/libexec/kf6`
 | +%{_kf6_metainfodir}+| +%{_metainfodir}+           | default: `/usr/share/metainfo`
-| +%{_kf6_qtplugindir}+| +%{_qt6_plugindir}+         | default: `+/usr/%{_lib}+/qt6/plugins`
-| +%{_kf6_plugindir}+  | +%{_qt6_plugindir}+/kf6     | default: `+/usr/%{_lib}+/qt6/plugins/kf6`
+| +%{_kf6_qtplugindir}+| +%{_qt6_plugindir}+         | default: `+/usr/%{_lib}/qt6/plugins+`
+| +%{_kf6_plugindir}+  | +%{_qt6_plugindir}+/kf6     | default: `+/usr/%{_lib}/qt6/plugins/kf6+`
 | +%{_kf6_sysconfdir}+ | +%{_sysconfdir}+            | default: `/etc`
 | +%{_kf6_mandir}+     | +%{_kf6_datadir}+/man       | default: `/usr/share/man`
 | +%{_kf6_qmldir}+     | +%{_kf6_archdatadir}+/qml   | default: `/usr/lib64/qt6/qml`

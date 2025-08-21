@@ -113,7 +113,7 @@ The packager should attempt to ship native code compiled binaries in preference 
 The OCaml native code compiler (`ocamlopt`) contains code generators for popular architectures, but not for every architecture that Fedora might support.
 On such architectures, the spec file should still build bytecode libraries and binaries.
 
-To test for presence of the native compiler, use the `%{ocaml_native_compiler}` macro.
+To test for presence of the native compiler, use the `+%{ocaml_native_compiler}+` macro.
 Define conditional sections in %build, %install and %files if necessary.
 For example:
 
@@ -148,12 +148,12 @@ This is because OCaml scripts are recompiled each time they run.
 
 The following macros are available to use in spec files:
 
-* `%{ocaml_native_compiler}`: the architectures for which native compilation is available
-* `%{ocaml_natdynlink}`: the architectures for which native dynamic linking is available
-* `%{ocamldir}`: top-level installation directory for OCaml packages, currently equivalent to `%{_libdir}/ocaml`
-* `%{ocaml_files}`: generate a list of installed files, in files named `.ofiles` (for the main package) and .ofiles-devel (for the devel subpackage), unless `-s` or `-n` is given.  This macro requires that python3 be available in the buildroot.  Flags:
+* `+%{ocaml_native_compiler}+`: the architectures for which native compilation is available
+* `+%{ocaml_natdynlink}+`: the architectures for which native dynamic linking is available
+* `+%{ocamldir}+`: top-level installation directory for OCaml packages, currently equivalent to `+%{_libdir}/ocaml+`
+* `+%{ocaml_files}+`: generate a list of installed files, in files named `.ofiles` (for the main package) and .ofiles-devel (for the devel subpackage), unless `-s` or `-n` is given.  This macro requires that python3 be available in the buildroot.  Flags:
 ** `-n`: there is no devel subpackage.  All files are listed in `.ofiles`.
-** `-s`: separate installation; each subdirectory of `%{ocamldir}` is a separate RPM package.  For each subdirectory, `.ofiles-<subdir>` and `.ofiles-<subdir>-devel` is generated (unless `-n` is also given).
+** `-s`: separate installation; each subdirectory of `+%{ocamldir}+` is a separate RPM package.  For each subdirectory, `.ofiles-<subdir>` and `.ofiles-<subdir>-devel` is generated (unless `-n` is also given).
 
 == Examples
 
@@ -170,7 +170,7 @@ RPM macros are available to make building with dune simple.
 ** `--`: separate flags for this macro from flags to pass to dune
 * `%dune_install`: Invoke dune to install all installable artifacts.  Flags:
 ** `-n`: there is no devel subpackage.  All files are associated with the main package.
-** `-s`: separate installation; each subdirectory of `%{ocamldir}` is a separate RPM package.  Otherwise, all files are associated with a single main package.
+** `-s`: separate installation; each subdirectory of `+%{ocamldir}+` is a separate RPM package.  Otherwise, all files are associated with a single main package.
 ** `--`: separate flags for this macro from flags to pass to dune
 * `%dune_check`: Invoke dune to run tests for all installable artifacts.  Flags:
 ** `-j <number>`: number of jobs that can be run in parallel.  This is automatically set to `%{?_smp_mflags}`, so is typically used only to eliminate parallelism with `-j 1`.

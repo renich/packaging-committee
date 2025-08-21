@@ -38,7 +38,7 @@ sed -e "s/@PHP_APIVER@/%{apiver}/;s/@PHP_ZENDVER@/%{zendver}/;s/@PHP_PDOVER@/%{p
     < %{SOURCE3} > macros.php
 ....
 
-=== Exceptions
+== Exceptions
 
 When there is an available list of supplementary source files,
 it is permissible to use this list in conjunction with `+%{_sourcedir}+`
