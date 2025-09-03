@@ -628,29 +628,19 @@ https://www.freedesktop.org/software/systemd/man/systemd.exec.html[systemd.exec(
 [#packaging_filesystem]
 === Filesystem locations
 
-Packages with systemd unit files *must* put them into `+%{_unitdir}+`
-or `+%{_userunitdir}+`.
-`+%{_unitdir}+` evaluates to `+/usr/lib/systemd/system+` on all Fedora systems
-and `+%{_userunitdir}%+` evaluates to `+/usr/lib/systemd/user+`.
-Unit files are architecture independent
-(hence, not `+%{_lib}+`)
-and needed early in the boot process.
-Most systemd service files should use `+%{_unitdir}+`.
-However, if the service runs as part of a user session
-(e.g. pipewire services, gpg-agent, tracker, etc),
-use `+%{_userunitdir}+` instead.
+systemd unit files *must* be shipped in either `+%{_unitdir}+` or `+%{_userunitdir}+`,
+for system services and user session services, respectively.
+Unit drop-ins *must* be shipped in appropriate sub-directories of these two directories.
+Unit files and drop-ins *must* be world-readable (i.e. mode `+0644+`)
+and *must not* be marked as `%config` or `%config(noreplace)`.
 
-Please note that in order for the `+%{_unitdir}+` or `+%{_userunitdir}+` macro to exist,
-your package must have:
+The `+%{_unitdir}+` and `+%{_userunitdir}+` macros
+are defined in the `+systemd-rpm-macros+` package,
+so something like this is required for them to be available:
 
 ....
 BuildRequires: systemd-rpm-macros
 ....
-
-[#packaging_files_section]
-=== %files section
-
-Systemd unit `+.service+` files must not be marked as `+%config+` files.
 
 [#packaging_unit_files_in_scriptlets]
 === Unit files in spec file scriptlets
