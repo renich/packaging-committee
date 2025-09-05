@@ -58,8 +58,10 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %prep
 %autosetup -c
 
-%build
+%conf
 %meson
+
+%build
 %meson_build
 
 %install
@@ -75,3 +77,5 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %{_libdir}/lib%{name}.so
 %{_includedir}/%{name}.h
 ....
+
+*NOTE:* If building for < EPEL 10 then `%meson` should be in `%build`.
