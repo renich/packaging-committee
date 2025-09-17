@@ -55,11 +55,12 @@ the kernel and multilib packages.
 However, it can also occur when errors prevent a package upgrade from completing.)
 So it is a good idea to use this construct:
 
-....
+[source,rpm-spec]
+----
 %pre
 if [ $1 -gt 1 ] ; then
 fi
-....
+----
 
 for `+%pre+` and `+%post+` scripts rather than checking that it equals 2.
 
@@ -215,14 +216,16 @@ Instead simply call `+ldconfig+` directly in both
 `+%post+` and `+%postun+`
 as well as adding the necessary dependencies when necessary:
 
-....
+[source,rpm-spec]
+----
 %post -p /usr/bin/ldconfig
 %postun -p /usr/bin/ldconfig
-....
+----
 
 or, as part of existing `+%post+` or `+%postun+` scriptlets:
 
-....
+[source,rpm-spec]
+----
 Requires(post): /usr/bin/ldconfig
 Requires(postun): /usr/bin/ldconfig
 [...]
@@ -234,7 +237,7 @@ ldconfig
 [...]
 ldconfig
 [...]
-....
+----
 
 If the configuration file added to `+/etc/ld.so.conf.d+` specifies a directory
 into which other packages may install files,
@@ -244,13 +247,14 @@ then the package adding the configuration file
 MUST also include the following file triggers
 which cause ldconfig to be run automatically when necessary:
 
-....
+[source,rpm-spec]
+----
 %transfiletriggerin -P 2000000 -- DIRECTORIES
 ldconfig
 
 %transfiletriggerpostun -P 2000000 -- DIRECTORIES
 ldconfig
-....
+----
 
 Replace `+DIRECTORIES+` with the space-separated list of directories
 which the package adds to the library search path
@@ -285,7 +289,8 @@ to handle systemd scriptlet operations.
 These macros support systemd "presets", as documented in
 https://www.freedesktop.org/software/systemd/man/systemd.preset.html[systemd.preset(5)].
 
-....
+[source,rpm-spec]
+----
 BuildRequires: systemd-rpm-macros
 
 [...]
@@ -297,7 +302,7 @@ BuildRequires: systemd-rpm-macros
 
 %postun
 %systemd_postun_with_restart apache-httpd.service
-....
+----
 
 Some services do not support being restarted
 (e.g. D-Bus and various storage daemons).
@@ -305,18 +310,20 @@ If your service should not be restarted upon upgrade,
 but should be reloaded instead,
 then use the following `+%postun+` scriptlet instead of the one shown above:
 
-....
+[source,rpm-spec]
+----
 %postun
 %systemd_postun_with_reload apache-httpd.service
-....
+----
 
 If your service should not be restarted or reloaded,
 then use the following `+%postun+` scriptlet instead:
 
-....
+[source,rpm-spec]
+----
 %postun
 %systemd_postun apache-httpd.service
-....
+----
 
 Those macros accept multiple unit name arguments.
 It is better to use a single invocation to reduce the number of calls.
@@ -334,7 +341,8 @@ These enable and disable user units according to presets,
 and are `+%systemd_user_post+` (to be used in `+%post+`)
 and `+%systemd_user_preun+` (to be used in `+%preun+`).
 
-....
+[source,rpm-spec]
+----
 BuildRequires: systemd-rpm-macros
 
 [...]
@@ -348,7 +356,7 @@ BuildRequires: systemd-rpm-macros
 %systemd_user_postun_with_restart %{name}.service
 %systemd_user_postun_with_reload %{name}.service
 %systemd_user_postun %{name}.service
-....
+----
 
 Macros `+%systemd_user_postun_with_restart+` and `+%systemd_user_postun_with_reload+`
 iterate over the running user manager instances
@@ -399,7 +407,8 @@ Since the UsrMove Feature in Fedora 17 made `+/bin+` a symlink to `+/usr/bin+`
 we need to place both paths into the `+/etc/shells+` file.
 Here is an example of the scriptlet to package with shell named "foo":
 
-....
+[source,rpm-spec]
+----
 %post
 if [ "$1" = 1 ]; then
   if [ ! -f %{_sysconfdir}/shells ] ; then
@@ -415,4 +424,4 @@ if [ "$1" = 0 ] && [ -f %{_sysconfdir}/shells ] ; then
   sed -i '\!^%{_bindir}/foo$!d' %{_sysconfdir}/shells
   sed -i '\!^/bin/foo$!d' %{_sysconfdir}/shells
 fi
-....
+----
