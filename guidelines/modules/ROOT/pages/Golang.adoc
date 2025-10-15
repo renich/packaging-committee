@@ -116,7 +116,15 @@ Go supports passing additional linker flags
 (for example, to enable `+--version+` functionality)
 and build tags for conditional compilation.
 When using an upstream build script, these may be set automatically.
-Otherwise, you can set them manually.
+Otherwise, the packager should set them manually.
+
+[IMPORTANT]
+====
+Make sure to consult the upstream build process and documentation to determine
+what linker flags you may need to include to properly encode the version into
+the binary for projects that provide a flag like `+--version+` or what build
+tags to select to enable additional optional features.
+====
 
 ==== Linker flags
 
