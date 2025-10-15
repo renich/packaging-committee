@@ -412,6 +412,8 @@ Tests can be run using {gocheck2}[the %gocheck2 macro] which calls `+go test+`
 internally while preserving the Fedora build flags and providing additional
 options to skip certain tests.
 
+Packages MUST NOT use the deprecated legacy `+%gocheck+` macro.
+
 == Go modules mode
 
 Packages SHOULD opt in to Go modules mode by including
