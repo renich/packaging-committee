@@ -322,7 +322,7 @@ BuildRequires:  go-vendor-tools
 Packagers SHOULD use the
 {go-vendor-license-install}[%go_vendor_license_install] macro to install
 license files of the main project and all vendored Go modules.
-By default, this macro will install the license files into main packages license directory.
+By default, this macro will install the license files into main package's license directory.
 
 [source,rpm-spec]
 ----
