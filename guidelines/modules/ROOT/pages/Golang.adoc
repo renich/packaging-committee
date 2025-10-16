@@ -193,7 +193,7 @@ Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 ----
 
-Then, simply run `+go_vendor_archive create <PACKAGE_NAME>.spec+` to create a
+Then, run `+go_vendor_archive create <PACKAGE_NAME>.spec+` to create a
 vendor tarball.
 
 === Bundled provides
@@ -202,7 +202,7 @@ vendor tarball.
 Packages MUST include `+bundled(golang(IMPORT_PATH)) = VERSION+` Provides for
 all vendored Go modules.
 This is handled automatically by a dependency generator.
-Simply mark the `+vendor/modules.txt+` file with `+%license+` in `+%files+`,
+Mark the `+vendor/modules.txt+` file with `+%license+` in `+%files+`,
 and then the generator will scan the file and create the `+bundled()+` Provides.
 
 [source, rpm-spec]
