@@ -1,5 +1,12 @@
-= Non-vendored Golang Packaging Guidelines
+= Legacy Golang Packaging Guidelines
 :last-reviewed: 2019-06-19
+
+[IMPORTANT]
+====
+These guidelines were replaced by xref:Golang.adoc[a newer version].
+
+They exist as a historical reference for packages that don't follow the new guidelines yet.
+====
 
 This document details best practices for packaging Golang packages. Most of it
 is automated by an extensive use of macros.
