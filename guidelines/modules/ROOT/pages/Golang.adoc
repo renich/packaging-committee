@@ -301,7 +301,7 @@ to represent the path to the Go Vendor Tools config file.
 Packages that use the Go Vendor Tools macros MUST have `+BuildRequires:
 go-vendor-tools+` and use the
 {go-vendor-license-buildrequires}[%go_vendor_license_buildrequires] macro
-to generate generate requirements needed for the selected license detector backend.
+to generate requirements needed for the selected license detector backend.
 
 [source,rpm-spec]
 ----
