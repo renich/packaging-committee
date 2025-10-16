@@ -237,9 +237,8 @@ expression encompassing both the main package and the vendored Go modules.
 :go-vendor-license-check: https://fedora.gitlab.io/sigs/go/go-vendor-tools/man/rpm_macros/#go_vendor_license_check
 
 {gvt}[Go Vendor Tools] provides the `+go_vendor_license+` command and macros
-for determining the correct `+License:+` expression and installing license files.
-Packagers SHOULD use the Go Vendor Tools macros in order to satisfy the
-guidelines listed in the previous section.
+to help determine the correct `+License:+` expression and install license files
+as mandated by the previous section.
 
 Packagers MUST run `+go_vendor_license report+` (either directly, through go2rpm, or
 using the {go-vendor-license-check}[%go_vendor_license_check] macro in a _local_ mock build)
