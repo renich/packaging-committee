@@ -414,12 +414,30 @@ Packages MUST NOT use the deprecated legacy `+%gocheck+` macro.
 
 == Go modules mode
 
-Packages SHOULD opt in to Go modules mode by including
-`+%global gomodulesmode GO111MODULE=on+` in the specfile.
-Customarily, this is done at the beginning of `+%build+` for the `+%gobuild+` invocation.
-Go modules mode is disabled by default for legacy reasons but it is the default behavior upstream.
-Modules mode should be used so the go command will read modules metadata and
-include extra metadata about modules used to build the package in the binary.
+:gomod: https://go.dev/ref/mod
+:go111module: https://go.dev/ref/mod#mod-commands
+:embed: https://pkg.go.dev/embed
+
+Packages SHOULD enable Go modules mode by including
+`+%global gomodulesmode GO111MODULE=on+` in the specfile
+to set the `+GO111MODULE+` environment variable.
+Customarily, this definition is included at the beginning of `+%build+`
+before the `+%gobuild+` invocation.
+
+[NOTE]
+====
+{gomod}[Go modules] are the system `+go+` uses to manage dependencies.
+Go modules mode replaces `+$GOPATH+` mode (the previous dependency management system).
+Go can be configured to use modules or `+$GOPATH+` mode by setting the
+{go111module}[$GO111MODULE environment variable] to `+on+`, `+off+`, or `+auto+`.
+`+auto+` is the upstream default.
+By default, `+%gobuild+` in Fedora sets `+GO111MODULE=off+` for compatibility
+with the legacy Golang Packaging Guidelines but this approach is not
+recommended for new packages built with vendored dependencies.
+Modules mode should be used so `+%gobuild+` will read modules metadata and
+include metadata about package dependencies in the binary
+and to make sure {embed}[Go embed] works properly.
+====
 
 == Macros
 
