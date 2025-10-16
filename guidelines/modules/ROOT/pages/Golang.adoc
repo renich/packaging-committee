@@ -279,8 +279,7 @@ detector backend and other configuration options.
 See the {config-reference}[configuration reference] for more information.
 The recommended approach is to use `+go2rpm+` that automatically creates
 a valid `+go-vendor-tools.toml+`.
-At least, all packages MUST have a minimal `+go-vendor-tools.toml+` that
-specifies a license detector backend.
+A minimal configuration looks like this:
 
 [source,toml]
 ----
