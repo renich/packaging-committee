@@ -196,14 +196,18 @@ Source2:        go-vendor-tools.toml
 Then, run `+go_vendor_archive create <PACKAGE_NAME>.spec+` to create a
 vendor tarball.
 
+[#bundled-provides]
 === Bundled provides
-:go_mod_vendor.attr: https://gitlab.com/fedora/sigs/go/go-rpm-macros/-/blob/main/rpm/fileattrs/go_mod_vendor.attr?ref_type=heads
+:go_mod_vendor_attr: https://gitlab.com/fedora/sigs/go/go-rpm-macros/-/blob/main/rpm/fileattrs/go_mod_vendor.attr?ref_type=heads
 
 Packages MUST include `+bundled(golang(IMPORT_PATH)) = VERSION+` Provides for
 all vendored Go modules.
-This is handled automatically by a dependency generator.
+This is handled automatically by {go_mod_vendor_attr}[a dependency generator].
+It runs on any `+modules.txt+` file in a license directory.
 Mark the `+vendor/modules.txt+` file with `+%license+` in `+%files+`,
 and then the generator will scan the file and create the `+bundled()+` Provides.
+`+vendor/modules.txt+` is included in `+go_vendor_license_filelist+` by default
+(see <<installing-licenses>>) so most packages will not need to do this manually.
 
 [source, rpm-spec]
 ----
@@ -313,6 +317,7 @@ BuildRequires:  go-vendor-tools
 %go_vendor_license_buildrequires -c %{S:2}
 ----
 
+[#installing-licenses]
 === Installing licenses
 
 :go-vendor-license-install: https://fedora.gitlab.io/sigs/go/go-vendor-tools/man/rpm_macros/#go_vendor_license_install
@@ -322,6 +327,8 @@ Packagers SHOULD use the
 {go-vendor-license-install}[%go_vendor_license_install] macro to install
 license files of the main project and all vendored Go modules.
 By default, this macro will install the license files into main package's license directory.
+The macro also copies the `+vendor/modules.txt+` file to the license directory to
+enable the Golang `+bundled()+` generator (see <<bundled-provides>>).
 
 [source,rpm-spec]
 ----
@@ -547,7 +554,7 @@ Feature-rich terminal-based text viewer. It is a so-called terminal pager.
 # during %%build.
 %goprep -p1
 # Unpack the vendor archive in Source1.
-%setup -q -T -D -a1 %{forgesetupargs}
+tar -xf %{S:1}
 
 %generate_buildrequires
 # Install license scanner dependencies.
@@ -574,9 +581,9 @@ install -m 0755 -vd                     %{buildroot}%{_bindir}
 install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 
 # Install shell completions generated during %%build
-install -Dpm 0644 %{name}.bash %{buildroot}%{bash_completions_dir}/%{name}
-install -Dpm 0644 %{name}.fish %{buildroot}%{fish_completions_dir}/%{name}.fish
-install -Dpm 0644 %{name}.zsh  %{buildroot}%{zsh_completions_dir}/_%{name}
+install -Dpm 0644 ov.bash %{buildroot}%{bash_completions_dir}/ov
+install -Dpm 0644 ov.fish %{buildroot}%{fish_completions_dir}/ov.fish
+install -Dpm 0644 ov.zsh  %{buildroot}%{zsh_completions_dir}/_ov
 
 %check
 # Perform license check
@@ -587,13 +594,11 @@ install -Dpm 0644 %{name}.zsh  %{buildroot}%{zsh_completions_dir}/_%{name}
 %endif
 
 %files -f %{go_vendor_license_filelist}
-# Include modules.txt used to generate automatic bundled() Provides
-%license vendor/modules.txt
 %doc README.md
 %{_bindir}/ov
-%{bash_completions_dir}/%{name}
-%{fish_completions_dir}/%{name}.fish
-%{zsh_completions_dir}/_%{name}
+%{bash_completions_dir}/ov
+%{fish_completions_dir}/ov.fish
+%{zsh_completions_dir}/_ov
 
 %changelog
 %autochangelog
@@ -635,7 +640,7 @@ Feature-rich terminal-based text viewer. It is a so-called terminal pager.
 # during %%build.
 %autosetup -p1
 # Unpack the vendor archive in Source1.
-%setup -q -T -D -a1
+tar -xf %{S:1}
 
 %generate_buildrequires
 # Install license scanner dependencies.
@@ -649,9 +654,9 @@ export GO_LDFLAGS="-X main.Version=%{version}"
 # Build the binary
 %gobuild -o ov .
 # Generate shell completions
-./ov --completion bash > %{name}.bash
-./ov --completion fish > %{name}.fish
-./ov --completion zsh  > %{name}.zsh
+./ov --completion bash > ov.bash
+./ov --completion fish > ov.fish
+./ov --completion zsh  > ov.zsh
 
 %install
 # Install license files
@@ -661,9 +666,9 @@ export GO_LDFLAGS="-X main.Version=%{version}"
 install -Dp ./ov -t %{buildroot}%{_bindir}
 
 # Install shell completions generated during %%build
-install -Dpm 0644 %{name}.bash %{buildroot}%{bash_completions_dir}/%{name}
-install -Dpm 0644 %{name}.fish %{buildroot}%{fish_completions_dir}/%{name}.fish
-install -Dpm 0644 %{name}.zsh  %{buildroot}%{zsh_completions_dir}/_%{name}
+install -Dpm 0644 ov.bash %{buildroot}%{bash_completions_dir}/ov
+install -Dpm 0644 ov.fish %{buildroot}%{fish_completions_dir}/ov.fish
+install -Dpm 0644 ov.zsh  %{buildroot}%{zsh_completions_dir}/_ov
 
 %check
 # Perform license check
@@ -674,13 +679,11 @@ install -Dpm 0644 %{name}.zsh  %{buildroot}%{zsh_completions_dir}/_%{name}
 %endif
 
 %files -f %{go_vendor_license_filelist}
-# Include modules.txt used to generate automatic bundled() Provides
-%license vendor/modules.txt
 %doc README.md
 %{_bindir}/ov
-%{bash_completions_dir}/%{name}
-%{fish_completions_dir}/%{name}.fish
-%{zsh_completions_dir}/_%{name}
+%{bash_completions_dir}/ov
+%{fish_completions_dir}/ov.fish
+%{zsh_completions_dir}/_ov
 
 %changelog
 %autochangelog
