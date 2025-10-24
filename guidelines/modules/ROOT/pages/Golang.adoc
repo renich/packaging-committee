@@ -464,7 +464,8 @@ See {gvt-macros}[Go Vendor Tools RPM Macros docs] and <<go-vendor-tools-licensin
 xref:SourceURL.adoc[Forge macros] from the {forge-srpm-macros}[forge-srpm-macros] package
 that makes it easier to specify the Source URL and unpack sources for Go projects
 hosted on common software forges like Github.
-Packagers are recommended to use these macros instead of specifying sources and calling
+These macros include `%gometa`, `%gosource`, and `%goprep`.
+Packagers can use these macros instead of specifying sources and calling
 `+%autosetup+` / `+%setup+` manually.
 See {forge-wrappers}[the standalone docs] and example specfile in these
 guidelines for more information.
