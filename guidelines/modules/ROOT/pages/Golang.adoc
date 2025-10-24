@@ -516,7 +516,7 @@ expression = "MIT AND (MIT AND Apache-2.0)"
 
 === Specfile with forge macro wrappers
 
-This is the default method used by go2rpm and is the convention for Go
+This is the default method used by go2rpm and is the current convention for Go
 packages.
 
 [source,rpm-spec]
@@ -606,8 +606,8 @@ install -Dpm 0644 ov.zsh  %{buildroot}%{zsh_completions_dir}/_ov
 ----
 === Specfile with manual defintions
 
-This above approach is recommended and used by default in go2rpm but Go
-packages MAY be built without the forge macros.
+This above approach is used by default in go2rpm but Go
+packages can also be built without the forge macros.
 Be sure to include the manual dependency on `+go-rpm-macros+` and the
 appropriate ExclusiveArch invocation.
 
