@@ -637,8 +637,6 @@ Feature-rich terminal-based text viewer. It is a so-called terminal pager.
 
 %prep
 # Unpack upstream sources (Source0) and apply patches if they exist.
-# This also creates the %%{gobuilddir} directory used to store the binary built
-# during %%build.
 %autosetup -p1
 # Unpack the vendor archive in Source1.
 tar -xf %{S:1}
