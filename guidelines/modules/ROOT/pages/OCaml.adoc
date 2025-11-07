@@ -46,6 +46,8 @@ The `-devel` subpackage of a library should contain all other files required to 
 * `*.cmxa` (describes the compiled machine code)
 * `*.cmx` (if present, allows cross-module optimizations)
 * `*.mli` (contains the signature of the library)
+* `*.cmt` (contains type annotations for compiled code)
+* `*.cmti` (contains type annotations for interface files)
 
 * `.o` files are not normally included. There is one exception -- if the file is needed to link (like `std_exit.cmx` and `std_exit.o` in OCaml itself), then it should be included.
 
