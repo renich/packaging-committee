@@ -211,6 +211,7 @@ and then the generator will scan the file and create the `+bundled()+` Provides.
 
 [source, rpm-spec]
 ----
+# Only necessary to include explicitly when not using %%go_vendor_license_filelist
 %license vendor/modules.txt
 ----
 
@@ -343,7 +344,6 @@ files that can be passed to `+%files -f+`.
 [source,rpm-spec]
 ----
 %files -f %{go_vendor_license_filelist}
-%license vendor/modules.txt
 ----
 
 === Checking licenses
