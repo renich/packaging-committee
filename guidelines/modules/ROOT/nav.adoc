@@ -72,7 +72,6 @@
 ** xref:Ansible_collections.adoc[Ansible Collections]
 ** xref:BLAS_LAPACK.adoc[BLAS/LAPACK]
 ** xref:CronFiles.adoc[CronFiles]
-** xref:Drupal7.adoc[Drupal7]
 ** xref:Emacs.adoc[Emacs]
 ** xref:EnvironmentModules.adoc[EnvironmentModules]
 ** xref:FontsPolicy.adoc[Fonts]

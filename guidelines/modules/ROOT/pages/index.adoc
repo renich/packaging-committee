@@ -3270,7 +3270,6 @@ have specific guidelines written for them, located on their own pages:
 * xref:C_and_C++.adoc[C and {cpp}]
 * xref:CMake.adoc[CMake]
 * xref:D.adoc[D]
-* xref:Drupal7.adoc[Drupal7]
 * xref:Emacs.adoc[Emacs]
 * xref:FontsPolicy.adoc[Fonts]
 * xref:Fortran.adoc[Fortran]
