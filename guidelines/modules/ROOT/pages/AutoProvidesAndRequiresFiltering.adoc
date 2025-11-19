@@ -44,18 +44,18 @@ and help prevent them from being mixed up with other sections.
 These filters use regular expressions.
 The regular expression variant used for these filters
 follows the `POSIX.2` regular expression standard
-(see the `+regex(7)` manpage).
+(see the `+regex(7)+` manpage).
 In this variant,
-the literal characters `+^.[$()|*+?{+` need to be backslash escaped.
+the literal characters `pass:c[^.[$()|*+?{]` need to be backslash escaped.
 Because rpm interprets backslashes as part of its parsing of spec files,
 you will need to use a *double backslash* for any escapes.
-A literal backslash ("`+\+`") is represented by four backslashes.
+A literal backslash (`+\+`) is represented by four backslashes.
 
 The regex engine is only passed the final string, after RPM macro expansion.
 So you can't use unescaped data via RPM macros.
 For instance, if you generate a list of files to match in a macro
 and that list contains `+libfoo.so+`
-you'll have to use `+libfoo\\.so+` to escape the ("`+.+`").
+you'll have to use `+libfoo\\.so+` to escape the "pass:q[`.`]".
 Example:
 
 [source, rpm-spec]

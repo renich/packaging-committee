@@ -43,7 +43,7 @@ Sites that want to pre-allocate accounts
 that are needed during an unattended kickstart install
 have trickier problem.
 One way for them to accomplish their goals
-is to create a customized version of the "`+setup+`" package
+is to create a customized version of the `+setup+` package
 with the desired users and groups
 along with their chosen UID/GID mappings
 in the `+/etc/passwd+`, `+/etc/shadow+`, and `+/etc/group+` files.

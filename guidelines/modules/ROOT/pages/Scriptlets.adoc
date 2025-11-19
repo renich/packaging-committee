@@ -71,12 +71,12 @@ excluding explicit `+exit+` calls
 (frowned upon with a non-zero argument!),
 the exit status of the last command in a scriptlet determines its exit status.
 Most commands in the snippets in this document
-have a "`+|| :+`" appended to them,
+have a "pass:q[`|| :`]" appended to them,
 which is a generic trick to force the zero exit status
 for those commands whether they worked or not.
 Usually the most important bit is to apply this
 to the last command executed in a scriptlet,
-or to add a separate command such as plain "`+:+`" or "`+exit 0+`"
+or to add a separate command such as plain "pass:q[`:`]" or "pass:q[`exit 0`]"
 as the last one in a scriptlet.
 Note that depending on the case,
 other error checking/prevention measures may be more appropriate.

@@ -198,7 +198,7 @@ Note that `+0.4.1^<something>+` sorts higher than `+0.4.1+`, but lower than both
 
 When upstream has never chosen a version,
 you **must** use `+Version: 0+`.
-"`+0+`" sorts lower than any other possible value that upstream might choose.
+"0" sorts lower than any other possible value that upstream might choose.
 If upstream does choose to release "version 0",
 then just set `+Release:+` higher than the previous value.
 (When `%autorelease` is used, this happens automatically.)
